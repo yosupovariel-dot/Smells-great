@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261129123453';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261129123453';
-import { CATEGORIES } from './data.js?v=261129123453';
-import * as db from './db.js?v=261129123453';
-import * as S from './views-shop.js?v=261129123453';
-import * as Lg from './views-legal.js?v=261129123453';
-import * as A from './views-admin.js?v=261129123453';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261129124422';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261129124422';
+import { CATEGORIES } from './data.js?v=261129124422';
+import * as db from './db.js?v=261129124422';
+import * as S from './views-shop.js?v=261129124422';
+import * as Lg from './views-legal.js?v=261129124422';
+import * as A from './views-admin.js?v=261129124422';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -167,6 +167,7 @@ function showSlide(i) {
   const n = $('#slide-n'); if (n) n.textContent = String(slideIdx + 1).padStart(2, '0');
   $$('.h-progress i, .h-dots i').forEach((b, k) => b.classList.toggle('on', k === slideIdx));
   $$('.hh-c').forEach((o, k) => o.classList.toggle('on', k === slideIdx));
+  $$('.hh-t').forEach((o, k) => { const on = k === slideIdx; o.classList.toggle('on', on); if (on) o.removeAttribute('aria-hidden'); else o.setAttribute('aria-hidden', 'true'); o.querySelectorAll('a').forEach((a) => (on ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1'))); });
   $$('.hh-s video').forEach((v, k) => { if (k === slideIdx) { v.preload = 'auto'; if (!(matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-stop'))) v.play().catch(() => {}); } else v.pause(); });
   if (!$('.hh')) $$('.h-offer').forEach((o, k) => o.classList.toggle('on', k === slideIdx));
   const cap = $('#slide-cap'); const sl = S.HERO_SLIDES?.[slideIdx];
