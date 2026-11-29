@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261129124422';
-import { t, L, getLang } from './i18n.js?v=261129124422';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261129124422';
-import * as db from './db.js?v=261129124422';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261129124857';
+import { t, L, getLang } from './i18n.js?v=261129124857';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261129124857';
+import * as db from './db.js?v=261129124857';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -510,6 +510,11 @@ const FILM_COPY = {
   'say-100': [['כך נראה SAY 100 בפעולה', 'SAY 100 in action'], ['בשקט, SAY 100 ממלא את החלל בניחוח נעים ומעניק לבית אווירה יוקרתית שכיף לחזור אליה.', 'Quietly, SAY 100 fills the room with a pleasant scent and gives your home a luxurious feel to come back to.']],
   'nikita-g20-spray': [['לכלוך שומני קשה? מתמוסס בקלות.', 'Tough grease? Gone.'], ['לפני ואחרי עם NIKITA G20 — ממיס ומסיר שומנים מתשתיות שונות.', 'Before and after with NIKITA G20.']],
   'nikita-p10': [['גרפיטי על הקיר? נעלם.', 'Graffiti? Gone.'], ['לפני ואחרי עם NIKITA P10 — להסרה וניקוי גרפיטי ושאריות צבע.', 'Before and after with NIKITA P10.']],
+  'say-car': [['כך נראה SAY car', 'Meet SAY car'], ['קטן, נטען ושקט — SAY car מבשם את הרכב, הארון או חדר קטן, בשלושה גוונים מעוצבים.', 'Small, rechargeable and silent — SAY car scents your car, wardrobe or a small room.']],
+  'say-room-office': [['כך נראה SAY room & office', 'Meet SAY room & office'], ['קומפקטי ואלגנטי — ניחוח עדין ואחיד לחדר, למשרד או לקליניקה, בלבן או בשחור.', 'Compact and elegant — an even, gentle scent for a room, office or clinic.']],
+  'say-150': [['כך נראה SAY 150', 'Meet SAY 150'], ['עיצוב יהלום מרשים ושליטה מהאפליקציה — ריח של מלון בוטיק בכל הבית.', 'A striking diamond design with app control — a boutique-hotel scent through the whole home.']],
+  'say-300': [['כך נראה SAY 300', 'Meet SAY 300'], ['עוצמה שקטה לחללים גדולים — לובי, חנות או משרד, בשליטה מלאה מהטלפון.', 'Quiet power for large spaces — lobby, shop or office, fully controlled from your phone.']],
+  'say-400': [['כך נראה SAY 400', 'Meet SAY 400'], ['עמוד בישום מקצועי לאולמות ולובים — נוכחות יוקרתית וניחוח שממלא כל חלל.', 'A professional scent tower for halls and lobbies.']],
   'kit-14': [['כך נראית ערכת 14 התמציות', '14 scents. One journey.'], ['פותחים את הקופסה, מריחים, ומגלים את ריח החתימה שלכם — לפני שקונים בקבוק גדול.', 'Open the box, smell, and find your signature scent before buying a big bottle.']],
 };
 const FIT = {
@@ -527,9 +532,13 @@ function specBoxes(p) {
   const fill = shortV(spec(p, 'קיבולת מכל שמן', 'קיבולת בקבוק שמן', 'קיבולת בקבוק מילוי'));
   const noise = spec(p, 'רמת רעש'); const noiseS = (noise.match(/\d+\s*dBA?/i) || [''])[0] ? `${T('עד', 'up to')} ${(noise.match(/\d+\s*dBA?/i))[0].replace(/\s+/g, '')}` : noise ? T('שקט במיוחד', 'Ultra quiet') : '';
   const src = spec(p, 'מקור כוח'); const srcS = /סוללה נטענת/.test(src) ? T('סוללה נטענת', 'Rechargeable') : /USB|סוללות/.test(src) ? T('USB או סוללות', 'USB or batteries') : '';
-  const ctlShort = /טיימר/.test(ctl) && !/אפליקציה|wi-?fi|bluetooth/i.test(ctl) ? T('טיימר חכם', 'Smart timer') : ctlS;
-  const items = [['<path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/>', T('כיסוי', 'Coverage'), cov], ['<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>', T('שליטה', 'Control'), ctlShort.length > 22 ? ctlShort.slice(0, 20) + '…' : ctlShort],
-    ['<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', T('הספק', 'Power'), pow.length > 14 ? pow.slice(0, 12) + '…' : pow], ['<path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/>', T('מילוי', 'Tank'), fill],
+  const sensor = spec(p, 'חיישן חכם');
+  const ctlShort = /wi-?fi/i.test(ctl) ? T('Wi-Fi ואפליקציה', 'Wi-Fi & app') : /אפליקציה|bluetooth/i.test(ctl) ? T('אפליקציה', 'App') : /טיימר/.test(ctl) ? T('טיימר חכם', 'Smart timer') : /תנועה/.test(sensor + ctl) ? T('חיישן תנועה', 'Motion sensor') : T('לחצן הפעלה', 'On/off button');
+  const powW = (pow.match(/\d+(?:\.\d+)?\s*W/i) || [''])[0].replace(/\s+/g, '');
+  const powShort = powW || (/סוללה נטענת|נטענ/.test(pow + src) ? T('סוללה נטענת', 'Rechargeable') : /USB|סוללות/.test(pow + src) ? T('USB או סוללות', 'USB or batteries') : shortV(pow).split(/[ (]/)[0]);
+  const covShort = /^\d/.test(String(cov)) ? T('עד ', 'up to ') + cov : String(cov).replace(/^עד\s*/, T('עד ', 'up to '));
+  const items = [['<path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/>', T('כיסוי', 'Coverage'), covShort], ['<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>', T('שליטה', 'Control'), ctlShort],
+    ['<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', powW ? T('הספק', 'Power') : T('הפעלה', 'Power source'), powShort], ['<path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/>', T('מילוי', 'Tank'), fill],
     ['<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9.5l4 5M21 9.5l-4 5"/>', T('רעש', 'Noise'), noiseS], ['<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3M7 10.5v3"/>', T('הפעלה', 'Power source'), srcS]].filter((x) => x[2]).slice(0, 4);
   return html`<ul class="pdp-specs n${items.length}">${items.map(([ic, k, v]) => html`<li>${raw(`<svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>`)}<span><small>${k}</small><b>${v}</b></span></li>`)}</ul>`;
 }
@@ -602,7 +611,7 @@ export function productPage(id) {
     <div class="pf-copy"><h2 id="pf-t">${T(...fc[0])}</h2><p>${T(...fc[1])}</p></div>
     <figure class="pf-vid"><video src="${p.video}" poster="${p.videoPoster || ''}" muted loop playsinline preload="metadata" width="1280" height="720" aria-label="${T('סרטון', 'Film')} — ${L(p.name)}"></video>
       <button class="pf-tap" type="button" data-action="film-toggle" aria-label="${T('הפעלה או עצירה של הסרטון', 'Play or pause the film')}"></button>
-      ${p.videoPortrait ? '' : html`<button class="pf-snd" type="button" data-action="film-sound" aria-pressed="false" aria-label="${T('הפעלת צליל', 'Turn sound on')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="snd-off" d="M17 9l4 6M21 9l-4 6"/><path class="snd-on" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>`}</figure>
+      ${p.videoPortrait || p.videoSilent ? '' : html`<button class="pf-snd" type="button" data-action="film-sound" aria-pressed="false" aria-label="${T('הפעלת צליל', 'Turn sound on')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="snd-off" d="M17 9l4 6M21 9l-4 6"/><path class="snd-on" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>`}</figure>
   </div></section>`; })() : ''}
   ${p.specs?.length ? html`<section class="specs" aria-labelledby="spec-t"><h2 id="spec-t">${T('מפרט טכני', 'Specifications')}</h2><table class="spec-tbl"><tbody>${p.specs.map(([k, v]) => html`<tr><th scope="row">${k}</th><td>${v}</td></tr>`)}</tbody></table></section>` : ''}
   ${!p.quote ? html`<section class="rich" aria-label="${T('תיאור המוצר', 'Product description')}">${fitBlock(p)}${he() || !p.desc.en ? richText(p.desc.he) : richText(p.desc.en)}</section>` : ''}
