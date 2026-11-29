@@ -4222,3 +4222,12 @@ html.a11y-stop .pdp .pg-slide img{animation:none}
 .hh .h-dots{top:auto!important;bottom:30%!important;left:50%!important;right:auto!important;transform:translateX(-50%)}
 .pdp .pg-count{left:auto!important;right:14px!important}
 [dir="ltr"] .pdp .pg-count{right:auto!important;left:14px!important}
+/* search overlay: category title above an arched photo */
+.so-cats a{display:flex;flex-direction:column;align-items:center;gap:.55rem;aspect-ratio:auto!important;overflow:visible!important;border-radius:0!important}
+.so-cats a span{position:static!important;padding:0!important;background:none!important;color:#5a3f1c!important;font-family:Heebo,Assistant,Arial,sans-serif!important;font-weight:800;font-size:clamp(1.35rem,5.6vw,1.7rem)!important;text-align:center}
+.so-ci{display:block;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:999px 999px 14px 14px;background:radial-gradient(90% 80% at 50% 70%,#FFFFFF 0%,#F4ECDF 60%,#EADFCB 100%);box-shadow:0 18px 30px -24px rgba(60,40,15,.55)}
+.so-ci img{width:100%;height:100%;object-fit:cover}
+.so-ci.studio img{mix-blend-mode:multiply;object-fit:contain;padding:8% 4% 2%;box-sizing:border-box}
+.so-cats{gap:1.6rem!important}
+.so-ci.studio img{object-fit:cover!important;object-position:50% 78%;padding:12% 0 0!important;transform:scale(1.04)}
+@media (max-width:600px){.so-form input{font-size:1.15rem!important}}

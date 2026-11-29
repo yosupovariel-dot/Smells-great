@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261125123747';
-import { t, L, getLang } from './i18n.js?v=261125123747';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261125123747';
-import * as db from './db.js?v=261125123747';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261129123453';
+import { t, L, getLang } from './i18n.js?v=261129123453';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261129123453';
+import * as db from './db.js?v=261129123453';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -636,7 +636,7 @@ export function searchPanel() {
   return html`<div class="so-top"><div class="wrap">
       <form id="search-form" role="search" class="so-form"><label class="sr-only" for="sq">${t('search')}</label>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        <input id="sq" type="search" autocomplete="off" placeholder="${T('מה תרצו להריח היום?', 'What would you like to smell today?')}" data-input="sq" maxlength="60">
+        <input id="sq" type="search" autocomplete="off" placeholder="${T('חפשו ניחוח, מפיץ או מוצר', 'Search a scent, diffuser or product')}" data-input="sq" maxlength="60">
         <button type="button" class="so-close" data-action="search-close" aria-label="${t('close')}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       </form></div></div>
     <div class="wrap so-body" id="search-results" aria-live="polite">${searchResults('', popular)}</div>`;
@@ -662,10 +662,10 @@ export function matchProduct(p, q) {
 }
 export function searchResults(q, popular = ['קינג דיוד', 'SAY 150', 'ערכת התנסות', 'וניל', 'בלו שאנל', 'SAY Car']) {
   const n = qnorm(q);
-  if (!n) return html`<p class="so-label">${T('חיפושים פופולריים', 'Popular searches')}</p>
+  if (!n) return html`<p class="so-label">${T('חיפושים מומלצים', 'Suggested searches')}</p>
     <div class="so-chips">${popular.map((p) => html`<button type="button" data-action="search-term" data-q="${p}">${p}</button>`)}</div>
-    <p class="so-label">${t('categories')}</p>
-    <div class="so-cats">${CATEGORIES.filter((c) => c.img).map((c) => html`<a href="#/shop/${c.id}"><img src="${small(c.img)}" alt="" loading="lazy" width="320" height="240"><span>${L(c)}</span></a>`)}</div>`;
+    <p class="so-label">${T('חפשו לפי קטגוריה', 'Browse by category')}</p>
+    <div class="so-cats">${CATEGORIES.filter((c) => c.img).map((c) => html`<a href="#/shop/${c.id}"><span>${c.id === 'oils' ? T('תמציות שמן למפיצי ריח', 'Fragrance oils') : L(c)}</span><i class="so-ci ${c.id === 'diffusers' ? 'studio' : ''}"><img src="${small(c.img)}" alt="" loading="lazy" width="320" height="240"></i></a>`)}</div>`;
   const scored = active().map((p) => [p, matchProduct(p, q)]).filter(([, sc]) => sc);
   const exact = scored.filter(([, sc]) => sc === 2).map(([p]) => p);
   const res = (exact.length ? exact : scored.map(([p]) => p)).sort((a, b) => (snorm(L(b.name)).startsWith(n) ? 1 : 0) - (snorm(L(a.name)).startsWith(n) ? 1 : 0));
