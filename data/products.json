@@ -6124,8 +6124,9 @@
     "cost": 36
    }
   ],
-  "img": "assets/products/nikita-c100.webp",
+  "img": "assets/products/nikita-c100-st.webp",
   "gallery": [
+   "assets/products/nikita-c100.webp",
    "assets/products/nikita-c100-1.webp",
    "assets/products/nikita-c100-2.webp",
    "assets/products/nikita-c100-3.webp",
@@ -6137,7 +6138,10 @@
   "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 109
+  "was": 109,
+  "imgOrig": "assets/products/nikita-c100.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "nikita-c80",
@@ -6160,8 +6164,9 @@
     "cost": 32
    }
   ],
-  "img": "assets/products/nikita-c80.webp",
+  "img": "assets/products/nikita-c80-st.webp",
   "gallery": [
+   "assets/products/nikita-c80.webp",
    "assets/products/nikita-c80-1.webp",
    "assets/products/nikita-c80-2.webp",
    "assets/products/nikita-c80-3.webp",
@@ -6178,7 +6183,10 @@
   "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 99
+  "was": 99,
+  "imgOrig": "assets/products/nikita-c80.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "nikita-c-one",
@@ -6201,15 +6209,19 @@
     "cost": 24
    }
   ],
-  "img": "assets/products/nikita-c-one.webp",
+  "img": "assets/products/nikita-c-one-st.webp",
   "gallery": [
+   "assets/products/nikita-c-one.webp",
    "assets/products/nikita-c-one-1.webp",
    "assets/products/nikita-c-one-2.webp"
   ],
   "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 75
+  "was": 75,
+  "imgOrig": "assets/products/nikita-c-one.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "nikita-g20",
@@ -6232,12 +6244,17 @@
     "cost": 28
    }
   ],
-  "img": "assets/products/nikita-g20.webp",
-  "gallery": [],
+  "img": "assets/products/nikita-g20-st.webp",
+  "gallery": [
+   "assets/products/nikita-g20.webp"
+  ],
   "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 85
+  "was": 85,
+  "imgOrig": "assets/products/nikita-g20.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "nikita-g20-spray",
@@ -6260,8 +6277,10 @@
     "cost": 20
    }
   ],
-  "img": "assets/products/nikita-g20-spray.webp",
-  "gallery": [],
+  "img": "assets/products/nikita-g20-spray-st.webp",
+  "gallery": [
+   "assets/products/nikita-g20-spray.webp"
+  ],
   "fit": "cover",
   "active": true,
   "stock": 50,
@@ -6269,7 +6288,9 @@
   "video": "assets/video/nikita-g20-film.mp4",
   "videoPoster": "assets/video/nikita-g20-film.webp",
   "videoPortrait": true,
-  "rev": 2
+  "rev": 6,
+  "imgOrig": "assets/products/nikita-g20-spray.webp",
+  "staged": true
  },
  {
   "id": "nikita-n-gel",
@@ -6292,8 +6313,9 @@
     "cost": 32
    }
   ],
-  "img": "assets/products/nikita-n-gel.webp",
+  "img": "assets/products/nikita-n-gel-st.webp",
   "gallery": [
+   "assets/products/nikita-n-gel.webp",
    "assets/products/nikita-n-gel-1.webp",
    "assets/products/nikita-n-gel-2.webp",
    "assets/products/nikita-n-gel-3.webp",
@@ -6308,7 +6330,10 @@
   "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 99
+  "was": 99,
+  "imgOrig": "assets/products/nikita-n-gel.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "nikita-onyx",
@@ -6331,8 +6356,9 @@
     "cost": 24
    }
   ],
-  "img": "assets/products/nikita-onyx.webp",
+  "img": "assets/products/nikita-onyx-st.webp",
   "gallery": [
+   "assets/products/nikita-onyx.webp",
    "assets/products/nikita-onyx-1.webp",
    "assets/products/nikita-onyx-2.webp",
    "assets/products/nikita-onyx-3.webp"
@@ -6340,7 +6366,10 @@
   "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 75
+  "was": 75,
+  "imgOrig": "assets/products/nikita-onyx.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "nikita-p10",
@@ -6372,7 +6401,9 @@
   "video": "assets/video/nikita-p10-film.mp4",
   "videoPoster": "assets/video/nikita-p10-film.webp",
   "videoPortrait": true,
-  "rev": 2
+  "rev": 7,
+  "imgOrig": "assets/products/nikita-p10.webp",
+  "staged": false
  },
  {
   "id": "hair-ce-shampoo",
@@ -6395,15 +6426,19 @@
     "cost": 32
    }
   ],
-  "img": "assets/products/hair-ce-shampoo.webp",
+  "img": "assets/products/hair-ce-shampoo-st.webp",
   "gallery": [
+   "assets/products/hair-ce-shampoo.webp",
    "assets/products/hair-ce-shampoo-1.webp",
    "assets/products/hair-ce-shampoo-2.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 99
+  "was": 99,
+  "imgOrig": "assets/products/hair-ce-shampoo.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "hair-ce-mask",
@@ -6426,16 +6461,19 @@
     "cost": 36
    }
   ],
-  "img": "assets/products/hair-ce-mask.webp",
+  "img": "assets/products/hair-ce-mask-st.webp",
   "gallery": [
+   "assets/products/hair-ce-mask.webp",
    "assets/products/hair-ce-mask-1.webp",
    "assets/products/hair-ce-mask-x4.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
   "was": 109,
-  "rev": 2
+  "rev": 6,
+  "imgOrig": "assets/products/hair-ce-mask.webp",
+  "staged": true
  },
  {
   "id": "hair-ce-serum",
@@ -6458,14 +6496,18 @@
     "cost": 28
    }
   ],
-  "img": "assets/products/hair-ce-serum.webp",
+  "img": "assets/products/hair-ce-serum-st.webp",
   "gallery": [
+   "assets/products/hair-ce-serum.webp",
    "assets/products/hair-ce-serum-1.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 89
+  "was": 89,
+  "imgOrig": "assets/products/hair-ce-serum.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "hair-ce-leavein",
@@ -6488,16 +6530,19 @@
     "cost": 30
    }
   ],
-  "img": "assets/products/hair-ce-leavein.webp",
+  "img": "assets/products/hair-ce-leavein-st.webp",
   "gallery": [
+   "assets/products/hair-ce-leavein.webp",
    "assets/products/hair-ce-leavein-1.webp",
    "assets/products/hair-ce-leavein-x41.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
   "was": 95,
-  "rev": 2
+  "rev": 6,
+  "imgOrig": "assets/products/hair-ce-leavein.webp",
+  "staged": true
  },
  {
   "id": "hair-ce-moist",
@@ -6520,14 +6565,18 @@
     "cost": 32
    }
   ],
-  "img": "assets/products/hair-ce-moist.webp",
+  "img": "assets/products/hair-ce-moist-st.webp",
   "gallery": [
+   "assets/products/hair-ce-moist.webp",
    "assets/products/hair-ce-moist-1.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 99
+  "was": 99,
+  "imgOrig": "assets/products/hair-ce-moist.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "hair-ce-dandruff",
@@ -6550,14 +6599,18 @@
     "cost": 32
    }
   ],
-  "img": "assets/products/hair-ce-dandruff.webp",
+  "img": "assets/products/hair-ce-dandruff-st.webp",
   "gallery": [
+   "assets/products/hair-ce-dandruff.webp",
    "assets/products/hair-ce-dandruff-1.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 99
+  "was": 99,
+  "imgOrig": "assets/products/hair-ce-dandruff.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "hair-acai-shampoo",
@@ -6580,15 +6633,19 @@
     "cost": 32
    }
   ],
-  "img": "assets/products/hair-acai-shampoo.webp",
+  "img": "assets/products/hair-acai-shampoo-st.webp",
   "gallery": [
+   "assets/products/hair-acai-shampoo.webp",
    "assets/products/hair-acai-shampoo-1.webp",
    "assets/products/hair-acai-shampoo-2.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 99
+  "was": 99,
+  "imgOrig": "assets/products/hair-acai-shampoo.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "hair-acai-mask",
@@ -6611,15 +6668,19 @@
     "cost": 36
    }
   ],
-  "img": "assets/products/hair-acai-mask.webp",
+  "img": "assets/products/hair-acai-mask-st.webp",
   "gallery": [
+   "assets/products/hair-acai-mask.webp",
    "assets/products/hair-acai-mask-1.webp",
    "assets/products/hair-acai-mask-2.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 109
+  "was": 109,
+  "imgOrig": "assets/products/hair-acai-mask.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "hair-hw-shampoo",
@@ -6642,15 +6703,19 @@
     "cost": 32
    }
   ],
-  "img": "assets/products/hair-hw-shampoo.webp",
+  "img": "assets/products/hair-hw-shampoo-st.webp",
   "gallery": [
+   "assets/products/hair-hw-shampoo.webp",
    "assets/products/hair-hw-shampoo-1.webp",
    "assets/products/hair-hw-shampoo-2.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 99
+  "was": 99,
+  "imgOrig": "assets/products/hair-hw-shampoo.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "hair-hw-mask",
@@ -6673,14 +6738,18 @@
     "cost": 36
    }
   ],
-  "img": "assets/products/hair-hw-mask.webp",
+  "img": "assets/products/hair-hw-mask-st.webp",
   "gallery": [
+   "assets/products/hair-hw-mask.webp",
    "assets/products/hair-hw-mask-1.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 109
+  "was": 109,
+  "imgOrig": "assets/products/hair-hw-mask.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "hair-hw-serum",
@@ -6703,14 +6772,18 @@
     "cost": 28
    }
   ],
-  "img": "assets/products/hair-hw-serum.webp",
+  "img": "assets/products/hair-hw-serum-st.webp",
   "gallery": [
+   "assets/products/hair-hw-serum.webp",
    "assets/products/hair-hw-serum-1.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 89
+  "was": 89,
+  "imgOrig": "assets/products/hair-hw-serum.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "hair-hw-leavein",
@@ -6733,14 +6806,18 @@
     "cost": 30
    }
   ],
-  "img": "assets/products/hair-hw-leavein.webp",
+  "img": "assets/products/hair-hw-leavein-st.webp",
   "gallery": [
+   "assets/products/hair-hw-leavein.webp",
    "assets/products/hair-hw-leavein-1.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 95
+  "was": 95,
+  "imgOrig": "assets/products/hair-hw-leavein.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "hair-hw-glaze",
@@ -6763,14 +6840,18 @@
     "cost": 32
    }
   ],
-  "img": "assets/products/hair-hw-glaze.webp",
+  "img": "assets/products/hair-hw-glaze-st.webp",
   "gallery": [
+   "assets/products/hair-hw-glaze.webp",
    "assets/products/hair-hw-glaze-1.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 99
+  "was": 99,
+  "imgOrig": "assets/products/hair-hw-glaze.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "hair-val-shampoo",
@@ -6793,15 +6874,19 @@
     "cost": 32
    }
   ],
-  "img": "assets/products/hair-val-shampoo.webp",
+  "img": "assets/products/hair-val-shampoo-st.webp",
   "gallery": [
+   "assets/products/hair-val-shampoo.webp",
    "assets/products/hair-val-shampoo-1.webp",
    "assets/products/hair-val-shampoo-2.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 99
+  "was": 99,
+  "imgOrig": "assets/products/hair-val-shampoo.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "hair-val-mask",
@@ -6824,14 +6909,18 @@
     "cost": 36
    }
   ],
-  "img": "assets/products/hair-val-mask.webp",
+  "img": "assets/products/hair-val-mask-st.webp",
   "gallery": [
+   "assets/products/hair-val-mask.webp",
    "assets/products/hair-val-mask-1.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 109
+  "was": 109,
+  "imgOrig": "assets/products/hair-val-mask.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "hair-val-serum",
@@ -6854,15 +6943,19 @@
     "cost": 28
    }
   ],
-  "img": "assets/products/hair-val-serum.webp",
+  "img": "assets/products/hair-val-serum-st.webp",
   "gallery": [
+   "assets/products/hair-val-serum.webp",
    "assets/products/hair-val-serum-1.webp",
    "assets/products/hair-val-serum-2.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 89
+  "was": 89,
+  "imgOrig": "assets/products/hair-val-serum.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "hair-val-leavein",
@@ -6885,15 +6978,19 @@
     "cost": 30
    }
   ],
-  "img": "assets/products/hair-val-leavein.webp",
+  "img": "assets/products/hair-val-leavein-st.webp",
   "gallery": [
+   "assets/products/hair-val-leavein.webp",
    "assets/products/hair-val-leavein-1.webp",
    "assets/products/hair-val-leavein-2.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 95
+  "was": 95,
+  "imgOrig": "assets/products/hair-val-leavein.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "hair-ord-shampoo",
@@ -6916,14 +7013,18 @@
     "cost": 28
    }
   ],
-  "img": "assets/products/hair-ord-shampoo.webp",
+  "img": "assets/products/hair-ord-shampoo-st.webp",
   "gallery": [
+   "assets/products/hair-ord-shampoo.webp",
    "assets/products/hair-ord-shampoo-1.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 89
+  "was": 89,
+  "imgOrig": "assets/products/hair-ord-shampoo.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "hair-ord-mask",
@@ -6946,16 +7047,19 @@
     "cost": 32
    }
   ],
-  "img": "assets/products/hair-ord-mask.webp",
+  "img": "assets/products/hair-ord-mask-st.webp",
   "gallery": [
+   "assets/products/hair-ord-mask.webp",
    "assets/products/hair-ord-mask-1.webp",
    "assets/products/hair-ord-mask-x45.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
   "was": 99,
-  "rev": 2
+  "rev": 6,
+  "imgOrig": "assets/products/hair-ord-mask.webp",
+  "staged": true
  },
  {
   "id": "hair-ord-serum",
@@ -6978,14 +7082,18 @@
     "cost": 26
    }
   ],
-  "img": "assets/products/hair-ord-serum.webp",
+  "img": "assets/products/hair-ord-serum-st.webp",
   "gallery": [
+   "assets/products/hair-ord-serum.webp",
    "assets/products/hair-ord-serum-1.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 79
+  "was": 79,
+  "imgOrig": "assets/products/hair-ord-serum.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "hair-ord-leavein",
@@ -7008,14 +7116,18 @@
     "cost": 28
    }
   ],
-  "img": "assets/products/hair-ord-leavein.webp",
+  "img": "assets/products/hair-ord-leavein-st.webp",
   "gallery": [
+   "assets/products/hair-ord-leavein.webp",
    "assets/products/hair-ord-leavein-1.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 89
+  "was": 89,
+  "imgOrig": "assets/products/hair-ord-leavein.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "hair-st-mineral-wax",
@@ -7038,15 +7150,19 @@
     "cost": 24
    }
   ],
-  "img": "assets/products/hair-st-mineral-wax.webp",
+  "img": "assets/products/hair-st-mineral-wax-st.webp",
   "gallery": [
+   "assets/products/hair-st-mineral-wax.webp",
    "assets/products/hair-st-mineral-wax-1.webp",
    "assets/products/hair-st-mineral-wax-2.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 75
+  "was": 75,
+  "imgOrig": "assets/products/hair-st-mineral-wax.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "hair-st-clay-wax",
@@ -7069,15 +7185,19 @@
     "cost": 24
    }
   ],
-  "img": "assets/products/hair-st-clay-wax.webp",
+  "img": "assets/products/hair-st-clay-wax-st.webp",
   "gallery": [
+   "assets/products/hair-st-clay-wax.webp",
    "assets/products/hair-st-clay-wax-1.webp",
    "assets/products/hair-st-clay-wax-2.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 75
+  "was": 75,
+  "imgOrig": "assets/products/hair-st-clay-wax.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "hair-st-spray",
@@ -7100,14 +7220,18 @@
     "cost": 22
    }
   ],
-  "img": "assets/products/hair-st-spray.webp",
+  "img": "assets/products/hair-st-spray-st.webp",
   "gallery": [
+   "assets/products/hair-st-spray.webp",
    "assets/products/hair-st-spray-1.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 69
+  "was": 69,
+  "imgOrig": "assets/products/hair-st-spray.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "hair-st-mousse",
@@ -7130,14 +7254,18 @@
     "cost": 24
    }
   ],
-  "img": "assets/products/hair-st-mousse.webp",
+  "img": "assets/products/hair-st-mousse-st.webp",
   "gallery": [
+   "assets/products/hair-st-mousse.webp",
    "assets/products/hair-st-mousse-1.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 75
+  "was": 75,
+  "imgOrig": "assets/products/hair-st-mousse.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "hair-st-color-fixer",
@@ -7160,14 +7288,18 @@
     "cost": 26
    }
   ],
-  "img": "assets/products/hair-st-color-fixer.webp",
+  "img": "assets/products/hair-st-color-fixer-st.webp",
   "gallery": [
+   "assets/products/hair-st-color-fixer.webp",
    "assets/products/hair-st-color-fixer-1.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "active": true,
   "stock": 50,
-  "was": 79
+  "was": 79,
+  "imgOrig": "assets/products/hair-st-color-fixer.webp",
+  "staged": true,
+  "rev": 6
  },
  {
   "id": "glass-001",
@@ -29330,13 +29462,15 @@
     "cost": 0
    }
   ],
-  "img": "assets/products/finel-range.webp",
-  "gallery": [],
+  "img": "assets/products/finel-range-st.webp",
+  "gallery": [
+   "assets/products/finel-range.webp"
+  ],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 2,
+  "rev": 6,
   "options": [
    {
     "name": {
@@ -29366,7 +29500,9 @@
      }
     ]
    }
-  ]
+  ],
+  "imgOrig": "assets/products/finel-range.webp",
+  "staged": true
  },
  {
   "id": "finel-perfume-black",
@@ -29389,13 +29525,15 @@
     "cost": 0
    }
   ],
-  "img": "assets/products/finel-range-1.webp",
-  "gallery": [],
+  "img": "assets/products/finel-range-1-st.webp",
+  "gallery": [
+   "assets/products/finel-range-1.webp"
+  ],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 2,
+  "rev": 6,
   "options": [
    {
     "name": {
@@ -29421,7 +29559,9 @@
      }
     ]
    }
-  ]
+  ],
+  "imgOrig": "assets/products/finel-range-1.webp",
+  "staged": true
  },
  {
   "id": "finel-perfume",
@@ -29444,15 +29584,16 @@
     "cost": 0
    }
   ],
-  "img": "assets/products/finel-range-2.webp",
+  "img": "assets/products/finel-range-2-st.webp",
   "gallery": [
+   "assets/products/finel-range-2.webp",
    "assets/products/finel-range-3.webp"
   ],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 2,
+  "rev": 6,
   "options": [
    {
     "name": {
@@ -29482,7 +29623,9 @@
      }
     ]
    }
-  ]
+  ],
+  "imgOrig": "assets/products/finel-range-2.webp",
+  "staged": true
  },
  {
   "id": "finel-spray",
@@ -29505,13 +29648,15 @@
     "cost": 0
    }
   ],
-  "img": "assets/products/finel-range-4.webp",
-  "gallery": [],
+  "img": "assets/products/finel-range-4-st.webp",
+  "gallery": [
+   "assets/products/finel-range-4.webp"
+  ],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 2,
+  "rev": 6,
   "options": [
    {
     "name": {
@@ -29541,7 +29686,9 @@
      }
     ]
    }
-  ]
+  ],
+  "imgOrig": "assets/products/finel-range-4.webp",
+  "staged": true
  },
  {
   "id": "finel-softener",
@@ -29564,15 +29711,16 @@
     "cost": 0
    }
   ],
-  "img": "assets/products/finel-range-5.webp",
+  "img": "assets/products/finel-range-5-st.webp",
   "gallery": [
+   "assets/products/finel-range-5.webp",
    "assets/products/finel-range-7.webp"
   ],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 2,
+  "rev": 6,
   "options": [
    {
     "name": {
@@ -29602,7 +29750,9 @@
      }
     ]
    }
-  ]
+  ],
+  "imgOrig": "assets/products/finel-range-5.webp",
+  "staged": true
  },
  {
   "id": "finel-detergent",
@@ -29625,13 +29775,15 @@
     "cost": 0
    }
   ],
-  "img": "assets/products/finel-range-6.webp",
-  "gallery": [],
+  "img": "assets/products/finel-range-6-st.webp",
+  "gallery": [
+   "assets/products/finel-range-6.webp"
+  ],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 2,
+  "rev": 6,
   "options": [
    {
     "name": {
@@ -29657,7 +29809,9 @@
      }
     ]
    }
-  ]
+  ],
+  "imgOrig": "assets/products/finel-range-6.webp",
+  "staged": true
  },
  {
   "id": "finel-dish",

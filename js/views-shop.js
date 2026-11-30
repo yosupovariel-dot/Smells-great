@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261129171708';
-import { t, L, getLang } from './i18n.js?v=261129171708';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261129171708';
-import * as db from './db.js?v=261129171708';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261130120701';
+import { t, L, getLang } from './i18n.js?v=261130120701';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261130120701';
+import * as db from './db.js?v=261130120701';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -30,8 +30,8 @@ export function priceTag(p) {
 
 // Card image: a consistent "packshot" (oil bottle / clean device front), with a second look on hover.
 const cardImgs = (p) => {
-  const main = p.pack || p.img;
-  const alt = p.cat === 'oils' && p.pack ? p.img
+  const main = p.cat === 'oils' ? p.img : p.pack || p.img;
+  const alt = p.cat === 'oils' ? ''
     : p.options?.[0]?.values?.[1]?.imgs?.[0] || (p.pack && p.pack !== p.img ? p.img : '');
   const studio = p.fit === 'contain' && (p.pack || p.img) !== (p.cat === 'diffusers' && !p.pack && p.id === 'say-100' ? p.img : '');
   return { main, alt: alt !== main ? alt : '', studio: p.fit === 'contain' };
@@ -63,7 +63,7 @@ function featureCard(p) {
     <a class="card-media" href="#/product/${p.id}" tabindex="-1" aria-hidden="true">${media(p, 'm1', false, main)}</a>
     <div class="ft-body">
       ${p.tag ? html`<span class="ft-tag">${t('tag_' + p.tag)}</span>` : ''}
-      <h3><a href="#/product/${p.id}">${L(p.name)}</a></h3>
+      ${p.cat === 'oils' && !p.picks ? html`<span class="oil-k">${INSPIRED.has(p.sub) ? T('תמצית שמן בהשראת', 'Fragrance oil inspired by') : T('תמצית שמן', 'Fragrance oil')}</span>` : ''}<h3><a href="#/product/${p.id}">${L(p.name)}</a></h3>
       ${blurb ? html`<p>${blurb.length > 150 ? blurb.slice(0, 150).replace(/\s\S*$/, '') + '…' : blurb}</p>` : ''}
       <div class="ft-foot">${priceTag(p)}<a class="u-link" href="#/product/${p.id}">${p.picks ? T('לבחירת הניחוחות', 'Choose your scents') : T('לפרטים', 'View')} <span aria-hidden="true">${he() ? '←' : '→'}</span></a></div>
     </div>
@@ -95,7 +95,6 @@ function buyRow(p) {
 const swatch = (n) => /שחור.*לבן|לבן.*שחור/.test(n) ? 'sw-mix' : /לבן|white/i.test(n) ? 'sw-white' : /שחור|black/i.test(n) ? 'sw-black' : /ברונזה|נחושת|bronze/i.test(n) ? 'sw-bronze' : /כסף|כסוף|silver/i.test(n) ? 'sw-silver' : /זהב|gold/i.test(n) ? 'sw-gold' : /אפור|grey|gray/i.test(n) ? 'sw-grey' : 'sw-gold';
 export function card(p, opts = {}) {
   if (opts.feature) return featureCard(p);
-  if (p.cat === 'oils' && p.pack) return labelCard(p);
   const { main, alt, studio } = cardImgs(p);
   const direct = !(p.quote || p.picks || p.options?.length || p.sizes.length > 1);
   return html`<article class="card pc ${studio ? 'studio' : 'photo'}" data-pid="${p.id}">
@@ -105,7 +104,7 @@ export function card(p, opts = {}) {
       ${p.tag ? html`<span class="card-tag in-media">${t('tag_' + p.tag)}</span>` : ''}
     </a>
     <div class="card-body">
-      <h3><a href="#/product/${p.id}">${L(p.name)}</a></h3>
+      ${p.cat === 'oils' && !p.picks ? html`<span class="oil-k">${INSPIRED.has(p.sub) ? T('תמצית שמן בהשראת', 'Fragrance oil inspired by') : T('תמצית שמן', 'Fragrance oil')}</span>` : ''}<h3><a href="#/product/${p.id}">${L(p.name)}</a></h3>
       <small>${p.sub ? subName(p.sub) : catName(p.cat)}${p.options?.[0] ? html` · ${p.options[0].values.length} ${p.options[0].name?.he === 'ניחוח' ? T('ניחוחות', 'scents') : T('צבעים', 'colours')}` : ''}</small>
       ${BENEFIT[p.id] ? html`<span class="benefit">${T(...BENEFIT[p.id])}</span>` : ''}
       ${p.quote ? '' : priceTag(p)}
@@ -214,14 +213,11 @@ export function home() {
   <section class="hs" aria-labelledby="hs8"><div class="wrap">${homeHead('CLEANING & AMBIENCE', html`<span id="hs8">${T('ניקיון ומוצרים משלימים', 'Cleaning & essentials')}</span>`, '#/shop/home', T('לכל המוצרים', 'All products'))}
     <div class="grid shop-grid">${P(['finel-spray', 'finel-floor', 'nikita-c100', 'finel-softener']).map((p) => card(p))}</div></div></section>
 
-  <section class="rl" aria-labelledby="rl-t"><div class="wrap rl-in">
-    <figure class="rl-vid"><video src="assets/video/say-reel.mp4" poster="assets/video/say-reel-poster.webp" autoplay muted loop playsinline preload="metadata" width="720" height="900" aria-label="${T('סרטון תדמית של SAY', 'SAY brand film')}"></video>
-      <button class="rl-toggle rl-tap" data-action="reel-toggle" aria-label="${T('עצירת הסרטון', 'Pause video')}" aria-pressed="false"></button></figure>
-    <div class="rl-copy"><p class="hz-k">${T('סרטוני תדמית', 'Brand films')}</p>
-      <h2 id="rl-t">${T('את הריח אי אפשר לצלם.', 'You cannot film a scent.')}<br><em>${T('אבל אפשר להרגיש אותו.', 'But you can feel it.')}</em></h2>
-      <p>${T('מכשיר שקט, תמצית בהשראת המלון שאהבתם, ובית שמקבל אתכם כל ערב באותה תחושה של לובי יוקרתי.', 'A silent device, an oil inspired by the hotel you love, and a home that greets you like a luxury lobby.')}</p>
-      <div class="rl-cta"><a class="btn" href="#/finder">${T('מצאו את הריח שלכם', 'Find your scent')}</a><a class="u-link" href="#/shop">${T('לכל המוצרים', 'Shop all')} <span aria-hidden="true">${arrow()}</span></a></div></div>
-  </div></section>
+  <section class="pfilm hs-film" aria-labelledby="rl-t"><div class="wrap"><div class="pf-in">
+    <div class="pf-copy"><h2 id="rl-t">${T('כך נראה SAY 100 בפעולה', 'SAY 100 in action')}</h2><p>${T('בשקט, SAY 100 ממלא את החלל בניחוח נעים ומעניק לבית אווירה יוקרתית שכיף לחזור אליה.', 'Quietly, SAY 100 fills the room with a pleasant scent and gives your home a luxurious feel to come back to.')}</p></div>
+    <figure class="pf-vid"><video src="assets/video/bundles-film.mp4" poster="assets/video/bundles-film.webp" muted loop playsinline preload="metadata" width="1280" height="720" aria-label="${T('סרטון תדמית של SAY', 'SAY brand film')}"></video>
+      <button class="pf-tap" type="button" data-action="film-toggle" aria-label="${T('הפעלה או עצירה של הסרטון', 'Play or pause the film')}"></button></figure>
+  </div></div></section>
 
   <section class="h-service" aria-label="${T('משלוח, אחריות ושירות', 'Delivery, warranty & service')}"><div class="wrap">
     <div><b>${T('משלוח חינם', 'Free delivery')}</b><p>${T('בכל הזמנה מעל 299₪, עד הבית בתוך 7-10 ימים.', 'On orders over ₪299, at your door in 7–10 days.')}</p></div>
@@ -572,7 +568,7 @@ export function productPage(id) {
     <div class="pdp-info">
       <div class="crumbs"><a href="#/">${t('home')}</a> / <a href="#/shop/${p.cat}">${catName(p.cat)}</a>${p.sub ? html` / <a href="#/shop/${p.cat}/${encodeURIComponent(p.sub)}">${subName(p.sub)}</a>` : ''}</div>
       <p class="eyebrow">${p.sub ? subName(p.sub) : catName(p.cat)}</p>
-      <h1>${p.cat === 'oils' && INSPIRED.has(p.sub) ? html`<small class="insp">${T('תמצית בהשראת', 'Oil inspired by')}</small>` : ''}${L(p.name)}</h1>
+      <h1>${p.cat === 'oils' && !p.picks ? html`<small class="insp">${INSPIRED.has(p.sub) ? T('תמצית שמן בהשראת', 'Fragrance oil inspired by') : T('תמצית שמן', 'Fragrance oil')}</small>` : ''}${L(p.name)}</h1>
       ${specBoxes(p)}
       ${p.quote ? html`<p class="price big" id="pdp-price">${T('מחיר בהתאמה אישית', 'Price on request')}</p>` : (() => { const c = cmpPrice(p, p.sizes[0], priceOf); return html`<div class="pp" id="pdp-price" aria-live="polite"><span class="pp-sale" ${raw(c.sale ? '' : 'hidden')}>${T('מבצע', 'Sale')}</span><span class="pp-was" ${raw(c.was ? '' : 'hidden')}><s>${c.was ? m(c.was) : ''}</s></span><strong class="pp-now">${m(priceOf(p.sizes[0]))}</strong>${ws ? html`<span class="ws">${t('wsPrice')}</span>` : ''}</div>${p.cat === 'oils' ? html`<p class="pp-note" ${raw(c.was && !c.sale ? '' : 'hidden')}>${T('המחיר המחוק: אותה כמות בבקבוקי 10 מ"ל', 'Crossed price: the same amount in 10 ml bottles')}</p>` : ''}`; })()}
       ${p.quote ? html`<p>${he() ? p.desc.he.split('\n')[0] : p.desc.en || p.desc.he.split('\n')[0]}</p>${opt ? html`<p class="q-opts"><b>${L(opt.name)}:</b>${opt.values.map((v) => html`<span>${L(v)}</span>`)}</p>` : ''}

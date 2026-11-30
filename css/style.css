@@ -4317,3 +4317,15 @@ html.a11y-stop .pdp .pg-slide img{animation:none}
 /* hero dots sit with the label chip, never over the product */
 .hh .h-dots{top:62px!important;bottom:auto!important;left:auto!important;right:22px!important;transform:none!important}
 [dir="ltr"] .hh .h-dots{right:auto!important;left:22px!important}
+/* ===== uniform product cards: one cream card, one square image area ===== */
+.card.pc{background:linear-gradient(180deg,#FBF6EE 0%,#F2E7D8 100%)!important}
+.card.pc.photo .card-media{aspect-ratio:1/1!important;margin:0!important;overflow:hidden!important;border-radius:0!important;box-shadow:none!important;background:#F3EADC!important}
+.card.pc.photo .card-media img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important;box-shadow:none!important;animation:none!important;padding:0!important;mix-blend-mode:normal!important}
+.card.pc.photo .card-media::after{display:none!important}
+.card.pc.studio .card-media{aspect-ratio:1/1!important}
+.card.pc .card-logo{position:relative;z-index:2}
+.card.pc.photo .card-logo{margin-bottom:.4rem}
+.oil-k{display:block;font-size:.72rem;font-weight:700;letter-spacing:.04em;color:#9C7A43;margin:.15rem 0 .1rem}
+.pdp-info h1 .insp{display:block;font-size:.4em!important;font-weight:700;letter-spacing:.05em;color:#9C7A43;margin-bottom:.2rem}
+.hs-film{margin:2.6rem 0 1rem}
+.pdp .pg-slide:not(.studio) img{object-fit:contain!important}
