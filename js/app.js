@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261130120701';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261130120701';
-import { CATEGORIES } from './data.js?v=261130120701';
-import * as db from './db.js?v=261130120701';
-import * as S from './views-shop.js?v=261130120701';
-import * as Lg from './views-legal.js?v=261130120701';
-import * as A from './views-admin.js?v=261130120701';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261130122411';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261130122411';
+import { CATEGORIES } from './data.js?v=261130122411';
+import * as db from './db.js?v=261130122411';
+import * as S from './views-shop.js?v=261130122411';
+import * as Lg from './views-legal.js?v=261130122411';
+import * as A from './views-admin.js?v=261130122411';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -85,7 +85,7 @@ function footNav() {
   const col = (title, links) => html`<div class="fn-col"><h2>${title}</h2><ul>${links.map(([h, l]) => html`<li><a href="${h}"><span>${l}</span></a></li>`)}</ul></div>`;
   return html`<nav class="fn" aria-label="${T2('ניווט תחתון', 'Footer')}">
     <div class="fn-col fn-shop"><h2>${t('shop')}</h2>
-      <ul class="fn-cats">${live.map((c) => html`<li><a href="#/shop/${c.id}">${c.img ? html`<img src="${c.img.replace(/\.webp$/, '-sm.webp')}" alt="" width="40" height="40" loading="lazy">` : ''}<span>${c[getLang()]}</span></a></li>`)}</ul>
+      <ul class="fn-cats">${live.map((c) => html`<li><a href="#/shop/${c.id}">${c.img ? html`<img src="${c.img.replace(/\.webp$/, '-sm.webp')}" alt="" width="40" height="40" loading="lazy">` : ''}<span>${c[getLang()]}</span></a></li>`)}<li><a href="#/wholesale"><img src="assets/products/set-stand-sm.webp" alt="" width="40" height="40" loading="lazy"><span>${T2('סיטונאים וחנויות', 'Wholesale & stores')}</span></a></li></ul>
       ${soon.length ? html`<p class="fn-soon"><b>${T2('בקרוב', 'Coming soon')}</b>${soon.map((c) => c[getLang()]).join(' · ')}</p>` : ''}</div>
     ${col(t('service'), [['#/contact', t('contact')], ['#/account', T2('האזור האישי שלי', 'My account')], ['#/club', 'SAY CLUB'], ['#/business', 'SAY BUSINESS'], ['#/wholesale', t('wholesale')], ['#/rental', T2('השכרה', 'Rental')], ['#/finder', T2('מציאת הריח שלי', 'Scent finder')]])}
     ${col(t('info'), [['#/about', t('about')], ['#/returns', t('returns')], ['#/terms', t('terms')], ['#/privacy', t('privacy')], ['#/accessibility', t('accessibility')]])}
@@ -216,6 +216,13 @@ document.addEventListener('touchend', (e) => {
   if (e.target.closest('.h-offer, .hh-c')) { const a = e.target.closest('.h-offer, .hh-c'); a.dataset.swiped = '1'; setTimeout(() => delete a.dataset.swiped, 400); }
 }, { passive: true });
 document.addEventListener('click', (e) => { const a = e.target.closest('.h-offer[data-swiped], .hh-c[data-swiped]'); if (a) e.preventDefault(); }, true);
+// Logo / home links while already on the home page: close the menu and glide back to the top.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href="#/"]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+  if (location.hash && location.hash !== '#/' && location.hash !== '#') return;
+  e.preventDefault(); if ($('#nav')?.classList.contains('open')) closeMenu();
+  window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
 // Category circles row: gentle auto-scroll on phones, pauses when touched.
 let catTimer, catHold = 0;
 function startCatRail() {

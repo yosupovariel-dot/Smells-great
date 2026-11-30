@@ -4329,3 +4329,45 @@ html.a11y-stop .pdp .pg-slide img{animation:none}
 .pdp-info h1 .insp{display:block;font-size:.4em!important;font-weight:700;letter-spacing:.05em;color:#9C7A43;margin-bottom:.2rem}
 .hs-film{margin:2.6rem 0 1rem}
 .pdp .pg-slide:not(.studio) img{object-fit:contain!important}
+
+/* ===== card v3: one fixed template, compact, identical heights ===== */
+.shop-grid{align-items:stretch!important}
+.card.pc{display:flex!important;flex-direction:column!important;height:100%;min-height:0!important}
+.card.pc .card-logo{height:20px!important;width:auto!important;margin:.65rem auto .45rem!important;display:block}
+.card.pc .card-media{flex:none!important}
+.card.pc .card-body{display:flex!important;flex-direction:column!important;align-items:stretch!important;text-align:center;flex:1!important;padding:.55rem .75rem .75rem!important;gap:0!important}
+.card.pc .ck{display:block;height:1.35em;line-height:1.35em;font-size:.7rem;font-weight:700;letter-spacing:.03em;color:#9C7A43;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.pc .card-body h3{margin:.1rem 0 .35rem!important;font-size:1rem!important;line-height:1.25!important;height:2.5em;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:0!important}
+.card.pc .card-body > small,.card.pc .benefit,.card.pc .oil-k{display:none!important}
+.card.pc .cp{height:2rem;display:flex;align-items:center;justify-content:center;margin:0 0 .5rem!important}
+.card.pc .cp .price{margin:0!important}
+.card.pc .pt-q{font-size:.9rem!important;color:#7E6236!important}
+.card.pc .qa{margin-top:auto!important;width:100%}
+.card.pc .qa-note{display:block!important;height:1.3em;line-height:1.3em;margin-top:.4rem!important;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.card.pc .qa-q,.card.pc .qa-pill,.card.pc .qa-add{height:38px!important;min-height:38px!important}
+@media (min-width:900px){.card.pc .card-body h3{font-size:1.1rem!important}.card.pc .card-logo{height:24px!important}}
+/* home section heads: centred like the collection heads */
+.hs-h.lst-h{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center;gap:.35rem!important;margin:0 0 1.2rem!important}
+.hs-h.lst-h .hs-go{margin-top:.15rem;font-size:.88rem}
+.dl-h{display:flex;flex-direction:column;align-items:center;text-align:center}
+.dl-h .hz-k{font:700 .68rem/1 Rubik,sans-serif!important;letter-spacing:.3em!important;color:#9C7A43!important;text-transform:uppercase}
+.dl-h h2{font-family:Heebo,Assistant,Arial,sans-serif!important;font-weight:800!important;font-size:clamp(1.7rem,6vw,2.4rem)!important;line-height:1.15!important;margin:.35rem 0 0!important}
+.dl-h h2::after{content:"";display:block;width:120px;height:9px;margin:.55rem auto 0;background:linear-gradient(90deg,transparent,#C9AD7A 30%,#C9AD7A 70%,transparent) center/100% 1px no-repeat}
+/* tiles: every image fills its frame */
+.hs-ti{position:relative}
+.hs-ti img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover!important}
+.hs-tiles.sets .hs-ti img{object-fit:cover!important;padding:0!important;mix-blend-mode:normal!important}
+.hs-tiles.sets .hs-ti{border-radius:20px!important;overflow:hidden}
+/* wholesale band */
+.hs-ws{display:grid;grid-template-columns:1fr;gap:1.2rem;align-items:center}
+.hs-ws-img{display:block;border-radius:22px;overflow:hidden;aspect-ratio:1/1;max-width:520px;margin-inline:auto;width:100%}
+.hs-ws-img img{width:100%;height:100%;object-fit:cover}
+.hs-ws-copy{text-align:center}
+.hs-ws-copy p{margin:0 auto .9rem;max-width:44ch;line-height:1.7}
+.hs-ws-l{list-style:none;padding:0;margin:0 auto 1.1rem;display:grid;gap:.4rem;max-width:340px}
+.hs-ws-l li{padding:.55rem .9rem;border:1px solid rgba(201,173,122,.55);border-radius:999px;font-weight:600;font-size:.9rem}
+.hs-ws-cta{display:flex;justify-content:center;align-items:center;gap:1.2rem;flex-wrap:wrap}
+@media (min-width:900px){.hs-ws{grid-template-columns:1fr 1fr;gap:2.4rem}.hs-ws-copy{text-align:start}.hs-ws-copy p,.hs-ws-l{margin-inline:0}.hs-ws-cta{justify-content:flex-start}}
+/* four products per row from tablet-landscape up, so rows of four never break */
+@media (min-width:1000px){.shop-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:1.1rem!important}}
+@media (min-width:700px) and (max-width:999px){.shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.hs .shop-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:.7rem!important}}

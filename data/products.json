@@ -892,7 +892,11 @@
   "quote": false,
   "video": "assets/video/kit-14-film.mp4",
   "videoPoster": "assets/video/kit-14-film.webp",
-  "rev": 2
+  "rev": 8,
+  "short": {
+   "he": "ערכת 14 תמציות",
+   "en": "Discovery Kit — 14 oils (10 ml)"
+  }
  },
  {
   "id": "kit-4",
@@ -996,7 +1000,11 @@
   ],
   "was": 129,
   "quote": false,
-  "rev": 2
+  "rev": 8,
+  "short": {
+   "he": "ערכת 4 תמציות פרימיום",
+   "en": "Discovery Kit — 4 oils (30 ml)"
+  }
  },
  {
   "id": "oil-bereshit",
@@ -5998,7 +6006,11 @@
    "oil-bubbles",
    "oil-pure-rain"
   ],
-  "rev": 2
+  "rev": 8,
+  "short": {
+   "he": "מארז 5 בקבוקים × 100 מ\"ל",
+   "en": "5 × 100 ml oils bundle"
+  }
  },
  {
   "id": "bundle-car-kit",
@@ -6101,7 +6113,11 @@
    "oil-bubbles",
    "oil-pure-rain"
   ],
-  "rev": 2
+  "rev": 8,
+  "short": {
+   "he": "SAY car + ערכת 14 תמציות",
+   "en": "SAY Car + 14-oil discovery kit"
+  }
  },
  {
   "id": "nikita-c100",
@@ -29470,7 +29486,7 @@
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 6,
+  "rev": 8,
   "options": [
    {
     "name": {
@@ -29502,7 +29518,11 @@
    }
   ],
   "imgOrig": "assets/products/finel-range.webp",
-  "staged": true
+  "staged": true,
+  "short": {
+   "he": "שמפו רצפות קומפקטי",
+   "en": "Finel Compact floor shampoo"
+  }
  },
  {
   "id": "finel-perfume-black",
@@ -29533,7 +29553,7 @@
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 6,
+  "rev": 8,
   "options": [
    {
     "name": {
@@ -29561,7 +29581,11 @@
    }
   ],
   "imgOrig": "assets/products/finel-range-1.webp",
-  "staged": true
+  "staged": true,
+  "short": {
+   "he": "בישומית לכביסה",
+   "en": "Finel Laundry perfume"
+  }
  },
  {
   "id": "finel-perfume",
@@ -29593,7 +29617,7 @@
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 6,
+  "rev": 8,
   "options": [
    {
     "name": {
@@ -29625,7 +29649,11 @@
    }
   ],
   "imgOrig": "assets/products/finel-range-2.webp",
-  "staged": true
+  "staged": true,
+  "short": {
+   "he": "בישומית בריח מרכך כביסה",
+   "en": "Finel Fabric-softener scent perfume"
+  }
  },
  {
   "id": "finel-spray",
@@ -29656,7 +29684,7 @@
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 6,
+  "rev": 8,
   "options": [
    {
     "name": {
@@ -29688,7 +29716,11 @@
    }
   ],
   "imgOrig": "assets/products/finel-range-4.webp",
-  "staged": true
+  "staged": true,
+  "short": {
+   "he": "מבשם כביסה — תרסיס",
+   "en": "Finel Laundry fragrance spray"
+  }
  },
  {
   "id": "finel-softener",
@@ -29720,7 +29752,7 @@
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 6,
+  "rev": 8,
   "options": [
    {
     "name": {
@@ -29752,7 +29784,11 @@
    }
   ],
   "imgOrig": "assets/products/finel-range-5.webp",
-  "staged": true
+  "staged": true,
+  "short": {
+   "he": "מרכך כביסה קומפקטי",
+   "en": "Finel Compact fabric softener"
+  }
  },
  {
   "id": "finel-detergent",
@@ -29783,7 +29819,7 @@
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 6,
+  "rev": 8,
   "options": [
    {
     "name": {
@@ -29811,7 +29847,11 @@
    }
   ],
   "imgOrig": "assets/products/finel-range-6.webp",
-  "staged": true
+  "staged": true,
+  "short": {
+   "he": "נוזל כביסה Super Compact",
+   "en": "Finel Super Compact laundry liquid"
+  }
  },
  {
   "id": "finel-dish",
@@ -29840,7 +29880,11 @@
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 2
+  "rev": 8,
+  "short": {
+   "he": "שמפו כלים כפפה",
+   "en": "Finel Glove dish soap"
+  }
  },
  {
   "id": "finel-carpet",
@@ -29869,7 +29913,11 @@
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 2
+  "rev": 8,
+  "short": {
+   "he": "שמפו קצף לשטיחים וריפוד",
+   "en": "Finel Carpet & upholstery foam shampoo"
+  }
  },
  {
   "id": "glass-hangers",
