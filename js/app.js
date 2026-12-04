@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261130122411';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261130122411';
-import { CATEGORIES } from './data.js?v=261130122411';
-import * as db from './db.js?v=261130122411';
-import * as S from './views-shop.js?v=261130122411';
-import * as Lg from './views-legal.js?v=261130122411';
-import * as A from './views-admin.js?v=261130122411';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261204092828';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261204092828';
+import { CATEGORIES } from './data.js?v=261204092828';
+import * as db from './db.js?v=261204092828';
+import * as S from './views-shop.js?v=261204092828';
+import * as Lg from './views-legal.js?v=261204092828';
+import * as A from './views-admin.js?v=261204092828';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -52,7 +52,7 @@ function header() {
 function mobileMenu() {
   const he = getLang() === 'he'; const T2 = (a, b) => (he ? a : b);
   const all = db.products().filter((p) => p.active !== false);
-  const cats = CATEGORIES.map((c) => ({ ...c, n: all.filter((p) => p.cat === c.id).length })).filter((c) => c.img).sort((a, b) => !!b.n - !!a.n);
+  const cats = ['diffusers', 'oils', 'hair', 'home', 'glass', 'bundles', 'dubai'].map((id) => CATEGORIES.find((c) => c.id === id)).filter(Boolean).map((c) => ({ ...c, n: all.filter((p) => p.cat === c.id && !p.addon).length }));
   const best = all.filter((p) => p.tag === 'best').slice(0, 3);
   const sm = (x) => (x || '').replace(/(?<!-sm)\.webp$/, '-sm.webp');
   const hr = new Date().getHours();
@@ -66,7 +66,10 @@ function mobileMenu() {
     <a class="mnp-finder" href="#/finder"><span class="mnp-f-k">${T2('לא בטוחים?', 'Not sure?')}</span><b>${T2('מצאו את הריח שלכם ב־30 שניות', 'Find your scent in 30 seconds')}</b><i aria-hidden="true">${he ? '←' : '→'}</i></a>
     <p class="mnp-h">${T2('קטגוריות', 'Shop by category')}<a href="#/shop">${T2('לכל החנות', 'Shop all')}</a></p>
     <div class="mnp-cats">${cats.map((c, k) => html`<a class="mnp-cat" href="#/shop/${c.id}" style-d="${k}"><span class="mnp-ci"><img src="${sm(c.id === 'diffusers' ? 'assets/products/say-150-3.webp' : c.img)}" alt="" loading="lazy" width="200" height="200"></span><b>${c[getLang()]}</b><small>${c.n ? `${c.n} ${T2('מוצרים', 'items')}` : T2('בקרוב', 'Soon')}</small></a>`)}</div>
-    <a class="mnp-deal" href="#/shop/bundles"><span class="mnp-deal-k">${T2('מבצעים', 'Deals')}</span><b>${T2('מארזים במחיר מיוחד', 'Bundles at a special price')}</b><small>${T2('+ 15% לחברי מועדון בהזמנה ראשונה', '+ 15% off a first order for members')}</small></a>
+    <a class="mnp-deal" href="#/shop/bundles"><span class="mnp-deal-k">${T2('מבצעים', 'Deals')}</span><b>${T2('מארזים במחיר מיוחד', 'Bundles at a special price')}</b><small>${T2('+ 15% לחברי מועדון בהזמנה ראשונה · צבירת נקודות בכל רכישה', '+ 15% off a first order · points on every purchase')}</small></a>
+    <p class="mnp-h">${T2('לעסקים', 'For business')}</p>
+    <div class="mnp-biz"><a href="#/wholesale"><span class="mnp-ci"><img src="${sm('assets/products/cat-oils.webp')}" alt="" loading="lazy" width="200" height="200"></span><b>${T2('רכישה סיטונאית', 'Wholesale buying')}</b><small>${T2('מחירים מ־5 ליטר', 'Prices from 5 L')}</small></a>
+      <a href="#/business/stands"><span class="mnp-ci"><img src="${sm('assets/products/set-stand.webp')}" alt="" loading="lazy" width="200" height="200"></span><b>${T2('לחנויות', 'For stores')}</b><small>${T2('סטנד מעוצב לחנות', 'A designed stand')}</small></a></div>
     ${best.length ? html`<p class="mnp-h">${T2('הכי אהובים עכשיו', 'Loved right now')}</p>
     <div class="mnp-best">${best.map((p) => html`<a href="#/product/${p.id}"><span><img src="${sm(p.img)}" alt="" loading="lazy" width="120" height="120"></span><b>${p.name?.[getLang()] || p.name?.he}</b><em>${T2('רב מכר', 'Bestseller')}</em></a>`)}</div>` : ''}
     <button class="mnp-lang" data-action="lang" type="button">${he ? 'English' : 'עברית'}</button>
@@ -81,11 +84,13 @@ function footNav() {
   const he = getLang() === 'he'; const T2 = (a, b) => (he ? a : b);
   const all = db.products().filter((p) => p.active !== false);
   const live = CATEGORIES.filter((c) => all.some((p) => p.cat === c.id));
-  const soon = CATEGORIES.filter((c) => !live.includes(c));
+  // Same set as the menu: the custom-design category lives inside glass; Dubai perfumes are listed (coming soon).
+  const shown = CATEGORIES.filter((c) => c.id !== 'custom' && (live.includes(c) || c.id === 'dubai'));
+  const soon = CATEGORIES.filter((c) => !live.includes(c) && c.id !== 'dubai');
   const col = (title, links) => html`<div class="fn-col"><h2>${title}</h2><ul>${links.map(([h, l]) => html`<li><a href="${h}"><span>${l}</span></a></li>`)}</ul></div>`;
   return html`<nav class="fn" aria-label="${T2('ניווט תחתון', 'Footer')}">
     <div class="fn-col fn-shop"><h2>${t('shop')}</h2>
-      <ul class="fn-cats">${live.map((c) => html`<li><a href="#/shop/${c.id}">${c.img ? html`<img src="${c.img.replace(/\.webp$/, '-sm.webp')}" alt="" width="40" height="40" loading="lazy">` : ''}<span>${c[getLang()]}</span></a></li>`)}<li><a href="#/wholesale"><img src="assets/products/set-stand-sm.webp" alt="" width="40" height="40" loading="lazy"><span>${T2('סיטונאים וחנויות', 'Wholesale & stores')}</span></a></li></ul>
+      <ul class="fn-cats">${shown.map((c) => html`<li><a href="#/shop/${c.id}">${c.img ? html`<img src="${c.img.replace(/\.webp$/, '-sm.webp')}" alt="" width="40" height="40" loading="lazy">` : ''}<span>${c[getLang()]}${live.includes(c) ? '' : html`<em class="fn-new">${T2('בקרוב', 'Soon')}</em>`}</span></a></li>`)}<li><a href="#/wholesale"><img src="assets/products/set-stand-sm.webp" alt="" width="40" height="40" loading="lazy"><span>${T2('סיטונאים וחנויות', 'Wholesale & stores')}</span></a></li></ul>
       ${soon.length ? html`<p class="fn-soon"><b>${T2('בקרוב', 'Coming soon')}</b>${soon.map((c) => c[getLang()]).join(' · ')}</p>` : ''}</div>
     ${col(t('service'), [['#/contact', t('contact')], ['#/account', T2('האזור האישי שלי', 'My account')], ['#/club', 'SAY CLUB'], ['#/business', 'SAY BUSINESS'], ['#/wholesale', t('wholesale')], ['#/rental', T2('השכרה', 'Rental')], ['#/finder', T2('מציאת הריח שלי', 'Scent finder')]])}
     ${col(t('info'), [['#/about', t('about')], ['#/returns', t('returns')], ['#/terms', t('terms')], ['#/privacy', t('privacy')], ['#/accessibility', t('accessibility')]])}
@@ -248,7 +253,6 @@ function reelMotion() { filmAutoplay(); if (matchMedia('(prefers-reduced-motion:
 function floaters() {
   let hid = false; try { hid = !!sessionStorage.getItem('say_vipf'); } catch {}
   if (hid || /^#\/(checkout|account|done|club)/.test(location.hash)) $('.vipf')?.remove();
-  const vt = $('.vipf'), hd = $('.hdr'); if (vt && hd && vt.parentElement !== hd) hd.append(vt);
   const top = $('.fab-top'); if (top) { const f = () => top.classList.toggle('show', window.scrollY > 500); window.removeEventListener('scroll', window.__topf || f); window.__topf = f; window.addEventListener('scroll', f, { passive: true }); f(); }
 }
 function startSlides() {
@@ -338,6 +342,7 @@ function route() {
     case 'product': v = S.productPage(b); if (v) title = `${(db.product(b).name[getLang()])} | SAY Boutique`; break;
     case 'checkout': v = S.checkout(); break;
     case 'done': v = state.lastOrder ? S.orderDone(state.lastOrder) : S.home(); break;
+    case 'reset': state.emToken = b || ''; v = S.resetPage(true); title = (getLang() === 'he' ? 'סיסמה חדשה' : 'New password') + ' | SAY Boutique'; db.emailResetValid(b).then((ok) => { if (!ok && location.hash.startsWith('#/reset/')) render($('.auth-page')?.parentElement || app, S.resetPage(false)); }); break;
     case 'account': if (b === 'register') state.authTab = 'register'; v = S.account(db.me() && ['orders', 'addresses', 'profile'].includes(b) ? b : state.authTab, b === 'ws' ? 'ws' : 'retail'); break;
     case 'club': v = S.clubPage(); break;
     case 'business': v = S.businessPage(b || ''); break;
@@ -546,7 +551,7 @@ document.addEventListener('click', async (e) => {
     case 'pk-fill': { const box = $('.pk-groups'); const max = +box.dataset.max; const all = $$('[data-input="pick"]'); let need = max - all.filter((c) => c.checked).length; if (need <= 0) break;
       const rank = (c) => (/מלון|hotel/i.test(c.closest('.pk-g')?.textContent || '') ? 0 : 1); const pool = all.filter((c) => !c.checked && !c.disabled).sort((a, b) => rank(a) - rank(b));
       if (pool.length < need) { toast(getLang() === 'he' ? 'לא הצלחנו להשלים את הערכה כרגע. בחרו ניחוח אחר או נסו שוב.' : 'Could not complete the kit.'); break; }
-      pool.slice(0, need).forEach((c) => { c.checked = true; c.closest('.pk-chip')?.classList.add('auto'); c.closest('.pk-g')?.setAttribute('open', ''); });
+      pool.slice(0, need).forEach((c) => { c.checked = true; c.closest('.pk-chip')?.classList.add('auto');  });
       pool[need - 1].dispatchEvent(new Event('change', { bubbles: true })); toast(getLang() === 'he' ? 'השלמנו לכם את הערכה — אפשר להחליף כל ריח' : 'Kit completed — swap any scent'); break; }
     case 'vipf-x': try { sessionStorage.setItem('say_vipf', '1'); } catch {} document.querySelector('.vipf')?.remove(); break;
     case 'ad-def': case 'ad-del': { const cur = (db.profileOf().full.addresses || []).slice(); const i = +el.dataset.i; if (action === 'ad-del') cur.splice(i, 1); else cur.forEach((x, k) => (x.def = k === i)); if (cur.length && !cur.some((x) => x.def)) cur[0].def = true; db.updateMe({ addresses: cur }); rerender(); break; }
@@ -615,8 +620,15 @@ document.addEventListener('click', async (e) => {
     case 'qa-step': { const n = el.closest('.qa')?.querySelector('.qa-n'); if (n) n.textContent = Math.max(1, Math.min(20, (+n.textContent || 1) + +el.dataset.d)); break; }
     case 'quick-add': { const p = db.product(id); const n = Math.max(1, Math.min(20, +(el.closest('.qa')?.querySelector('.qa-n')?.textContent) || 1)); db.addToCart(id, p.sizes[0].label, n, p.options?.[0]?.values?.[0]?.he || ''); refreshCart?.(); toast(`${t('added')}: ${p.name[getLang()]}${n > 1 ? ` × ${n}` : ''}`); const q = el.closest('.qa')?.querySelector('.qa-n'); if (q) q.textContent = '1';
       if (p.cat === 'diffusers' && S.needsOil()) { modal(S.oilNudge('add')); break; }
+      modal(S.addedModal(p)); break;
       if (!document.body.classList.contains('cart-open')) openCart(); break; }
     case 'oil-later': closeModal(); openCart(); break;
+    case 'added-add': { const x = db.product(id); if (!x) break; db.addToCart(id, x.sizes[0].label, 1, x.options?.[0]?.values?.[0]?.he || ''); refreshCart?.(); toast(`${t('added')}: ${x.name[getLang()]}`); el.textContent = '✓'; el.disabled = true; break; }
+    case 'added-cart': closeModal(); openCart(); break;
+    case 'cart-edit': { const d = $('#drawer'); const on = !d.classList.contains('editing'); d.classList.toggle('editing', on); el.setAttribute('aria-pressed', String(on)); el.textContent = on ? (getLang() === 'he' ? 'סיום' : 'Done') : (getLang() === 'he' ? 'עריכה' : 'Edit'); if (!on) $$('[data-input="cart-sel"], [data-input="cart-all"]').forEach((c) => (c.checked = false)); cartSelCount(); break; }
+    case 'cart-rmsel': { const idx = $$('[data-input="cart-sel"]:checked').map((c) => +c.value); if (!idx.length) break; const c = db.cart().filter((_, i) => !idx.includes(i)); db.saveCart(c); toast(getLang() === 'he' ? `${idx.length} פריטים הוסרו מהסל` : `${idx.length} removed`); if (!c.length) $('#drawer')?.classList.remove('editing'); else { $('#drawer')?.classList.add('editing'); const b2 = $('[data-action="cart-edit"]'); if (b2) { b2.textContent = getLang() === 'he' ? 'סיום' : 'Done'; b2.setAttribute('aria-pressed', 'true'); } } break; }
+    case 'pk-open': { const g = el.dataset.g; const panel = $(`#pkp-${g}`); if (!panel) break; const open = panel.hidden; $$('.pk-panel').forEach((x) => (x.hidden = true)); $$('.pk-cat').forEach((x) => x.setAttribute('aria-expanded', 'false')); if (open) { panel.hidden = false; $(`.pk-cat[data-g="${g}"]`)?.setAttribute('aria-expanded', 'true'); panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } break; }
+    case 'fg-method': { state.fg = null; render($('#fg'), S.forgotStep(el.dataset.m === 'email' ? 'email' : 1)); break; }
     case 'qty': { const i = $('#qty'); i.value = Math.max(1, Math.min(99, (parseInt(i.value) || 1) + +el.dataset.d)); break; }
     case 'line-qty': { const c = db.cart(); const l = c[+el.dataset.i]; if (!l) break; l.qty += +el.dataset.d; if (l.qty < 1) c.splice(+el.dataset.i, 1); db.saveCart(c); break; }
     case 'line-rm': { const c = db.cart(); c.splice(+el.dataset.i, 1); db.saveCart(c); break; }
@@ -689,6 +701,7 @@ function shareToWhatsApp(text, file) {
   if (file && navigator.canShare?.({ files: [file] })) { navigator.share({ files: [file], text }).catch(() => {}); return; }
   window.open(`https://wa.me/${PHONE_INTL}?text=${encodeURIComponent(text + (file ? (getLang() === 'he' ? '\n(אצרף את התמונה כאן בצ׳אט)' : '\n(I will attach the photo here)') : ''))}`, '_blank', 'noopener');
 }
+function cartSelCount() { const n = $$('[data-input="cart-sel"]:checked').length; const b = $('[data-action="cart-rmsel"]'); if (b) { b.disabled = !n; const e = $('em', b); if (e) e.textContent = n; } const all = $('[data-input="cart-all"]'); const tot = $$('[data-input="cart-sel"]').length; if (all) all.checked = !!tot && n === tot; }
 function keepFocus(sel) { setTimeout(() => { const i = $(sel); if (i && document.activeElement !== i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 300); }
 document.addEventListener('change', (e) => {
   const el = e.target; const k = el.dataset.input; if (!k) return;
@@ -704,6 +717,8 @@ document.addEventListener('change', (e) => {
     const k = $('.ml10'); if (k) k.hidden = !/^10\s*מ"ל$|^10\s*ml$/i.test(el.value.trim());
   }
   if (k === 'skin') { const box = el.closest('.sk-grid'); const max = +box.dataset.max; const on = $$('[data-input="skin"]:checked', box); if (on.length > max) { el.checked = false; toast(getLang() === 'he' ? `אפשר לבחור עד ${max} עיצובים` : `Up to ${max} designs`); } const n = $('#sk-n'); if (n) n.textContent = `${$$('[data-input="skin"]:checked', box).length}/${max}`; }
+  if (k === 'cart-all') { $$('[data-input="cart-sel"]').forEach((c) => (c.checked = el.checked)); cartSelCount(); }
+  if (k === 'cart-sel') cartSelCount();
   if (k === 'gl-hang') { const c = $('.gl-hcol'); if (c) c.hidden = !el.checked; }
   if (k === 'gl-file') { const fl = el.files?.[0]; const sfx = el.dataset.sfx || ''; const pv = $('#gl-pv' + sfx); const fn = $('#gl-fn' + sfx);
     if (fl && !/^image\//.test(fl.type)) { el.value = ''; toast(getLang() === 'he' ? 'אפשר לצרף רק קובץ תמונה' : 'Images only'); return; }
@@ -766,7 +781,7 @@ document.addEventListener('submit', async (e) => {
     db.addToCart(f.dataset.id, d.get('size'), qty, opt); toast(t('added'));
     if (p.glass && d.get('hang')) db.addToCart('glass-hangers', 'יחידה', qty, clean(d.get('hangc') || 'שחור', 20));
     if (p.glass?.upload && state.glFile) { modal(S.glassFileNote()); return; }
-    if (p.cat === 'diffusers' && S.needsOil()) modal(S.oilNudge('add')); else if (p.upsellKit && !db.cart().some((l) => db.product(l.pid)?.picks)) modal(S.kitUpsell()); else openCart();
+    if (p.cat === 'diffusers' && S.needsOil()) modal(S.oilNudge('add')); else if (p.upsellKit && !db.cart().some((l) => db.product(l.pid)?.picks)) modal(S.kitUpsell()); else modal(S.addedModal(p));
   }
   if (kind === 'club') {
     const email = clean(f.email.value, 120);
@@ -810,6 +825,15 @@ document.addEventListener('submit', async (e) => {
     db.addReview(r); f.innerHTML = `<p class="rv-thanks">${he ? 'תודה רבה! הביקורת תתפרסם אחרי אישור קצר.' : 'Thank you! Your review will appear after a quick check.'}</p>`; return;
   }
   if (kind === 'cat-search') { $('.toolbar2')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  if (kind === 'fg-email') {
+    const err = $('#fg-err', f); const em = clean(f.email.value, 120); if (!valid.email(em)) { err.textContent = t('badEmail'); return; }
+    btn.disabled = true; try { const r = await db.requestEmailReset(em); render($('#fg'), S.forgotStep('sent', r)); } finally { if (document.contains(btn)) btn.disabled = false; } return;
+  }
+  if (kind === 'em-pass') {
+    const err = $('#fg-err', f); const he = getLang() === 'he';
+    if (!valid.password(f.p1.value)) { err.textContent = t('badPass'); return; } if (f.p1.value !== f.p2.value) { err.textContent = he ? 'הסיסמאות אינן תואמות' : 'Passwords do not match'; return; }
+    btn.disabled = true; try { await db.finishEmailReset(state.emToken, f.p1.value); state.emToken = null; toast(he ? 'הסיסמה החדשה נשמרה — אתם מחוברים' : 'New password saved — signed in'); location.hash = '#/account'; } catch { err.textContent = he ? 'הקישור כבר לא בתוקף. בקשו קישור חדש.' : 'This link has expired.'; } finally { if (document.contains(btn)) btn.disabled = false; } return;
+  }
   if (kind === 'fg-phone' || kind === 'fg-code' || kind === 'fg-pass') {
     const err = $('#fg-err', f); const he = getLang() === 'he'; const E = { locked: he ? 'יותר מדי ניסיונות. מטעמי אבטחה האימות ננעל ל־15 דקות.' : 'Too many attempts. Locked for 15 minutes.', tooMany: he ? 'נשלחו כבר כמה קודים. נסו שוב בעוד כרבע שעה.' : 'Several codes were sent. Try again in 15 minutes.', expired: he ? 'הקוד פג תוקף. בקשו קוד חדש.' : 'The code expired. Request a new one.', badCode: he ? 'הקוד שגוי. בדקו ונסו שוב.' : 'Wrong code. Please try again.' };
     btn.disabled = true;

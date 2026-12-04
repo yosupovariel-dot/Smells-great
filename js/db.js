@@ -1,8 +1,8 @@
 // Data layer. Currently backed by browser storage (demo / preview mode).
 // Every function here maps 1:1 to a future server API endpoint — swap the bodies for fetch() calls
 // when hosting is connected. Never trust the client for prices/roles in production: the server must re-validate.
-import { SEED_PRODUCTS } from './data.js?v=261130122411';
-import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261130122411';
+import { SEED_PRODUCTS } from './data.js?v=261204092828';
+import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261204092828';
 
 const K = (k) => 'say9_' + k;
 const read = (k, d) => { try { const v = localStorage.getItem(K(k)); return v ? JSON.parse(v) : d; } catch { return d; } };
@@ -35,7 +35,7 @@ export async function loadCatalog() {
   const RETIRED = ['finel-range'];
   const merged = stored.filter((p) => !RETIRED.includes(p.id)).map((p) => { const f = byId[p.id]; if (!f) return p;
     if ((f.rev || 0) > (p.rev || 0)) return { ...f, stock: p.stock ?? f.stock, active: p.active ?? f.active };
-    return { ...p, img: f.img, gallery: f.gallery, pack: f.pack, options: f.options || p.options, video: f.video, videoPoster: f.videoPoster, videoPortrait: f.videoPortrait, videoSilent: f.videoSilent, short: f.short, pickFrom: f.pickFrom || p.pickFrom }; });
+    return { ...p, img: f.img, thumb: f.thumb, gallery: f.gallery, pack: f.pack, options: f.options || p.options, video: f.video, videoPoster: f.videoPoster, videoPortrait: f.videoPortrait, videoSilent: f.videoSilent, short: f.short, related: f.related, setItems: f.setItems, device: f.device, pickFrom: f.pickFrom || p.pickFrom }; });
   for (const p of fresh) if (!stored.some((x) => x.id === p.id)) merged.push(p);
   write('products', merged);
   applyDemoPrices();
@@ -150,6 +150,25 @@ export async function finishReset(token, newPw) {
   if (newPw) { Object.assign(u, await hashPw(newPw), { mustChange: false }); saveUsers(l); }
   const lock = read('lock', {}); delete lock[u.email]; write('lock', lock);
   try { sessionStorage.removeItem(K('rst')); } catch {}
+  setSession(u.id); return publicUser(u);
+}
+// ---------- Password reset by e-mail (link with a one-time token, valid 30 minutes) ----------
+// DEMO_OTP also covers e-mail: until a mail service is connected the link is shown on screen instead of being sent.
+export async function requestEmailReset(email) {
+  const e = String(email || '').toLowerCase().trim(); const u = users().find((x) => x.email === e && !x.blocked);
+  const token = b64(crypto.getRandomValues(new Uint8Array(24))).replace(/[+/=]/g, (c) => ({ '+': '-', '/': '_', '=': '' }[c]));
+  const all = read('emrst', {}); for (const k of Object.keys(all)) if (all[k].exp < Date.now()) delete all[k];
+  all[await sha(token)] = { id: u?.id || null, exp: Date.now() + 30 * 60 * 1000 }; write('emrst', all);
+  return DEMO_OTP ? { demoLink: `#/reset/${token}` } : {};   // same answer whether or not the e-mail exists
+}
+export async function emailResetValid(token) { const r = read('emrst', {})[await sha(String(token || ''))]; return !!(r && r.id && r.exp > Date.now()); }
+export async function finishEmailReset(token, newPw) {
+  const all = read('emrst', {}); const k = await sha(String(token || '')); const r = all[k];
+  if (!r || !r.id || r.exp < Date.now()) throw new Error('expired');
+  const l = users(); const u = l.find((x) => x.id === r.id); if (!u || u.blocked) throw new Error('expired');
+  Object.assign(u, await hashPw(newPw), { mustChange: false }); saveUsers(l);
+  delete all[k]; write('emrst', all);
+  const lock = read('lock', {}); delete lock[u.email]; write('lock', lock);
   setSession(u.id); return publicUser(u);
 }
 export async function changePassword(id, pw) {

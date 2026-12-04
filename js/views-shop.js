@@ -1,14 +1,14 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261130122411';
-import { t, L, getLang } from './i18n.js?v=261130122411';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261130122411';
-import * as db from './db.js?v=261130122411';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261204092828';
+import { t, L, getLang } from './i18n.js?v=261204092828';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261204092828';
+import * as db from './db.js?v=261204092828';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
 const T = (a, b) => (he() ? a : b);
 // Catalog images come in two sizes (name.webp ≤1400px, name-sm.webp ≤640px); cards/lists use the small one.
 export const small = (src) => (/^assets\/products\/.+\.webp$/.test(src) && !src.endsWith('-sm.webp') ? src.replace(/\.webp$/, '-sm.webp') : src);
-export const media = (p, cls = '', eager = false, src = p.img, full = false) =>
+export const media = (p, cls = '', eager = false, src = p.thumb || p.img, full = false) =>
   src
     ? html`<img src="${full ? src : small(src)}" ${raw(full || small(src) === src ? '' : `srcset="${small(src)} 560w, ${src} 1400w" sizes="(max-width:600px) 50vw, 320px"`)} alt="${L(p.name)}" width="1200" height="900" ${raw(eager ? 'fetchpriority="high"' : 'loading="lazy"')} decoding="async" class="${cls}">`
     : raw(artSVG(p, cls));
@@ -30,7 +30,7 @@ export function priceTag(p) {
 
 // Card image: a consistent "packshot" (oil bottle / clean device front), with a second look on hover.
 const cardImgs = (p) => {
-  const main = p.cat === 'oils' ? p.img : p.pack || p.img;
+  const main = p.thumb || (p.cat === 'oils' ? p.img : p.pack || p.img);
   const alt = p.cat === 'oils' ? ''
     : p.options?.[0]?.values?.[1]?.imgs?.[0] || (p.pack && p.pack !== p.img ? p.img : '');
   const studio = p.fit === 'contain' && (p.pack || p.img) !== (p.cat === 'diffusers' && !p.pack && p.id === 'say-100' ? p.img : '');
@@ -180,7 +180,7 @@ export function home() {
       <p class="ch-k latin">${i ? '' : html`<span class="hh-sale">SALE</span>`}${x.k}</p>
       ${i ? html`<p class="hh-h1">${T(...x.t)} <em>${T(...x.e)}</em></p>` : html`<h1 id="hero-t" class="hh-h1">${T(...x.t)} <em>${T(...x.e)}</em></h1>`}
       <p class="ch-d">${T(...x.d)}</p>
-      <div class="hh-cta"><a class="ch-go" href="${x.to}" ${raw(i ? 'tabindex="-1"' : '')}>${T(...x.go)} <span aria-hidden="true">›</span></a><a class="hh-link" href="#/finder" ${raw(i ? 'tabindex="-1"' : '')}>${T('למצוא את הריח שלי', 'Find my scent')}</a></div></div>`)}</div></div></header>
+      <div class="hh-cta"><a class="ch-go" href="${x.to}" ${raw(i ? 'tabindex="-1"' : '')}>${T(...x.go)} <span aria-hidden="true">›</span></a></div></div>`)}</div></div></header>
 
   <ul class="usp" aria-label="${T('למה SAY', 'Why SAY')}"><li><b>5</b>${T('שנות פעילות', 'years in business')}</li><li><b>₪</b>${T('מחירי יבואן לצרכן', 'importer prices')}</li><li><b>✦</b>${T('התאמת ניחוח לבית ולעסק', 'scent matching for home & business')}</li><li><b>${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>')}</b>${T('משלוחים לכל הארץ', 'delivery nationwide')}</li></ul>
 
@@ -225,6 +225,7 @@ export function home() {
     <div class="pf-copy"><h2 id="rl-t">${T('כך נראה SAY 100 בפעולה', 'SAY 100 in action')}</h2><p>${T('בשקט, SAY 100 ממלא את החלל בניחוח נעים ומעניק לבית אווירה יוקרתית שכיף לחזור אליה.', 'Quietly, SAY 100 fills the room with a pleasant scent and gives your home a luxurious feel to come back to.')}</p></div>
     <figure class="pf-vid"><video src="assets/video/bundles-film.mp4" poster="assets/video/bundles-film.webp" muted loop playsinline preload="metadata" width="1280" height="720" aria-label="${T('סרטון תדמית של SAY', 'SAY brand film')}"></video>
       <button class="pf-tap" type="button" data-action="film-toggle" aria-label="${T('הפעלה או עצירה של הסרטון', 'Play or pause the film')}"></button></figure>
+    <div class="pf-buy">${(() => { const x = db.product('say-100'); return x ? html`<span><b>SAY 100</b>${x.was > minPrice(x) ? html`<s>${m(x.was)}</s>` : ''}<strong>${m(minPrice(x))}</strong></span>` : ''; })()}<a class="ch-go" href="#/product/say-100">${T('לרכישת SAY 100', 'Buy SAY 100')} <span aria-hidden="true">›</span></a></div>
   </div></div></section>
 
   <section class="h-service" aria-label="${T('משלוח, אחריות ושירות', 'Delivery, warranty & service')}"><div class="wrap">
@@ -243,8 +244,11 @@ export const clubBlock = () => html`<section class="block club" aria-labelledby=
 
 // ---------- Shop ----------
 // Image for a subcategory "story" circle.
+// A representative whose artwork sits whole inside the arched tile.
+const SUB_REP = { 'דת ומסורת': 'glass-028' };
 function subImg(cat, sub) {
   const b = db.SITE.site?.subBanners?.[sub]; if (b) return b;
+  const rep = SUB_REP[sub] && db.product(SUB_REP[sub]); if (rep && rep.active !== false) return rep.img;
   const p = active().find((x) => x.sub === sub); return p ? p.pack || p.img : '';
 }
 const CAT_LEAD = {
@@ -453,8 +457,9 @@ function dxHead(crumbs) {
 
 export function complements(p, n = 4) {
   const picks = [];
-  for (const id of p.related || COMPLEMENTS[p.cat] || []) { const x = db.product(id); if (x && x.id !== p.id && x.active !== false) picks.push(x); }
-  for (const x of active()) if (picks.length < n && !picks.includes(x) && x.id !== p.id && x.sub === p.sub) picks.push(x);
+  const seen = new Set([p.id]); const add = (x) => { if (x && !seen.has(x.id) && x.active !== false && !x.addon) { seen.add(x.id); picks.push(x); } };
+  for (const id of p.related || p.setItems || COMPLEMENTS[p.cat] || []) add(db.product(id));
+  for (const x of active()) if (picks.length < n && x.sub === p.sub) add(x);
   return picks.slice(0, n);
 }
 
@@ -567,7 +572,7 @@ export function productPage(id) {
   const priceOf = (s) => (ws && s.wholesale ? s.wholesale : s.price);
   const pickList = p.picks ? (p.pickFrom || []).map((x) => db.product(x)).filter(Boolean) : [];
   const groups = [...new Set(pickList.map((x) => x.sub))];
-  return html`<div class="wrap"><div class="pdp">
+  return html`<div class="wrap"><div class="pdp ${p.cat === 'bundles' ? 'wide' : ''}">
     <div class="pdp-gallery">
       ${gallery.length > 1 ? html`<div class="pg-rail" role="group" aria-label="${T('תמונות המוצר', 'Product images')}">${gallery.map((g, i) => html`<button data-action="thumb" data-i="${i}" aria-label="${T('תמונה', 'Image')} ${i + 1}" aria-pressed="${i === 0}"><img src="${small(g)}" alt="" loading="lazy" width="120" height="120"></button>`)}</div>` : ''}
       <div class="swipe ${p.fit === 'contain' ? 'contain' : ''}" aria-label="${T('תמונות המוצר', 'Product images')}">${gallery.map((g, i) => html`<figure class="pg-slide" data-i="${i}"><img data-action="zoom" tabindex="0" src="${g}" alt="${L(p.name)} ${i + 1}" width="1000" height="1250" ${raw(i ? 'loading="lazy"' : 'fetchpriority="high"')} decoding="async"></figure>`)}</div>
@@ -596,8 +601,8 @@ export function productPage(id) {
           <span class="pk-bar" aria-hidden="true"><i id="pk-fill"></i></span>
           <button type="button" class="pk-surprise pk-fill" data-action="pk-fill" hidden><i class="pk-fill-ic" aria-hidden="true">+</i><span><b>${T('השלימו לי את השאר', 'Complete the rest for me')}</b><small id="pk-fill-t"></small></span></button>
           <label class="pk-surprise pk-sur"><input type="checkbox" name="surprise" data-input="surprise"><span><b>${T('הפתיעו אותי', 'Surprise me')}</b>${p.picks === 1 ? T('נבחר בשבילכם את הניחוח הכי אהוב שלנו', 'We pick our most-loved scent') : T(`נבחר בשבילכם את ${p.picks} הניחוחות הכי אהובים`, `We pick our ${p.picks} most-loved scents`)}</span></label>
-          <div class="pick-groups pk-groups" data-max="${p.picks}">${groups.map((g, gi) => { const xs = pickList.filter((x) => x.sub === g); return html`<details class="pk-g" ${raw(gi ? '' : 'open')}><summary><span class="pk-g-img"><img src="${small(subImg('oils', g))}" alt="" loading="lazy" width="80" height="80"></span><span class="pk-g-t"><b>${subName(g)}</b><small>${xs.length} ${T('ריחות', 'scents')}</small></span><em class="pk-g-n" data-g="${gi}"></em><i aria-hidden="true"></i></summary>
-            <div class="pk-chips">${xs.map((x) => html`<label class="pick pk-chip"><input type="checkbox" name="pick" value="${x.name.he}" data-input="pick" data-g="${gi}"><span>${L(x.name)}</span></label>`)}</div></details>`; })}</div>
+          <div class="pick-groups pk-groups" data-max="${p.picks}">${groups.map((g, gi) => { const xs = pickList.filter((x) => x.sub === g); return html`<button type="button" class="pk-cat" data-action="pk-open" data-g="${gi}" aria-expanded="false" aria-controls="pkp-${gi}"><span class="pk-g-img"><img src="${small(subImg('oils', g))}" alt="" loading="lazy" width="80" height="80"></span><span class="pk-g-t"><b>${subName(g)}</b><small>${xs.length} ${T('ריחות', 'scents')}</small></span><em class="pk-g-n" data-g="${gi}"></em></button>
+            <div class="pk-g pk-panel" id="pkp-${gi}" data-g="${gi}" hidden><header class="pk-ph"><b>${subName(g)}</b><button type="button" class="pk-x" data-action="pk-open" data-g="${gi}">${T('סגירה', 'Close')}</button></header><div class="pk-chips">${xs.map((x) => html`<label class="pick pk-chip"><input type="checkbox" name="pick" value="${x.name.he}" data-input="pick" data-g="${gi}"><span>${L(x.name)}</span></label>`)}</div></div>`; })}</div>
         </fieldset>` : ''}
         <div class="buy-row">
           <div class="qty"><button type="button" data-action="qty" data-d="-1" aria-label="${t('decrease')}">−</button><label class="sr-only" for="qty">${t('qty')}</label><input id="qty" name="qty" inputmode="numeric" value="1" maxlength="2"><button type="button" data-action="qty" data-d="1" aria-label="${t('increase')}">+</button></div>
@@ -618,7 +623,10 @@ export function productPage(id) {
       ${p.videoPortrait || p.videoSilent ? '' : html`<button class="pf-snd" type="button" data-action="film-sound" aria-pressed="false" aria-label="${T('הפעלת צליל', 'Turn sound on')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="snd-off" d="M17 9l4 6M21 9l-4 6"/><path class="snd-on" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>`}</figure>
   </div></section>`; })() : ''}
   ${p.specs?.length ? html`<section class="specs" aria-labelledby="spec-t"><h2 id="spec-t">${T('מפרט טכני', 'Specifications')}</h2><table class="spec-tbl"><tbody>${p.specs.map(([k, v]) => html`<tr><th scope="row">${k}</th><td>${v}</td></tr>`)}</tbody></table></section>` : ''}
-  ${!p.quote ? html`<section class="rich" aria-label="${T('תיאור המוצר', 'Product description')}">${fitBlock(p)}${he() || !p.desc.en ? richText(p.desc.he) : richText(p.desc.en)}</section>` : ''}
+  ${p.device && db.product(p.device) ? (() => { const d = db.product(p.device); return html`<section class="dev-in" aria-labelledby="dev-t"><header class="lst-h"><span class="lst-k latin">IN THE BOX</span><h2 id="dev-t">${T('המכשיר במארז', 'The diffuser in the box')}: ${L(d.name)}</h2><i class="lst-orn" aria-hidden="true"></i></header>
+    <div class="dev-grid"><a class="dev-img" href="#/product/${d.id}"><img src="${small(d.pack || d.img)}" alt="${L(d.name)}" loading="lazy" width="600" height="600"></a>
+      <div class="dev-copy">${specBoxes(d)}${fitBlock(d)}<div class="rich dev-rich">${richText((he() || !d.desc.en ? d.desc.he : d.desc.en).split('\n\n').slice(0, 3).join('\n\n'))}</div><a class="u-link" href="#/product/${d.id}">${T('לכל הפרטים על', 'Full details on')} ${L(d.name)} <span aria-hidden="true">${arrow()}</span></a></div></div></section>`; })() : ''}
+  ${!p.quote ? html`<section class="rich\" aria-label="${T('תיאור המוצר', 'Product description')}">${fitBlock(p)}${he() || !p.desc.en ? richText(p.desc.he) : richText(p.desc.en)}</section>` : ''}
   ${!p.quote && !p.addon ? html`<div class="wrap pdp-again"><p><b>${L(p.name)}</b>${p.sizes?.[0]?.price ? html` · ${m(minPrice(p))}` : ''}</p><button type="button" class="ch-go" data-action="cat-jump" data-to=".pdp-info">${p.cat === 'diffusers' ? T('לבחירת המכשיר', 'Choose your device') : p.picks ? T('לבחירת הניחוחות', 'Choose your scents') : p.glass ? T('לבחירת מידה', 'Choose a size') : T('להוספה לסל', 'Add to bag')} <span aria-hidden="true">›</span></button></div>` : ''}
   <section class="block" aria-labelledby="comp-t"><h2 id="comp-t">${t('complements')}</h2><span class="rule"></span><div class="grid">${complements(p).map(card)}</div></section></div>`;
 }
@@ -771,12 +779,13 @@ export function cartDrawer() {
   // Best add-on: the cheapest one that unlocks free shipping, else the first suggestion.
   const kit14 = db.product('kit-14'); const has10 = tt.lines.some((l) => ml(l.size) === 10) && kit14 && !tt.lines.some((l) => l.pid === kit14.id);
   const up = has10 ? kit14 : left ? (pool.filter((x) => minPrice(x) >= left).sort((a, b) => minPrice(a) - minPrice(b))[0] || pool[0]) : pool[0];
-  return html`<header class="cd-head"><h2 id="cart-t">${t('cart')} <span>${count ? `(${count})` : ''}</span></h2><button class="icon-btn" data-action="cart-close" aria-label="${t('close')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
+  return html`<header class="cd-head"><h2 id="cart-t">${t('cart')} <span>${count ? `(${count})` : ''}</span></h2>${tt.lines.length ? html`<button type="button" class="cd-edit-btn" data-action="cart-edit" aria-pressed="false">${T('עריכה', 'Edit')}</button>` : ''}<button class="icon-btn" data-action="cart-close" aria-label="${t('close')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
   <div class="drawer-body">
     ${tt.lines.length ? html`
       <div class="cd-ship ${left ? '' : 'done'}"><p>${left ? html`${T('עוד', 'Add')} <b>${m(left)}</b> ${T('ומשלוח חינם עד הבית', 'for free delivery')}` : html`<b>${T('יש! המשלוח עלינו', 'Free delivery unlocked')}</b>`}</p>
         <div class="progress" aria-hidden="true"><i class="pbar" data-ratio="${ratio}"></i></div></div>
-      ${tt.lines.map((l, i) => html`<div class="line cd-line">
+      <div class="cd-bulk"><label class="cd-all"><input type="checkbox" data-input="cart-all"><span>${T('סימון הכל', 'Select all')}</span></label><button type="button" class="cd-rmsel" data-action="cart-rmsel" disabled>${T('הסרת המסומנים', 'Remove selected')} <em>0</em></button></div>
+      ${tt.lines.map((l, i) => html`<div class="line cd-line"><label class="cd-sel"><input type="checkbox" data-input="cart-sel" value="${i}" aria-label="${T('סימון', 'Select')} ${L(l.p.name)}"></label>
         <a class="line-media" href="#/product/${l.p.id}" data-action="cart-close" tabindex="-1">${media(l.p)}</a>
         <div class="cd-info"><h3>${L(l.p.name)}</h3><small class="muted">${l.size === 'יחידה' || l.size === 'מארז' ? '' : l.size}${l.opt ? html` · ${l.opt.length > 40 ? l.opt.slice(0, 40) + '…' : l.opt}` : ''}</small>
           <div class="cd-row"><div class="qty"><button data-action="line-qty" data-i="${i}" data-d="-1" aria-label="${t('decrease')}">−</button><input aria-label="${t('qty')}" value="${l.qty}" readonly><button data-action="line-qty" data-i="${i}" data-d="1" aria-label="${t('increase')}">+</button></div><b>${m(l.price * l.qty)}</b></div>
@@ -894,11 +903,26 @@ export function account(tab = 'login', aud = 'retail') {
     </form></div></div>`;
 }
 
+// The page an e-mailed reset link opens.
+export function resetPage(ok) {
+  return html`<div class="auth-page"><div class="auth glass">${ok ? html`<h1 class="auth-h">${T('קביעת סיסמה חדשה', 'Set a new password')}</h1><p class="auth-sub">${T('בחרו סיסמה חדשה — היא תישמר מיד ותיכנסו לחשבון.', 'Choose a new password — it is saved at once and you are signed in.')}</p>
+    <form data-form="em-pass" novalidate><div class="field"><label for="em-p1">${T('סיסמה חדשה', 'New password')}</label><input class="input" id="em-p1" name="p1" type="password" autocomplete="new-password" required minlength="6" maxlength="128"><small class="muted fld-why">${t('badPass')}</small></div>
+      <div class="field"><label for="em-p2">${T('אימות סיסמה', 'Confirm password')}</label><input class="input" id="em-p2" name="p2" type="password" autocomplete="new-password" required maxlength="128"></div>
+      <p class="err" id="fg-err" role="alert"></p><button class="btn block" type="submit">${T('שמירה וכניסה', 'Save & sign in')}</button></form>`
+    : html`<h1 class="auth-h">${T('הקישור כבר לא בתוקף', 'This link has expired')}</h1><p class="auth-sub">${T('קישורי איפוס תקפים ל־30 דקות ולשימוש אחד. אפשר לבקש קישור חדש.', 'Reset links work once and for 30 minutes. Request a new one.')}</p><button class="btn block" type="button" data-action="auth-tab" data-tab="forgot">${T('בקשת קישור חדש', 'Request a new link')}</button>`}</div></div>`;
+}
 // Recovery: phone → SMS code → signed in, with an option to set a new password.
 const maskPhone = (ph) => { const d = String(ph || '').replace(/\D/g, ''); return d.length >= 7 ? `${d.slice(0, 3)}-•••-${d.slice(-4)}` : ph; };
 export function forgotStep(n, x = {}) {
   const head = (h, p2) => html`<button type="button" class="fg-back" data-action="auth-tab" data-tab="login">${he() ? '→' : '←'} ${T('חזרה לכניסה', 'Back to sign-in')}</button><h1 class="auth-h">${h}</h1><p class="auth-sub">${p2}</p>`;
+  if (n === 'email') return html`${head(T('איפוס סיסמה במייל', 'Reset by e-mail'), T('הקלידו את המייל שאיתו נרשמתם — נשלח אליו קישור לקביעת סיסמה חדשה. הקישור תקף ל־30 דקות.', 'Enter your e-mail — we will send a link to set a new password. Valid for 30 minutes.'))}
+    <div class="fg-tabs" role="tablist"><button type="button" role="tab" aria-selected="false" data-action="fg-method" data-m="sms">${T('בקוד SMS', 'By SMS')}</button><button type="button" role="tab" aria-selected="true">${T('בקישור למייל', 'By e-mail')}</button></div>
+    <form data-form="fg-email" novalidate><div class="field"><label for="fg-em">${t('email')}</label><input class="input" id="fg-em" name="email" type="email" autocomplete="email" autocapitalize="none" required maxlength="120"></div>
+      <p class="err" id="fg-err" role="alert"></p><button class="btn block" type="submit">${T('שלחו לי קישור לאיפוס', 'E-mail me a reset link')}</button></form>`;
+  if (n === 'sent') return html`${head(T('בדקו את תיבת המייל', 'Check your inbox'), T('אם המייל רשום אצלנו, שלחנו אליו קישור לקביעת סיסמה חדשה. הקישור תקף ל־30 דקות. לא מצאתם? בדקו גם בספאם.', 'If the e-mail is registered, a reset link is on its way. Valid for 30 minutes.'))}
+    ${x.demoLink ? html`<p class="fg-demo"><b>${T('מצב הדגמה', 'Demo mode')}</b>${T('שירות המייל עוד לא מחובר, לכן הקישור מוצג כאן:', 'E-mail is not connected yet, so the link is shown here:')} <a class="u-link" href="${x.demoLink}">${T('לקביעת סיסמה חדשה', 'Set a new password')}</a></p>` : ''}`;
   if (n === 1) return html`${head(T('שכחתם סיסמה או שם משתמש?', 'Forgot your password or username?'), T('קורה לכולם. הקלידו את מספר הטלפון שאיתו נרשמתם — נשלח אליו קוד אימות בן 6 ספרות.', 'It happens. Enter the phone you registered with — we will text you a 6-digit code.'))}
+    <div class="fg-tabs" role="tablist"><button type="button" role="tab" aria-selected="true">${T('בקוד SMS', 'By SMS')}</button><button type="button" role="tab" aria-selected="false" data-action="fg-method" data-m="email">${T('בקישור למייל', 'By e-mail')}</button></div>
     <form data-form="fg-phone" novalidate><div class="field"><label for="fg-ph">${t('phone')}</label><input class="input" id="fg-ph" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="05X-XXXXXXX"></div>
       <p class="err" id="fg-err" role="alert"></p><button class="btn block" type="submit">${T('שלחו לי קוד אימות', 'Text me a code')}</button></form>`;
   if (n === 2) return html`${head(T('הזינו את הקוד', 'Enter the code'), html`${T('אם המספר', 'If')} <bdi dir="ltr">${maskPhone(x.phone)}</bdi> ${T('רשום אצלנו, נשלח אליו עכשיו קוד בן 6 ספרות. הקוד תקף ל־10 דקות.', 'is registered, a 6-digit code is on its way. Valid for 10 minutes.')}`)}
@@ -1202,8 +1226,8 @@ export function oilNudge(ctx = 'checkout') {
     <p class="c3-k">${ctx === 'add' ? T('✓ המפיץ נוסף לסל', '✓ Added to your bag') : T('רגע לפני שמסיימים', 'One moment')}</p>
     <h2 id="on-t">${T('ומה יריח אצלכם בבית?', 'And what will your home smell like?')}</h2>
     <p class="on-sub">${T('המפיץ מגיע בלי תמצית ריח. בחרו תמצית עכשיו — ותוכלו להפעיל אותו כבר ביום שהחבילה מגיעה. הכי אהובות אצלנו:', 'The diffuser ships without oil. Pick one now and switch it on the day it arrives. Our most-loved:')}</p>
-    <div class="on-list">${pick.map((p) => html`<div class="on-it"><span class="on-img">${media(p, '', false, p.img)}</span><span class="on-t"><b>${L(p.name)}</b><small>${sz(p).label} · ${m(sz(p).price)}</small></span><button class="on-add" data-action="oil-add" data-id="${p.id}" data-size="${sz(p).label}">${T('הוספה', 'Add')} +</button></div>`)}
-      ${kit ? html`<div class="on-it kit"><span class="on-img">${media(kit, '', false, kit.img)}</span><span class="on-t"><b>${T('לא בטוחים איזה ריח?', 'Not sure which scent?')}</b><small>${T('ערכת 14 ריחות', '14-scent kit')} · ${m(minPrice(kit))}</small></span><a class="on-add" href="#/product/${kit.id}" data-action="modal-close">${T('לבחירה', 'Choose')}</a></div>` : ''}</div>
+    <div class="on-list">${pick.map((p) => html`<div class="on-it"><span class="on-img">${media(p)}</span><span class="on-t"><b>${L(p.name)}</b><small>${sz(p).label} · ${m(sz(p).price)}</small></span><button class="on-add" data-action="oil-add" data-id="${p.id}" data-size="${sz(p).label}">${T('הוספה', 'Add')} +</button></div>`)}
+      ${kit ? html`<div class="on-it kit"><span class="on-img">${media(kit)}</span><span class="on-t"><b>${T('לא בטוחים איזה ריח?', 'Not sure which scent?')}</b><small>${T('ערכת 14 ריחות', '14-scent kit')} · ${m(minPrice(kit))}</small></span><a class="on-add" href="#/product/${kit.id}" data-action="modal-close">${T('לבחירה', 'Choose')}</a></div>` : ''}</div>
     <a class="on-more" href="#/shop/oils" data-action="modal-close"><span><b>${T('מחפשים ריח אחר?', 'Looking for another scent?')}</b><small>${T(`לכל ${active().filter((p) => p.cat === 'oils' && !p.picks).length} התמציות — מלונות, בשמים, טבע ומתוקים`, 'All our oils — hotels, perfumes, nature and sweet')}</small></span><i aria-hidden="true">${arrow()}</i></a>
     <button class="on-skip" data-action="${ctx === 'add' ? 'oil-later' : 'oil-skip'}">${ctx === 'add' ? T('אולי אחר כך — להמשיך לקנות', 'Maybe later — keep shopping') : T('להמשיך בלי תמצית', 'Continue without oil')}</button>
   </div></div>`;
@@ -1217,4 +1241,18 @@ export function glassFileNote() {
     <p class="on-sub">${T('כדי שנתחיל לעבוד על ההדפסה, שלחו את הקובץ בוואטסאפ. בטלפון הוא יצורף לבד.', 'Send the file on WhatsApp so we can start. On a phone it attaches automatically.')}</p>
     <button class="btn block gold" type="button" data-action="gl-share">${T('שליחת התמונה בוואטסאפ', 'Send the photo on WhatsApp')}</button>
     <button class="on-skip" data-action="oil-later">${T('אשלח אחר כך — להמשך הקנייה', 'Later — keep shopping')}</button></div></div>`;
+}
+
+// Shown after every add to bag: what goes with it (the full set for a series, oils for a diffuser…).
+export function addedModal(p) {
+  const set = p.related?.map((id) => db.product(id)).find((x) => x?.setItems) || null;
+  const recs = complements(p, 6).filter((x) => !x.quote && !x.addon && x.id !== set?.id && !db.cart().some((l) => l.pid === x.id)).slice(0, 3);
+  const row = (x) => html`<div class="on-it"><span class="on-img">${media(x)}</span><span class="on-t"><b>${L(x.short || x.name)}</b><small>${m(minPrice(x))}</small></span>${isDirect(x) ? html`<button class="on-add" data-action="added-add" data-id="${x.id}">${T('הוספה', 'Add')} +</button>` : html`<a class="on-add" href="#/product/${x.id}" data-action="modal-close">${T('לבחירה', 'Choose')}</a>`}</div>`;
+  return html`<div class="modal-bg on-bg"><div class="oln adm" role="dialog" aria-modal="true" aria-labelledby="adm-t">
+    <button class="on-x" data-action="modal-close" aria-label="${t('close')}">×</button>
+    <p class="c3-k">${T('✓ נוסף לסל', '✓ Added to your bag')}</p><h2 id="adm-t">${L(p.short || p.name)}</h2>
+    ${set ? html`<a class="adm-set" href="#/product/${set.id}" data-action="modal-close"><span class="on-img">${media(set)}</span><span><em>${T('עסקה משתלמת', 'Better value')}</em><b>${L(set.short || set.name)}</b><small>${set.was ? html`<s>${m(set.was)}</s> ` : ''}${m(minPrice(set))} · ${T('כל הסדרה במארז אחד', 'the whole line in one set')}</small></span><i aria-hidden="true">${arrow()}</i></a>` : ''}
+    ${recs.length ? html`<p class="on-sub">${p.cat === 'hair' ? T('משלים את הטיפול מאותה סדרה:', 'Completes the routine, same line:') : T('לקוחות הוסיפו גם:', 'Customers also added:')}</p><div class="on-list">${recs.map(row)}</div>` : ''}
+    <div class="adm-cta"><button class="btn block" type="button" data-action="added-cart">${T('לסל ולתשלום', 'View bag & checkout')}</button><button class="on-skip" type="button" data-action="modal-close">${T('המשך קנייה', 'Keep shopping')}</button></div>
+  </div></div>`;
 }

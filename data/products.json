@@ -67,14 +67,14 @@
     "values": [
      {
       "he": "לבן קלאסי",
-      "en": "White קלאסי",
+      "en": "White Classic",
       "imgs": [
        "assets/products/say-room-office-11.webp"
       ]
      },
      {
       "he": "שחור קלאסי",
-      "en": "Black קלאסי",
+      "en": "Black Classic",
       "imgs": [
        "assets/products/say-room-office-5.webp"
       ]
@@ -304,14 +304,14 @@
     "values": [
      {
       "he": "לבן נקי",
-      "en": "White נקי",
+      "en": "White Clean",
       "imgs": [
        "assets/products/say-100-6.webp"
       ]
      },
      {
       "he": "אפור מודרני",
-      "en": "Grey מודרני",
+      "en": "Grey Modern",
       "imgs": [
        "assets/products/say-100-5.webp"
       ]
@@ -530,14 +530,14 @@
     "values": [
      {
       "he": "לבן מעוצב",
-      "en": "White מעוצב",
+      "en": "White Design",
       "imgs": [
        "assets/products/say-150-0.webp"
       ]
      },
      {
       "he": "שחור מעוצב",
-      "en": "Black מעוצב",
+      "en": "Black Design",
       "imgs": [
        "assets/products/say-150-1.webp"
       ]
@@ -655,14 +655,14 @@
     "values": [
      {
       "he": "שחור לבן דקורטיבי",
-      "en": "Black White דקורטיבי",
+      "en": "Black White Decorative",
       "imgs": [
        "assets/products/say-300-3.webp"
       ]
      },
      {
       "he": "שחור דקורטיבי",
-      "en": "Black דקורטיבי",
+      "en": "Black Decorative",
       "imgs": [
        "assets/products/say-300-2.webp"
       ]
@@ -1069,7 +1069,9 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "thumb": "assets/products/oil-bereshit-sq.webp",
+  "rev": 10
  },
  {
   "id": "oil-royal-beach",
@@ -1134,7 +1136,9 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "thumb": "assets/products/oil-royal-beach-sq.webp",
+  "rev": 10
  },
  {
   "id": "oil-fattal",
@@ -1199,7 +1203,9 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "thumb": "assets/products/oil-fattal-sq.webp",
+  "rev": 10
  },
  {
   "id": "oil-kramim",
@@ -1264,7 +1270,9 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "thumb": "assets/products/oil-kramim-sq.webp",
+  "rev": 10
  },
  {
   "id": "oil-leonardo-boutique",
@@ -1329,7 +1337,9 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "thumb": "assets/products/oil-leonardo-boutique-sq.webp",
+  "rev": 10
  },
  {
   "id": "oil-luxury-hotel",
@@ -1394,7 +1404,9 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "thumb": "assets/products/oil-luxury-hotel-sq.webp",
+  "rev": 10
  },
  {
   "id": "oil-carmel-forest",
@@ -1459,7 +1471,9 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "thumb": "assets/products/oil-carmel-forest-sq.webp",
+  "rev": 10
  },
  {
   "id": "oil-resort",
@@ -1524,7 +1538,9 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "thumb": "assets/products/oil-resort-sq.webp",
+  "rev": 10
  },
  {
   "id": "oil-king-david",
@@ -1589,7 +1605,9 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "thumb": "assets/products/oil-king-david-sq.webp",
+  "rev": 10
  },
  {
   "id": "oil-hilton",
@@ -1654,7 +1672,9 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "thumb": "assets/products/oil-hilton-sq.webp",
+  "rev": 10
  },
  {
   "id": "oil-queen-of-sheba",
@@ -1719,7 +1739,9 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "thumb": "assets/products/oil-queen-of-sheba-sq.webp",
+  "rev": 10
  },
  {
   "id": "oil-renuar",
@@ -1784,7 +1806,9 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "thumb": "assets/products/oil-renuar-sq.webp",
+  "rev": 10
  },
  {
   "id": "oil-delta",
@@ -1849,7 +1873,9 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "thumb": "assets/products/oil-delta-sq.webp",
+  "rev": 10
  },
  {
   "id": "oil-nautica",
@@ -1914,7 +1940,9 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "thumb": "assets/products/oil-nautica-sq.webp",
+  "rev": 10
  },
  {
   "id": "oil-gant",
@@ -1979,7 +2007,9 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "thumb": "assets/products/oil-gant-sq.webp",
+  "rev": 10
  },
  {
   "id": "oil-castro",
@@ -2044,7 +2074,9 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "thumb": "assets/products/oil-castro-sq.webp",
+  "rev": 10
  },
  {
   "id": "oil-mania",
@@ -2109,7 +2141,9 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "thumb": "assets/products/oil-mania-sq.webp",
+  "rev": 10
  },
  {
   "id": "oil-factory",
@@ -2174,7 +2208,9 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "thumb": "assets/products/oil-factory-sq.webp",
+  "rev": 10
  },
  {
   "id": "oil-say-boutique-signature",
@@ -2304,7 +2340,9 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "thumb": "assets/products/oil-boss-sq.webp",
+  "rev": 10
  },
  {
   "id": "oil-calvin-klein",
@@ -2369,7 +2407,9 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "thumb": "assets/products/oil-calvin-klein-sq.webp",
+  "rev": 10
  },
  {
   "id": "oil-tommy",
@@ -2434,7 +2474,9 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "thumb": "assets/products/oil-tommy-sq.webp",
+  "rev": 10
  },
  {
   "id": "oil-bleu-chanel",
@@ -5592,7 +5634,7 @@
    "oil-bubbles",
    "oil-pure-rain"
   ],
-  "rev": 3,
+  "rev": 9,
   "skins": [
    {
     "id": "s01",
@@ -5697,7 +5739,32 @@
     "img": "assets/skins/skin-17.webp"
    }
   ],
-  "skinsFree": 3
+  "skinsFree": 3,
+  "device": "say-100",
+  "options": [
+   {
+    "name": {
+     "he": "צבע",
+     "en": "Color"
+    },
+    "values": [
+     {
+      "he": "לבן נקי",
+      "en": "White Clean"
+     },
+     {
+      "he": "אפור מודרני",
+      "en": "Grey Modern"
+     }
+    ]
+   }
+  ],
+  "related": [
+   "kit-14",
+   "say-100",
+   "oil-king-david",
+   "oil-hilton"
+  ]
  },
  {
   "id": "bundle-say150-1l",
@@ -5800,7 +5867,33 @@
    "oil-bubbles",
    "oil-pure-rain"
   ],
-  "rev": 2
+  "rev": 10,
+  "device": "say-150",
+  "options": [
+   {
+    "name": {
+     "he": "צבע",
+     "en": "Color"
+    },
+    "values": [
+     {
+      "he": "לבן מעוצב",
+      "en": "White Design"
+     },
+     {
+      "he": "שחור מעוצב",
+      "en": "Black Design"
+     }
+    ]
+   }
+  ],
+  "related": [
+   "kit-14",
+   "say-150",
+   "oil-king-david",
+   "oil-hilton"
+  ],
+  "thumb": "assets/products/hero-1-sq.webp"
  },
  {
   "id": "bundle-say300-1l",
@@ -5903,7 +5996,33 @@
    "oil-bubbles",
    "oil-pure-rain"
   ],
-  "rev": 2
+  "rev": 10,
+  "device": "say-300",
+  "options": [
+   {
+    "name": {
+     "he": "צבע",
+     "en": "Color"
+    },
+    "values": [
+     {
+      "he": "שחור לבן דקורטיבי",
+      "en": "Black White Decorative"
+     },
+     {
+      "he": "שחור דקורטיבי",
+      "en": "Black Decorative"
+     }
+    ]
+   }
+  ],
+  "related": [
+   "kit-14",
+   "say-300",
+   "oil-king-david",
+   "oil-hilton"
+  ],
+  "thumb": "assets/products/hero-0-sq.webp"
  },
  {
   "id": "bundle-5x100",
@@ -6006,11 +6125,12 @@
    "oil-bubbles",
    "oil-pure-rain"
   ],
-  "rev": 8,
+  "rev": 10,
   "short": {
    "he": "מארז 5 בקבוקים × 100 מ\"ל",
    "en": "5 × 100 ml oils bundle"
-  }
+  },
+  "thumb": "assets/products/bundle-2-sq.webp"
  },
  {
   "id": "bundle-car-kit",
@@ -6113,11 +6233,41 @@
    "oil-bubbles",
    "oil-pure-rain"
   ],
-  "rev": 8,
+  "rev": 10,
   "short": {
    "he": "SAY car + ערכת 14 תמציות",
    "en": "SAY Car + 14-oil discovery kit"
-  }
+  },
+  "device": "say-car",
+  "options": [
+   {
+    "name": {
+     "he": "צבע",
+     "en": "Color"
+    },
+    "values": [
+     {
+      "he": "ברונזה",
+      "en": "Bronze"
+     },
+     {
+      "he": "לבן",
+      "en": "White"
+     },
+     {
+      "he": "שחור",
+      "en": "Black"
+     }
+    ]
+   }
+  ],
+  "related": [
+   "kit-14",
+   "say-car",
+   "oil-king-david",
+   "oil-hilton"
+  ],
+  "thumb": "assets/products/bundle-3-sq.webp"
  },
  {
   "id": "nikita-c100",
@@ -6444,9 +6594,7 @@
   ],
   "img": "assets/products/hair-ce-shampoo-st.webp",
   "gallery": [
-   "assets/products/hair-ce-shampoo.webp",
-   "assets/products/hair-ce-shampoo-1.webp",
-   "assets/products/hair-ce-shampoo-2.webp"
+   "assets/products/hair-ce-shampoo.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -6454,7 +6602,12 @@
   "was": 99,
   "imgOrig": "assets/products/hair-ce-shampoo.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9,
+  "related": [
+   "hair-set-ce",
+   "hair-ce-mask",
+   "hair-ce-serum"
+  ]
  },
  {
   "id": "hair-ce-mask",
@@ -6479,17 +6632,20 @@
   ],
   "img": "assets/products/hair-ce-mask-st.webp",
   "gallery": [
-   "assets/products/hair-ce-mask.webp",
-   "assets/products/hair-ce-mask-1.webp",
-   "assets/products/hair-ce-mask-x4.webp"
+   "assets/products/hair-ce-mask.webp"
   ],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "was": 109,
-  "rev": 6,
+  "rev": 9,
   "imgOrig": "assets/products/hair-ce-mask.webp",
-  "staged": true
+  "staged": true,
+  "related": [
+   "hair-set-ce",
+   "hair-ce-shampoo",
+   "hair-ce-serum"
+  ]
  },
  {
   "id": "hair-ce-serum",
@@ -6514,8 +6670,7 @@
   ],
   "img": "assets/products/hair-ce-serum-st.webp",
   "gallery": [
-   "assets/products/hair-ce-serum.webp",
-   "assets/products/hair-ce-serum-1.webp"
+   "assets/products/hair-ce-serum.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -6523,7 +6678,12 @@
   "was": 89,
   "imgOrig": "assets/products/hair-ce-serum.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9,
+  "related": [
+   "hair-set-ce",
+   "hair-ce-shampoo",
+   "hair-ce-mask"
+  ]
  },
  {
   "id": "hair-ce-leavein",
@@ -6548,15 +6708,13 @@
   ],
   "img": "assets/products/hair-ce-leavein-st.webp",
   "gallery": [
-   "assets/products/hair-ce-leavein.webp",
-   "assets/products/hair-ce-leavein-1.webp",
-   "assets/products/hair-ce-leavein-x41.webp"
+   "assets/products/hair-ce-leavein.webp"
   ],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "was": 95,
-  "rev": 6,
+  "rev": 9,
   "imgOrig": "assets/products/hair-ce-leavein.webp",
   "staged": true
  },
@@ -6583,8 +6741,7 @@
   ],
   "img": "assets/products/hair-ce-moist-st.webp",
   "gallery": [
-   "assets/products/hair-ce-moist.webp",
-   "assets/products/hair-ce-moist-1.webp"
+   "assets/products/hair-ce-moist.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -6592,7 +6749,7 @@
   "was": 99,
   "imgOrig": "assets/products/hair-ce-moist.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9
  },
  {
   "id": "hair-ce-dandruff",
@@ -6617,8 +6774,7 @@
   ],
   "img": "assets/products/hair-ce-dandruff-st.webp",
   "gallery": [
-   "assets/products/hair-ce-dandruff.webp",
-   "assets/products/hair-ce-dandruff-1.webp"
+   "assets/products/hair-ce-dandruff.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -6626,7 +6782,7 @@
   "was": 99,
   "imgOrig": "assets/products/hair-ce-dandruff.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9
  },
  {
   "id": "hair-acai-shampoo",
@@ -6652,8 +6808,7 @@
   "img": "assets/products/hair-acai-shampoo-st.webp",
   "gallery": [
    "assets/products/hair-acai-shampoo.webp",
-   "assets/products/hair-acai-shampoo-1.webp",
-   "assets/products/hair-acai-shampoo-2.webp"
+   "assets/products/hair-acai-shampoo-1.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -6661,7 +6816,11 @@
   "was": 99,
   "imgOrig": "assets/products/hair-acai-shampoo.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9,
+  "related": [
+   "hair-set-acai",
+   "hair-acai-mask"
+  ]
  },
  {
   "id": "hair-acai-mask",
@@ -6687,8 +6846,7 @@
   "img": "assets/products/hair-acai-mask-st.webp",
   "gallery": [
    "assets/products/hair-acai-mask.webp",
-   "assets/products/hair-acai-mask-1.webp",
-   "assets/products/hair-acai-mask-2.webp"
+   "assets/products/hair-acai-mask-1.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -6696,7 +6854,11 @@
   "was": 109,
   "imgOrig": "assets/products/hair-acai-mask.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9,
+  "related": [
+   "hair-set-acai",
+   "hair-acai-shampoo"
+  ]
  },
  {
   "id": "hair-hw-shampoo",
@@ -6721,9 +6883,7 @@
   ],
   "img": "assets/products/hair-hw-shampoo-st.webp",
   "gallery": [
-   "assets/products/hair-hw-shampoo.webp",
-   "assets/products/hair-hw-shampoo-1.webp",
-   "assets/products/hair-hw-shampoo-2.webp"
+   "assets/products/hair-hw-shampoo.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -6731,7 +6891,12 @@
   "was": 99,
   "imgOrig": "assets/products/hair-hw-shampoo.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9,
+  "related": [
+   "hair-set-hw",
+   "hair-hw-mask",
+   "hair-hw-serum"
+  ]
  },
  {
   "id": "hair-hw-mask",
@@ -6756,8 +6921,7 @@
   ],
   "img": "assets/products/hair-hw-mask-st.webp",
   "gallery": [
-   "assets/products/hair-hw-mask.webp",
-   "assets/products/hair-hw-mask-1.webp"
+   "assets/products/hair-hw-mask.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -6765,7 +6929,12 @@
   "was": 109,
   "imgOrig": "assets/products/hair-hw-mask.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9,
+  "related": [
+   "hair-set-hw",
+   "hair-hw-shampoo",
+   "hair-hw-serum"
+  ]
  },
  {
   "id": "hair-hw-serum",
@@ -6790,8 +6959,7 @@
   ],
   "img": "assets/products/hair-hw-serum-st.webp",
   "gallery": [
-   "assets/products/hair-hw-serum.webp",
-   "assets/products/hair-hw-serum-1.webp"
+   "assets/products/hair-hw-serum.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -6799,7 +6967,12 @@
   "was": 89,
   "imgOrig": "assets/products/hair-hw-serum.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9,
+  "related": [
+   "hair-set-hw",
+   "hair-hw-shampoo",
+   "hair-hw-mask"
+  ]
  },
  {
   "id": "hair-hw-leavein",
@@ -6824,8 +6997,7 @@
   ],
   "img": "assets/products/hair-hw-leavein-st.webp",
   "gallery": [
-   "assets/products/hair-hw-leavein.webp",
-   "assets/products/hair-hw-leavein-1.webp"
+   "assets/products/hair-hw-leavein.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -6833,7 +7005,7 @@
   "was": 95,
   "imgOrig": "assets/products/hair-hw-leavein.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9
  },
  {
   "id": "hair-hw-glaze",
@@ -6858,8 +7030,7 @@
   ],
   "img": "assets/products/hair-hw-glaze-st.webp",
   "gallery": [
-   "assets/products/hair-hw-glaze.webp",
-   "assets/products/hair-hw-glaze-1.webp"
+   "assets/products/hair-hw-glaze.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -6867,7 +7038,7 @@
   "was": 99,
   "imgOrig": "assets/products/hair-hw-glaze.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9
  },
  {
   "id": "hair-val-shampoo",
@@ -6892,9 +7063,7 @@
   ],
   "img": "assets/products/hair-val-shampoo-st.webp",
   "gallery": [
-   "assets/products/hair-val-shampoo.webp",
-   "assets/products/hair-val-shampoo-1.webp",
-   "assets/products/hair-val-shampoo-2.webp"
+   "assets/products/hair-val-shampoo.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -6902,7 +7071,12 @@
   "was": 99,
   "imgOrig": "assets/products/hair-val-shampoo.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9,
+  "related": [
+   "hair-set-val",
+   "hair-val-mask",
+   "hair-val-serum"
+  ]
  },
  {
   "id": "hair-val-mask",
@@ -6927,8 +7101,7 @@
   ],
   "img": "assets/products/hair-val-mask-st.webp",
   "gallery": [
-   "assets/products/hair-val-mask.webp",
-   "assets/products/hair-val-mask-1.webp"
+   "assets/products/hair-val-mask.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -6936,7 +7109,12 @@
   "was": 109,
   "imgOrig": "assets/products/hair-val-mask.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9,
+  "related": [
+   "hair-set-val",
+   "hair-val-shampoo",
+   "hair-val-serum"
+  ]
  },
  {
   "id": "hair-val-serum",
@@ -6961,9 +7139,7 @@
   ],
   "img": "assets/products/hair-val-serum-st.webp",
   "gallery": [
-   "assets/products/hair-val-serum.webp",
-   "assets/products/hair-val-serum-1.webp",
-   "assets/products/hair-val-serum-2.webp"
+   "assets/products/hair-val-serum.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -6971,7 +7147,12 @@
   "was": 89,
   "imgOrig": "assets/products/hair-val-serum.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9,
+  "related": [
+   "hair-set-val",
+   "hair-val-shampoo",
+   "hair-val-mask"
+  ]
  },
  {
   "id": "hair-val-leavein",
@@ -6996,9 +7177,7 @@
   ],
   "img": "assets/products/hair-val-leavein-st.webp",
   "gallery": [
-   "assets/products/hair-val-leavein.webp",
-   "assets/products/hair-val-leavein-1.webp",
-   "assets/products/hair-val-leavein-2.webp"
+   "assets/products/hair-val-leavein.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -7006,7 +7185,7 @@
   "was": 95,
   "imgOrig": "assets/products/hair-val-leavein.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9
  },
  {
   "id": "hair-ord-shampoo",
@@ -7031,8 +7210,7 @@
   ],
   "img": "assets/products/hair-ord-shampoo-st.webp",
   "gallery": [
-   "assets/products/hair-ord-shampoo.webp",
-   "assets/products/hair-ord-shampoo-1.webp"
+   "assets/products/hair-ord-shampoo.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -7040,7 +7218,7 @@
   "was": 89,
   "imgOrig": "assets/products/hair-ord-shampoo.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9
  },
  {
   "id": "hair-ord-mask",
@@ -7065,15 +7243,13 @@
   ],
   "img": "assets/products/hair-ord-mask-st.webp",
   "gallery": [
-   "assets/products/hair-ord-mask.webp",
-   "assets/products/hair-ord-mask-1.webp",
-   "assets/products/hair-ord-mask-x45.webp"
+   "assets/products/hair-ord-mask.webp"
   ],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "was": 99,
-  "rev": 6,
+  "rev": 9,
   "imgOrig": "assets/products/hair-ord-mask.webp",
   "staged": true
  },
@@ -7100,8 +7276,7 @@
   ],
   "img": "assets/products/hair-ord-serum-st.webp",
   "gallery": [
-   "assets/products/hair-ord-serum.webp",
-   "assets/products/hair-ord-serum-1.webp"
+   "assets/products/hair-ord-serum.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -7109,7 +7284,7 @@
   "was": 79,
   "imgOrig": "assets/products/hair-ord-serum.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9
  },
  {
   "id": "hair-ord-leavein",
@@ -7134,8 +7309,7 @@
   ],
   "img": "assets/products/hair-ord-leavein-st.webp",
   "gallery": [
-   "assets/products/hair-ord-leavein.webp",
-   "assets/products/hair-ord-leavein-1.webp"
+   "assets/products/hair-ord-leavein.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -7143,7 +7317,7 @@
   "was": 89,
   "imgOrig": "assets/products/hair-ord-leavein.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9
  },
  {
   "id": "hair-st-mineral-wax",
@@ -7168,9 +7342,7 @@
   ],
   "img": "assets/products/hair-st-mineral-wax-st.webp",
   "gallery": [
-   "assets/products/hair-st-mineral-wax.webp",
-   "assets/products/hair-st-mineral-wax-1.webp",
-   "assets/products/hair-st-mineral-wax-2.webp"
+   "assets/products/hair-st-mineral-wax.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -7178,7 +7350,7 @@
   "was": 75,
   "imgOrig": "assets/products/hair-st-mineral-wax.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9
  },
  {
   "id": "hair-st-clay-wax",
@@ -7203,9 +7375,7 @@
   ],
   "img": "assets/products/hair-st-clay-wax-st.webp",
   "gallery": [
-   "assets/products/hair-st-clay-wax.webp",
-   "assets/products/hair-st-clay-wax-1.webp",
-   "assets/products/hair-st-clay-wax-2.webp"
+   "assets/products/hair-st-clay-wax.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -7213,7 +7383,7 @@
   "was": 75,
   "imgOrig": "assets/products/hair-st-clay-wax.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9
  },
  {
   "id": "hair-st-spray",
@@ -7238,8 +7408,7 @@
   ],
   "img": "assets/products/hair-st-spray-st.webp",
   "gallery": [
-   "assets/products/hair-st-spray.webp",
-   "assets/products/hair-st-spray-1.webp"
+   "assets/products/hair-st-spray.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -7247,7 +7416,7 @@
   "was": 69,
   "imgOrig": "assets/products/hair-st-spray.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9
  },
  {
   "id": "hair-st-mousse",
@@ -7272,8 +7441,7 @@
   ],
   "img": "assets/products/hair-st-mousse-st.webp",
   "gallery": [
-   "assets/products/hair-st-mousse.webp",
-   "assets/products/hair-st-mousse-1.webp"
+   "assets/products/hair-st-mousse.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -7281,7 +7449,7 @@
   "was": 75,
   "imgOrig": "assets/products/hair-st-mousse.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9
  },
  {
   "id": "hair-st-color-fixer",
@@ -7306,8 +7474,7 @@
   ],
   "img": "assets/products/hair-st-color-fixer-st.webp",
   "gallery": [
-   "assets/products/hair-st-color-fixer.webp",
-   "assets/products/hair-st-color-fixer-1.webp"
+   "assets/products/hair-st-color-fixer.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -7315,7 +7482,7 @@
   "was": 79,
   "imgOrig": "assets/products/hair-st-color-fixer.webp",
   "staged": true,
-  "rev": 6
+  "rev": 9
  },
  {
   "id": "glass-001",
@@ -7561,7 +7728,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-001-sq.webp"
  },
  {
   "id": "glass-002",
@@ -7807,7 +7975,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 4
+  "rev": 10,
+  "thumb": "assets/products/glass-002-sq.webp"
  },
  {
   "id": "glass-003",
@@ -8053,7 +8222,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-003-sq.webp"
  },
  {
   "id": "glass-004",
@@ -8299,7 +8469,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-004-sq.webp"
  },
  {
   "id": "glass-005",
@@ -8545,7 +8716,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-005-sq.webp"
  },
  {
   "id": "glass-006",
@@ -8791,7 +8963,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-006-sq.webp"
  },
  {
   "id": "glass-007",
@@ -9037,7 +9210,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-007-sq.webp"
  },
  {
   "id": "glass-008",
@@ -9529,7 +9703,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-009-sq.webp"
  },
  {
   "id": "glass-010",
@@ -9775,7 +9950,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 4
+  "rev": 10,
+  "thumb": "assets/products/glass-010-sq.webp"
  },
  {
   "id": "glass-011",
@@ -10021,7 +10197,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 4
+  "rev": 10,
+  "thumb": "assets/products/glass-011-sq.webp"
  },
  {
   "id": "glass-012",
@@ -10267,7 +10444,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-012-sq.webp"
  },
  {
   "id": "glass-013",
@@ -10513,7 +10691,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-013-sq.webp"
  },
  {
   "id": "glass-014",
@@ -10759,7 +10938,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-014-sq.webp"
  },
  {
   "id": "glass-015",
@@ -11005,7 +11185,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-015-sq.webp"
  },
  {
   "id": "glass-016",
@@ -11251,7 +11432,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-016-sq.webp"
  },
  {
   "id": "glass-017",
@@ -11497,7 +11679,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-017-sq.webp"
  },
  {
   "id": "glass-018",
@@ -11989,7 +12172,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-019-sq.webp"
  },
  {
   "id": "glass-020",
@@ -12235,7 +12419,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-020-sq.webp"
  },
  {
   "id": "glass-021",
@@ -12481,7 +12666,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-021-sq.webp"
  },
  {
   "id": "glass-022",
@@ -12973,7 +13159,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-023-sq.webp"
  },
  {
   "id": "glass-024",
@@ -13219,7 +13406,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-024-sq.webp"
  },
  {
   "id": "glass-025",
@@ -14203,7 +14391,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-028-sq.webp"
  },
  {
   "id": "glass-029",
@@ -14449,7 +14638,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-029-sq.webp"
  },
  {
   "id": "glass-030",
@@ -14695,7 +14885,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-030-sq.webp"
  },
  {
   "id": "glass-031",
@@ -15925,7 +16116,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-035-sq.webp"
  },
  {
   "id": "glass-036",
@@ -16171,7 +16363,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-036-sq.webp"
  },
  {
   "id": "glass-037",
@@ -16663,7 +16856,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-038-sq.webp"
  },
  {
   "id": "glass-039",
@@ -16909,7 +17103,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-039-sq.webp"
  },
  {
   "id": "glass-040",
@@ -17155,7 +17350,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-040-sq.webp"
  },
  {
   "id": "glass-041",
@@ -17647,7 +17843,8 @@
   "glass": {
    "set": 2
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-042-sq.webp"
  },
  {
   "id": "glass-043",
@@ -17893,7 +18090,8 @@
   "glass": {
    "set": 2
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-043-sq.webp"
  },
  {
   "id": "glass-044",
@@ -18139,7 +18337,8 @@
   "glass": {
    "set": 2
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-044-sq.webp"
  },
  {
   "id": "glass-045",
@@ -19369,7 +19568,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-049-sq.webp"
  },
  {
   "id": "glass-050",
@@ -19615,7 +19815,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-050-sq.webp"
  },
  {
   "id": "glass-051",
@@ -19861,7 +20062,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-051-sq.webp"
  },
  {
   "id": "glass-052",
@@ -20353,7 +20555,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-053-sq.webp"
  },
  {
   "id": "glass-054",
@@ -20599,7 +20802,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-054-sq.webp"
  },
  {
   "id": "glass-055",
@@ -20845,7 +21049,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-055-sq.webp"
  },
  {
   "id": "glass-056",
@@ -21091,7 +21296,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-056-sq.webp"
  },
  {
   "id": "glass-057",
@@ -21583,7 +21789,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-058-sq.webp"
  },
  {
   "id": "glass-059",
@@ -21829,7 +22036,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-059-sq.webp"
  },
  {
   "id": "glass-060",
@@ -22321,7 +22529,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-061-sq.webp"
  },
  {
   "id": "glass-062",
@@ -22567,7 +22776,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-062-sq.webp"
  },
  {
   "id": "glass-063",
@@ -22813,7 +23023,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-063-sq.webp"
  },
  {
   "id": "glass-064",
@@ -23059,7 +23270,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-064-sq.webp"
  },
  {
   "id": "glass-065",
@@ -23305,7 +23517,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-065-sq.webp"
  },
  {
   "id": "glass-066",
@@ -23551,7 +23764,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-066-sq.webp"
  },
  {
   "id": "glass-067",
@@ -23797,7 +24011,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-067-sq.webp"
  },
  {
   "id": "glass-068",
@@ -24289,7 +24504,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-069-sq.webp"
  },
  {
   "id": "glass-070",
@@ -24535,7 +24751,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-070-sq.webp"
  },
  {
   "id": "glass-071",
@@ -24781,7 +24998,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 4
+  "rev": 10,
+  "thumb": "assets/products/glass-071-sq.webp"
  },
  {
   "id": "glass-072",
@@ -25027,7 +25245,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 4
+  "rev": 10,
+  "thumb": "assets/products/glass-072-sq.webp"
  },
  {
   "id": "glass-073",
@@ -25519,7 +25738,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-074-sq.webp"
  },
  {
   "id": "glass-075",
@@ -25765,7 +25985,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-075-sq.webp"
  },
  {
   "id": "glass-076",
@@ -26011,7 +26232,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-076-sq.webp"
  },
  {
   "id": "glass-077",
@@ -26257,7 +26479,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-077-sq.webp"
  },
  {
   "id": "glass-078",
@@ -26503,7 +26726,8 @@
   "glass": {
    "set": 1
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-078-sq.webp"
  },
  {
   "id": "glass-079",
@@ -26749,7 +26973,8 @@
   "glass": {
    "set": 3
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-079-sq.webp"
  },
  {
   "id": "glass-080",
@@ -26995,7 +27220,8 @@
   "glass": {
    "set": 3
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-080-sq.webp"
  },
  {
   "id": "glass-081",
@@ -27241,7 +27467,8 @@
   "glass": {
    "set": 3
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-081-sq.webp"
  },
  {
   "id": "glass-082",
@@ -27487,7 +27714,8 @@
   "glass": {
    "set": 3
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-082-sq.webp"
  },
  {
   "id": "glass-083",
@@ -27733,7 +27961,8 @@
   "glass": {
    "set": 3
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-083-sq.webp"
  },
  {
   "id": "glass-084",
@@ -27979,7 +28208,8 @@
   "glass": {
    "set": 3
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-084-sq.webp"
  },
  {
   "id": "glass-085",
@@ -28225,7 +28455,8 @@
   "glass": {
    "set": 3
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-085-sq.webp"
  },
  {
   "id": "glass-086",
@@ -28471,7 +28702,8 @@
   "glass": {
    "set": 3
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-086-sq.webp"
  },
  {
   "id": "glass-087",
@@ -28717,7 +28949,8 @@
   "glass": {
    "set": 3
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-087-sq.webp"
  },
  {
   "id": "glass-088",
@@ -28963,7 +29196,8 @@
   "glass": {
    "set": 3
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-088-sq.webp"
  },
  {
   "id": "glass-089",
@@ -29209,7 +29443,8 @@
   "glass": {
    "set": 3
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-089-sq.webp"
  },
  {
   "id": "glass-090",
@@ -29455,7 +29690,8 @@
   "glass": {
    "set": 3
   },
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-090-sq.webp"
  },
  {
   "id": "finel-floor",
@@ -29880,11 +30116,12 @@
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 8,
+  "rev": 10,
   "short": {
    "he": "שמפו כלים כפפה",
    "en": "Finel Glove dish soap"
-  }
+  },
+  "thumb": "assets/products/finel-range-8-sq.webp"
  },
  {
   "id": "finel-carpet",
@@ -29913,11 +30150,12 @@
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 8,
+  "rev": 10,
   "short": {
    "he": "שמפו קצף לשטיחים וריפוד",
    "en": "Finel Carpet & upholstery foam shampoo"
-  }
+  },
+  "thumb": "assets/products/finel-range-9-sq.webp"
  },
  {
   "id": "glass-hangers",
@@ -29972,7 +30210,8 @@
   "fit": "cover",
   "active": true,
   "stock": 500,
-  "rev": 3
+  "rev": 10,
+  "thumb": "assets/products/glass-079-sq.webp"
  },
  {
   "id": "glass-custom",
@@ -30223,6 +30462,173 @@
    "set": 1,
    "upload": true
   },
-  "rev": 5
+  "rev": 10,
+  "thumb": "assets/products/glass-021-sq.webp"
+ },
+ {
+  "id": "hair-set-ce",
+  "cat": "hair",
+  "sub": "Color Éclat",
+  "name": {
+   "he": "ערכת Color Éclat — שמפו + מסכה + סרום",
+   "en": "OLIÈRE Color Éclat care set"
+  },
+  "short": {
+   "he": "ערכת Color Éclat המלאה",
+   "en": "Color Éclat full set"
+  },
+  "desc": {
+   "he": "כל סדרת Color Éclat של OLIÈRE Paris במארז אחד: שמפו + מסכה + סרום.\n\nבמקום לקנות כל מוצר בנפרד — הערכה המלאה במחיר משתלם, לטיפוח שלם מהחפיפה ועד הגימור.\n\nבערכה: שמפו לשיער Color Éclat, מסכה לשיער Color Éclat, סרום לשיער Color Éclat.",
+   "en": "The full OLIÈRE Color Éclat routine in one set, for less than buying each item."
+  },
+  "specs": [],
+  "sizes": [
+   {
+    "label": "ערכה",
+    "price": 199,
+    "wholesale": 149,
+    "cost": 90
+   }
+  ],
+  "was": 237,
+  "img": "assets/products/set-ce-shampoo.webp",
+  "gallery": [
+   "assets/products/hair-ce-shampoo.webp",
+   "assets/products/hair-ce-mask.webp",
+   "assets/products/hair-ce-serum.webp"
+  ],
+  "fit": "cover",
+  "active": true,
+  "stock": 40,
+  "setItems": [
+   "hair-ce-shampoo",
+   "hair-ce-mask",
+   "hair-ce-serum"
+  ],
+  "rev": 9
+ },
+ {
+  "id": "hair-set-acai",
+  "cat": "hair",
+  "sub": "Açaí",
+  "name": {
+   "he": "ערכת Açaí — שמפו + מסכה",
+   "en": "OLIÈRE Açaí care set"
+  },
+  "short": {
+   "he": "ערכת Açaí המלאה",
+   "en": "Açaí full set"
+  },
+  "desc": {
+   "he": "כל סדרת Açaí של OLIÈRE Paris במארז אחד: שמפו + מסכה.\n\nבמקום לקנות כל מוצר בנפרד — הערכה המלאה במחיר משתלם, לטיפוח שלם מהחפיפה ועד הגימור.\n\nבערכה: שמפו אסאי Açaí, מסכת אסאי Açaí.",
+   "en": "The full OLIÈRE Açaí routine in one set, for less than buying each item."
+  },
+  "specs": [],
+  "sizes": [
+   {
+    "label": "ערכה",
+    "price": 139,
+    "wholesale": 104,
+    "cost": 63
+   }
+  ],
+  "was": 168,
+  "img": "assets/products/set-acai-shampoo.webp",
+  "gallery": [
+   "assets/products/hair-acai-shampoo.webp",
+   "assets/products/hair-acai-mask.webp"
+  ],
+  "fit": "cover",
+  "active": true,
+  "stock": 40,
+  "setItems": [
+   "hair-acai-shampoo",
+   "hair-acai-mask"
+  ],
+  "rev": 9
+ },
+ {
+  "id": "hair-set-hw",
+  "cat": "hair",
+  "sub": "Hydra Wave",
+  "name": {
+   "he": "ערכת Hydra Wave — שמפו + מסכה + סרום",
+   "en": "OLIÈRE Hydra Wave care set"
+  },
+  "short": {
+   "he": "ערכת Hydra Wave המלאה",
+   "en": "Hydra Wave full set"
+  },
+  "desc": {
+   "he": "כל סדרת Hydra Wave של OLIÈRE Paris במארז אחד: שמפו + מסכה + סרום.\n\nבמקום לקנות כל מוצר בנפרד — הערכה המלאה במחיר משתלם, לטיפוח שלם מהחפיפה ועד הגימור.\n\nבערכה: שמפו לשיער Hydra Wave, מסכה לשיער Hydra Wave, סרום לשיער מתולתל Hydra Wave.",
+   "en": "The full OLIÈRE Hydra Wave routine in one set, for less than buying each item."
+  },
+  "specs": [],
+  "sizes": [
+   {
+    "label": "ערכה",
+    "price": 199,
+    "wholesale": 149,
+    "cost": 90
+   }
+  ],
+  "was": 237,
+  "img": "assets/products/set-hw-shampoo.webp",
+  "gallery": [
+   "assets/products/hair-hw-shampoo.webp",
+   "assets/products/hair-hw-mask.webp",
+   "assets/products/hair-hw-serum.webp"
+  ],
+  "fit": "cover",
+  "active": true,
+  "stock": 40,
+  "setItems": [
+   "hair-hw-shampoo",
+   "hair-hw-mask",
+   "hair-hw-serum"
+  ],
+  "rev": 9
+ },
+ {
+  "id": "hair-set-val",
+  "cat": "hair",
+  "sub": "Valour",
+  "name": {
+   "he": "ערכת Valour — שמפו + מסכה + סרום",
+   "en": "OLIÈRE Valour care set"
+  },
+  "short": {
+   "he": "ערכת Valour המלאה",
+   "en": "Valour full set"
+  },
+  "desc": {
+   "he": "כל סדרת Valour של OLIÈRE Paris במארז אחד: שמפו + מסכה + סרום.\n\nבמקום לקנות כל מוצר בנפרד — הערכה המלאה במחיר משתלם, לטיפוח שלם מהחפיפה ועד הגימור.\n\nבערכה: שמפו לשיער Valour, מסכה לשיער Valour, סרום לשיער Valour.",
+   "en": "The full OLIÈRE Valour routine in one set, for less than buying each item."
+  },
+  "specs": [],
+  "sizes": [
+   {
+    "label": "ערכה",
+    "price": 199,
+    "wholesale": 149,
+    "cost": 90
+   }
+  ],
+  "was": 237,
+  "img": "assets/products/set-val-shampoo.webp",
+  "gallery": [
+   "assets/products/hair-val-shampoo.webp",
+   "assets/products/hair-val-mask.webp",
+   "assets/products/hair-val-serum.webp"
+  ],
+  "fit": "cover",
+  "active": true,
+  "stock": 40,
+  "setItems": [
+   "hair-val-shampoo",
+   "hair-val-mask",
+   "hair-val-serum"
+  ],
+  "rev": 9
  }
 ]
