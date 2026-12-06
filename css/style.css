@@ -4492,3 +4492,10 @@ html.a11y-stop .vipf::before{animation:none}
 .pdp.wide .pg-slide img{aspect-ratio:auto!important}
 /* Full-bleed hero: square corners — nothing of the page shows around it */
 .hh,.ch{border-radius:0!important}
+/* Club window: always fits the screen (in-app browsers included) and scrolls inside; the close button stays reachable */
+.promo-bg .supromo.cc3{max-height:calc(100vh - 28px)!important;max-height:calc(100dvh - 28px)!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.promo-bg .supromo.cc3::-webkit-scrollbar{display:none}
+.c3-later{display:block;margin:.15rem auto 0;min-height:40px;padding:.4rem 1.2rem;background:none;border:0;color:#8A7A66;font:500 .86rem Rubik,var(--f-ui),sans-serif;cursor:pointer}
+.c3-later:hover{color:#16130F}
+/* Add-to-bag / oil windows: never taller than the screen; scroll inside, close button stays in view */
+.on-bg .oln{max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
