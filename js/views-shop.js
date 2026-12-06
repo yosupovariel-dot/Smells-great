@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261206104208';
-import { t, L, getLang } from './i18n.js?v=261206104208';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261206104208';
-import * as db from './db.js?v=261206104208';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261206105526';
+import { t, L, getLang } from './i18n.js?v=261206105526';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261206105526';
+import * as db from './db.js?v=261206105526';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -10,7 +10,8 @@ const T = (a, b) => (he() ? a : b);
 export const small = (src) => (/^assets\/products\/.+\.webp$/.test(src) && !src.endsWith('-sm.webp') ? src.replace(/\.webp$/, '-sm.webp') : src);
 export const media = (p, cls = '', eager = false, src = p.thumb || p.img, full = false) =>
   src
-    ? html`<img src="${full ? src : small(src)}" ${raw(full || small(src) === src ? '' : `srcset="${small(src)} 560w, ${src} 1400w" sizes="(max-width:600px) 50vw, 320px"`)} alt="${L(p.name)}" width="1200" height="900" ${raw(eager ? 'fetchpriority="high"' : 'loading="lazy"')} decoding="async" class="${cls}">`
+    // Cards, lists and thumbnails never show wider than ~300px: the 560px file is sharp even on 3× screens (no srcset, so high-density phones don't pull the 1400px original).
+    ? html`<img src="${full ? src : small(src)}" alt="${L(p.name)}" width="1200" height="900" ${raw(eager ? 'fetchpriority="high"' : 'loading="lazy"')} decoding="async" class="${cls}">`
     : raw(artSVG(p, cls));
 const catName = (id) => L(CATEGORIES.find((c) => c.id === id));
 // Display names drop the sheet's marketing tail ("ערכות התנסות – מומלץ…" → "ערכות התנסות").
