@@ -4490,3 +4490,5 @@ html.a11y-stop .vipf::before{animation:none}
 @media (min-width:900px){.hs-soon{max-width:820px;margin-inline:auto;max-height:none;aspect-ratio:16/9}}
 .pdp.wide .swipe{height:auto!important;min-height:0!important;max-height:none!important}
 .pdp.wide .pg-slide img{aspect-ratio:auto!important}
+/* Full-bleed hero: square corners — nothing of the page shows around it */
+.hh,.ch{border-radius:0!important}
