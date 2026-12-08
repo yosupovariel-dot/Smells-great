@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261208214252';
-import { t, L, getLang } from './i18n.js?v=261208214252';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261208214252';
-import * as db from './db.js?v=261208214252';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261208214614';
+import { t, L, getLang } from './i18n.js?v=261208214614';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261208214614';
+import * as db from './db.js?v=261208214614';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -1074,10 +1074,13 @@ export function signupCodeStep(phone, demoCode, ctx = 'page') {
 // ---------- SAY Club sheet: floating member cards, join form, welcome ----------
 const csI = (d) => raw(`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`);
 const BOW = '<svg class="cs-bow" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="csbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E9C6"/><stop offset=".55" stop-color="#C9A766"/><stop offset="1" stop-color="#8A6A36"/></linearGradient></defs><g fill="url(#csbg)"><path d="M32 20C22 3 5 5 9 16c3 8 17 6 23 4z"/><path d="M32 20C42 3 59 5 55 16c-3 8-17 6-23 4z"/><path d="M30 22l-8 17 5-2 2 3 4-17z"/><path d="M34 22l8 17-5-2-2 3-4-17z"/><rect x="28" y="16" width="8" height="8" rx="2.5"/></g><path d="M13 12c6-2 12 1 16 6M51 12c-6-2-12 1-16 6" fill="none" stroke="#6b5026" stroke-opacity=".45" stroke-width="1.1"/></svg>';
+const CROWN = '<svg class="cs-crown" viewBox="0 0 32 24" aria-hidden="true"><path d="M3 7.5l6.4 5.6L16 3l6.6 10.1L29 7.5l-2.6 11.8H5.6z" fill="url(#csbg)"/><path d="M5.6 21.6h20.8" stroke="url(#csbg)" stroke-width="2" stroke-linecap="round"/><circle cx="3" cy="7" r="1.6" fill="#F7E9C6"/><circle cx="16" cy="2.6" r="1.7" fill="#F7E9C6"/><circle cx="29" cy="7" r="1.6" fill="#F7E9C6"/></svg>';
+const GIFT = '<svg class="cs-gift" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="9.5" width="16.8" height="11" rx="1"/><path d="M2.6 9.5h18.8M12 9.5v11M12 9.5C10 4.6 6.2 4.4 6.9 7.6 7.3 9.3 12 9.5 12 9.5zm0 0c2-4.9 5.8-5.1 5.1-1.9-.4 1.7-5.1 1.9-5.1 1.9z"/></svg>';
+const BURST = '<svg class="cs-burst" viewBox="0 0 40 30" aria-hidden="true"><path d="M7 27L3 8M17 25l5-20M25 28l12-9"/></svg>';
 export const clubArt = (big = false) => html`<div class="cs-art ${big ? 'big' : ''}" aria-hidden="true"><span class="cs-glow"></span><span class="cs-orb"></span>
-    <span class="cs-card back"></span>
-    <span class="cs-card front"><img src="assets/img/logo-wide-light.webp" alt="" width="923" height="350"><span class="cs-chip"></span><b>SAY CLUB</b><span class="cs-rib"></span>${raw(BOW)}</span>
-    <span class="cs-orb f"></span>${[1, 2, 3, 4, 5, 6].map((i) => html`<i class="cs-sp s${i}">✦</i>`)}</div>`;
+    <span class="cs-card back">${raw(GIFT)}</span>
+    <span class="cs-card front">${raw(CROWN)}<b>SAY CLUB</b>${raw(BOW)}</span>
+    <span class="cs-orb f"></span>${raw(BURST)}${[1, 2, 3, 4, 5, 6].map((i) => html`<i class="cs-sp s${i}">✦</i>`)}</div>`;
 const csX = () => html`<button class="promo-x" type="button" data-action="promo-close" aria-label="${t('close')}">${csI('<path d="M6 6l12 12M18 6L6 18"/>')}</button><i class="cs-grip" aria-hidden="true"></i>`;
 // The join step; `v` refills it when coming back to change the phone number.
 export function clubJoin(v = {}) {
@@ -1101,7 +1104,7 @@ export const clubSheet = () => html`${csX()}${clubArt()}<div class="cs-body">${c
 export const clubWelcome = () => html`${csX()}${clubArt(true)}<div class="cs-body cs-done">
     <p class="cs-k">SAY CLUB</p><h2 id="pr-t" class="cs-h">${T('מזל טוב, אתם חברים!', 'Congratulations, you’re in!')}</h2>
     <p class="cs-big">${T('15% הנחה בקנייה הראשונה', '15% off your first order')}</p>
-    <p class="cs-note">${T('ההנחה תחול אוטומטית בקופה — אתם כבר מחוברים לחשבון.', 'Applied automatically at checkout — you are signed in.')}</p>
+    <p class="cs-note">${T('ההנחה תחול אוטומטית בקופה.', 'Applied automatically at checkout.')}</p>
     <a class="cs-goldbtn" href="#/shop" data-action="promo-close">${T('לקנייה הראשונה שלי', 'Shop my first order')} <span aria-hidden="true">${he() ? '‹' : '›'}</span></a></div>`;
 // Messages for errors that can come from the server (sign-in, sign-up, recovery).
 export const authErr = (c) => ({
