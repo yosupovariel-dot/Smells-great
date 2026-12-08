@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261208082259';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261208082259';
-import { CATEGORIES } from './data.js?v=261208082259';
-import * as db from './db.js?v=261208082259';
-import * as S from './views-shop.js?v=261208082259';
-import * as Lg from './views-legal.js?v=261208082259';
-import * as A from './views-admin.js?v=261208082259';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261208091403';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261208091403';
+import { CATEGORIES } from './data.js?v=261208091403';
+import * as db from './db.js?v=261208091403';
+import * as S from './views-shop.js?v=261208091403';
+import * as Lg from './views-legal.js?v=261208091403';
+import * as A from './views-admin.js?v=261208091403';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -640,11 +640,11 @@ document.addEventListener('click', async (e) => {
     case 'a11y-t': a11yState[el.dataset.k] = !a11yState[el.dataset.k]; el.setAttribute('aria-pressed', a11yState[el.dataset.k]); applyA11y(); break;
     case 'a11y-reset': Object.keys(a11yState).forEach((k) => delete a11yState[k]); a11yState.fs = 0; applyA11y(); $$('[data-action="a11y-t"]').forEach((b) => b.setAttribute('aria-pressed', 'false')); break;
     case 'auth-tab': state.authTab = el.dataset.tab; state.fg = null; if (location.hash !== '#/account') location.hash = '#/account'; else rerender(); break;
-    case 'su-resend': (async () => { const su = state.su; if (!su) return; try { const r = await db.requestSignupCode(su.reg.phone); const box = su.ctx === 'page' ? $('.auth') : $('.c3-body, .cc-body'); render(box, S.signupCodeStep(su.reg.phone, r.demoCode, su.ctx)); toast(getLang() === 'he' ? 'נשלח קוד חדש' : 'New code sent'); } catch { toast(getLang() === 'he' ? 'יותר מדי בקשות. נסו שוב בעוד כרבע שעה.' : 'Too many requests. Try later.'); } })(); break;
+    case 'su-resend': (async () => { const su = state.su; if (!su) return; try { const r = await db.requestSignupCode(su.reg.phone, su.reg.email, $('.su-step')); const box = su.ctx === 'page' ? $('.auth') : $('.c3-body, .cc-body'); render(box, S.signupCodeStep(su.reg.phone, r.demoCode, su.ctx)); toast(getLang() === 'he' ? 'נשלח קוד חדש' : 'New code sent'); } catch (x) { toast(S.authErr(x.message)); } })(); break;
     case 'su-back': { const su = state.su; state.su = null; state.authTab = 'register'; rerender(); const v = state.suForm || {}; for (const [k2, val] of Object.entries(v)) { const inp = document.querySelector(`form[data-form="register"] [name="${k2}"]`); if (!inp) continue; if (inp.type === 'checkbox') inp.checked = !!val; else if (k2 !== 'password') inp.value = val; } break; }
-    case 'li-resend': (async () => { const he = getLang() === 'he'; try { const r = await db.resendLoginCode(); render($('.auth'), S.loginCodeStep(r)); $('#li-c')?.focus(); toast(he ? 'נשלח קוד חדש' : 'New code sent'); } catch (x) { if (x.message === 'expired') { toast(he ? 'הזמן לאימות עבר. היכנסו שוב.' : 'Time is up. Please sign in again.'); state.authTab = 'login'; rerender(); } else toast(x.message === 'locked' || x.message === 'tooMany' ? (he ? 'יותר מדי בקשות. נסו שוב בעוד כרבע שעה.' : 'Too many requests. Try later.') : t('required')); } })(); break;
-    case 'fg-resend': (async () => { try { const r = await db.requestReset(state.fg?.phone); render($('#fg'), S.forgotStep(2, { phone: state.fg?.phone, demoCode: r.demoCode })); toast(getLang() === 'he' ? 'נשלח קוד חדש' : 'New code sent'); } catch (x) { toast(x.message === 'locked' || x.message === 'tooMany' ? (getLang() === 'he' ? 'יותר מדי בקשות. נסו שוב בעוד כרבע שעה.' : 'Too many requests. Try later.') : t('required')); } })(); break;
-    case 'fg-login': (async () => { try { await db.finishReset(state.fg?.token); state.fg = null; state.authTab = 'login'; location.hash = '#/account'; rerender(); } catch { toast(getLang() === 'he' ? 'האימות פג תוקף. נסו שוב.' : 'Verification expired.'); state.authTab = 'forgot'; rerender(); } })(); break;
+    case 'li-resend': (async () => { const he = getLang() === 'he'; try { const r = await db.resendLoginCode(); render($('.auth'), S.loginCodeStep(r)); $('#li-c')?.focus(); toast(he ? 'נשלח קוד חדש' : 'New code sent'); } catch (x) { if (x.message === 'expired') { toast(he ? 'הזמן לאימות עבר. היכנסו שוב.' : 'Time is up. Please sign in again.'); state.authTab = 'login'; rerender(); } else toast(S.authErr(x.message)); } })(); break;
+    case 'fg-resend': (async () => { try { const r = await db.requestReset(state.fg?.phone, $('#fg')); render($('#fg'), S.forgotStep(2, { phone: state.fg?.phone, demoCode: r.demoCode })); toast(getLang() === 'he' ? 'נשלח קוד חדש' : 'New code sent'); } catch (x) { toast(S.authErr(x.message)); } })(); break;
+    case 'fg-login': (async () => { try { await db.finishReset(state.fg?.token); state.fg = null; state.authTab = 'login'; location.hash = '#/account'; rerender(); } catch (x) { if (['network', 'server'].includes(x.message)) { toast(S.authErr(x.message)); return; } toast(getLang() === 'he' ? 'האימות פג תוקף. נסו שוב.' : 'Verification expired.'); state.authTab = 'forgot'; rerender(); } })(); break;
     case 'logout': db.logout(); location.hash = '#/'; rerender(); break;
     // back office
     case 'edit-product': modal(A.productForm(id ? db.product(id) : null)); break;
@@ -676,6 +676,7 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const p = $('#a11y-panel'); if (p?.classList.contains('open')) $('.fab-a11y').click(); } });
 
+document.addEventListener('sync-fail', (e) => toast(getLang() === 'he' ? (e.detail === 'expired' ? 'פג תוקף הכניסה — היכנסו שוב כדי לשמור.' : 'השינוי לא נשמר בשרת. בדקו את החיבור ונסו שוב.') : 'Not saved on the server. Please try again.'));
 const searchDeb = debounce(() => rerender(), 250);
 const boSearchDeb = debounce((v) => { const r = $('#bo-results'); if (!r) return; const out = A.boSearch(v); render(r, out); r.hidden = !v || v.length < 2; }, 120);
 document.addEventListener('click', (e) => { const r = $('#bo-results'); if (r && !e.target.closest('.bo-search')) r.hidden = true; });
@@ -807,8 +808,8 @@ document.addEventListener('submit', async (e) => {
     const bad = !valid.name(d.name) ? (he ? 'נא למלא שם מלא' : 'Please enter your name') : !valid.phone(d.phone) ? (he ? 'מספר טלפון לא תקין' : 'Invalid phone') : !valid.email(d.email) ? (he ? 'כתובת אימייל לא תקינה' : 'Invalid email') : !valid.password(d.password) ? (he ? 'סיסמה: לפחות 6 תווים' : 'Password: at least 6 characters') : !f.elements.agree.checked ? (he ? 'יש לאשר את ההצטרפות' : 'Please confirm') : '';
     if (bad) { err.textContent = bad; return; }
     btn.disabled = true;
-    try { db.precheckSignup(d.email, d.phone); const r = await db.requestSignupCode(d.phone); state.su = { reg: { ...d, newsletter: true }, ctx: 'popup' }; render($('.c3-body, .cc-body'), S.signupCodeStep(d.phone, r.demoCode, 'popup')); $('#su-c')?.focus(); }
-    catch (x) { err.textContent = ['exists', 'phoneExists'].includes(x.message) ? t(x.message) : x.message === 'tooMany' || x.message === 'locked' ? (he ? 'יותר מדי ניסיונות. נסו שוב בעוד כרבע שעה.' : 'Too many attempts. Try later.') : t('required'); btn.disabled = false; }
+    try { db.precheckSignup(d.email, d.phone); const r = await db.requestSignupCode(d.phone, d.email, f); state.su = { reg: { ...d, newsletter: true }, ctx: 'popup' }; render($('.c3-body, .cc-body'), S.signupCodeStep(d.phone, r.demoCode, 'popup')); $('#su-c')?.focus(); }
+    catch (x) { err.textContent = S.authErr(x.message); btn.disabled = false; }
     return;
   }
   if (kind === 'li-code') {
@@ -817,7 +818,7 @@ document.addEventListener('submit', async (e) => {
     if (!/^\d{6}$/.test(f.code.value.trim())) { err.textContent = he ? 'הקלידו את 6 הספרות שקיבלתם ב־SMS' : 'Enter the 6 digits from the SMS'; f.code.focus(); return; }
     btn.disabled = true;
     try { const u = await db.verifyLoginCode(f.code.value); toast(he ? `שלום ${(u.name || '').split(' ')[0]}, נכנסתם לחשבון` : 'Signed in'); location.hash = { admin: '#/admin', products: '#/admin/products', orders: '#/orders', courier: '#/courier' }[u.role] || '#/account'; rerender(); }
-    catch (x) { err.textContent = E[x.message] || t('required'); f.code.select(); }
+    catch (x) { err.textContent = E[x.message] || S.authErr(x.message); f.code.select(); }
     finally { if (document.contains(btn)) btn.disabled = false; }
     return;
   }
@@ -826,7 +827,7 @@ document.addEventListener('submit', async (e) => {
     const E = { locked: he ? 'יותר מדי ניסיונות. מטעמי אבטחה האימות ננעל ל־15 דקות.' : 'Too many attempts. Locked for 15 minutes.', expired: he ? 'הקוד פג תוקף. בקשו קוד חדש.' : 'The code expired. Request a new one.', badCode: he ? 'הקוד שגוי. בדקו ונסו שוב.' : 'Wrong code. Please try again.', exists: t('exists'), phoneExists: t('phoneExists') };
     btn.disabled = true;
     try { await db.verifySignupCode(su.reg.phone, f.code.value); if (su.ctx === 'page') await S.finishSignup(su.reg); else { await db.register(su.reg); db.joinClub(su.reg.email.toLowerCase()); } }
-    catch (x) { err.textContent = E[x.message] || t('required'); btn.disabled = false; return; }
+    catch (x) { err.textContent = E[x.message] || S.authErr(x.message); btn.disabled = false; return; }
     state.su = null;
     if (su.ctx === 'page') { toast(he ? 'ברוכים הבאים למועדון! 15% הנחה מחכים לכם בקופה' : 'Welcome! 15% off awaits at checkout'); location.hash = '#/account'; rerender(); return; }
     const he2 = he;
@@ -861,10 +862,10 @@ document.addEventListener('submit', async (e) => {
     const err = $('#fg-err', f); const he = getLang() === 'he'; const E = { locked: he ? 'יותר מדי ניסיונות. מטעמי אבטחה האימות ננעל ל־15 דקות.' : 'Too many attempts. Locked for 15 minutes.', tooMany: he ? 'נשלחו כבר כמה קודים. נסו שוב בעוד כרבע שעה.' : 'Several codes were sent. Try again in 15 minutes.', expired: he ? 'הקוד פג תוקף. בקשו קוד חדש.' : 'The code expired. Request a new one.', badCode: he ? 'הקוד שגוי. בדקו ונסו שוב.' : 'Wrong code. Please try again.' };
     btn.disabled = true;
     try {
-      if (kind === 'fg-phone') { const ph = normPhone(clean(f.phone.value, 20)); if (!valid.phone(ph)) { err.textContent = t('badPhone'); return; } const r = await db.requestReset(ph); state.fg = { phone: ph }; render($('#fg'), S.forgotStep(2, { phone: ph, demoCode: r.demoCode })); $('#fg-c')?.focus(); }
+      if (kind === 'fg-phone') { const ph = normPhone(clean(f.phone.value, 20)); if (!valid.phone(ph)) { err.textContent = t('badPhone'); return; } const r = await db.requestReset(ph, f); state.fg = { phone: ph }; render($('#fg'), S.forgotStep(2, { phone: ph, demoCode: r.demoCode })); $('#fg-c')?.focus(); }
       if (kind === 'fg-code') { const r = await db.verifyReset(state.fg?.phone, f.code.value); state.fg = { ...state.fg, token: r.token }; render($('#fg'), S.forgotStep(3, r)); }
       if (kind === 'fg-pass') { if (!valid.password(f.p1.value)) { err.textContent = t('badPass'); return; } if (f.p1.value !== f.p2.value) { err.textContent = he ? 'הסיסמאות אינן תואמות' : 'Passwords do not match'; return; } await db.finishReset(state.fg?.token, f.p1.value); state.fg = null; state.authTab = 'login'; toast(he ? 'הסיסמה עודכנה — אתם מחוברים' : 'Password updated — signed in'); location.hash = '#/account'; rerender(); }
-    } catch (x) { if (err) err.textContent = E[x.message] || t('required'); } finally { if (document.contains(btn)) btn.disabled = false; }
+    } catch (x) { if (err) err.textContent = E[x.message] || S.authErr(x.message); } finally { if (document.contains(btn)) btn.disabled = false; }
     return;
   }
   if (kind === 'oil-search') { $('#oz-all')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
@@ -878,8 +879,8 @@ document.addEventListener('submit', async (e) => {
     let ok = await S.authSubmit(f, kind); btn.disabled = false;
     if (ok && ok.mfa) { render($('.auth'), S.loginCodeStep(ok.mfa)); $('#li-c')?.focus(); return; }
     if (ok && ok.otp) {
-      try { const r = await db.requestSignupCode(ok.otp.phone); state.su = { reg: ok.otp, ctx: 'page', html: $('.auth').innerHTML }; state.suForm = Object.fromEntries(new FormData(f)); render($('.auth'), S.signupCodeStep(ok.otp.phone, r.demoCode, 'page')); $('#su-c')?.focus(); }
-      catch (x) { $('#auth-err', f).textContent = x.message === 'tooMany' || x.message === 'locked' ? (getLang() === 'he' ? 'נשלחו כבר כמה קודים. נסו שוב בעוד כרבע שעה.' : 'Several codes were sent. Try again later.') : t('required'); }
+      try { const r = await db.requestSignupCode(ok.otp.phone, ok.otp.email, f); state.su = { reg: ok.otp, ctx: 'page', html: $('.auth').innerHTML }; state.suForm = Object.fromEntries(new FormData(f)); render($('.auth'), S.signupCodeStep(ok.otp.phone, r.demoCode, 'page')); $('#su-c')?.focus(); }
+      catch (x) { $('#auth-err', f).textContent = S.authErr(x.message); }
       return;
     }
     if (ok) { const u = db.me(); location.hash = { admin: '#/admin', products: '#/admin/products', orders: '#/orders', courier: '#/courier' }[u.role] || '#/account'; rerender(); }
@@ -887,9 +888,9 @@ document.addEventListener('submit', async (e) => {
   if (kind === 'profile') {
     const d = Object.fromEntries(new FormData(f)); const err = $('#pf-err'); const he = getLang() === 'he';
     if (d.name && !valid.name(d.name)) { err.textContent = he ? 'נא למלא שם תקין' : 'Invalid name'; $('#pf-n').focus(); return; }
-    if (!valid.phone(d.phone)) { err.textContent = he ? 'מספר הטלפון נדרש — אליו נשלח קוד הכניסה לחשבון' : 'A phone number is required — sign-in codes are sent to it'; $('#pf-p').focus(); return; }
+    if (!db.LIVE && !valid.phone(d.phone)) { err.textContent = he ? 'מספר הטלפון נדרש — אליו נשלח קוד הכניסה לחשבון' : 'A phone number is required — sign-in codes are sent to it'; $('#pf-p').focus(); return; }
     const bd = /^\d{4}-\d{2}-\d{2}$/.test(d.birthday || '') ? d.birthday : '';
-    db.updateMe({ name: clean(d.name, 80), phone: normPhone(d.phone), ...(bd ? { birthday: bd } : {}), newsletter: !!d.newsletter });
+    db.updateMe({ name: clean(d.name, 80), ...(db.LIVE ? {} : { phone: normPhone(d.phone) }), ...(bd ? { birthday: bd } : {}), newsletter: !!d.newsletter });
     toast(he ? 'הפרטים נשמרו' : 'Saved'); location.hash = '#/account'; return;
   }
   if (kind === 'address') {

@@ -1,8 +1,9 @@
 // Data layer. Currently backed by browser storage (demo / preview mode).
 // Every function here maps 1:1 to a future server API endpoint — swap the bodies for fetch() calls
 // when hosting is connected. Never trust the client for prices/roles in production: the server must re-validate.
-import { SEED_PRODUCTS } from './data.js?v=261208082259';
-import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261208082259';
+import { SEED_PRODUCTS } from './data.js?v=261208091403';
+import * as api from './api.js?v=261208091403';
+import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261208091403';
 
 const K = (k) => 'say9_' + k;
 const read = (k, d) => { try { const v = localStorage.getItem(K(k)); return v ? JSON.parse(v) : d; } catch { return d; } };
@@ -59,7 +60,23 @@ export const users = () => read('users', []);
 const saveUsers = (l) => write('users', l);
 export const publicUser = (u) => u && (({ salt, hash, ...rest }) => rest)(u);
 
-export async function register({ name, email, phone, password, wholesale, biz, newsletter, address }) {
+// LIVE = connected to the server (js/config.js filled in). Accounts, passwords and SMS codes are then handled by the
+// server; the browser only keeps a copy of the signed-in customer's profile for this tab.
+export const LIVE = api.LIVE;
+function adopt(p) {
+  const l = users(); let u = l.find((x) => x.id === p.id);
+  if (!u) { u = { id: p.id, club: true, blocked: false, firstOrderDiscount: true, createdAt: Date.parse(p.created_at) || Date.now() }; l.push(u); }
+  Object.assign(u, { name: p.name || '', email: p.email, phone: p.phone, role: p.role || 'customer', birthday: p.birthday || '', newsletter: !!p.newsletter,
+    addresses: Array.isArray(p.addresses) ? p.addresses : [], server: true, phoneVerified: true });
+  saveUsers(l); setSession(u.id); return publicUser(u);
+}
+let liveSu = null;   // the sign-up code the customer typed, sent together with the details in one request
+export async function register(reg) {
+  let { name, email, phone, password, wholesale, biz, newsletter, address } = reg;
+  if (api.LIVE) {
+    const r = await api.fn('signup-verify', { name, email, phone, password, newsletter: !!newsletter, code: liveSu?.code || '', birthday: reg.birthday || '', address: { city: reg.city || '', street: reg.street || '', apt: reg.apt || '' } });
+    liveSu = null; api.promote(r.session); return adopt(r.profile);
+  }
   const l = users(); email = email.toLowerCase().trim();
   if (l.some((u) => u.email === email)) throw new Error('exists');
   const ph = (x) => String(x || '').replace(/\D/g, '').replace(/^972/, '0');
@@ -84,6 +101,7 @@ const findLogin = (id) => {
 };
 const maskPh = (ph) => { const d = phoneKey(ph); return d.length >= 7 ? `${d.slice(0, 3)}-•••-${d.slice(-4)}` : ''; };
 export async function login(id, password) {
+  if (api.LIVE) { const r = await api.fn('login-start', { username: String(id || '').trim(), password }); api.pend(r.session); return { phone: r.phone }; }
   let key = String(id || '').toLowerCase().trim(); if (/^[\d\s+()-]+$/.test(key)) key = phoneKey(key);
   const lock = read('lock', {});
   const rec = lock[key] || { n: 0, until: 0 };
@@ -108,11 +126,13 @@ const pendingLogin = () => {
   return u;
 };
 export async function resendLoginCode() {
+  if (api.LIVE) return { phone: (await api.fn('login-resend', {}, api.pendingToken())).phone };
   const u = pendingLogin(); const r = await sendOtp(u.phone, 'login');
   try { sessionStorage.setItem(K('mfa'), JSON.stringify({ id: u.id, exp: Date.now() + OTP_TTL })); } catch {}
   return { phone: maskPh(u.phone), demoCode: r.demoCode };
 }
 export async function verifyLoginCode(code) {
+  if (api.LIVE) { const r = await api.fn('login-verify', { code: String(code).replace(/\D/g, '') }, api.pendingToken()); api.promote(); return adopt(r.profile); }
   const u = pendingLogin();
   await checkOtp(u.phone, code, 'login');
   try { sessionStorage.removeItem(K('mfa')); } catch {}
@@ -121,7 +141,7 @@ export async function verifyLoginCode(code) {
 // ---------- Account recovery by phone (OTP) ----------
 // DEMO_OTP: no SMS provider is connected yet, so the code is shown on screen. When an SMS service is
 // connected, set this to false and send the code from the server — never return it to the browser.
-export const DEMO_OTP = true;
+export const DEMO_OTP = !api.LIVE;
 const OTP_TTL = 10 * 60 * 1000, OTP_TRIES = 5, OTP_LOCK = 15 * 60 * 1000, OTP_MAX_SENDS = 3, OTP_WINDOW = 15 * 60 * 1000;
 const sha = async (t) => b64(await crypto.subtle.digest('SHA-256', enc.encode(t)));
 const rnd6 = () => String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
@@ -146,8 +166,9 @@ async function checkOtp(phone, code, purpose, extraOk = true) {
   delete all[k]; write('otp', all); return true;
 }
 // Same answer whether or not the number is registered (no account enumeration).
-export const requestReset = (phone) => sendOtp(phone, 'reset');
+export const requestReset = async (phone, host) => (api.LIVE ? (await api.fn('reset-send', { phone, captcha: await api.captcha(host) }), {}) : sendOtp(phone, 'reset'));
 export async function verifyReset(phone, code) {
+  if (api.LIVE) { const r = await api.fn('reset-verify', { phone, code: String(code).replace(/\D/g, '') }); return { token: r.ticket, username: r.username }; }
   const k = phoneKey(phone);
   const u = users().find((x) => x.phone && phoneKey(x.phone) === k && !x.blocked);
   await checkOtp(phone, code, 'reset', !!u);
@@ -157,12 +178,14 @@ export async function verifyReset(phone, code) {
 }
 // Sign-up: check duplicates first, then prove the phone with a code before the account is created.
 export function precheckSignup(email, phone) {
+  if (api.LIVE) return;   // the server checks duplicates when it sends the code
   const l = users(); const e = String(email).toLowerCase().trim();
   if (l.some((u) => u.email === e)) throw new Error('exists');
   if (l.some((u) => u.phone && phoneKey(u.phone) === phoneKey(phone))) throw new Error('phoneExists');
 }
-export const requestSignupCode = (phone) => sendOtp(phone, 'signup');
+export const requestSignupCode = async (phone, email, host) => (api.LIVE ? (await api.fn('signup-send', { phone, email, captcha: await api.captcha(host) }), {}) : sendOtp(phone, 'signup'));
 export async function verifySignupCode(phone, code) {
+  if (api.LIVE) { if (!/^\d{6}$/.test(String(code).trim())) throw new Error('badCode'); liveSu = { phone, code: String(code).trim() }; return true; }
   await checkOtp(phone, code, 'signup');
   try { sessionStorage.setItem(K('sv'), JSON.stringify({ p: await sha(phoneKey(phone)), exp: Date.now() + OTP_TTL })); } catch {}
   return true;
@@ -176,6 +199,7 @@ async function takeReset(token) {
   return r;
 }
 export async function finishReset(token, newPw) {
+  if (api.LIVE) { const r = await api.fn('reset-finish', { ticket: token, ...(newPw ? { password: newPw } : {}) }); api.promote(r.session); return adopt(r.profile); }
   const r = await takeReset(token); const l = users(); const u = l.find((x) => x.id === r.id); if (!u || u.blocked) throw new Error('expired');
   if (newPw) { Object.assign(u, await hashPw(newPw), { mustChange: false }); saveUsers(l); }
   const lock = read('lock', {}); delete lock[u.email]; delete lock[phoneKey(u.phone)]; write('lock', lock);
@@ -185,6 +209,7 @@ export async function finishReset(token, newPw) {
 // ---------- Password reset by e-mail (link with a one-time token, valid 30 minutes) ----------
 // DEMO_OTP also covers e-mail: until a mail service is connected the link is shown on screen instead of being sent.
 export async function requestEmailReset(email) {
+  if (api.LIVE) throw new Error('server');   // e-mail reset needs a mail service; the site offers SMS recovery instead
   const e = String(email || '').toLowerCase().trim(); const u = users().find((x) => x.email === e && !x.blocked);
   const token = b64(crypto.getRandomValues(new Uint8Array(24))).replace(/[+/=]/g, (c) => ({ '+': '-', '/': '_', '=': '' }[c]));
   const all = read('emrst', {}); for (const k of Object.keys(all)) if (all[k].exp < Date.now()) delete all[k];
@@ -207,8 +232,9 @@ export async function changePassword(id, pw) {
 }
 const SESSION_TTL = 8 * 3600 * 1000;
 function setSession(id) { try { sessionStorage.setItem(K('sess'), JSON.stringify({ id, exp: Date.now() + SESSION_TTL })); } catch {} }
-export function logout() { try { sessionStorage.removeItem(K('sess')); } catch {} }
+export function logout() { try { sessionStorage.removeItem(K('sess')); sessionStorage.removeItem(K('mfa')); } catch {} if (api.LIVE) api.signOut(); }
 export function me() {
+  if (api.LIVE && !api.hasSession()) return null;
   try {
     const s = JSON.parse(sessionStorage.getItem(K('sess')) || 'null');
     if (!s || s.exp < Date.now()) return null;
@@ -448,7 +474,9 @@ export function updateMe(patch) {
   for (const k of ok) if (k in patch) u[k] = patch[k];
   if (patch.birthday && u.birthdaySetAt && Date.now() - u.birthdaySetAt < 300 * 864e5 && u.birthday !== patch.birthday) u.birthday = u.birthday; // guard frequent changes
   if ('birthday' in patch && !u.birthdaySetAt) u.birthdaySetAt = Date.now();
-  saveUsers(l); return publicUser(u);
+  saveUsers(l);
+  if (api.LIVE) api.saveProfile(patch).catch((e) => document.dispatchEvent(new CustomEvent('sync-fail', { detail: e.message })));
+  return publicUser(u);
 }
 export function saveMainAddress(a) {
   const u = me(); if (!u) return; const cur = profileOf(u).full.addresses || [];

@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261208082259';
-import { t, L, getLang } from './i18n.js?v=261208082259';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261208082259';
-import * as db from './db.js?v=261208082259';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261208091403';
+import { t, L, getLang } from './i18n.js?v=261208091403';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261208091403';
+import * as db from './db.js?v=261208091403';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -937,7 +937,7 @@ export function forgotStep(n, x = {}) {
   if (n === 'sent') return html`${head(T('בדקו את תיבת המייל', 'Check your inbox'), T('אם המייל רשום אצלנו, שלחנו אליו קישור לקביעת סיסמה חדשה. הקישור תקף ל־30 דקות. לא מצאתם? בדקו גם בספאם.', 'If the e-mail is registered, a reset link is on its way. Valid for 30 minutes.'))}
     ${x.demoLink ? html`<p class="fg-demo"><b>${T('מצב הדגמה', 'Demo mode')}</b>${T('שירות המייל עוד לא מחובר, לכן הקישור מוצג כאן:', 'E-mail is not connected yet, so the link is shown here:')} <a class="u-link" href="${x.demoLink}">${T('לקביעת סיסמה חדשה', 'Set a new password')}</a></p>` : ''}`;
   if (n === 1) return html`${head(T('שכחתם סיסמה או שם משתמש?', 'Forgot your password or username?'), T('קורה לכולם. הקלידו את מספר הטלפון שאיתו נרשמתם — נשלח אליו קוד אימות בן 6 ספרות.', 'It happens. Enter the phone you registered with — we will text you a 6-digit code.'))}
-    <div class="fg-tabs" role="tablist"><button type="button" role="tab" aria-selected="true">${T('בקוד SMS', 'By SMS')}</button><button type="button" role="tab" aria-selected="false" data-action="fg-method" data-m="email">${T('בקישור למייל', 'By e-mail')}</button></div>
+    ${db.LIVE ? '' : html`<div class="fg-tabs" role="tablist"><button type="button" role="tab" aria-selected="true">${T('בקוד SMS', 'By SMS')}</button><button type="button" role="tab" aria-selected="false" data-action="fg-method" data-m="email">${T('בקישור למייל', 'By e-mail')}</button></div>`}
     <form data-form="fg-phone" novalidate><div class="field"><label for="fg-ph">${t('phone')}</label><input class="input" id="fg-ph" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="05X-XXXXXXX"></div>
       <p class="err" id="fg-err" role="alert"></p><button class="btn block" type="submit">${T('שלחו לי קוד אימות', 'Text me a code')}</button></form>`;
   if (n === 2) return html`${head(T('הזינו את הקוד', 'Enter the code'), html`${T('אם המספר', 'If')} <bdi dir="ltr">${maskPhone(x.phone)}</bdi> ${T('רשום אצלנו, נשלח אליו עכשיו קוד בן 6 ספרות. הקוד תקף ל־10 דקות.', 'is registered, a 6-digit code is on its way. Valid for 10 minutes.')}`)}
@@ -978,7 +978,7 @@ function accountArea(u, tab) {
   if (tab === 'profile') return html`<div class="wrap acc">${back}<h1>${T('הפרטים שלי', 'My details')}</h1>
       <form class="acc-form" data-form="profile" novalidate>
         <div class="field"><label for="pf-n">${t('fullName')}</label><input class="input" id="pf-n" name="name" value="${full.name || ''}" maxlength="80" autocomplete="name" placeholder="${T('כדי שנדע איך לפנות אליך', 'So we know how to address you')}"></div>
-        <div class="field"><label for="pf-p">${t('phone')}</label><input class="input" id="pf-p" name="phone" type="tel" value="${full.phone || ''}" maxlength="20" autocomplete="tel" placeholder="${T('לעדכוני הזמנות ואימות החשבון', 'For order updates')}" required><small class="muted">${T('אליו נשלח קוד ה־SMS בכל כניסה לחשבון', 'Your sign-in code is texted here')}</small></div>
+        <div class="field"><label for="pf-p">${t('phone')}</label><input class="input" id="pf-p" name="phone" type="tel" value="${full.phone || ''}" maxlength="20" autocomplete="tel" placeholder="${T('לעדכוני הזמנות ואימות החשבון', 'For order updates')}" required ${raw(db.LIVE ? 'disabled' : '')}><small class="muted">${db.LIVE ? T('אליו נשלח קוד ה־SMS בכל כניסה. לשינוי המספר כתבו לנו — מטעמי אבטחה.', 'Sign-in codes go here. To change it, contact us (security).') : T('אליו נשלח קוד ה־SMS בכל כניסה לחשבון', 'Your sign-in code is texted here')}</small></div>
         <div class="field"><label for="pf-e">${t('email')}</label><input class="input" id="pf-e" value="${full.email || ''}" disabled><small class="muted">${T('לקבלות ולהודעות חשבון. לשינוי אימייל פנו אלינו.', 'For receipts. Contact us to change it.')}</small></div>
         <div class="field"><label for="pf-b">${T('תאריך לידה (רשות)', 'Birthday (optional)')}</label><input class="input" id="pf-b" name="birthday" type="date" value="${full.birthday || ''}"><small class="muted">${T('כדי שנוכל לפנק אותך ביום ההולדת. לא חובה לרכישה.', 'So we can treat you on your birthday. Never required.')}</small></div>
         <label class="check"><input type="checkbox" name="newsletter" ${raw(full.newsletter ? 'checked' : '')}><span>${T('אשמח לקבל הטבות ועדכונים בוואטסאפ ובמייל', 'Send me offers by WhatsApp and email')}</span></label>
@@ -1056,7 +1056,7 @@ export async function finishSignup(reg) {
   await db.register(reg);
   const bd = /^\d{4}-\d{2}-\d{2}$/.test(reg.birthday || '') ? reg.birthday : '';
   const ad = clean(reg.city, 60) && clean(reg.street, 120) ? [{ label: T('בית', 'Home'), city: clean(reg.city, 60), street: clean(reg.street, 120), apt: clean(reg.apt, 40), notes: '', def: true }] : [];
-  if (bd || ad.length) db.updateMe({ ...(bd ? { birthday: bd } : {}), ...(ad.length ? { addresses: ad } : {}) });
+  if (!db.LIVE && (bd || ad.length)) db.updateMe({ ...(bd ? { birthday: bd } : {}), ...(ad.length ? { addresses: ad } : {}) });
 }
 export function signupCodeStep(phone, demoCode, ctx = 'page') {
   return html`<div class="su-step">${ctx === 'page' ? html`<button type="button" class="fg-back" data-action="su-back">${he() ? '→' : '←'} ${T('תיקון הפרטים', 'Edit my details')}</button>` : ''}
@@ -1067,6 +1067,19 @@ export function signupCodeStep(phone, demoCode, ctx = 'page') {
       <p class="err" id="su-err" role="alert"></p><button class="btn block" type="submit">${T('אימות והצטרפות', 'Verify & join')}</button></form>
     <p class="fg-alt"><button type="button" class="fg-link" data-action="su-resend" data-cool="30">${T('לא קיבלתם? שליחה מחדש', 'Didn’t get it? Resend')}</button></p></div>`;
 }
+// Messages for errors that can come from the server (sign-in, sign-up, recovery).
+export const authErr = (c) => ({
+  network: T('אין חיבור לשרת. בדקו את האינטרנט ונסו שוב.', 'Cannot reach the server. Check your connection.'),
+  server: T('משהו השתבש אצלנו. נסו שוב בעוד רגע.', 'Something went wrong. Please try again shortly.'),
+  smsFailed: T('לא הצלחנו לשלוח SMS כרגע. נסו שוב בעוד רגע.', 'We could not send the SMS. Please try again shortly.'),
+  dailyCap: T('שירות ה־SMS עמוס כרגע. נסו שוב מאוחר יותר או כתבו לנו בוואטסאפ.', 'SMS is busy right now. Try later or message us.'),
+  captcha: T('לא הצלחנו לוודא שאתם לא רובוט. רעננו את הדף ונסו שוב.', 'The robot check failed. Refresh and try again.'),
+  tooMany: T('נשלחו כבר כמה קודים. נסו שוב בעוד כרבע שעה.', 'Several codes were sent. Try again in 15 minutes.'),
+  locked: T('יותר מדי ניסיונות. מטעמי אבטחה האימות ננעל ל־15 דקות.', 'Too many attempts. Locked for 15 minutes.'),
+  expired: T('הקוד פג תוקף. בקשו קוד חדש.', 'The code expired. Request a new one.'),
+  badCode: T('הקוד שגוי. בדקו ונסו שוב.', 'Wrong code. Please try again.'),
+  exists: t('exists'), phoneExists: t('phoneExists'), phone: t('badPhone'), email: t('badEmail'), pass: t('badPass'),
+})[c] || t('required');
 export async function authSubmit(form, kind) {
   const d = Object.fromEntries(new FormData(form)); const err = form.querySelector('#auth-err');
   err.textContent = '';
@@ -1087,7 +1100,7 @@ export async function authSubmit(form, kind) {
     }
     return true;
   } catch (e) {
-    err.textContent = { 'not-ws': T('החשבון הזה הוא חשבון לקוח פרטי. אם ביקשתם חשבון סיטונאי — הוא ממתין לאישור.', 'This is a retail account. Wholesale requests await approval.'), 'use-staff': T('זהו חשבון צוות — היכנסו דרך "כניסת צוות".', 'This is a staff account — use Staff sign-in.'), 'use-customer': T('זהו חשבון לקוח — היכנסו דרך "כניסת לקוחות".', 'This is a customer account — use Customer sign-in.'), fail: t('loginFail'), locked: t('locked'), noPhone: T('לחשבון הזה לא שמור מספר טלפון לאימות. כתבו לנו ונעדכן אותו.', 'This account has no phone for verification. Contact us to add one.'), exists: t('exists'), name: t('fullName') + ': ' + t('required'), phone: t('badPhone'), email: t('badEmail'), pass: t('badPass'), phoneExists: t('phoneExists'), tooMany: T('נשלחו כבר כמה קודים. נסו שוב בעוד כרבע שעה.', 'Several codes were sent. Try again in 15 minutes.'), locked2: t('locked'), biz: t('bizName') + ': ' + t('required'), agree: t('mustAgree') }[e.message] || t('loginFail');
+    err.textContent = { 'not-ws': T('החשבון הזה הוא חשבון לקוח פרטי. אם ביקשתם חשבון סיטונאי — הוא ממתין לאישור.', 'This is a retail account. Wholesale requests await approval.'), 'use-staff': T('זהו חשבון צוות — היכנסו דרך "כניסת צוות".', 'This is a staff account — use Staff sign-in.'), 'use-customer': T('זהו חשבון לקוח — היכנסו דרך "כניסת לקוחות".', 'This is a customer account — use Customer sign-in.'), fail: t('loginFail'), locked: t('locked'), noPhone: T('לחשבון הזה לא שמור מספר טלפון לאימות. כתבו לנו ונעדכן אותו.', 'This account has no phone for verification. Contact us to add one.'), exists: t('exists'), name: t('fullName') + ': ' + t('required'), phone: t('badPhone'), email: t('badEmail'), pass: t('badPass'), phoneExists: t('phoneExists'), tooMany: T('נשלחו כבר כמה קודים. נסו שוב בעוד כרבע שעה.', 'Several codes were sent. Try again in 15 minutes.'), locked2: t('locked'), biz: t('bizName') + ': ' + t('required'), agree: t('mustAgree') }[e.message] || (['network', 'server', 'smsFailed', 'dailyCap', 'captcha'].includes(e.message) ? authErr(e.message) : t('loginFail'));
     return false;
   }
 }
