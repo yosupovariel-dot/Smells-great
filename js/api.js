@@ -1,6 +1,6 @@
 // Thin client for the Supabase backend: the sms-auth Edge Function, token refresh, sign-out and the own-profile row.
 // Tokens live in sessionStorage, so closing the tab signs out; the next visit needs password + SMS code again.
-import { SUPABASE_URL, SUPABASE_KEY, TURNSTILE_SITE_KEY } from './config.js?v=261208222859';
+import { SUPABASE_URL, SUPABASE_KEY, TURNSTILE_SITE_KEY } from './config.js?v=261208230833';
 
 export const LIVE = !!(SUPABASE_URL && SUPABASE_KEY);
 const BASE = SUPABASE_URL.replace(/\/+$/, '');

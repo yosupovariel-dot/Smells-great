@@ -73,7 +73,7 @@
       "he": "לבן קלאסי",
       "en": "White Classic",
       "imgs": [
-       "assets/products/say-room-office-11.webp"
+       "assets/products/say-room-office-11-n.webp"
       ]
      },
      {
@@ -86,7 +86,7 @@
     ]
    }
   ],
-  "img": "assets/products/say-room-office-11.webp",
+  "img": "assets/products/say-room-office-11-n.webp",
   "gallery": [
    "assets/products/say-room-office-5.webp",
    "assets/products/say-room-office-7.webp",
@@ -107,7 +107,7 @@
   "stock": 25,
   "tag": "",
   "was": 279,
-  "rev": 11,
+  "rev": 12,
   "video": "assets/video/say-room-office-film.mp4",
   "videoPoster": "assets/video/say-room-office-film.webp",
   "videoSilent": true
@@ -186,7 +186,7 @@
       "he": "ברונזה",
       "en": "Bronze",
       "imgs": [
-       "assets/products/say-car-16.webp"
+       "assets/products/say-car-16-n.webp"
       ]
      },
      {
@@ -206,7 +206,7 @@
     ]
    }
   ],
-  "img": "assets/products/say-car-16.webp",
+  "img": "assets/products/say-car-16-n.webp",
   "gallery": [
    "assets/products/say-car-17.webp",
    "assets/products/say-car-15.webp",
@@ -234,7 +234,7 @@
   "stock": 25,
   "tag": "best",
   "was": 249,
-  "rev": 12,
+  "rev": 13,
   "video": "assets/video/say-car-film.mp4",
   "videoPoster": "assets/video/say-car-film.webp",
   "videoSilent": true
@@ -313,7 +313,7 @@
       "he": "לבן נקי",
       "en": "White Clean",
       "imgs": [
-       "assets/products/say-100-6.webp"
+       "assets/products/say-100-6-n.webp"
       ]
      },
      {
@@ -326,7 +326,7 @@
     ]
    }
   ],
-  "img": "assets/products/say-100-6.webp",
+  "img": "assets/products/say-100-6-n.webp",
   "gallery": [
    "assets/products/say-100-5.webp",
    "assets/products/say-100-11.webp",
@@ -345,7 +345,7 @@
   "active": true,
   "stock": 25,
   "tag": "",
-  "pack": "assets/products/say-100-6.webp",
+  "pack": "assets/products/say-100-6-n.webp",
   "was": 379,
   "video": "assets/video/say-100-film.mp4",
   "videoPoster": "assets/video/say-100-film.webp",
@@ -454,7 +454,7 @@
    }
   ],
   "skinsFree": 1,
-  "rev": 11
+  "rev": 12
  },
  {
   "id": "say-skin-extra",
@@ -567,7 +567,7 @@
       "he": "לבן מעוצב",
       "en": "White Design",
       "imgs": [
-       "assets/products/say-150-0.webp"
+       "assets/products/say-150-0-n.webp"
       ]
      },
      {
@@ -580,7 +580,7 @@
     ]
    }
   ],
-  "img": "assets/products/say-150-0.webp",
+  "img": "assets/products/say-150-0-n.webp",
   "gallery": [
    "assets/products/say-150-1.webp",
    "assets/products/say-150-3.webp",
@@ -593,7 +593,7 @@
   "stock": 25,
   "tag": "best",
   "was": 429,
-  "rev": 11,
+  "rev": 12,
   "video": "assets/video/say-150-film.mp4",
   "videoPoster": "assets/video/say-150-film.webp",
   "videoSilent": true
@@ -692,7 +692,7 @@
       "he": "שחור לבן דקורטיבי",
       "en": "Black White Decorative",
       "imgs": [
-       "assets/products/say-300-3.webp"
+       "assets/products/say-300-3-n.webp"
       ]
      },
      {
@@ -705,7 +705,7 @@
     ]
    }
   ],
-  "img": "assets/products/say-300-3.webp",
+  "img": "assets/products/say-300-3-n.webp",
   "gallery": [
    "assets/products/say-300-2.webp",
    "assets/products/say-300-10.webp",
@@ -725,7 +725,7 @@
   "stock": 25,
   "tag": "",
   "was": 899,
-  "rev": 11,
+  "rev": 12,
   "video": "assets/video/say-300-film.mp4",
   "videoPoster": "assets/video/say-300-film.webp",
   "videoSilent": true
@@ -802,7 +802,7 @@
   ],
   "quote": false,
   "options": [],
-  "img": "assets/products/say-400-0.webp",
+  "img": "assets/products/say-400-0-n.webp",
   "gallery": [
    "assets/products/say-400-7.webp",
    "assets/products/say-400-1.webp",
@@ -818,7 +818,7 @@
   "stock": 25,
   "tag": "new",
   "was": 1890,
-  "rev": 11,
+  "rev": 12,
   "video": "assets/video/say-400-film.mp4",
   "videoPoster": "assets/video/say-400-film.webp",
   "videoSilent": true
@@ -1062,12 +1062,6 @@
     "cost": 6
    },
    {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
-   },
-   {
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
@@ -1106,7 +1100,7 @@
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
   "thumb": "assets/products/oil-bereshit-sq.webp",
-  "rev": 10
+  "rev": 11
  },
  {
   "id": "oil-royal-beach",
@@ -1127,12 +1121,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -1173,7 +1161,7 @@
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
   "thumb": "assets/products/oil-royal-beach-sq.webp",
-  "rev": 10
+  "rev": 11
  },
  {
   "id": "oil-fattal",
@@ -1194,12 +1182,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -1240,7 +1222,7 @@
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
   "thumb": "assets/products/oil-fattal-sq.webp",
-  "rev": 10
+  "rev": 11
  },
  {
   "id": "oil-kramim",
@@ -1261,12 +1243,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -1307,7 +1283,7 @@
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
   "thumb": "assets/products/oil-kramim-sq.webp",
-  "rev": 10
+  "rev": 11
  },
  {
   "id": "oil-leonardo-boutique",
@@ -1328,12 +1304,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -1374,7 +1344,7 @@
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
   "thumb": "assets/products/oil-leonardo-boutique-sq.webp",
-  "rev": 10
+  "rev": 11
  },
  {
   "id": "oil-luxury-hotel",
@@ -1395,12 +1365,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -1441,7 +1405,7 @@
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
   "thumb": "assets/products/oil-luxury-hotel-sq.webp",
-  "rev": 10
+  "rev": 11
  },
  {
   "id": "oil-carmel-forest",
@@ -1462,12 +1426,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -1508,7 +1466,7 @@
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
   "thumb": "assets/products/oil-carmel-forest-sq.webp",
-  "rev": 10
+  "rev": 11
  },
  {
   "id": "oil-resort",
@@ -1529,12 +1487,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -1575,7 +1527,7 @@
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
   "thumb": "assets/products/oil-resort-sq.webp",
-  "rev": 10
+  "rev": 11
  },
  {
   "id": "oil-king-david",
@@ -1596,12 +1548,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -1642,7 +1588,7 @@
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
   "thumb": "assets/products/oil-king-david-sq.webp",
-  "rev": 10
+  "rev": 11
  },
  {
   "id": "oil-hilton",
@@ -1663,12 +1609,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -1709,7 +1649,7 @@
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
   "thumb": "assets/products/oil-hilton-sq.webp",
-  "rev": 10
+  "rev": 11
  },
  {
   "id": "oil-queen-of-sheba",
@@ -1730,12 +1670,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -1776,7 +1710,7 @@
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
   "thumb": "assets/products/oil-queen-of-sheba-sq.webp",
-  "rev": 10
+  "rev": 11
  },
  {
   "id": "oil-renuar",
@@ -1797,12 +1731,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -1843,7 +1771,7 @@
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
   "thumb": "assets/products/oil-renuar-sq.webp",
-  "rev": 10
+  "rev": 11
  },
  {
   "id": "oil-delta",
@@ -1864,12 +1792,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -1910,7 +1832,7 @@
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
   "thumb": "assets/products/oil-delta-sq.webp",
-  "rev": 10
+  "rev": 11
  },
  {
   "id": "oil-nautica",
@@ -1931,12 +1853,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -1977,7 +1893,7 @@
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
   "thumb": "assets/products/oil-nautica-sq.webp",
-  "rev": 10
+  "rev": 11
  },
  {
   "id": "oil-gant",
@@ -1998,12 +1914,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -2044,7 +1954,7 @@
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
   "thumb": "assets/products/oil-gant-sq.webp",
-  "rev": 10
+  "rev": 11
  },
  {
   "id": "oil-castro",
@@ -2065,12 +1975,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -2111,7 +2015,7 @@
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
   "thumb": "assets/products/oil-castro-sq.webp",
-  "rev": 10
+  "rev": 11
  },
  {
   "id": "oil-mania",
@@ -2132,12 +2036,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -2178,7 +2076,7 @@
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
   "thumb": "assets/products/oil-mania-sq.webp",
-  "rev": 10
+  "rev": 11
  },
  {
   "id": "oil-factory",
@@ -2199,12 +2097,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -2245,7 +2137,7 @@
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
   "thumb": "assets/products/oil-factory-sq.webp",
-  "rev": 10
+  "rev": 11
  },
  {
   "id": "oil-say-boutique-signature",
@@ -2266,12 +2158,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -2310,7 +2196,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-boss",
@@ -2331,12 +2218,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -2377,7 +2258,7 @@
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
   "thumb": "assets/products/oil-boss-sq.webp",
-  "rev": 10
+  "rev": 11
  },
  {
   "id": "oil-calvin-klein",
@@ -2398,12 +2279,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -2444,7 +2319,7 @@
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
   "thumb": "assets/products/oil-calvin-klein-sq.webp",
-  "rev": 10
+  "rev": 11
  },
  {
   "id": "oil-tommy",
@@ -2465,12 +2340,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -2511,7 +2380,7 @@
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
   "thumb": "assets/products/oil-tommy-sq.webp",
-  "rev": 10
+  "rev": 11
  },
  {
   "id": "oil-bleu-chanel",
@@ -2532,12 +2401,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -2576,7 +2439,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-creed",
@@ -2597,12 +2461,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -2641,7 +2499,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-abercrombie",
@@ -2662,12 +2521,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -2706,7 +2559,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-tom-ford",
@@ -2727,12 +2581,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -2771,7 +2619,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-baccarat",
@@ -2792,12 +2641,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -2836,7 +2679,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-paco-rabanne",
@@ -2859,12 +2703,6 @@
     "cost": 6
    },
    {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
-   },
-   {
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
@@ -2901,7 +2739,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-thomas-kosmala",
@@ -2924,12 +2763,6 @@
     "cost": 6
    },
    {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
-   },
-   {
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
@@ -2966,7 +2799,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-al-haramain",
@@ -2989,12 +2823,6 @@
     "cost": 6
    },
    {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
-   },
-   {
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
@@ -3031,7 +2859,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-212-sexy",
@@ -3052,12 +2881,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -3096,7 +2919,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-coco-chanel",
@@ -3117,12 +2941,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -3161,7 +2979,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-dior-sauvage",
@@ -3182,12 +3001,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -3226,7 +3039,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-dior-sport",
@@ -3247,12 +3061,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -3291,7 +3099,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-libre-ysl",
@@ -3312,12 +3121,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -3356,7 +3159,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-wild-bluebell",
@@ -3377,12 +3181,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -3421,7 +3219,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-black-orchid",
@@ -3442,12 +3241,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -3486,7 +3279,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-dior-homme",
@@ -3507,12 +3301,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -3551,7 +3339,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-tom-ford-beauty",
@@ -3572,12 +3361,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -3616,7 +3399,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-lacoste",
@@ -3637,12 +3421,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -3681,7 +3459,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-spa",
@@ -3702,12 +3481,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -3746,7 +3519,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-green-tea",
@@ -3767,12 +3541,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -3811,7 +3579,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-white-tea",
@@ -3832,12 +3601,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -3876,7 +3639,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-lemongrass",
@@ -3897,12 +3661,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -3941,7 +3699,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-mint",
@@ -3962,12 +3721,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -4006,7 +3759,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-lavender",
@@ -4027,12 +3781,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -4071,7 +3819,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-narcissus",
@@ -4092,12 +3841,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -4136,7 +3879,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-black-tea",
@@ -4157,12 +3901,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -4201,7 +3939,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-royal-amber",
@@ -4222,12 +3961,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -4266,7 +3999,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-time-rose",
@@ -4289,12 +4023,6 @@
     "cost": 6
    },
    {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
-   },
-   {
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
@@ -4331,7 +4059,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-golden",
@@ -4354,12 +4083,6 @@
     "cost": 6
    },
    {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
-   },
-   {
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
@@ -4396,7 +4119,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-vintage",
@@ -4417,12 +4141,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -4461,7 +4179,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-grand-heritage",
@@ -4482,12 +4201,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -4526,7 +4239,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-crisp-linen",
@@ -4547,12 +4261,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -4591,7 +4299,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-morning-dew",
@@ -4612,12 +4321,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -4656,7 +4359,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-white-musk",
@@ -4677,12 +4381,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -4721,7 +4419,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-imperial-jasmine",
@@ -4742,12 +4441,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -4786,7 +4479,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-white-sage",
@@ -4807,12 +4501,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -4851,7 +4539,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-golden-sandalwood",
@@ -4872,12 +4561,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -4916,7 +4599,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-sport",
@@ -4937,12 +4621,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -4981,7 +4659,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-tutti-frutti",
@@ -5002,12 +4681,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -5046,7 +4719,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-pure-vanilla",
@@ -5067,12 +4741,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -5111,7 +4779,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-vanilla-coffee",
@@ -5132,12 +4801,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -5176,7 +4839,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-lollipop",
@@ -5197,12 +4861,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -5241,7 +4899,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-sea-breeze",
@@ -5262,12 +4921,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -5306,7 +4959,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-soft-cotton",
@@ -5329,12 +4983,6 @@
     "cost": 6
    },
    {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
-   },
-   {
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
@@ -5371,7 +5019,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-zanzibar",
@@ -5394,12 +5043,6 @@
     "cost": 6
    },
    {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
-   },
-   {
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
@@ -5436,7 +5079,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-bubbles",
@@ -5457,12 +5101,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -5501,7 +5139,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "oil-pure-rain",
@@ -5522,12 +5161,6 @@
     "price": 19,
     "wholesale": 13,
     "cost": 6
-   },
-   {
-    "label": "30 מ\"ל",
-    "price": 39,
-    "wholesale": 27,
-    "cost": 12
    },
    {
     "label": "100 מ\"ל",
@@ -5566,7 +5199,8 @@
   "wide": true,
   "active": true,
   "stock": 100,
-  "pack": "assets/products/oil-pack.webp"
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 1
  },
  {
   "id": "bundle-say100-1l",
@@ -6342,7 +5976,7 @@
   "was": 109,
   "imgOrig": "assets/products/nikita-c100.webp",
   "staged": true,
-  "rev": 6
+  "rev": 7
  },
  {
   "id": "nikita-c80",
@@ -6387,7 +6021,7 @@
   "was": 99,
   "imgOrig": "assets/products/nikita-c80.webp",
   "staged": true,
-  "rev": 6
+  "rev": 7
  },
  {
   "id": "nikita-c-one",
@@ -6422,7 +6056,7 @@
   "was": 75,
   "imgOrig": "assets/products/nikita-c-one.webp",
   "staged": true,
-  "rev": 6
+  "rev": 7
  },
  {
   "id": "nikita-g20",
@@ -6455,7 +6089,7 @@
   "was": 85,
   "imgOrig": "assets/products/nikita-g20.webp",
   "staged": true,
-  "rev": 6
+  "rev": 7
  },
  {
   "id": "nikita-g20-spray",
@@ -6489,7 +6123,7 @@
   "video": "assets/video/nikita-g20-film.mp4",
   "videoPoster": "assets/video/nikita-g20-film.webp",
   "videoPortrait": true,
-  "rev": 6,
+  "rev": 7,
   "imgOrig": "assets/products/nikita-g20-spray.webp",
   "staged": true
  },
@@ -6534,7 +6168,7 @@
   "was": 99,
   "imgOrig": "assets/products/nikita-n-gel.webp",
   "staged": true,
-  "rev": 6
+  "rev": 7
  },
  {
   "id": "nikita-onyx",
@@ -6570,7 +6204,7 @@
   "was": 75,
   "imgOrig": "assets/products/nikita-onyx.webp",
   "staged": true,
-  "rev": 11
+  "rev": 12
  },
  {
   "id": "nikita-p10",
@@ -6604,7 +6238,7 @@
   "video": "assets/video/nikita-p10-film.mp4",
   "videoPoster": "assets/video/nikita-p10-film.webp",
   "videoPortrait": true,
-  "rev": 7,
+  "rev": 8,
   "imgOrig": "assets/products/nikita-p10.webp",
   "staged": true
  },
@@ -6639,7 +6273,7 @@
   "was": 99,
   "imgOrig": "assets/products/hair-ce-shampoo.webp",
   "staged": true,
-  "rev": 9,
+  "rev": 10,
   "related": [
    "hair-set-ce",
    "hair-ce-mask",
@@ -6675,7 +6309,7 @@
   "active": true,
   "stock": 50,
   "was": 109,
-  "rev": 9,
+  "rev": 10,
   "imgOrig": "assets/products/hair-ce-mask.webp",
   "staged": true,
   "related": [
@@ -6715,7 +6349,7 @@
   "was": 89,
   "imgOrig": "assets/products/hair-ce-serum.webp",
   "staged": true,
-  "rev": 9,
+  "rev": 10,
   "related": [
    "hair-set-ce",
    "hair-ce-shampoo",
@@ -6751,7 +6385,7 @@
   "active": true,
   "stock": 50,
   "was": 95,
-  "rev": 9,
+  "rev": 10,
   "imgOrig": "assets/products/hair-ce-leavein.webp",
   "staged": true
  },
@@ -6786,7 +6420,7 @@
   "was": 99,
   "imgOrig": "assets/products/hair-ce-moist.webp",
   "staged": true,
-  "rev": 9
+  "rev": 10
  },
  {
   "id": "hair-ce-dandruff",
@@ -6819,7 +6453,7 @@
   "was": 99,
   "imgOrig": "assets/products/hair-ce-dandruff.webp",
   "staged": true,
-  "rev": 9
+  "rev": 10
  },
  {
   "id": "hair-acai-shampoo",
@@ -6853,7 +6487,7 @@
   "was": 99,
   "imgOrig": "assets/products/hair-acai-shampoo.webp",
   "staged": true,
-  "rev": 9,
+  "rev": 10,
   "related": [
    "hair-set-acai",
    "hair-acai-mask"
@@ -6891,7 +6525,7 @@
   "was": 109,
   "imgOrig": "assets/products/hair-acai-mask.webp",
   "staged": true,
-  "rev": 9,
+  "rev": 10,
   "related": [
    "hair-set-acai",
    "hair-acai-shampoo"
@@ -6928,7 +6562,7 @@
   "was": 99,
   "imgOrig": "assets/products/hair-hw-shampoo.webp",
   "staged": true,
-  "rev": 9,
+  "rev": 10,
   "related": [
    "hair-set-hw",
    "hair-hw-mask",
@@ -6966,7 +6600,7 @@
   "was": 109,
   "imgOrig": "assets/products/hair-hw-mask.webp",
   "staged": true,
-  "rev": 9,
+  "rev": 10,
   "related": [
    "hair-set-hw",
    "hair-hw-shampoo",
@@ -7004,7 +6638,7 @@
   "was": 89,
   "imgOrig": "assets/products/hair-hw-serum.webp",
   "staged": true,
-  "rev": 9,
+  "rev": 10,
   "related": [
    "hair-set-hw",
    "hair-hw-shampoo",
@@ -7042,7 +6676,7 @@
   "was": 95,
   "imgOrig": "assets/products/hair-hw-leavein.webp",
   "staged": true,
-  "rev": 9
+  "rev": 10
  },
  {
   "id": "hair-hw-glaze",
@@ -7075,7 +6709,7 @@
   "was": 99,
   "imgOrig": "assets/products/hair-hw-glaze.webp",
   "staged": true,
-  "rev": 9
+  "rev": 10
  },
  {
   "id": "hair-val-shampoo",
@@ -7108,7 +6742,7 @@
   "was": 99,
   "imgOrig": "assets/products/hair-val-shampoo.webp",
   "staged": true,
-  "rev": 9,
+  "rev": 10,
   "related": [
    "hair-set-val",
    "hair-val-mask",
@@ -7146,7 +6780,7 @@
   "was": 109,
   "imgOrig": "assets/products/hair-val-mask.webp",
   "staged": true,
-  "rev": 9,
+  "rev": 10,
   "related": [
    "hair-set-val",
    "hair-val-shampoo",
@@ -7184,7 +6818,7 @@
   "was": 89,
   "imgOrig": "assets/products/hair-val-serum.webp",
   "staged": true,
-  "rev": 9,
+  "rev": 10,
   "related": [
    "hair-set-val",
    "hair-val-shampoo",
@@ -7222,7 +6856,7 @@
   "was": 95,
   "imgOrig": "assets/products/hair-val-leavein.webp",
   "staged": true,
-  "rev": 9
+  "rev": 10
  },
  {
   "id": "hair-ord-shampoo",
@@ -7255,7 +6889,7 @@
   "was": 89,
   "imgOrig": "assets/products/hair-ord-shampoo.webp",
   "staged": true,
-  "rev": 9
+  "rev": 10
  },
  {
   "id": "hair-ord-mask",
@@ -7286,7 +6920,7 @@
   "active": true,
   "stock": 50,
   "was": 99,
-  "rev": 9,
+  "rev": 10,
   "imgOrig": "assets/products/hair-ord-mask.webp",
   "staged": true
  },
@@ -7321,7 +6955,7 @@
   "was": 79,
   "imgOrig": "assets/products/hair-ord-serum.webp",
   "staged": true,
-  "rev": 9
+  "rev": 10
  },
  {
   "id": "hair-ord-leavein",
@@ -7354,7 +6988,7 @@
   "was": 89,
   "imgOrig": "assets/products/hair-ord-leavein.webp",
   "staged": true,
-  "rev": 9
+  "rev": 10
  },
  {
   "id": "hair-st-mineral-wax",
@@ -7387,7 +7021,7 @@
   "was": 75,
   "imgOrig": "assets/products/hair-st-mineral-wax.webp",
   "staged": true,
-  "rev": 9
+  "rev": 10
  },
  {
   "id": "hair-st-clay-wax",
@@ -7420,7 +7054,7 @@
   "was": 75,
   "imgOrig": "assets/products/hair-st-clay-wax.webp",
   "staged": true,
-  "rev": 9
+  "rev": 10
  },
  {
   "id": "hair-st-spray",
@@ -7453,7 +7087,7 @@
   "was": 69,
   "imgOrig": "assets/products/hair-st-spray.webp",
   "staged": true,
-  "rev": 9
+  "rev": 10
  },
  {
   "id": "hair-st-mousse",
@@ -7486,7 +7120,7 @@
   "was": 75,
   "imgOrig": "assets/products/hair-st-mousse.webp",
   "staged": true,
-  "rev": 9
+  "rev": 10
  },
  {
   "id": "hair-st-color-fixer",
@@ -7519,7 +7153,7 @@
   "was": 79,
   "imgOrig": "assets/products/hair-st-color-fixer.webp",
   "staged": true,
-  "rev": 9
+  "rev": 10
  },
  {
   "id": "glass-001",
@@ -29743,7 +29377,7 @@
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 8,
+  "rev": 9,
   "options": [
    {
     "name": {
@@ -29810,7 +29444,7 @@
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 8,
+  "rev": 9,
   "options": [
    {
     "name": {
@@ -29874,7 +29508,7 @@
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 8,
+  "rev": 9,
   "options": [
    {
     "name": {
@@ -29941,7 +29575,7 @@
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 8,
+  "rev": 9,
   "options": [
    {
     "name": {
@@ -30009,7 +29643,7 @@
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 8,
+  "rev": 9,
   "options": [
    {
     "name": {
@@ -30076,7 +29710,7 @@
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 8,
+  "rev": 9,
   "options": [
    {
     "name": {
@@ -30131,18 +29765,20 @@
     "cost": 0
    }
   ],
-  "img": "assets/products/finel-range-8.webp",
-  "gallery": [],
+  "img": "assets/products/finel-range-8-st.webp",
+  "gallery": [
+   "assets/products/finel-range-8.webp"
+  ],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 10,
+  "rev": 11,
   "short": {
    "he": "שמפו כלים כפפה",
    "en": "Finel Glove dish soap"
   },
-  "thumb": "assets/products/finel-range-8-sq.webp"
+  "staged": true
  },
  {
   "id": "finel-carpet",
@@ -30165,18 +29801,20 @@
     "cost": 0
    }
   ],
-  "img": "assets/products/finel-range-9.webp",
-  "gallery": [],
+  "img": "assets/products/finel-range-9-st.webp",
+  "gallery": [
+   "assets/products/finel-range-9.webp"
+  ],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 10,
+  "rev": 11,
   "short": {
    "he": "שמפו קצף לשטיחים וריפוד",
    "en": "Finel Carpet & upholstery foam shampoo"
   },
-  "thumb": "assets/products/finel-range-9-sq.webp"
+  "staged": true
  },
  {
   "id": "glass-hangers",
@@ -30526,7 +30164,7 @@
    "hair-ce-mask",
    "hair-ce-serum"
   ],
-  "rev": 9
+  "rev": 10
  },
  {
   "id": "hair-set-acai",
@@ -30566,7 +30204,7 @@
    "hair-acai-shampoo",
    "hair-acai-mask"
   ],
-  "rev": 9
+  "rev": 10
  },
  {
   "id": "hair-set-hw",
@@ -30608,7 +30246,7 @@
    "hair-hw-mask",
    "hair-hw-serum"
   ],
-  "rev": 9
+  "rev": 10
  },
  {
   "id": "hair-set-val",
@@ -30650,6 +30288,6 @@
    "hair-val-mask",
    "hair-val-serum"
   ],
-  "rev": 9
+  "rev": 10
  }
 ]

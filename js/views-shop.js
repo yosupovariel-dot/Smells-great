@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261208222859';
-import { t, L, getLang } from './i18n.js?v=261208222859';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261208222859';
-import * as db from './db.js?v=261208222859';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261208230833';
+import { t, L, getLang } from './i18n.js?v=261208230833';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261208230833';
+import * as db from './db.js?v=261208230833';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -209,7 +209,7 @@ export function home() {
     ${homeTiles(glassSubs.map((s2) => ({ img: subImg('glass', s2), title: subName(s2), sub: `${count((x) => x.cat === 'glass' && x.sub === s2)} ${T('עיצובים', 'designs')}`, href: `#/shop/glass/${encodeURIComponent(s2)}` })))}</div></section>
 
   <section class="hs" aria-labelledby="hs7"><div class="wrap">${homeHead('DUBAI PERFUMES', html`<span id="hs7">${T('בשמי דובאי', 'Dubai perfumes')}</span>`, '', '')}
-    <a class="hs-soon" href="#/shop/dubai"><img src="${small('assets/products/cat-dubai.webp')}" alt="" loading="lazy" width="800" height="500"><span><em>${T('בקרוב', 'Coming soon')}</em><b>${T('ניחוחות עוצמתיים בהשראת עולם הבישום של דובאי', 'Bold scents inspired by the perfume world of Dubai')}</b></span></a></div></section>
+    <a class="hs-soon" href="#/shop/dubai"><img src="assets/products/cat-dubai.webp" alt="" loading="lazy" width="800" height="500"><span><em>${T('בקרוב', 'Coming soon')}</em><b>${T('ניחוחות עוצמתיים בהשראת עולם הבישום של דובאי', 'Bold scents inspired by the perfume world of Dubai')}</b></span></a></div></section>
 
   <section class="hs" aria-labelledby="hs8"><div class="wrap">${homeHead('CLEANING & AMBIENCE', html`<span id="hs8">${T('ניקיון ומוצרים משלימים', 'Cleaning & essentials')}</span>`, '#/shop/home', T('לכל המוצרים', 'All products'))}
     ${homeTiles([{ img: 'assets/products/set-nikita.webp', title: T('סדרת NIKITA', 'NIKITA range'), sub: T('ניקוי מקצועי', 'Professional cleaning'), href: `#/shop/home/${encodeURIComponent('ניקוי מקצועי NIKITA')}` },
@@ -218,7 +218,7 @@ export function home() {
       { img: 'assets/products/finel-range-5-st.webp', title: T('מרככים', 'Softeners'), sub: T('מרכך כביסה קומפקטי', 'Compact softener'), href: '#/product/finel-softener' }], 'sets')}</div></section>
 
   <section class="hs" aria-labelledby="hs9"><div class="wrap">${homeHead('WHOLESALE & STORES', html`<span id="hs9">${T('סיטונאים וחנויות', 'Wholesale & stores')}</span>`, '#/wholesale', T('לכל הפרטים', 'All the details'))}
-    <div class="hs-ws"><a class="hs-ws-img" href="#/business/stands"><img src="${small('assets/products/set-stand.webp')}" alt="${T('סטנד SAY BOUTIQUE בחנות', 'A SAY BOUTIQUE store stand')}" loading="lazy" width="1000" height="1000"></a>
+    <div class="hs-ws"><a class="hs-ws-img" href="#/business/stands"><img src="assets/products/set-stand.webp" alt="${T('סטנד SAY BOUTIQUE בחנות', 'A SAY BOUTIQUE store stand')}" loading="lazy" width="1000" height="1000"></a>
       <div class="hs-ws-copy"><p>${T('מוכרים בחנות או מנהלים עסק? סטנד מעוצב של SAY BOUTIQUE עם מפיצים, תמציות ומוצרי טיפוח — במחירי סיטונאות ועם ליווי אישי.', 'Run a store or a business? A designed SAY BOUTIQUE stand with diffusers, oils and care — at wholesale prices, with personal support.')}</p>
         <ul class="hs-ws-l"><li>${T('מחירי סיטונאות מ־5 ליטר', 'Wholesale prices from 5 L')}</li><li>${T('סטנד מעוצב לחנות', 'A designed store stand')}</li><li>${T('מיתוג אישי ומפיצים לעסקים', 'Private label & business diffusers')}</li></ul>
         <div class="hs-ws-cta"><a class="ch-go" href="#/wholesale">${T('לסיטונאים', 'Wholesale')} <span aria-hidden="true">›</span></a><a class="hh-link" href="#/business/stands">${T('סטנדים לחנויות', 'Store stands')}</a></div></div></div></div></section>
@@ -628,7 +628,7 @@ export function productPage(id) {
   </div></section>`; })() : ''}
   ${p.specs?.length ? html`<section class="specs" aria-labelledby="spec-t"><h2 id="spec-t">${T('מפרט טכני', 'Specifications')}</h2><table class="spec-tbl"><tbody>${p.specs.map(([k, v]) => html`<tr><th scope="row">${k}</th><td>${v}</td></tr>`)}</tbody></table></section>` : ''}
   ${p.device && db.product(p.device) ? (() => { const d = db.product(p.device); return html`<section class="dev-in" aria-labelledby="dev-t"><header class="lst-h"><span class="lst-k latin">IN THE BOX</span><h2 id="dev-t">${T('המכשיר במארז', 'The diffuser in the box')}: ${L(d.name)}</h2><i class="lst-orn" aria-hidden="true"></i></header>
-    <div class="dev-grid"><a class="dev-img" href="#/product/${d.id}"><img src="${small(d.pack || d.img)}" alt="${L(d.name)}" loading="lazy" width="600" height="600"></a>
+    <div class="dev-grid"><a class="dev-img" href="#/product/${d.id}"><img src="${d.pack || d.img}" alt="${L(d.name)}" loading="lazy" width="600" height="600"></a>
       <div class="dev-copy">${specBoxes(d)}${fitBlock(d)}<div class="rich dev-rich">${richText((he() || !d.desc.en ? d.desc.he : d.desc.en).split('\n\n').slice(0, 3).join('\n\n'))}</div><a class="u-link" href="#/product/${d.id}">${T('לכל הפרטים על', 'Full details on')} ${L(d.name)} <span aria-hidden="true">${arrow()}</span></a></div></div></section>`; })() : ''}
   ${!p.quote ? html`<section class="rich\" aria-label="${T('תיאור המוצר', 'Product description')}">${fitBlock(p)}${he() || !p.desc.en ? richText(p.desc.he) : richText(p.desc.en)}</section>` : ''}
   ${!p.quote && !p.addon ? html`<div class="wrap pdp-again"><p><b>${L(p.name)}</b>${p.sizes?.[0]?.price ? html` · ${m(minPrice(p))}` : ''}</p><button type="button" class="ch-go" data-action="cat-jump" data-to=".pdp-info">${p.cat === 'diffusers' ? T('לבחירת המכשיר', 'Choose your device') : p.picks ? T('לבחירת הניחוחות', 'Choose your scents') : p.glass ? T('לבחירת מידה', 'Choose a size') : T('להוספה לסל', 'Add to bag')} <span aria-hidden="true">›</span></button></div>` : ''}
@@ -1038,7 +1038,7 @@ export function businessPage(path = '') {
   return html`<div class="biz">
     <header class="biz-h wrap"><p class="c3-k">SAY BUSINESS</p><h1>${T('צומחים יחד עם SAY BOUTIQUE', 'Grow with SAY BOUTIQUE')}</h1>
       <p>${T('מחירי סיטונאות לחברות ניהול, חברות ניקיון וחנויות, אפשרויות מיתוג אישי וסטנדים עם מוצרי דוגמה לנקודות מכירה.', 'Wholesale prices, private label and point-of-sale stands.')}</p></header>
-    <div class="wrap biz-paths">${PATHS.map(([k, h, d, img]) => html`<a class="biz-p ${path === k ? 'on' : ''}" href="#/business/${k}"><span class="biz-img"><img src="${small(img)}" alt="" loading="lazy" width="500" height="400"></span><b>${h}</b><small>${d}</small></a>`)}</div>
+    <div class="wrap biz-paths">${PATHS.map(([k, h, d, img]) => html`<a class="biz-p ${path === k ? 'on' : ''}" href="#/business/${k}"><span class="biz-img"><img src="${img}" alt="" loading="lazy" width="500" height="400"></span><b>${h}</b><small>${d}</small></a>`)}</div>
     <section class="wrap biz-form-w" id="biz-form"><h2>${T('השאירו פרטים ונחזור אליכם', 'Leave your details')}</h2>
       <form class="acc-form" data-form="biz" novalidate>
         <div class="field"><label for="bz-k">${T('תחום עניין', 'Interest')} *</label><select class="input" id="bz-k" name="kind">${PATHS.map(([k, h]) => html`<option value="${k}" ${raw(path === k ? 'selected' : '')}>${h}</option>`)}</select></div>
@@ -1263,7 +1263,7 @@ export function rentalPage() {
     </div></section>
 
   <section class="rt-who wrap"><h2>${T('איפה זה עובד הכי טוב', 'Where it works best')}</h2>
-    <div class="rt-wgrid">${who.map(([h, e, d, de, img]) => html`<a class="rt-w" href="${wa}" target="_blank" rel="noopener noreferrer"><img src="${small(img)}" alt="" loading="lazy" width="600" height="600"><span><b>${T(h, e)}</b>${T(d, de)}</span></a>`)}</div></section>
+    <div class="rt-wgrid">${who.map(([h, e, d, de, img]) => html`<a class="rt-w" href="${wa}" target="_blank" rel="noopener noreferrer"><img src="${img}" alt="" loading="lazy" width="600" height="600"><span><b>${T(h, e)}</b>${T(d, de)}</span></a>`)}</div></section>
 
   <section class="rt-steps wrap"><h2>${T('שלושה צעדים. אחר כך זה פשוט עובד.', 'Three steps. Then it just works.')}</h2>
     <ol>${steps.map(([h, e, d, de], i) => html`<li><span>${i + 1}</span><b>${T(h, e)}</b><p>${T(d, de)}</p></li>`)}</ol></section>
