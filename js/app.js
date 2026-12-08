@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261208222322';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261208222322';
-import { CATEGORIES } from './data.js?v=261208222322';
-import * as db from './db.js?v=261208222322';
-import * as S from './views-shop.js?v=261208222322';
-import * as Lg from './views-legal.js?v=261208222322';
-import * as A from './views-admin.js?v=261208222322';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261208222859';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261208222859';
+import { CATEGORIES } from './data.js?v=261208222859';
+import * as db from './db.js?v=261208222859';
+import * as S from './views-shop.js?v=261208222859';
+import * as Lg from './views-legal.js?v=261208222859';
+import * as A from './views-admin.js?v=261208222859';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -292,7 +292,7 @@ function maybePromo(delay = 7000, force = false) {
   setTimeout(function show() {
     if (db.me() || $('#promo') || (!force && /^#\/(account|admin|orders|courier|checkout)/.test(location.hash))) return;
     if (document.body.classList.contains('cart-open') || $('#modal') || $('#search-ov')) { setTimeout(show, 2500); return; }
-    openSheet(S.clubSheet(), force ? 0 : 3000);
+    openSheet(force ? S.clubSheet() : S.clubIntro(), force ? 0 : 3000);
   }, delay);
 }
 // The club sheet (join → code → welcome). On an unprompted pop-up the close button waits `xDelay` ms.
@@ -306,6 +306,7 @@ function openSheet(inner, xDelay = 0, cls = '') {
   promoRelease = trapFocus(w.firstElementChild, closePromo);
   setTimeout(() => w.firstElementChild?.focus({ preventScroll: true }), 40); // the sheet, not a field: no keyboard pops up on phones
 }
+const sheetStep = (tpl) => { const s = $('#promo .supromo'); if (!s) return null; render(s, tpl); s.scrollTop = 0; const x = $('.promo-x', s); if (x) x.classList.add('show'); return s; };
 const showWelcome = (box) => { if (box) { box.classList.add('done'); render(box, S.clubWelcome()); } else openSheet(S.clubWelcome(), 0, 'done'); $('#promo .supromo')?.focus({ preventScroll: true }); };
 let promoRelease;
 function closePromo() { const w = $('#promo'); if (!w) return; w.remove(); promoRelease?.(); promoRelease = null; unlockPage(); }
@@ -566,6 +567,8 @@ document.addEventListener('click', async (e) => {
       render(w, html`<button class="lbx-x" data-action="lbx-close" aria-label="${t('close')}">×</button><div class="lbx-in"><img src="${src}" alt="${el.alt}" draggable="false"></div><p class="lbx-hint">${getLang() === 'he' ? 'צביטה עם שתי אצבעות או הקשה כפולה להגדלה' : 'Pinch or double-tap to zoom'}</p>`); document.body.append(w); pinchZoom(w); document.body.classList.add('no-scroll'); const rel = trapFocus(w, () => $('.lbx-x')?.click()); w._rel = rel; break; }
     case 'lbx-close': { const w = $('.lbx'); w?._rel?.(); w?.remove(); document.body.classList.remove('no-scroll'); break; }
     case 'top': window.scrollTo({ top: 0, behavior: 'smooth' }); break;
+    case 'club-start': { const sh = sheetStep(S.clubSheet()); sh?.focus({ preventScroll: true }); break; }
+    case 'pw-eye': { const i = el.closest('.cs-in, .field')?.querySelector('input'); if (!i) break; const show = i.type === 'password'; i.type = show ? 'text' : 'password'; el.setAttribute('aria-pressed', String(show)); el.setAttribute('aria-label', getLang() === 'he' ? (show ? 'הסתרת הסיסמה' : 'הצגת הסיסמה') : (show ? 'Hide password' : 'Show password')); break; }
     case 'join-club': e.preventDefault(); if (document.body.classList.contains('cart-open')) $('[data-action="cart-close"]')?.click(); if ($('#nav')?.classList.contains('open')) $('[data-action="menu-close"]')?.click(); if (db.me()) { location.hash = '#/club'; break; } maybePromo(0, true); break;
     case 'gd-jump': e.preventDefault(); document.getElementById(el.dataset.t)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); break;
     case 'oil-add': { db.addToCart(id, el.dataset.size, 1); closeModal(); rerender(); if (!location.hash.startsWith('#/checkout')) openCart(); toast(getLang() === 'he' ? 'התמצית נוספה להזמנה' : 'Oil added'); break; }
@@ -646,8 +649,8 @@ document.addEventListener('click', async (e) => {
     case 'a11y-t': a11yState[el.dataset.k] = !a11yState[el.dataset.k]; el.setAttribute('aria-pressed', a11yState[el.dataset.k]); applyA11y(); break;
     case 'a11y-reset': Object.keys(a11yState).forEach((k) => delete a11yState[k]); a11yState.fs = 0; applyA11y(); $$('[data-action="a11y-t"]').forEach((b) => b.setAttribute('aria-pressed', 'false')); break;
     case 'auth-tab': state.authTab = el.dataset.tab; state.fg = null; if (location.hash !== '#/account') location.hash = '#/account'; else rerender(); break;
-    case 'su-resend': (async () => { const su = state.su; if (!su) return; try { const r = await db.requestSignupCode(su.reg.phone, su.reg.email, $('.su-step')); const box = su.ctx === 'page' ? $('.auth') : $('#promo .cs-body'); render(box, S.signupCodeStep(su.reg.phone, r.demoCode, su.ctx)); toast(getLang() === 'he' ? 'נשלח קוד חדש' : 'New code sent'); } catch (x) { toast(S.authErr(x.message)); } })(); break;
-    case 'su-back': { const su = state.su; state.su = null; if (su?.ctx === 'popup') { const b = $('#promo .cs-body'); if (b) { render(b, S.clubJoin(su.reg)); const ph = $('input[name="phone"]', b); ph?.focus(); ph?.select(); } break; } state.authTab = 'register'; rerender(); const v = state.suForm || {}; for (const [k2, val] of Object.entries(v)) { const inp = document.querySelector(`form[data-form="register"] [name="${k2}"]`); if (!inp) continue; if (inp.type === 'checkbox') inp.checked = !!val; else if (k2 !== 'password') inp.value = val; } break; }
+    case 'su-resend': (async () => { const su = state.su; if (!su) return; try { const r = await db.requestSignupCode(su.reg.phone, su.reg.email, $('.su-step')); if (su.ctx === 'page') render($('.auth'), S.signupCodeStep(su.reg.phone, r.demoCode, su.ctx)); else sheetStep(S.clubCode(su.reg.phone, r.demoCode)); toast(getLang() === 'he' ? 'נשלח קוד חדש' : 'New code sent'); } catch (x) { toast(S.authErr(x.message)); } })(); break;
+    case 'su-back': { const su = state.su; state.su = null; if (su?.ctx === 'popup') { const b = sheetStep(S.clubSheet(su.reg)); if (b) { const ph = $('input[name="phone"]', b); ph?.focus(); ph?.select(); } break; } state.authTab = 'register'; rerender(); const v = state.suForm || {}; for (const [k2, val] of Object.entries(v)) { const inp = document.querySelector(`form[data-form="register"] [name="${k2}"]`); if (!inp) continue; if (inp.type === 'checkbox') inp.checked = !!val; else if (k2 !== 'password') inp.value = val; } break; }
     case 'li-resend': (async () => { const he = getLang() === 'he'; try { const r = await db.resendLoginCode(); render($('.auth'), S.loginCodeStep(r)); $('#li-c')?.focus(); toast(he ? 'נשלח קוד חדש' : 'New code sent'); } catch (x) { if (x.message === 'expired') { toast(he ? 'הזמן לאימות עבר. היכנסו שוב.' : 'Time is up. Please sign in again.'); state.authTab = 'login'; rerender(); } else toast(S.authErr(x.message)); } })(); break;
     case 'fg-resend': (async () => { try { const r = await db.requestReset(state.fg?.phone, $('#fg')); render($('#fg'), S.forgotStep(2, { phone: state.fg?.phone, demoCode: r.demoCode })); toast(getLang() === 'he' ? 'נשלח קוד חדש' : 'New code sent'); } catch (x) { toast(S.authErr(x.message)); } })(); break;
     case 'fg-login': (async () => { try { await db.finishReset(state.fg?.token); state.fg = null; state.authTab = 'login'; location.hash = '#/account'; rerender(); } catch (x) { if (['network', 'server'].includes(x.message)) { toast(S.authErr(x.message)); return; } toast(getLang() === 'he' ? 'האימות פג תוקף. נסו שוב.' : 'Verification expired.'); state.authTab = 'forgot'; rerender(); } })(); break;
@@ -828,7 +831,7 @@ document.addEventListener('submit', async (e) => {
     if (bad) { err.textContent = bad[2]; f.elements[bad[0]].focus(); return; }
     d.newsletter = !!f.elements.newsletter?.checked;
     btn.disabled = true;
-    try { db.precheckSignup(d.email, d.phone); const r = await db.requestSignupCode(d.phone, d.email, f); state.su = { reg: d, ctx: 'popup' }; render($('#promo .cs-body'), S.signupCodeStep(d.phone, r.demoCode, 'popup')); $('#su-c')?.focus(); }
+    try { db.precheckSignup(d.email, d.phone); const r = await db.requestSignupCode(d.phone, d.email, f); state.su = { reg: d, ctx: 'popup' }; sheetStep(S.clubCode(d.phone, r.demoCode)); $('#su-c')?.focus(); }
     catch (x) { err.textContent = S.authErr(x.message); btn.disabled = false; }
     return;
   }

@@ -4708,3 +4708,32 @@ html.a11y-stop .cs-burst{animation:none!important}
   .hs-soon span{position:static;justify-content:center;gap:.8rem;padding:2.4rem clamp(1.6rem,3vw,3rem);background:none}
   .hs-soon b{font-size:clamp(1.3rem,1.9vw,1.75rem);line-height:1.35;max-width:22ch}
 }
+
+/* SAY CLUB sheet v3 (owner's reference): gold frame, gold pill buttons, intro → compact form → lock card on the code step */
+.supromo.cs{box-shadow:0 50px 100px -30px rgba(0,0,0,.75),0 0 0 1.5px rgba(214,184,122,.92)!important}
+.cs-go,.cs .otp-step .btn{display:flex;align-items:center;justify-content:center;gap:.5rem;height:54px;border:0;border-radius:999px!important;background:linear-gradient(180deg,#E9D29E 0%,#CBA769 55%,#B38D4F 100%);color:#16130F;font:700 1.02rem Rubik,sans-serif;box-shadow:0 14px 26px -14px rgba(138,106,54,.9),inset 0 1px 0 rgba(255,255,255,.55)}
+.cs-go:hover,.cs .otp-step .btn:hover{background:linear-gradient(180deg,#EED9A8 0%,#D1AE70 55%,#B8934F 100%);filter:none}
+.cs-go span{font-size:1.2rem;line-height:1}
+.cs-go:focus-visible,.cs .otp-step .btn:focus-visible{outline:2px solid #16130F;outline-offset:3px}
+/* one compact card for the form, a lock card for the code */
+.cs-art.sm,.cs-art.lock{--cw:118px;height:122px}
+.cs-art.sm .cs-card.front,.cs-art.lock .cs-card.front{--x:0px;--y:calc(var(--cw)*-.02);--r:-5deg}
+.cs-art.sm .cs-orb,.cs-art.lock .cs-orb{width:calc(var(--cw)*1.8);margin-left:calc(var(--cw)*-.9)}
+.cs-lock{width:30%;height:auto;margin-top:calc(var(--cw)*-.06);filter:drop-shadow(0 2px 8px rgba(240,215,160,.5))}
+/* intro: perks in a cream panel */
+.cs-intro{padding-top:1.5rem}
+.cs-intro .cs-big{margin:.1rem 0 1rem}
+.cs-list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin:0 0 1.15rem;padding:.9rem .6rem;border-radius:18px;background:#F3EADB;border:1px solid #E8DBC2}
+.cs-list li{display:flex;flex-direction:column;align-items:center;gap:.45rem;font-size:.8rem;font-weight:600;line-height:1.3;color:#2a241d;text-wrap:balance}
+.cs-list svg{width:38px;height:38px;padding:8px;border-radius:50%;background:#FBF8F3;border:1px solid rgba(201,173,122,.7);fill:none;stroke:#A9874F;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cs-intro .cs-goldbtn{width:100%;border:0;cursor:pointer}
+/* password eye */
+.cs-eye{flex:none;display:grid;place-items:center;width:36px;height:36px;margin-inline-end:-.4rem;padding:0;border:0;border-radius:50%;background:none;color:#8A7A66;cursor:pointer}
+.cs-eye svg{width:20px;height:20px;stroke:currentColor!important}
+.cs-eye svg + svg{display:none}
+.cs-eye[aria-pressed="true"] svg{display:none}
+.cs-eye[aria-pressed="true"] svg + svg{display:block}
+.cs-eye:hover{color:#16130F;background:#F3EADB}
+.cs-eye:focus-visible{outline:2px solid #A9874F;outline-offset:1px}
+@media (min-width:761px){.cs-art.sm,.cs-art.lock{--cw:126px;height:132px}}
+@media (max-height:720px){.cs-art.sm,.cs-art.lock{--cw:100px;height:100px}.cs-list{padding:.6rem .4rem;margin-bottom:.8rem}.cs-list svg{width:32px;height:32px;padding:6px}}
