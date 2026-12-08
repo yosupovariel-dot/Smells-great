@@ -330,8 +330,7 @@
    "assets/products/say-100-2.webp",
    "assets/products/say-100-8.webp",
    "assets/products/say-100-4.webp",
-   "assets/products/say-100-9.webp",
-   "assets/products/say-100-12.webp"
+   "assets/products/say-100-9.webp"
   ],
   "fit": "contain",
   "upsellKit": true,
@@ -6557,8 +6556,10 @@
     "cost": 24
    }
   ],
-  "img": "assets/products/nikita-p10.webp",
-  "gallery": [],
+  "img": "assets/products/nikita-p10-st.webp",
+  "gallery": [
+   "assets/products/nikita-p10.webp"
+  ],
   "fit": "cover",
   "active": true,
   "stock": 50,
@@ -6568,7 +6569,7 @@
   "videoPortrait": true,
   "rev": 7,
   "imgOrig": "assets/products/nikita-p10.webp",
-  "staged": false
+  "staged": true
  },
  {
   "id": "hair-ce-shampoo",
