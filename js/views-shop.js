@@ -75,7 +75,7 @@ const FAMILY_EN_SHORT = { 'בתי מלון ויוקרה': 'Hotel collection', '�
 // One honest, concrete benefit per product (what the customer actually gets).
 const BENEFIT = {
   'say-room-office': ['עד 20 מ"ר · סוללות או USB', 'Up to 20 m² · battery or USB'], 'say-car': ['נטען · חיישן תנועה', 'Rechargeable · motion sensor'],
-  'say-100': ['עד 100 מ"ר · 3 מדבקות מתנה', 'Up to 100 m² · 3 free wraps'], 'say-150': ['עד 150 מ"ר · שליטה מהאפליקציה', 'Up to 150 m² · app control'],
+  'say-100': ['עד 100 מ"ר · טפט עיצובי מתנה', 'Up to 100 m² · a free designer skin'], 'say-150': ['עד 150 מ"ר · בלוטות\' ואפליקציה', 'Up to 150 m² · Bluetooth & app'],
   'say-300': ['עד 300 מ"ר · Wi-Fi · מכל ליטר', 'Up to 300 m² · Wi-Fi · 1L tank'], 'say-400': ['עד 2,000 מ"ק · אלומיניום', 'Up to 2,000 m³ · aluminium'],
   'kit-14': ['14 × 10 מ"ל · בוחרים בעצמכם', '14 × 10 ml · your choice'], 'kit-4': ['4 × 30 מ"ל · מארז מתנה', '4 × 30 ml · gift box'],
   'bundle-say100-1l': ['כולל: SAY 100 + תמצית 1 ליטר', 'Includes SAY 100 + 1L oil'], 'bundle-say150-1l': ['כולל: SAY 150 + תמצית 1 ליטר', 'Includes SAY 150 + 1L oil'],
@@ -488,12 +488,14 @@ function cmpPrice(p, s, priceOf) {
   if (p.cat === 'oils') { const base = p.sizes.find((x) => ml(x.label)); const v = ml(s.label); if (base && v && s !== base) { const was = Math.round((priceOf(base) / ml(base.label)) * v); if (was > now) return { was, save: Math.round((1 - now / was) * 100) }; } return { was: 0, save: 0 }; }
   return p.was > now ? { was: p.was, save: Math.round((1 - now / p.was) * 100) } : { was: 0, save: 0 };
 }
-// SAY 100 skins: pick up to three designs (included with the device).
+// SAY 100 skins: one design is included with the device; every extra design is a paid add-on
+// (catalog item "say-skin-extra" — its price is set in the admin like any product).
+export const skinEach = () => { const x = db.product('say-skin-extra'); if (!x) return 0; const s = x.sizes[0]; return db.me()?.role === 'wholesale' && s.wholesale ? s.wholesale : s.price; };
 function skinPicker(p) {
-  const n = p.skinsFree || 3;
-  return html`<fieldset class="skins" aria-describedby="sk-n"><legend><span><b>${T('טפטים להלבשת המכשיר', 'Device skins')}</b><small>${T(`בחרו עד ${n} עיצובים — מתנה עם המכשיר`, `Pick up to ${n} designs — included free`)}</small></span><em id="sk-n" class="sk-n" aria-live="polite">0/${n}</em></legend>
-    <div class="sk-grid" data-max="${n}">${p.skins.map((k) => html`<label class="sk"><input type="checkbox" name="skin" value="${k.he}" data-input="skin"><span><img src="${k.img}" alt="" loading="lazy" width="360" height="520"><b>${L(k)}</b></span></label>`)}</div>
-    <p class="sk-hint">${T('לא בחרתם? נשלח את 3 העיצובים האהובים ביותר.', 'No choice? We send our 3 most-loved designs.')}</p></fieldset>`;
+  const free = p.skinsFree ?? 1; const each = skinEach();
+  return html`<fieldset class="skins" aria-describedby="sk-n"><legend><span><b>${T('טפטים להלבשת המכשיר', 'Device skins')}</b><small>${free === 1 ? T('עיצוב אחד מתנה עם המכשיר', 'One design free with the device') : T(`${free} עיצובים מתנה עם המכשיר`, `${free} designs free with the device`)}${each ? html`<br>${T('כל עיצוב נוסף', 'Each extra design')} <b class="sk-each">+${m(each)}</b>` : ''}</small></span><em id="sk-n" class="sk-n" aria-live="polite">${T('מתנה', 'Free')}</em></legend>
+    <div class="sk-grid" data-free="${free}" data-each="${each}">${p.skins.map((k) => html`<label class="sk"><input type="checkbox" name="skin" value="${k.he}" data-input="skin" data-name="${L(k)}"><span><img src="${k.img}" alt="" loading="lazy" width="338" height="520"><b>${L(k)}</b></span></label>`)}</div>
+    <p class="sk-hint">${T('לא בחרתם? נשלח את העיצוב האהוב ביותר.', 'No choice? We send our most-loved design.')}</p></fieldset>`;
 }
 // Printed glass: shape first (rectangle / panoramic / square / custom), then the sizes of that shape.
 const SHAPES = [['rect', 'מלבן', 'Rectangle', '<rect x="3" y="6" width="18" height="12" rx="1"/>'], ['pano', 'פנורמי', 'Panoramic', '<rect x="1.5" y="8.5" width="21" height="7" rx="1"/>'], ['square', 'ריבוע', 'Square', '<rect x="5" y="5" width="14" height="14" rx="1"/>'], ['custom', 'התאמה אישית', 'Custom', '<rect x="4" y="4" width="16" height="16" rx="1" stroke-dasharray="3 2.5"/><path d="M9 12h6M12 9v6"/>']];
@@ -538,13 +540,13 @@ const shortV = (v) => String(v || '').replace(/\s*\(.*$/, '').replace(/^.*[–-]
 function specBoxes(p) {
   if (p.cat !== 'diffusers' || !p.specs?.length) return BENEFIT[p.id] ? html`<p class="pdp-benefit">${T(...BENEFIT[p.id])}</p>` : '';
   const cov = (spec(p, 'שטח כיסוי').match(/עד\s*[\d,]+\s*מ"[רק]/) || [shortV(spec(p, 'שטח כיסוי'))])[0];
-  const ctl = spec(p, 'שליטה ובקרה', 'שליטה'); const ctlS = /wi-?fi/i.test(ctl) ? 'Wi-Fi + אפליקציה' : /אפליקציה|bluetooth/i.test(ctl) ? 'אפליקציה + Bluetooth' : shortV(ctl) || shortV(spec(p, 'חיישן חכם')) || 'לחצן הפעלה';
+  const ctl = spec(p, 'שליטה ובקרה', 'שליטה');
   const pow = shortV(spec(p, 'הספק', 'מקור כוח'));
   const fill = shortV(spec(p, 'קיבולת מכל שמן', 'קיבולת בקבוק שמן', 'קיבולת בקבוק מילוי'));
   const noise = spec(p, 'רמת רעש'); const noiseS = (noise.match(/\d+\s*dBA?/i) || [''])[0] ? `${T('עד', 'up to')} ${(noise.match(/\d+\s*dBA?/i))[0].replace(/\s+/g, '')}` : noise ? T('שקט במיוחד', 'Ultra quiet') : '';
   const src = spec(p, 'מקור כוח'); const srcS = /סוללה נטענת/.test(src) ? T('סוללה נטענת', 'Rechargeable') : /USB|סוללות/.test(src) ? T('USB או סוללות', 'USB or batteries') : '';
-  const sensor = spec(p, 'חיישן חכם');
-  const ctlShort = /wi-?fi/i.test(ctl) ? T('Wi-Fi ואפליקציה', 'Wi-Fi & app') : /אפליקציה|bluetooth/i.test(ctl) ? T('אפליקציה', 'App') : /טיימר/.test(ctl) ? T('טיימר חכם', 'Smart timer') : /תנועה/.test(sensor + ctl) ? T('חיישן תנועה', 'Motion sensor') : T('לחצן הפעלה', 'On/off button');
+  // Every SAY diffuser pairs with the SAY app over Bluetooth (SAY 300 adds Wi-Fi).
+  const ctlShort = /wi-?fi/i.test(ctl) ? T("Wi-Fi, בלוטות' ואפליקציה", 'Wi-Fi, Bluetooth & app') : T("בלוטות' ואפליקציה", 'Bluetooth & app');
   const powW = (pow.match(/\d+(?:\.\d+)?\s*W/i) || [''])[0].replace(/\s+/g, '');
   const powShort = powW || (/סוללה נטענת|נטענ/.test(pow + src) ? T('סוללה נטענת', 'Rechargeable') : /USB|סוללות/.test(pow + src) ? T('USB או סוללות', 'USB or batteries') : shortV(pow).split(/[ (]/)[0]);
   const covShort = /^\d/.test(String(cov)) ? T('עד ', 'up to ') + cov : String(cov).replace(/^עד\s*/, T('עד ', 'up to '));

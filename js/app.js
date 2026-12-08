@@ -1,4 +1,4 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261208214614';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261208214614';
 import { t, getLang, setLang, applyLang } from './i18n.js?v=261208214614';
 import { CATEGORIES } from './data.js?v=261208214614';
 import * as db from './db.js?v=261208214614';
@@ -161,6 +161,31 @@ function startTicker() {
 
 // ---------- Hero slides ----------
 let slideTimer, slideIdx = 0;
+// Bring a product-gallery slide into view: on phones swipe to it and scroll the page up to the photo,
+// so a customer who picks a colour or a skin sees it at once without scrolling.
+function goSlide(f, page = true) {
+  const sw = $('.swipe'); if (!f || !sw) return;
+  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  const hb = Math.max(0, $('.hdr')?.getBoundingClientRect().bottom || 0) + 10;
+  if (sw.scrollWidth > sw.clientWidth + 2) {
+    sw.scrollTo({ left: f.offsetLeft - sw.offsetLeft, behavior });
+    if (page) { const r = sw.getBoundingClientRect(); if (r.top < hb || r.bottom > innerHeight) window.scrollTo({ top: r.top + scrollY - hb, behavior }); }
+  } else { const r = f.getBoundingClientRect(); if (page || r.top < hb || r.bottom > innerHeight) window.scrollTo({ top: r.top + scrollY - hb, behavior }); }
+}
+// The design a customer just picked (e.g. a SAY 100 skin), shown as the first gallery slide.
+function showPick(src, name) {
+  const sw = $('.swipe'); if (!sw) return;
+  let f = $('.pg-pick', sw);
+  if (!f) {
+    f = document.createElement('figure'); f.className = 'pg-slide pg-pick';
+    const im = document.createElement('img'); im.setAttribute('data-action', 'zoom'); im.tabIndex = 0; im.width = 1000; im.height = 1250; im.decoding = 'async';
+    const cap = document.createElement('figcaption'); f.append(im, cap); sw.prepend(f);
+  }
+  const im = $('img', f); im.src = src; im.alt = name;
+  $('figcaption', f).textContent = (getLang() === 'he' ? 'העיצוב שבחרתם · ' : 'Your pick · ') + name;
+  goSlide(f);
+}
+
 function showSlide(i) {
   const ss = $$('.slide, .hh-s'); if (!ss.length) return;
   slideIdx = (i + ss.length) % ss.length;
@@ -347,8 +372,8 @@ function route() {
   if (matchMedia('(max-width:800px)').matches) $$('.ftr-col').forEach((d) => d.removeAttribute('open'));
   const sw = $('.swipe'); if (sw) {
     const mark = (i) => { $$('.swipe-dots i').forEach((d, k) => d.classList.toggle('on', k === i)); $$('.pg-rail button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); const n = $('#pg-n'); if (n) n.textContent = i + 1; };
-    sw.addEventListener('scroll', () => { if (sw.scrollWidth > sw.clientWidth + 2) mark(Math.round(Math.abs(sw.scrollLeft) / sw.clientWidth)); }, { passive: true });
-    if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting && sw.scrollWidth <= sw.clientWidth + 2) mark(+x.target.dataset.i); }), { rootMargin: '-45% 0px -45% 0px' }); $$('.pg-slide', sw).forEach((f) => io.observe(f)); }
+    sw.addEventListener('scroll', () => { if (sw.scrollWidth <= sw.clientWidth + 2) return; const f = $$('.pg-slide', sw)[Math.round(Math.abs(sw.scrollLeft) / sw.clientWidth)]; if (f?.dataset.i) mark(+f.dataset.i); }, { passive: true });
+    if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting && sw.scrollWidth <= sw.clientWidth + 2 && x.target.dataset.i) mark(+x.target.dataset.i); }), { rootMargin: '-45% 0px -45% 0px' }); $$('.pg-slide', sw).forEach((f) => io.observe(f)); }
   }
   applyA11y(); applyStyleAttrs(); startTicker(); bars(); startSlides(); startCatRail(); reelMotion(); floaters(); studioShots(); observeReveal(); observeBuy(); watchRails(); markCached();
 }
@@ -597,7 +622,7 @@ document.addEventListener('click', async (e) => {
     case 'cart-close': closeCart(); break;
     case 'slide': showSlide(+el.dataset.i); clearInterval(slideTimer); break;
     case 'slide-step': showSlide(slideIdx + +el.dataset.d); clearInterval(slideTimer); break;
-    case 'thumb': { const f = $$('.pg-slide')[+el.dataset.i]; const sw = $('.swipe'); if (!f || !sw) break; if (sw.scrollWidth > sw.clientWidth + 2) sw.scrollTo({ left: f.offsetLeft - sw.offsetLeft, behavior: 'smooth' }); else window.scrollTo({ top: f.getBoundingClientRect().top + scrollY - 110, behavior: 'smooth' }); break; }
+    case 'thumb': goSlide($(`.pg-slide[data-i="${+el.dataset.i}"]`), false); break;
     case 'go-cart': closeModal(); openCart(); break;
     case 'qa-step': { const n = el.closest('.qa')?.querySelector('.qa-n'); if (n) n.textContent = Math.max(1, Math.min(20, (+n.textContent || 1) + +el.dataset.d)); break; }
     case 'quick-add': { const p = db.product(id); const n = Math.max(1, Math.min(20, +(el.closest('.qa')?.querySelector('.qa-n')?.textContent) || 1)); db.addToCart(id, p.sizes[0].label, n, p.options?.[0]?.values?.[0]?.he || ''); refreshCart?.(); toast(`${t('added')}: ${p.name[getLang()]}${n > 1 ? ` × ${n}` : ''}`); const q = el.closest('.qa')?.querySelector('.qa-n'); if (q) q.textContent = '1';
@@ -713,7 +738,15 @@ document.addEventListener('change', (e) => {
     if (note) note.hidden = !w || !!el.dataset.sale;
     const k = $('.ml10'); if (k) k.hidden = !/^10\s*מ"ל$|^10\s*ml$/i.test(el.value.trim());
   }
-  if (k === 'skin') { const box = el.closest('.sk-grid'); const max = +box.dataset.max; const on = $$('[data-input="skin"]:checked', box); if (on.length > max) { el.checked = false; toast(getLang() === 'he' ? `אפשר לבחור עד ${max} עיצובים` : `Up to ${max} designs`); } const n = $('#sk-n'); if (n) n.textContent = `${$$('[data-input="skin"]:checked', box).length}/${max}`; }
+  if (k === 'skin') {
+    const he = getLang() === 'he'; const box = el.closest('.sk-grid'); const free = +box.dataset.free || 0; const each = +box.dataset.each || 0;
+    const on = $$('[data-input="skin"]:checked', box); const extra = Math.max(0, on.length - free);
+    $$('.sk', box).forEach((l) => l.removeAttribute('data-tag'));
+    on.forEach((c, i) => c.closest('.sk').setAttribute('data-tag', i < free ? (he ? 'מתנה' : 'Free') : `+${money(each, getLang())}`));
+    const n = $('#sk-n'); if (n) n.textContent = extra ? `${on.length} ${he ? 'עיצובים' : 'designs'} · +${money(extra * each, getLang())}` : on.length ? (he ? `${on.length === 1 ? 'עיצוב 1' : on.length + ' עיצובים'} · מתנה` : `${on.length} · free`) : (he ? 'מתנה' : 'Free');
+    if (el.checked) showPick($('img', el.closest('.sk')).getAttribute('src'), el.dataset.name || el.value);
+    else if (!on.length) $('.pg-pick')?.remove();
+  }
   if (k === 'cart-all') { $$('[data-input="cart-sel"]').forEach((c) => (c.checked = el.checked)); cartSelCount(); }
   if (k === 'cart-sel') cartSelCount();
   if (k === 'gl-hang') { const c = $('.gl-hcol'); if (c) c.hidden = !el.checked; }
@@ -729,9 +762,9 @@ document.addEventListener('change', (e) => {
     if (!custom) { const r = $(`.gl-sizes[data-shape="${el.value}"] input[name="size"]`); if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } }
   }
   if (k === 'opt' && el.dataset.img) {
-    const want = el.dataset.img.replace(/-sm\.webp$/, '.webp'); const slides = $$('.pg-slide'); let i = slides.findIndex((f) => f.querySelector('img').getAttribute('src').replace(/-sm\.webp$/, '.webp') === want);
-    if (i < 0 && slides[0]) { slides[0].querySelector('img').src = el.dataset.img; i = 0; }
-    $$('.pg-rail button')[i]?.click();
+    const want = el.dataset.img.replace(/-sm\.webp$/, '.webp'); const slides = $$('.pg-slide[data-i]'); let f = slides.find((x) => x.querySelector('img').getAttribute('src').replace(/-sm\.webp$/, '.webp') === want);
+    if (!f && slides[0]) { slides[0].querySelector('img').src = el.dataset.img; f = slides[0]; }
+    goSlide(f);
   }
   if (k === 'use-points') { db.setUsePoints(el.checked); rerender(); return; }
   if (k === 'pick' || k === 'surprise') {
@@ -771,12 +804,13 @@ document.addEventListener('submit', async (e) => {
       else if (picks.length !== p.picks) { $('#add-err').textContent = getLang() === 'he' ? `יש לבחור ${p.picks} ניחוחות (נבחרו ${picks.length})` : `Please choose ${p.picks} scents (${picks.length} chosen)`; $('.picker').scrollIntoView({ block: 'center' }); return; }
       else opt = (opt ? opt + ' · ' : '') + picks.join(', ');
     }
-    const skins = d.getAll('skin').map((x) => clean(x, 40)).slice(0, p.skinsFree || 3);
-    if (p.skins?.length) opt = (opt ? opt + ' · ' : '') + (getLang() === 'he' ? 'טפטים: ' : 'Skins: ') + (skins.length ? skins.join(', ') : (getLang() === 'he' ? 'הפופולריים' : 'most loved'));
+    const skins = d.getAll('skin').map((x) => clean(x, 40)).slice(0, 20); const freeSk = (p.skinsFree ?? 1) * qty; const extraSk = skins.slice(freeSk);
+    if (p.skins?.length) opt = (opt ? opt + ' · ' : '') + (getLang() === 'he' ? (skins.length > 1 ? 'טפטים: ' : 'טפט: ') : 'Skins: ') + (skins.length ? skins.join(', ') : (getLang() === 'he' ? 'האהוב ביותר' : 'most loved'));
     if (p.glass?.upload) { const cap = clean($('#gl-cap2')?.value || '', 80); const fl = $('#gl-f2')?.files?.[0]; if (!fl) { $('#add-err').textContent = getLang() === 'he' ? 'נא לצרף את התמונה שתרצו להדפיס' : 'Please attach your photo'; $('.gl-upwrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } state.glFile = fl; opt = (opt ? opt + ' · ' : '') + (getLang() === 'he' ? 'קובץ: ' : 'File: ') + clean(fl.name, 60) + (cap ? ` · ${getLang() === 'he' ? 'כיתוב' : 'Text'}: ${cap}` : ''); }
     $('#add-err').textContent = '';
     db.addToCart(f.dataset.id, d.get('size'), qty, opt); toast(t('added'));
     if (p.glass && d.get('hang')) db.addToCart('glass-hangers', 'יחידה', qty, clean(d.get('hangc') || 'שחור', 20));
+    if (extraSk.length && db.product('say-skin-extra')) db.addToCart('say-skin-extra', 'יחידה', extraSk.length, clean(extraSk.join(', '), 200));
     if (p.glass?.upload && state.glFile) { modal(S.glassFileNote()); return; }
     if (p.cat === 'diffusers' && S.needsOil()) modal(S.oilNudge('add')); else if (p.upsellKit && !db.cart().some((l) => db.product(l.pid)?.picks)) modal(S.kitUpsell()); else modal(S.addedModal(p));
   }
