@@ -1,8 +1,8 @@
 // Data layer. Currently backed by browser storage (demo / preview mode).
 // Every function here maps 1:1 to a future server API endpoint — swap the bodies for fetch() calls
 // when hosting is connected. Never trust the client for prices/roles in production: the server must re-validate.
-import { SEED_PRODUCTS } from './data.js?v=261206105526';
-import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261206105526';
+import { SEED_PRODUCTS } from './data.js?v=261208082259';
+import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261208082259';
 
 const K = (k) => 'say9_' + k;
 const read = (k, d) => { try { const v = localStorage.getItem(K(k)); return v ? JSON.parse(v) : d; } catch { return d; } };
@@ -71,20 +71,51 @@ export async function register({ name, email, phone, password, wholesale, biz, n
   l.push(u); saveUsers(l); setSession(u.id); return publicUser(u);
 }
 
+const phoneKey = (x) => String(x || '').replace(/\D/g, '').replace(/^972/, '0');
 const ATTEMPTS = 5, LOCK_MS = 5 * 60 * 1000;
-export async function login(email, password) {
-  email = email.toLowerCase().trim();
+// Sign-in is two steps: username (e-mail, staff username or phone) + password, then a 6-digit code
+// texted to the phone on the account. The session opens only after the code is verified.
+const findLogin = (id) => {
+  const l = users(); const e = String(id || '').toLowerCase().trim();
+  const byName = l.find((x) => x.email === e); if (byName) return byName;
+  const p = phoneKey(e); if (!/^0\d{8,9}$/.test(p)) return null;
+  const hits = l.filter((x) => x.phone && phoneKey(x.phone) === p);
+  return hits.length === 1 ? hits[0] : null;     // a phone shared by several accounts is not a username
+};
+const maskPh = (ph) => { const d = phoneKey(ph); return d.length >= 7 ? `${d.slice(0, 3)}-•••-${d.slice(-4)}` : ''; };
+export async function login(id, password) {
+  let key = String(id || '').toLowerCase().trim(); if (/^[\d\s+()-]+$/.test(key)) key = phoneKey(key);
   const lock = read('lock', {});
-  const rec = lock[email] || { n: 0, until: 0 };
+  const rec = lock[key] || { n: 0, until: 0 };
   if (rec.until > Date.now()) throw new Error('locked');
-  const u = users().find((x) => x.email === email);
+  const u = findLogin(key);
   // Always run the hash to keep timing uniform.
   const h = await hashPw(password, u?.salt || 'AAAAAAAAAAAAAAAAAAAAAA==');
   if (!u || u.blocked || !safeEq(h.hash, u.hash)) {
     rec.n++; if (rec.n >= ATTEMPTS) { rec.until = Date.now() + LOCK_MS; rec.n = 0; }
-    lock[email] = rec; write('lock', lock); throw new Error('fail');
+    lock[key] = rec; write('lock', lock); throw new Error('fail');
   }
-  delete lock[email]; write('lock', lock);
+  delete lock[key]; write('lock', lock);
+  if (!/^0\d{8,9}$/.test(phoneKey(u.phone))) throw new Error('noPhone');
+  const r = await sendOtp(u.phone, 'login');
+  try { sessionStorage.setItem(K('mfa'), JSON.stringify({ id: u.id, exp: Date.now() + OTP_TTL })); } catch {}
+  return { phone: maskPh(u.phone), demoCode: r.demoCode };
+}
+const pendingLogin = () => {
+  let r = null; try { r = JSON.parse(sessionStorage.getItem(K('mfa')) || 'null'); } catch {}
+  const u = r && r.exp > Date.now() ? users().find((x) => x.id === r.id && !x.blocked) : null;
+  if (!u) throw new Error('expired');
+  return u;
+};
+export async function resendLoginCode() {
+  const u = pendingLogin(); const r = await sendOtp(u.phone, 'login');
+  try { sessionStorage.setItem(K('mfa'), JSON.stringify({ id: u.id, exp: Date.now() + OTP_TTL })); } catch {}
+  return { phone: maskPh(u.phone), demoCode: r.demoCode };
+}
+export async function verifyLoginCode(code) {
+  const u = pendingLogin();
+  await checkOtp(u.phone, code, 'login');
+  try { sessionStorage.removeItem(K('mfa')); } catch {}
   setSession(u.id); return publicUser(u);
 }
 // ---------- Account recovery by phone (OTP) ----------
@@ -92,7 +123,6 @@ export async function login(email, password) {
 // connected, set this to false and send the code from the server — never return it to the browser.
 export const DEMO_OTP = true;
 const OTP_TTL = 10 * 60 * 1000, OTP_TRIES = 5, OTP_LOCK = 15 * 60 * 1000, OTP_MAX_SENDS = 3, OTP_WINDOW = 15 * 60 * 1000;
-const phoneKey = (x) => String(x || '').replace(/\D/g, '').replace(/^972/, '0');
 const sha = async (t) => b64(await crypto.subtle.digest('SHA-256', enc.encode(t)));
 const rnd6 = () => String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
 const otpStore = () => read('otp', {});
@@ -148,7 +178,7 @@ async function takeReset(token) {
 export async function finishReset(token, newPw) {
   const r = await takeReset(token); const l = users(); const u = l.find((x) => x.id === r.id); if (!u || u.blocked) throw new Error('expired');
   if (newPw) { Object.assign(u, await hashPw(newPw), { mustChange: false }); saveUsers(l); }
-  const lock = read('lock', {}); delete lock[u.email]; write('lock', lock);
+  const lock = read('lock', {}); delete lock[u.email]; delete lock[phoneKey(u.phone)]; write('lock', lock);
   try { sessionStorage.removeItem(K('rst')); } catch {}
   setSession(u.id); return publicUser(u);
 }
@@ -168,7 +198,7 @@ export async function finishEmailReset(token, newPw) {
   const l = users(); const u = l.find((x) => x.id === r.id); if (!u || u.blocked) throw new Error('expired');
   Object.assign(u, await hashPw(newPw), { mustChange: false }); saveUsers(l);
   delete all[k]; write('emrst', all);
-  const lock = read('lock', {}); delete lock[u.email]; write('lock', lock);
+  const lock = read('lock', {}); delete lock[u.email]; delete lock[phoneKey(u.phone)]; write('lock', lock);
   setSession(u.id); return publicUser(u);
 }
 export async function changePassword(id, pw) {

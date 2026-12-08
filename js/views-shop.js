@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261206105526';
-import { t, L, getLang } from './i18n.js?v=261206105526';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261206105526';
-import * as db from './db.js?v=261206105526';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261208082259';
+import { t, L, getLang } from './i18n.js?v=261208082259';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261208082259';
+import * as db from './db.js?v=261208082259';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -887,7 +887,7 @@ export function account(tab = 'login', aud = 'retail') {
     <form data-form="${isLogin ? 'login' : 'register'}" novalidate>
       ${isLogin ? '' : html`<div class="field"><label for="r-name">${t('fullName')} *</label><input class="input" id="r-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="w-n">${why('w-n', 'כדי שנדע איך לפנות אליכם', 'So we know how to address you')}</div>
         <div class="field"><label for="r-phone">${t('phone')} *</label><input class="input" id="r-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" aria-describedby="w-p">${why('w-p', 'לעדכוני משלוח — ולשחזור החשבון בקוד SMS אם תשכחו סיסמה', 'For delivery updates and SMS account recovery')}</div>`}
-      <div class="field"><label for="a-email">${isLogin ? T('אימייל או שם משתמש', 'Email or username') : t('email')} *</label><input class="input" id="a-email" name="email" type="${isLogin ? 'text' : 'email'}" autocomplete="${isLogin ? 'username' : 'email'}" autocapitalize="none" spellcheck="false" required maxlength="120" ${raw(isLogin ? '' : 'aria-describedby="w-e"')}>${isLogin ? '' : why('w-e', 'זה גם שם המשתמש שלכם. לשם נשלח אישור הזמנה וקבלה', 'This is also your username; receipts go here')}</div>
+      <div class="field"><label for="a-email">${isLogin ? T('שם משתמש', 'Username') : t('email')} *</label><input class="input" id="a-email" name="email" type="${isLogin ? 'text' : 'email'}" autocomplete="${isLogin ? 'username' : 'email'}" autocapitalize="none" spellcheck="false" required maxlength="120" ${raw(isLogin ? 'aria-describedby="w-u"' : 'aria-describedby="w-e"')}>${isLogin ? why('w-u', 'האימייל או מספר הטלפון שאיתם נרשמתם', 'The e-mail or phone number you registered with') : why('w-e', 'זה גם שם המשתמש שלכם. לשם נשלח אישור הזמנה וקבלה', 'This is also your username; receipts go here')}</div>
       <div class="field"><label for="a-pass">${t('password')} *</label><input class="input" id="a-pass" name="password" type="password" autocomplete="${isLogin ? 'current-password' : 'new-password'}" required minlength="${isLogin ? 1 : 8}" maxlength="128" aria-describedby="a-pass-h"><small id="a-pass-h" class="muted fld-why">${isLogin ? '' : t('badPass')}</small></div>
       ${isLogin ? html`<button type="button" class="fg-link" data-action="auth-tab" data-tab="forgot">${T('שכחתי סיסמה או שם משתמש', 'Forgot password or username')}</button>` : html`
         <div class="field"><label for="r-bd">${T('תאריך לידה', 'Birthday')} <em class="opt">${T('רשות', 'optional')}</em></label><input class="input" id="r-bd" name="birthday" type="date" aria-describedby="w-b">${why('w-b', 'כדי שנוכל לפנק אתכם ביום ההולדת', 'So we can treat you on your birthday')}</div>
@@ -900,8 +900,22 @@ export function account(tab = 'login', aud = 'retail') {
         <label class="check"><input type="checkbox" name="agree" required><span>${t('agree')}<a href="#/terms">${t('terms')}</a>${t('and')}<a href="#/privacy">${t('privacy')}</a> *</span></label>
         <p class="acc-priv">${T('הפרטים משמשים רק לטיפול בהזמנות ולהטבות המועדון, ולא מועברים לגורם אחר.', 'Your details are used only for orders and club perks.')}</p>`}
       <p class="err" id="auth-err" role="alert"></p>
+      ${isLogin ? html`<p class="li-sec">${raw(LOCK_SVG)}<span>${T('כניסה מאובטחת בשני שלבים: אחרי הסיסמה נשלח קוד SMS לטלפון שלכם', 'Two-step sign-in: after your password we text a code to your phone')}</span></p>` : ''}
       <button class="btn block" type="submit">${isLogin ? t('login') : t('register')}</button>
     </form></div></div>`;
+}
+
+const LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/><circle cx="12" cy="15.5" r="1.3"/></svg>';
+// Sign-in, step 2: the code texted to the phone on the account.
+export function loginCodeStep(x = {}) {
+  return html`<div class="li-step"><button type="button" class="fg-back" data-action="auth-tab" data-tab="login">${he() ? '→' : '←'} ${T('חזרה לכניסה', 'Back to sign-in')}</button>
+    <p class="c3-k">${T('שלב 2 מתוך 2', 'Step 2 of 2')}</p><h1 class="auth-h">${T('אימות בקוד SMS', 'Verify with an SMS code')}</h1>
+    <p class="auth-sub">${T('שלחנו קוד בן 6 ספרות למספר', 'We texted a 6-digit code to')} <bdi dir="ltr">${x.phone}</bdi>. ${T('הקוד תקף ל־10 דקות.', 'Valid for 10 minutes.')}</p>
+    ${x.demoCode ? html`<p class="fg-demo"><b>${T('מצב הדגמה', 'Demo mode')}</b>${T('שירות ה־SMS עוד לא מחובר, לכן הקוד מוצג כאן:', 'SMS is not connected yet, so the code is shown here:')} <code dir="ltr">${x.demoCode}</code></p>` : ''}
+    <form data-form="li-code" novalidate><div class="field"><label for="li-c">${T('קוד אימות', 'Verification code')}</label><input class="input fg-code" id="li-c" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" required dir="ltr"></div>
+      <p class="err" id="li-err" role="alert"></p><button class="btn block" type="submit">${T('אימות וכניסה', 'Verify & sign in')}</button></form>
+    <p class="fg-alt"><button type="button" class="fg-link" data-action="li-resend" data-cool="30">${T('לא קיבלתם? שליחה מחדש', 'Didn’t get it? Resend')}</button></p>
+    <p class="li-help">${T('החלפתם מספר או שאין לכם גישה לטלפון?', 'Changed your number?')} <a href="${waLink(T('שלום, הגעתי דרך אתר SAY BOUTIQUE ואין לי גישה לטלפון שרשום בחשבון', 'Hi, I cannot reach the phone on my account'))}" target="_blank" rel="noopener noreferrer">${T('כתבו לנו', 'Contact us')}</a></p></div>`;
 }
 
 // The page an e-mailed reset link opens.
@@ -930,7 +944,7 @@ export function forgotStep(n, x = {}) {
     ${x.demoCode ? html`<p class="fg-demo"><b>${T('מצב הדגמה', 'Demo mode')}</b>${T('שירות ה־SMS עוד לא מחובר, לכן הקוד מוצג כאן:', 'SMS is not connected yet, so the code is shown here:')} <code dir="ltr">${x.demoCode}</code></p>` : ''}
     <form data-form="fg-code" novalidate><div class="field"><label for="fg-c">${T('קוד אימות', 'Verification code')}</label><input class="input fg-code" id="fg-c" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" required dir="ltr"></div>
       <p class="err" id="fg-err" role="alert"></p><button class="btn block" type="submit">${T('אימות', 'Verify')}</button></form>
-    <p class="fg-alt"><button type="button" class="fg-link" data-action="fg-resend">${T('לא קיבלתם? שליחה מחדש', 'Didn’t get it? Resend')}</button> · <button type="button" class="fg-link" data-action="auth-tab" data-tab="forgot">${T('מספר אחר', 'Another number')}</button></p>`;
+    <p class="fg-alt"><button type="button" class="fg-link" data-action="fg-resend" data-cool="30">${T('לא קיבלתם? שליחה מחדש', 'Didn’t get it? Resend')}</button> · <button type="button" class="fg-link" data-action="auth-tab" data-tab="forgot">${T('מספר אחר', 'Another number')}</button></p>`;
   return html`${head(T('אומתתם בהצלחה', 'You’re verified'), html`${T('שם המשתמש שלכם:', 'Your username:')} <b dir="ltr">${x.username}</b>`)}
     <button class="btn block gold" type="button" data-action="fg-login">${T('כניסה לחשבון עכשיו', 'Sign me in now')}</button>
     <p class="fg-or">${T('או קבעו סיסמה חדשה', 'or set a new password')}</p>
@@ -964,7 +978,7 @@ function accountArea(u, tab) {
   if (tab === 'profile') return html`<div class="wrap acc">${back}<h1>${T('הפרטים שלי', 'My details')}</h1>
       <form class="acc-form" data-form="profile" novalidate>
         <div class="field"><label for="pf-n">${t('fullName')}</label><input class="input" id="pf-n" name="name" value="${full.name || ''}" maxlength="80" autocomplete="name" placeholder="${T('כדי שנדע איך לפנות אליך', 'So we know how to address you')}"></div>
-        <div class="field"><label for="pf-p">${t('phone')}</label><input class="input" id="pf-p" name="phone" type="tel" value="${full.phone || ''}" maxlength="20" autocomplete="tel" placeholder="${T('לעדכוני הזמנות ואימות החשבון', 'For order updates')}"></div>
+        <div class="field"><label for="pf-p">${t('phone')}</label><input class="input" id="pf-p" name="phone" type="tel" value="${full.phone || ''}" maxlength="20" autocomplete="tel" placeholder="${T('לעדכוני הזמנות ואימות החשבון', 'For order updates')}" required><small class="muted">${T('אליו נשלח קוד ה־SMS בכל כניסה לחשבון', 'Your sign-in code is texted here')}</small></div>
         <div class="field"><label for="pf-e">${t('email')}</label><input class="input" id="pf-e" value="${full.email || ''}" disabled><small class="muted">${T('לקבלות ולהודעות חשבון. לשינוי אימייל פנו אלינו.', 'For receipts. Contact us to change it.')}</small></div>
         <div class="field"><label for="pf-b">${T('תאריך לידה (רשות)', 'Birthday (optional)')}</label><input class="input" id="pf-b" name="birthday" type="date" value="${full.birthday || ''}"><small class="muted">${T('כדי שנוכל לפנק אותך ביום ההולדת. לא חובה לרכישה.', 'So we can treat you on your birthday. Never required.')}</small></div>
         <label class="check"><input type="checkbox" name="newsletter" ${raw(full.newsletter ? 'checked' : '')}><span>${T('אשמח לקבל הטבות ועדכונים בוואטסאפ ובמייל', 'Send me offers by WhatsApp and email')}</span></label>
@@ -1051,7 +1065,7 @@ export function signupCodeStep(phone, demoCode, ctx = 'page') {
     ${demoCode ? html`<p class="fg-demo"><b>${T('מצב הדגמה', 'Demo mode')}</b>${T('שירות ה־SMS עוד לא מחובר, לכן הקוד מוצג כאן:', 'SMS is not connected yet, so the code is shown here:')} <code dir="ltr">${demoCode}</code></p>` : ''}
     <form data-form="su-code" novalidate><div class="field"><label for="su-c">${T('קוד אימות', 'Verification code')}</label><input class="input fg-code" id="su-c" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" required dir="ltr"></div>
       <p class="err" id="su-err" role="alert"></p><button class="btn block" type="submit">${T('אימות והצטרפות', 'Verify & join')}</button></form>
-    <p class="fg-alt"><button type="button" class="fg-link" data-action="su-resend">${T('לא קיבלתם? שליחה מחדש', 'Didn’t get it? Resend')}</button></p></div>`;
+    <p class="fg-alt"><button type="button" class="fg-link" data-action="su-resend" data-cool="30">${T('לא קיבלתם? שליחה מחדש', 'Didn’t get it? Resend')}</button></p></div>`;
 }
 export async function authSubmit(form, kind) {
   const d = Object.fromEntries(new FormData(form)); const err = form.querySelector('#auth-err');
@@ -1059,8 +1073,7 @@ export async function authSubmit(form, kind) {
   try {
     if (kind === 'login' || kind === 'staff-login') {
       if (!String(d.email).trim() || !d.password) throw new Error('fail');
-      await db.login(d.email, d.password);
-      const role = db.me()?.role;
+      return { mfa: await db.login(d.email, d.password) };
 
     } else {
       if (!valid.name(d.name)) throw new Error('name');
@@ -1074,7 +1087,7 @@ export async function authSubmit(form, kind) {
     }
     return true;
   } catch (e) {
-    err.textContent = { 'not-ws': T('החשבון הזה הוא חשבון לקוח פרטי. אם ביקשתם חשבון סיטונאי — הוא ממתין לאישור.', 'This is a retail account. Wholesale requests await approval.'), 'use-staff': T('זהו חשבון צוות — היכנסו דרך "כניסת צוות".', 'This is a staff account — use Staff sign-in.'), 'use-customer': T('זהו חשבון לקוח — היכנסו דרך "כניסת לקוחות".', 'This is a customer account — use Customer sign-in.'), fail: t('loginFail'), locked: t('locked'), exists: t('exists'), name: t('fullName') + ': ' + t('required'), phone: t('badPhone'), email: t('badEmail'), pass: t('badPass'), phoneExists: t('phoneExists'), tooMany: T('נשלחו כבר כמה קודים. נסו שוב בעוד כרבע שעה.', 'Several codes were sent. Try again in 15 minutes.'), locked2: t('locked'), biz: t('bizName') + ': ' + t('required'), agree: t('mustAgree') }[e.message] || t('loginFail');
+    err.textContent = { 'not-ws': T('החשבון הזה הוא חשבון לקוח פרטי. אם ביקשתם חשבון סיטונאי — הוא ממתין לאישור.', 'This is a retail account. Wholesale requests await approval.'), 'use-staff': T('זהו חשבון צוות — היכנסו דרך "כניסת צוות".', 'This is a staff account — use Staff sign-in.'), 'use-customer': T('זהו חשבון לקוח — היכנסו דרך "כניסת לקוחות".', 'This is a customer account — use Customer sign-in.'), fail: t('loginFail'), locked: t('locked'), noPhone: T('לחשבון הזה לא שמור מספר טלפון לאימות. כתבו לנו ונעדכן אותו.', 'This account has no phone for verification. Contact us to add one.'), exists: t('exists'), name: t('fullName') + ': ' + t('required'), phone: t('badPhone'), email: t('badEmail'), pass: t('badPass'), phoneExists: t('phoneExists'), tooMany: T('נשלחו כבר כמה קודים. נסו שוב בעוד כרבע שעה.', 'Several codes were sent. Try again in 15 minutes.'), locked2: t('locked'), biz: t('bizName') + ': ' + t('required'), agree: t('mustAgree') }[e.message] || t('loginFail');
     return false;
   }
 }

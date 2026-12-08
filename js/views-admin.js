@@ -1,8 +1,8 @@
-import { html, raw, money, monthKey, pct, PHONE_INTL } from './util.js?v=261206105526';
-import { L, getLang } from './i18n.js?v=261206105526';
-import { CATEGORIES, scentOf, STRENGTHS, NOTES } from './data.js?v=261206105526';
-import * as db from './db.js?v=261206105526';
-import { media, statusLabel, small, subName } from './views-shop.js?v=261206105526';
+import { html, raw, money, monthKey, pct, PHONE_INTL } from './util.js?v=261208082259';
+import { L, getLang } from './i18n.js?v=261208082259';
+import { CATEGORIES, scentOf, STRENGTHS, NOTES } from './data.js?v=261208082259';
+import * as db from './db.js?v=261208082259';
+import { media, statusLabel, small, subName } from './views-shop.js?v=261208082259';
 
 const he = () => getLang() === 'he';
 const T = (h, e) => (he() ? h : e);
@@ -400,7 +400,7 @@ export function staffDrawer(id, role = 'orders') {
     <form class="dr-body" data-form="staff" data-id="${id || ''}">
       <section class="dr-sec"><h3>${T('פרטים', 'Details')}</h3>
         <div class="field"><label for="s-n">${T('שם מלא', 'Full name')} *</label><input class="input" id="s-n" name="name" value="${u.name}" maxlength="80" required></div>
-        <div class="row2"><div class="field"><label for="s-e">${T('אימייל (שם משתמש)', 'Email (login)')} *</label><input class="input" id="s-e" name="email" type="email" value="${u.email}" maxlength="120" required></div><div class="field"><label for="s-p">${T('טלפון', 'Phone')}</label><input class="input" id="s-p" name="phone" value="${u.phone || ''}" maxlength="20"></div></div></section>
+        <div class="row2"><div class="field"><label for="s-e">${T('אימייל (שם משתמש)', 'Email (login)')} *</label><input class="input" id="s-e" name="email" type="email" value="${u.email}" maxlength="120" required></div><div class="field"><label for="s-p">${T('טלפון נייד', 'Mobile')} *</label><input class="input" id="s-p" name="phone" type="tel" inputmode="tel" value="${u.phone || ''}" maxlength="20" required><small class="muted">${T('לקוד ה־SMS בכל כניסה', 'For the sign-in SMS code')}</small></div></div></section>
       <section class="dr-sec"><h3>${T('תפקיד והרשאות', 'Role & access')}</h3>
         <div class="role-pick">${db.STAFF_ROLES.map((r) => html`<label><input type="radio" name="role" value="${r}" ${raw(u.role === r ? 'checked' : '')} ${raw(isSelf ? 'disabled' : '')}><span><b>${roleName(r)}</b><small>${T(...ROLE_DESC[r])}</small></span></label>`)}</div>
         ${isSelf ? html`<p class="muted"><small>${T('לא ניתן לשנות את התפקיד של עצמך.', 'You cannot change your own role.')}</small></p>` : ''}</section>

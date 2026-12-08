@@ -4519,3 +4519,11 @@ html.a11y-stop .vipf::before{animation:none}
 #nav .mnp .mnp-biz a::after{display:block!important;position:static!important;background:none!important;border-radius:0!important;box-shadow:none!important;inset:auto!important}
 #nav .mnp .mnp-biz a::after{border:0!important;border-left:2px solid #B08A4A!important;border-bottom:2px solid #B08A4A!important;transform:rotate(45deg)!important}
 [dir="ltr"] #nav .mnp .mnp-biz a::after{transform:rotate(-135deg)!important}
+
+/* ===== Two-step sign-in (password, then SMS code) ===== */
+.li-sec{display:flex;align-items:center;gap:.55rem;margin:.2rem 0 .85rem;padding:.6rem .8rem;border-radius:12px;background:#FBF8F3;border:1px solid #EFE6D6;color:#5f5548;font-size:.8rem;line-height:1.45}
+.li-sec svg{flex:0 0 18px;width:18px;height:18px;fill:none;stroke:#A8834A;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.li-step .c3-k{margin:0 0 .3rem}
+.li-help{text-align:center;margin:.55rem 0 0;color:var(--muted);font-size:.8rem}
+.li-help a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.fg-link[disabled]{opacity:.55;cursor:default;text-decoration:none}
