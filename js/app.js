@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261208091403';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261208091403';
-import { CATEGORIES } from './data.js?v=261208091403';
-import * as db from './db.js?v=261208091403';
-import * as S from './views-shop.js?v=261208091403';
-import * as Lg from './views-legal.js?v=261208091403';
-import * as A from './views-admin.js?v=261208091403';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261208214252';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261208214252';
+import { CATEGORIES } from './data.js?v=261208214252';
+import * as db from './db.js?v=261208214252';
+import * as S from './views-shop.js?v=261208214252';
+import * as Lg from './views-legal.js?v=261208214252';
+import * as A from './views-admin.js?v=261208214252';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -267,40 +267,21 @@ function maybePromo(delay = 7000, force = false) {
   setTimeout(function show() {
     if (db.me() || $('#promo') || (!force && /^#\/(account|admin|orders|courier|checkout)/.test(location.hash))) return;
     if (document.body.classList.contains('cart-open') || $('#modal') || $('#search-ov')) { setTimeout(show, 2500); return; }
-    const he = getLang() === 'he';
-    const w = document.createElement('div'); w.id = 'promo'; w.className = 'promo-bg';
-    const I = (d) => raw(`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`);
-    render(w, html`<div class="supromo club-card cc3" role="dialog" aria-modal="true" aria-labelledby="pr-t">
-      <button class="promo-x" hidden data-action="promo-close" aria-label="${t('close')}">${I('<path d="M6 6l12 12M18 6L6 18"/>')}</button>
-      <figure class="c3-art" aria-hidden="true"><div class="mcard"><span class="mc-shine"></span><img class="mc-logo" src="assets/img/logo-wide-light.webp" alt="" width="923" height="350"><span class="mc-chip"></span><span class="mc-label">MEMBER</span><span class="mc-no" dir="ltr">SAY · CLUB · 0015</span><span class="mc-pct"><b>15%</b><small>${he ? 'הנחה' : 'OFF'}</small></span></div><figcaption>${he ? 'הכרטיס שלכם למועדון SAY' : 'Your SAY Club card'}</figcaption></figure>
-      <div class="c3-body">
-        <p class="c3-k">SAY CLUB</p>
-        <h2 id="pr-t">${he ? 'נהנים יותר!' : 'Enjoy more!'}</h2>
-        <p class="c3-sub">${he ? 'מצטרפים למועדון ונהנים מהטבות בלעדיות:' : 'Join the club for exclusive perks:'}</p>
-        <ul class="c3-list">
-          <li>${I('<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12M12 9C10 5 6 5 7 8c.5 1.3 3 1 5 1zm0 0c2-4 6-4 5-1-.5 1.3-3 1-5 1z"/>')}<b>${he ? '15% הנחה מיידית לקנייה הראשונה!' : '15% off your first order!'}</b></li>
-          <li>${I('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/>')}<span>${he ? 'צבירת נקודות בכל רכישה (ששוות כסף בקניות הבאות)' : 'Earn points on every order (worth money next time)'}</span></li>
-          <li>${I('<path d="M4 21h16M5 21v-7h14v7M8 14v-3h8v3M12 11V8M12 4.5c.8.9.8 1.8 0 2.5-.8-.7-.8-1.6 0-2.5z"/>')}<span>${he ? 'הטבה מפנקת במיוחד ביום ההולדת' : 'A special birthday treat'}</span></li>
-        </ul>
-        <form class="c3-form" data-form="club-join" novalidate>
-          <label class="c3-in">${I('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-6.5 8-6.5s7 2 8 6.5"/>')}<input name="name" autocomplete="name" required maxlength="80" placeholder="${he ? 'שם מלא *' : 'Full name *'}" aria-label="${he ? 'שם מלא' : 'Full name'}"></label>
-          <label class="c3-in">${I('<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>')}<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="15" placeholder="${he ? 'מספר טלפון *' : 'Phone *'}" aria-label="${he ? 'טלפון' : 'Phone'}"></label>
-          <label class="c3-in">${I('<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/>')}<input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="${he ? 'דואר אלקטרוני *' : 'Email *'}" aria-label="${he ? 'אימייל' : 'Email'}"></label>
-          <label class="c3-in">${I('<rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/>')}<input name="password" type="password" autocomplete="new-password" required maxlength="80" placeholder="${he ? 'בחרו סיסמה (6 תווים לפחות) *' : 'Choose a password (6+) *'}" aria-label="${he ? 'סיסמה' : 'Password'}"></label>
-          <label class="cc-check c3-check"><input type="checkbox" name="agree" required><span>${he ? 'מאשר/ת הצטרפות למועדון וקבלת עדכונים בוואטסאפ ובמייל. מבטיחים לא לחפור – רק מבצעים שווים והטבות בלעדיות!' : 'I agree to join and get updates by WhatsApp and email. Only great offers.'}</span></label>
-          <p class="cc-err" role="alert"></p>
-          <button class="c3-go" type="submit">${he ? 'אני רוצה 15% הנחה והצטרפות!' : 'I want 15% off & join!'}</button>
-        </form>
-        <a class="c3-login" href="#/account" data-action="promo-close">${he ? 'כבר חברים? התחברות' : 'Already a member? Sign in'}</a>
-        <button class="c3-later" type="button" data-action="promo-close">${he ? 'לא עכשיו, תודה' : 'Not now, thanks'}</button>
-      </div>
-    </div>`);
-    document.body.append(w); lockPage(); requestAnimationFrame(() => w.classList.add('in'));
-    setTimeout(() => { const x = $('.promo-x', w); if (x) { x.hidden = false; x.classList.add('show'); } }, force ? 0 : 3000);
-    w.addEventListener('click', (e) => { if (e.target === w && !$('.promo-x', w)?.hidden) closePromo(); });
-    promoRelease = trapFocus(w.firstElementChild, closePromo);
+    openSheet(S.clubSheet(), force ? 0 : 3000);
   }, delay);
 }
+// The club sheet (join → code → welcome). On an unprompted pop-up the close button waits `xDelay` ms.
+function openSheet(inner, xDelay = 0, cls = '') {
+  closePromo();
+  const w = document.createElement('div'); w.id = 'promo'; w.className = 'promo-bg';
+  render(w, html`<div class="supromo cs ${cls}" role="dialog" aria-modal="true" aria-labelledby="pr-t" tabindex="-1">${inner}</div>`);
+  const x = $('.promo-x', w); if (x && xDelay) { x.hidden = true; setTimeout(() => { x.hidden = false; x.classList.add('show'); }, xDelay); }
+  document.body.append(w); lockPage(); requestAnimationFrame(() => w.classList.add('in'));
+  w.addEventListener('click', (e) => { if (e.target === w && !$('.promo-x', w)?.hidden) closePromo(); });
+  promoRelease = trapFocus(w.firstElementChild, closePromo);
+  setTimeout(() => w.firstElementChild?.focus({ preventScroll: true }), 40); // the sheet, not a field: no keyboard pops up on phones
+}
+const showWelcome = (box) => { if (box) { box.classList.add('done'); render(box, S.clubWelcome()); } else openSheet(S.clubWelcome(), 0, 'done'); $('#promo .supromo')?.focus({ preventScroll: true }); };
 let promoRelease;
 function closePromo() { const w = $('#promo'); if (!w) return; w.remove(); promoRelease?.(); promoRelease = null; unlockPage(); }
 
@@ -640,8 +621,8 @@ document.addEventListener('click', async (e) => {
     case 'a11y-t': a11yState[el.dataset.k] = !a11yState[el.dataset.k]; el.setAttribute('aria-pressed', a11yState[el.dataset.k]); applyA11y(); break;
     case 'a11y-reset': Object.keys(a11yState).forEach((k) => delete a11yState[k]); a11yState.fs = 0; applyA11y(); $$('[data-action="a11y-t"]').forEach((b) => b.setAttribute('aria-pressed', 'false')); break;
     case 'auth-tab': state.authTab = el.dataset.tab; state.fg = null; if (location.hash !== '#/account') location.hash = '#/account'; else rerender(); break;
-    case 'su-resend': (async () => { const su = state.su; if (!su) return; try { const r = await db.requestSignupCode(su.reg.phone, su.reg.email, $('.su-step')); const box = su.ctx === 'page' ? $('.auth') : $('.c3-body, .cc-body'); render(box, S.signupCodeStep(su.reg.phone, r.demoCode, su.ctx)); toast(getLang() === 'he' ? 'נשלח קוד חדש' : 'New code sent'); } catch (x) { toast(S.authErr(x.message)); } })(); break;
-    case 'su-back': { const su = state.su; state.su = null; state.authTab = 'register'; rerender(); const v = state.suForm || {}; for (const [k2, val] of Object.entries(v)) { const inp = document.querySelector(`form[data-form="register"] [name="${k2}"]`); if (!inp) continue; if (inp.type === 'checkbox') inp.checked = !!val; else if (k2 !== 'password') inp.value = val; } break; }
+    case 'su-resend': (async () => { const su = state.su; if (!su) return; try { const r = await db.requestSignupCode(su.reg.phone, su.reg.email, $('.su-step')); const box = su.ctx === 'page' ? $('.auth') : $('#promo .cs-body'); render(box, S.signupCodeStep(su.reg.phone, r.demoCode, su.ctx)); toast(getLang() === 'he' ? 'נשלח קוד חדש' : 'New code sent'); } catch (x) { toast(S.authErr(x.message)); } })(); break;
+    case 'su-back': { const su = state.su; state.su = null; if (su?.ctx === 'popup') { const b = $('#promo .cs-body'); if (b) { render(b, S.clubJoin(su.reg)); const ph = $('input[name="phone"]', b); ph?.focus(); ph?.select(); } break; } state.authTab = 'register'; rerender(); const v = state.suForm || {}; for (const [k2, val] of Object.entries(v)) { const inp = document.querySelector(`form[data-form="register"] [name="${k2}"]`); if (!inp) continue; if (inp.type === 'checkbox') inp.checked = !!val; else if (k2 !== 'password') inp.value = val; } break; }
     case 'li-resend': (async () => { const he = getLang() === 'he'; try { const r = await db.resendLoginCode(); render($('.auth'), S.loginCodeStep(r)); $('#li-c')?.focus(); toast(he ? 'נשלח קוד חדש' : 'New code sent'); } catch (x) { if (x.message === 'expired') { toast(he ? 'הזמן לאימות עבר. היכנסו שוב.' : 'Time is up. Please sign in again.'); state.authTab = 'login'; rerender(); } else toast(S.authErr(x.message)); } })(); break;
     case 'fg-resend': (async () => { try { const r = await db.requestReset(state.fg?.phone, $('#fg')); render($('#fg'), S.forgotStep(2, { phone: state.fg?.phone, demoCode: r.demoCode })); toast(getLang() === 'he' ? 'נשלח קוד חדש' : 'New code sent'); } catch (x) { toast(S.authErr(x.message)); } })(); break;
     case 'fg-login': (async () => { try { await db.finishReset(state.fg?.token); state.fg = null; state.authTab = 'login'; location.hash = '#/account'; rerender(); } catch (x) { if (['network', 'server'].includes(x.message)) { toast(S.authErr(x.message)); return; } toast(getLang() === 'he' ? 'האימות פג תוקף. נסו שוב.' : 'Verification expired.'); state.authTab = 'forgot'; rerender(); } })(); break;
@@ -696,6 +677,8 @@ document.addEventListener('input', (e) => {
 document.addEventListener('input', (e) => {
   const el = e.target; if (!el.classList?.contains('fg-code')) return;
   const v = el.value.replace(/\D/g, '').slice(0, 6); if (v !== el.value) el.value = v;
+  $$('.otp-cells i', el.parentElement).forEach((c, k) => { c.textContent = v[k] || ''; c.classList.toggle('full', !!v[k]); c.classList.toggle('cur', k === Math.min(v.length, 5)); });
+  const er = el.form?.querySelector('.err'); if (er?.textContent) er.textContent = '';
   if (v.length === 6 && !e.isComposing) el.form?.requestSubmit();
 });
 const armCool = () => $$('[data-cool]:not([data-armed])').forEach((b) => {
@@ -805,10 +788,13 @@ document.addEventListener('submit', async (e) => {
   if (kind === 'club-join') {
     const he = getLang() === 'he'; const err = $('.cc-err', f); const v = (n) => clean(f.elements[n].value, 160);
     const d = { name: v('name'), phone: normPhone(v('phone')), email: v('email'), password: f.elements.password.value };
-    const bad = !valid.name(d.name) ? (he ? 'נא למלא שם מלא' : 'Please enter your name') : !valid.phone(d.phone) ? (he ? 'מספר טלפון לא תקין' : 'Invalid phone') : !valid.email(d.email) ? (he ? 'כתובת אימייל לא תקינה' : 'Invalid email') : !valid.password(d.password) ? (he ? 'סיסמה: לפחות 6 תווים' : 'Password: at least 6 characters') : !f.elements.agree.checked ? (he ? 'יש לאשר את ההצטרפות' : 'Please confirm') : '';
-    if (bad) { err.textContent = bad; return; }
+    const chk = [['name', valid.name(d.name), he ? 'נא למלא שם מלא' : 'Please enter your name'], ['phone', valid.phone(d.phone), he ? 'מספר טלפון נייד לא תקין' : 'Invalid mobile number'], ['email', valid.email(d.email), he ? 'כתובת אימייל לא תקינה' : 'Invalid email'], ['password', valid.password(d.password), he ? 'הסיסמה צריכה לפחות 6 תווים' : 'Password: at least 6 characters']];
+    chk.forEach(([n, ok]) => f.elements[n].toggleAttribute('aria-invalid', !ok));
+    const bad = chk.find(([, ok]) => !ok);
+    if (bad) { err.textContent = bad[2]; f.elements[bad[0]].focus(); return; }
+    d.newsletter = !!f.elements.newsletter?.checked;
     btn.disabled = true;
-    try { db.precheckSignup(d.email, d.phone); const r = await db.requestSignupCode(d.phone, d.email, f); state.su = { reg: { ...d, newsletter: true }, ctx: 'popup' }; render($('.c3-body, .cc-body'), S.signupCodeStep(d.phone, r.demoCode, 'popup')); $('#su-c')?.focus(); }
+    try { db.precheckSignup(d.email, d.phone); const r = await db.requestSignupCode(d.phone, d.email, f); state.su = { reg: d, ctx: 'popup' }; render($('#promo .cs-body'), S.signupCodeStep(d.phone, r.demoCode, 'popup')); $('#su-c')?.focus(); }
     catch (x) { err.textContent = S.authErr(x.message); btn.disabled = false; }
     return;
   }
@@ -826,16 +812,11 @@ document.addEventListener('submit', async (e) => {
     const err = $('#su-err', f); const he = getLang() === 'he'; const su = state.su; if (!su) return;
     const E = { locked: he ? 'יותר מדי ניסיונות. מטעמי אבטחה האימות ננעל ל־15 דקות.' : 'Too many attempts. Locked for 15 minutes.', expired: he ? 'הקוד פג תוקף. בקשו קוד חדש.' : 'The code expired. Request a new one.', badCode: he ? 'הקוד שגוי. בדקו ונסו שוב.' : 'Wrong code. Please try again.', exists: t('exists'), phoneExists: t('phoneExists') };
     btn.disabled = true;
-    try { await db.verifySignupCode(su.reg.phone, f.code.value); if (su.ctx === 'page') await S.finishSignup(su.reg); else { await db.register(su.reg); db.joinClub(su.reg.email.toLowerCase()); } }
-    catch (x) { err.textContent = E[x.message] || S.authErr(x.message); btn.disabled = false; return; }
+    try { await db.verifySignupCode(su.reg.phone, f.code.value); if (su.ctx === 'page') await S.finishSignup(su.reg); else await db.register(su.reg); }
+    catch (x) { err.textContent = E[x.message] || S.authErr(x.message); btn.disabled = false; f.code.select(); return; }
     state.su = null;
-    if (su.ctx === 'page') { toast(he ? 'ברוכים הבאים למועדון! 15% הנחה מחכים לכם בקופה' : 'Welcome! 15% off awaits at checkout'); location.hash = '#/account'; rerender(); return; }
-    const he2 = he;
-    render($('.c3-body, .cc-body'), html`<span class="cc-star" aria-hidden="true">✦</span><h2 id="pr-t">${he ? 'ברוכים הבאים למועדון!' : 'Welcome to the club!'}</h2>
-      <p class="cc-sub">${he ? 'קוד הקופון שלכם:' : 'Your coupon code:'}</p><p class="cc-code">SAY15</p>
-      <p class="cc-sub">${he ? '15% הנחה יופעלו אוטומטית בקופה בהזמנה הראשונה שלכם — אתם כבר מחוברים.' : '15% off applies automatically at checkout on your first order — you are signed in.'}</p>
-      <button class="btn block cc-go" data-action="promo-close">${he2 ? 'לקניות' : 'Start shopping'}</button>`);
-    $('.promo-x')?.removeAttribute('hidden'); rerender(); return;
+    if (su.ctx === 'page') { location.hash = '#/account'; rerender(); setTimeout(() => showWelcome(), 150); return; }
+    showWelcome($('#promo .supromo')); rerender(); lockPage(); return;
   }
   if (kind === 'rv-edit') {
     const d = Object.fromEntries(new FormData(f));
@@ -865,7 +846,7 @@ document.addEventListener('submit', async (e) => {
       if (kind === 'fg-phone') { const ph = normPhone(clean(f.phone.value, 20)); if (!valid.phone(ph)) { err.textContent = t('badPhone'); return; } const r = await db.requestReset(ph, f); state.fg = { phone: ph }; render($('#fg'), S.forgotStep(2, { phone: ph, demoCode: r.demoCode })); $('#fg-c')?.focus(); }
       if (kind === 'fg-code') { const r = await db.verifyReset(state.fg?.phone, f.code.value); state.fg = { ...state.fg, token: r.token }; render($('#fg'), S.forgotStep(3, r)); }
       if (kind === 'fg-pass') { if (!valid.password(f.p1.value)) { err.textContent = t('badPass'); return; } if (f.p1.value !== f.p2.value) { err.textContent = he ? 'הסיסמאות אינן תואמות' : 'Passwords do not match'; return; } await db.finishReset(state.fg?.token, f.p1.value); state.fg = null; state.authTab = 'login'; toast(he ? 'הסיסמה עודכנה — אתם מחוברים' : 'Password updated — signed in'); location.hash = '#/account'; rerender(); }
-    } catch (x) { if (err) err.textContent = E[x.message] || S.authErr(x.message); } finally { if (document.contains(btn)) btn.disabled = false; }
+    } catch (x) { if (err) err.textContent = E[x.message] || S.authErr(x.message); f.elements.code?.select(); } finally { if (document.contains(btn)) btn.disabled = false; }
     return;
   }
   if (kind === 'oil-search') { $('#oz-all')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }

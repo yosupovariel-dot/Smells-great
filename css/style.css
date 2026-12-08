@@ -4527,3 +4527,134 @@ html.a11y-stop .vipf::before{animation:none}
 .li-help{text-align:center;margin:.55rem 0 0;color:var(--muted);font-size:.8rem}
 .li-help a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .fg-link[disabled]{opacity:.55;cursor:default;text-decoration:none}
+
+/* ===== SAY Club sheet: floating member cards over a dark stage, cream panel below ===== */
+#promo.promo-bg:has(.cs){place-items:center!important;padding:16px!important;background:rgba(14,11,8,.58)!important;backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important}
+body:has(.supromo.cs) .vipf{opacity:0;pointer-events:none}
+.supromo.cs{width:min(440px,100%);padding:0;text-align:center;border:0;border-radius:26px;background:#FBF8F3;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 50px 100px -30px rgba(0,0,0,.75),0 0 0 1px rgba(226,200,143,.38);max-height:calc(100dvh - 32px);overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;transform:translateY(24px) scale(.98);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.supromo.cs::-webkit-scrollbar{display:none}
+.promo-bg.in .supromo.cs{transform:none}
+.supromo.cs.done{box-shadow:0 50px 100px -30px rgba(0,0,0,.75),0 0 0 1.5px rgba(214,184,122,.9)}
+.cs .promo-x{position:absolute;top:12px;inset-inline-end:12px;z-index:6;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#F4EEE4;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.cs .promo-x:hover{background:rgba(255,255,255,.22)}
+.cs .promo-x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.cs-grip{display:none}
+/* the stage */
+.cs-art{--cw:136px;position:relative;display:block;height:154px;overflow:hidden;isolation:isolate;background:radial-gradient(75% 95% at 50% 48%,#3b3127 0%,#1e1914 52%,#0c0a08 100%)}
+.cs-art.big{--cw:178px;height:228px}
+.cs-glow{position:absolute;inset:-35%;z-index:-1;background:repeating-conic-gradient(from 4deg at 50% 50%,rgba(226,200,143,.075) 0 4deg,transparent 4deg 14deg);-webkit-mask:radial-gradient(closest-side,#000 25%,transparent 80%);mask:radial-gradient(closest-side,#000 25%,transparent 80%)}
+.cs-glow::after{content:"";position:absolute;left:50%;top:50%;width:calc(var(--cw)*1.7);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(226,200,143,.4),rgba(226,200,143,.08) 60%,transparent)}
+.cs-card{--x:0px;--y:0px;--r:0deg;position:absolute;left:50%;top:50%;width:var(--cw);aspect-ratio:1.586;margin:calc(var(--cw)*-.315) 0 0 calc(var(--cw)*-.5);border-radius:calc(var(--cw)*.075);direction:ltr;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1);animation:csFloat 6s ease-in-out infinite}
+.cs-card.back{--x:calc(var(--cw)*.27);--y:calc(var(--cw)*-.13);--r:13deg;z-index:1;background:linear-gradient(128deg,#F5E6BF 0%,#D2B172 32%,#9C7A3F 62%,#E3C98E 100%);box-shadow:0 18px 30px -14px rgba(0,0,0,.75),inset 0 0 0 1px rgba(255,248,230,.45);animation-delay:-3s}
+.cs-card.back::before{content:"SAY";position:absolute;right:9%;bottom:9%;font:700 calc(var(--cw)*.15)/1 "Frank Ruhl Libre",serif;letter-spacing:.18em;color:rgba(22,19,15,.42)}
+.cs-card.back::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 48%,transparent 60%);background-size:260% 100%;animation:csSheen 5s 1s ease-in-out infinite}
+.cs-card.front{--x:calc(var(--cw)*-.13);--y:calc(var(--cw)*.06);--r:-8deg;z-index:2;border:1.5px solid transparent;background:linear-gradient(140deg,#29231c 0%,#0f0d0a 58%,#1d1914 100%) padding-box,linear-gradient(135deg,#F5E6BF,#8A6A36 42%,#E6CD95 72%,#8A6A36) border-box;box-shadow:0 26px 40px -16px rgba(0,0,0,.9)}
+.cs-card.front img{position:absolute;top:13%;left:8%;height:19%;width:auto}
+.cs-chip{position:absolute;top:45%;left:8%;width:14%;aspect-ratio:1.3;border-radius:4px;background:linear-gradient(135deg,#F0DDB3,#B8944F);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.cs-card.front b{position:absolute;left:8%;bottom:11%;font:700 calc(var(--cw)*.072)/1 Rubik,sans-serif;letter-spacing:.32em;background:linear-gradient(100deg,#B8944F,#F5E6BF 50%,#B8944F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cs-rib{position:absolute;top:0;bottom:0;right:17%;width:7%;background:linear-gradient(90deg,#8A6A36,#F0DDB3 50%,#8A6A36);box-shadow:0 0 6px rgba(0,0,0,.35)}
+.cs-bow{position:absolute;right:2.5%;top:-18%;width:36%;height:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.55))}
+.cs-orb{position:absolute;left:50%;top:53%;width:calc(var(--cw)*2.05);height:calc(var(--cw)*.5);margin:calc(var(--cw)*-.25) 0 0 calc(var(--cw)*-1.025);border-radius:50%;border:1.5px solid rgba(236,212,158,.8);box-shadow:0 0 10px rgba(226,200,143,.5),inset 0 0 10px rgba(226,200,143,.3);transform:rotate(-9deg);z-index:0}
+.cs-orb.f{z-index:3;clip-path:inset(50% -24px -24px -24px)}
+.cs-sp{position:absolute;z-index:4;font-style:normal;font-size:12px;line-height:1;color:#F3E2B9;text-shadow:0 0 8px rgba(243,226,185,.95);animation:csTw 3.2s ease-in-out infinite}
+.cs-sp.s1{top:16%;left:17%}
+.cs-sp.s2{top:22%;right:15%;font-size:9px;animation-delay:-.8s}
+.cs-sp.s3{bottom:18%;left:25%;font-size:8px;animation-delay:-1.6s}
+.cs-sp.s4{bottom:24%;right:21%;font-size:14px;animation-delay:-2.4s}
+.cs-sp.s5{top:9%;left:57%;font-size:7px;animation-delay:-1.1s}
+.cs-sp.s6{top:55%;left:8%;font-size:10px;animation-delay:-2s}
+.cs-art.big .cs-card{animation:csIn 1s cubic-bezier(.2,.8,.2,1) both,csFloat 6s 1s ease-in-out infinite}
+.cs-art.big .cs-card.back{animation-delay:.15s,1.15s}
+@keyframes csFloat{50%{transform:translate(var(--x),calc(var(--y) - 6px)) rotate(calc(var(--r) + 1.5deg)) scale(1)}}
+@keyframes csIn{from{opacity:0;transform:translate(var(--x),calc(var(--y) + 46px)) rotate(calc(var(--r) - 14deg)) scale(.7)}}
+@keyframes csTw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes csSheen{0%,55%{background-position:120% 0}100%{background-position:-60% 0}}
+/* the panel */
+.cs-body{position:relative;z-index:2;margin-top:-22px;padding:1.45rem 1.4rem 1.2rem;border-radius:22px 22px 0 0;background:#FBF8F3}
+.cs-k{margin:0 0 .3rem;font:600 .68rem/1 Rubik,sans-serif;letter-spacing:.34em;color:#A9874F}
+.supromo.cs .cs-h{margin:0 0 .35rem;font:500 1.75rem/1.15 "Frank Ruhl Libre",serif;color:#16130F}
+.cs-gold{margin:0;font-weight:700;font-size:1.02rem;background:linear-gradient(100deg,#8A6A36,#C9A766 50%,#8A6A36);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cs-perks{margin:.2rem 0 1.05rem;font-size:.8rem;color:var(--muted)}
+.cs-form{display:grid;gap:.6rem;text-align:start}
+.cs-in{display:flex;align-items:center;gap:.6rem;height:50px;padding:0 .9rem;border:1px solid #DCCFB8;border-radius:12px;background:#fff;cursor:text;transition:border-color .15s,box-shadow .15s}
+.cs-in:focus-within{border-color:#16130F;box-shadow:0 0 0 3px rgba(184,148,79,.2)}
+.cs-in:has(input[aria-invalid]){border-color:#B4452F}
+.cs-in svg{flex:none;width:19px;height:19px;fill:none;stroke:#A9874F;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cs-in input{flex:1;min-width:0;height:100%;padding:0;border:0;outline:0;background:none;font:inherit;font-size:16px;color:#16130F}
+.cs-in input::placeholder{color:#968b7d;opacity:1}
+.cs-check{display:flex;align-items:flex-start;gap:.55rem;margin:.1rem 0 0;font-size:.84rem;line-height:1.45;color:#3d362d;cursor:pointer}
+.cs-check input{flex:none;width:19px;height:19px;margin:.05rem 0 0;accent-color:#16130F}
+.cs-form .cc-err{margin:0;font-size:.84rem;color:#B4452F;text-align:center}
+.cs-form .cc-err:empty{display:none}
+.cs-go{height:54px;margin-top:.15rem;border:0;border-radius:14px;background:#16130F;color:#FBF8F3;font:700 1.02rem Rubik,sans-serif;cursor:pointer;box-shadow:0 12px 24px -14px rgba(22,19,15,.85);transition:background .2s}
+.cs-go:hover{background:#2e271f}
+.cs-go:disabled{opacity:.6;cursor:default}
+.cs-fine{margin:0;font-size:.74rem;line-height:1.5;color:var(--muted);text-align:center}
+.cs-fine a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.cs-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.3rem .6rem;margin:.85rem 0 0;font-size:.86rem}
+.cs-links a{color:#16130F;font-weight:600;text-decoration:underline;text-underline-offset:.25em}
+.cs-links button{padding:.2rem;border:0;background:none;font:inherit;color:var(--muted);cursor:pointer}
+.cs-links span{color:#C9B58F}
+/* welcome */
+.cs-done{padding-top:1.6rem}
+.supromo.cs .cs-done .cs-h{font-size:1.95rem}
+.cs-big{margin:.15rem 0 .35rem;font:800 1.3rem/1.25 Rubik,sans-serif;background:linear-gradient(100deg,#8A6A36 0%,#D4B475 45%,#8A6A36 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cs-note{margin:0 0 1.25rem;font-size:.9rem;color:var(--muted)}
+.cs-goldbtn{display:flex;align-items:center;justify-content:center;gap:.5rem;height:56px;border-radius:999px;background:linear-gradient(100deg,#B8944F,#ECD7A6 50%,#B8944F);background-size:200% 100%;color:#16130F;font:700 1.05rem Rubik,sans-serif;text-decoration:none;box-shadow:0 14px 26px -12px rgba(138,106,54,.85),inset 0 1px 0 rgba(255,255,255,.55);animation:csShine 5s 1.2s ease-in-out infinite}
+.cs-goldbtn span{font-size:1.25rem;line-height:1}
+@keyframes csShine{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+/* the code step inside the sheet */
+.cs .otp-step{padding-top:.1rem}
+.supromo.cs .otp-h{font-size:1.6rem}
+.cs .otp-step .btn{width:100%;border-radius:14px}
+@media (min-width:761px){.cs-art{--cw:148px;height:170px}.cs-art.big{--cw:192px;height:246px}.cs-body{padding:1.6rem 2rem 1.5rem}}
+@media (max-width:760px){
+  #promo.promo-bg:has(.cs){place-items:end center!important;padding:0!important}
+  .supromo.cs{width:min(520px,100%);max-height:94dvh;border-radius:24px 24px 0 0;transform:translateY(70px)}
+  .cs-grip{display:block;position:absolute;top:8px;left:50%;z-index:6;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:rgba(255,255,255,.32)}
+  .cs-body{padding-bottom:calc(1.1rem + env(safe-area-inset-bottom))}
+}
+@media (max-height:720px){.cs-art{--cw:108px;height:116px}.cs-art.big{--cw:150px;height:188px}.cs-perks{display:none}.cs-gold{margin-bottom:.8rem}.cs-in{height:46px}}
+@media (prefers-reduced-motion:reduce){.cs-card,.cs-art.big .cs-card,.cs-card.back::after,.cs-sp,.cs-goldbtn{animation:none!important}}
+html.a11y-stop .cs-card,html.a11y-stop .cs-card.back::after,html.a11y-stop .cs-sp,html.a11y-stop .cs-goldbtn{animation:none!important}
+
+/* ===== The 6-box SMS code (sign-in, sign-up, recovery) ===== */
+.otp-step{text-align:center}
+.otp-step .fg-back{display:block;margin-inline-end:auto;text-align:start}
+.otp-k{margin:0 0 .35rem;font:600 .68rem/1 Rubik,sans-serif;letter-spacing:.3em;color:#A9874F}
+.otp-h{margin:0 0 .4rem;font:500 clamp(1.6rem,3vw,2rem)/1.15 "Frank Ruhl Libre",serif;color:#16130F}
+.otp-sub{margin:0 0 .2rem;font-weight:700;font-size:.98rem;color:#9A7A45}
+.otp-to{margin:0 0 1rem;font-size:.84rem;color:var(--muted)}
+.otp-demo{display:flex;justify-content:center;width:fit-content;max-width:100%;margin:0 auto .9rem;padding:.4rem .85rem;border-radius:16px;font-size:.76rem;gap:.15rem .4rem;text-align:center}
+.otp-demo code{font-size:.95rem}
+.otp{position:relative;width:min(100%,318px);margin:0 auto}
+.otp-in{position:absolute!important;inset:0;z-index:1;width:100%!important;height:100%!important;padding:0!important;border:0!important;outline:0;background:none!important;color:transparent!important;caret-color:transparent;opacity:0;cursor:text}
+.otp-cells{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.otp-cells i{display:grid;place-items:center;aspect-ratio:.86;border:1px solid #DCCFB8;border-radius:12px;background:#fff;font:600 1.45rem/1 "IBM Plex Mono",monospace;font-style:normal;color:#16130F;transition:border-color .15s,box-shadow .15s}
+.otp-cells i.full{border-color:#BFA678}
+.otp-in:focus + .otp-cells i.cur{border-color:#16130F;box-shadow:0 0 0 3px rgba(184,148,79,.22)}
+.otp-in:focus + .otp-cells i.cur:empty::after{content:"";width:1.5px;height:1.15em;background:#16130F;animation:otpBlink 1s steps(1) infinite}
+.otp:has(~ .err:not(:empty)) .otp-cells i{border-color:#B4452F;color:#B4452F}
+.otp:has(~ .err:not(:empty)) .otp-cells{animation:otpShake .35s}
+.otp-step .err{margin:.55rem 0 0}
+.otp-step .err:empty{display:none}
+.otp-step form .btn{margin-top:1rem}
+.otp-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.3rem .7rem;margin:1rem 0 0;font-size:.85rem}
+.otp-links .fg-link,.otp-links a{font-size:.85rem;color:#16130F;text-decoration:underline;text-underline-offset:.25em}
+.otp-links span{color:#C9B58F}
+@keyframes otpBlink{50%{opacity:0}}
+@keyframes otpShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.otp-cells,.otp-cells i::after{animation:none!important}}
+.supromo.cs:focus{outline:0}
+.cs .promo-x:focus-visible{outline:1.5px solid rgba(226,200,143,.85);outline-offset:2px}
+.cs-goldbtn:focus-visible{outline:2px solid #16130F;outline-offset:3px}
+/* Hero: the deal pill sits under the film, not on it — the top of the page stays clean and airy under the header */
+.hh .hh-chips{position:relative;top:auto;inset-inline-start:auto;z-index:2;display:flex;justify-content:center;margin:.45rem 0 .75rem}
+.hh .hh-chips .hh-c{gap:.5rem;padding:.28rem;padding-inline-start:.32rem;border:1px solid rgba(201,173,122,.55);background:rgba(255,255,255,.88);backdrop-filter:none;-webkit-backdrop-filter:none;color:#16130F;font-size:.82rem;box-shadow:0 10px 22px -16px rgba(22,19,15,.45);transition:border-color .2s,box-shadow .2s}
+.hh .hh-chips .hh-c:not(:has(em)){padding-inline-start:.85rem}
+.hh .hh-chips .hh-c:hover{border-color:#B8944F;box-shadow:0 12px 24px -14px rgba(22,19,15,.5)}
+.hh .hh-chips .hh-c em{background:#16130F;color:#E2C88F;font-size:.66rem;letter-spacing:.04em}
+.hh .hh-chips .hh-c span{color:#8A6A36}
+.hh .hh-chips .hh-c s{color:#9b8f7f}
+.hh .hh-chips .hh-c i{width:22px;height:22px;background:#F3EAD8;color:#16130F;font-size:.95rem}
+@media (min-width:900px){.hh .hh-chips{margin:0 0 .9rem}.hh .hh-chips .hh-c{font-size:.88rem}}

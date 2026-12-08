@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261208091403';
-import { t, L, getLang } from './i18n.js?v=261208091403';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261208091403';
-import * as db from './db.js?v=261208091403';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261208214252';
+import { t, L, getLang } from './i18n.js?v=261208214252';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261208214252';
+import * as db from './db.js?v=261208214252';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -173,12 +173,13 @@ export function home() {
   return html`
   <header class="ch hh" aria-labelledby="hero-t"><div class="ch-media hh-media" role="region" aria-roledescription="carousel" aria-label="${T('סרטונים', 'Films')}">
       ${slides.map((x, i) => html`<figure class="hh-s ${i ? '' : 'on'}"><video src="${x.v}.mp4" poster="${x.v}.webp" muted loop playsinline ${raw(i ? 'preload="none"' : 'autoplay preload="auto"')} aria-hidden="true"></video></figure>`)}
-      <div class="hh-chips">${slides.map((x, i) => { const now = x.p ? minPrice(x.p) : 0; const was = x.p?.was > now ? x.p.was : 0;
-        return html`<a class="hh-c ${i ? '' : 'on'}" href="${x.href}">${was ? html`<em>${T('מבצע', 'Sale')}</em>` : ''}<b>${T(x.he, x.en)}</b>${now ? html`<span>${was ? html`<s>${m(was)}</s>` : ''}${m(now)}</span>` : ''}<i aria-hidden="true">‹</i></a>`; })}</div>
       <div class="h-dots" aria-hidden="true">${slides.map((_, i) => html`<i class="${i ? '' : 'on'}"></i>`)}</div>
       <div class="sr-only">${slides.map((_, i) => html`<button data-action="slide" data-i="${i}" aria-label="${T('סרטון', 'Film')} ${i + 1}"></button>`)}</div></div>
-    <div class="ch-body wrap"><div class="hh-txt" aria-live="polite">${slides.map((x, i) => html`<div class="hh-t ${i ? '' : 'on'}" ${raw(i ? 'aria-hidden="true"' : '')}>
-      <p class="ch-k latin">${i ? '' : html`<span class="hh-sale">SALE</span>`}${x.k}</p>
+    <div class="ch-body wrap">
+      <div class="hh-chips">${slides.map((x, i) => { const now = x.p ? minPrice(x.p) : 0; const was = x.p?.was > now ? x.p.was : 0;
+        return html`<a class="hh-c ${i ? '' : 'on'}" href="${x.href}">${was ? html`<em>${T('מבצע', 'Sale')}</em>` : ''}<b>${T(x.he, x.en)}</b>${now ? html`<span>${was ? html`<s>${m(was)}</s>` : ''}${m(now)}</span>` : ''}<i aria-hidden="true">‹</i></a>`; })}</div>
+      <div class="hh-txt" aria-live="polite">${slides.map((x, i) => html`<div class="hh-t ${i ? '' : 'on'}" ${raw(i ? 'aria-hidden="true"' : '')}>
+      <p class="ch-k latin">${x.k}</p>
       ${i ? html`<p class="hh-h1">${T(...x.t)} <em>${T(...x.e)}</em></p>` : html`<h1 id="hero-t" class="hh-h1">${T(...x.t)} <em>${T(...x.e)}</em></h1>`}
       <p class="ch-d">${T(...x.d)}</p>
       <div class="hh-cta"><a class="ch-go" href="${x.to}" ${raw(i ? 'tabindex="-1"' : '')}>${T(...x.go)} <span aria-hidden="true">›</span></a></div></div>`)}</div></div></header>
@@ -907,15 +908,18 @@ export function account(tab = 'login', aud = 'retail') {
 
 const LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/><circle cx="12" cy="15.5" r="1.3"/></svg>';
 // Sign-in, step 2: the code texted to the phone on the account.
+// The 6-box code field, used by every SMS step (sign-in, sign-up, recovery).
+const otpField = (id) => html`<div class="otp"><label class="sr-only" for="${id}">${T('קוד אימות בן 6 ספרות', '6-digit verification code')}</label><input class="fg-code otp-in" id="${id}" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" required dir="ltr"><div class="otp-cells" dir="ltr" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map((i) => html`<i class="${i ? '' : 'cur'}"></i>`)}</div></div>`;
+const otpHead = (to, code) => html`<p class="otp-sub">${T('הזינו את הקוד שקיבלתם ב־SMS', 'Enter the code we texted you')}</p><p class="otp-to">${to} · ${T('בתוקף 10 דקות', 'valid for 10 minutes')}</p>
+    ${code ? html`<p class="fg-demo otp-demo"><span>${T('מצב הדגמה — ה־SMS עוד לא מחובר. הקוד:', 'Demo — SMS not connected. Code:')}</span> <code dir="ltr">${code}</code></p>` : ''}`;
+const sentTo = (ph) => html`${T('נשלח למספר', 'Sent to')} <bdi dir="ltr">${ph}</bdi>`;
+// Sign-in, step 2: the code texted to the phone on the account.
 export function loginCodeStep(x = {}) {
-  return html`<div class="li-step"><button type="button" class="fg-back" data-action="auth-tab" data-tab="login">${he() ? '→' : '←'} ${T('חזרה לכניסה', 'Back to sign-in')}</button>
-    <p class="c3-k">${T('שלב 2 מתוך 2', 'Step 2 of 2')}</p><h1 class="auth-h">${T('אימות בקוד SMS', 'Verify with an SMS code')}</h1>
-    <p class="auth-sub">${T('שלחנו קוד בן 6 ספרות למספר', 'We texted a 6-digit code to')} <bdi dir="ltr">${x.phone}</bdi>. ${T('הקוד תקף ל־10 דקות.', 'Valid for 10 minutes.')}</p>
-    ${x.demoCode ? html`<p class="fg-demo"><b>${T('מצב הדגמה', 'Demo mode')}</b>${T('שירות ה־SMS עוד לא מחובר, לכן הקוד מוצג כאן:', 'SMS is not connected yet, so the code is shown here:')} <code dir="ltr">${x.demoCode}</code></p>` : ''}
-    <form data-form="li-code" novalidate><div class="field"><label for="li-c">${T('קוד אימות', 'Verification code')}</label><input class="input fg-code" id="li-c" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" required dir="ltr"></div>
-      <p class="err" id="li-err" role="alert"></p><button class="btn block" type="submit">${T('אימות וכניסה', 'Verify & sign in')}</button></form>
-    <p class="fg-alt"><button type="button" class="fg-link" data-action="li-resend" data-cool="30">${T('לא קיבלתם? שליחה מחדש', 'Didn’t get it? Resend')}</button></p>
-    <p class="li-help">${T('החלפתם מספר או שאין לכם גישה לטלפון?', 'Changed your number?')} <a href="${waLink(T('שלום, הגעתי דרך אתר SAY BOUTIQUE ואין לי גישה לטלפון שרשום בחשבון', 'Hi, I cannot reach the phone on my account'))}" target="_blank" rel="noopener noreferrer">${T('כתבו לנו', 'Contact us')}</a></p></div>`;
+  return html`<div class="li-step otp-step"><button type="button" class="fg-back" data-action="auth-tab" data-tab="login">${he() ? '→' : '←'} ${T('חזרה לכניסה', 'Back to sign-in')}</button>
+    <p class="otp-k">${T('שלב 2 מתוך 2', 'Step 2 of 2')}</p><h1 class="otp-h">${T('אימות בקוד SMS', 'Verify with an SMS code')}</h1>
+    ${otpHead(sentTo(x.phone), x.demoCode)}
+    <form data-form="li-code" novalidate>${otpField('li-c')}<p class="err" id="li-err" role="alert"></p><button class="btn block" type="submit">${T('אימות וכניסה', 'Verify & sign in')}</button></form>
+    <p class="otp-links"><button type="button" class="fg-link" data-action="li-resend" data-cool="30">${T('שלחו קוד חדש', 'Send a new code')}</button><span aria-hidden="true">·</span><a href="${waLink(T('שלום, הגעתי דרך אתר SAY BOUTIQUE ואין לי גישה לטלפון שרשום בחשבון', 'Hi, I cannot reach the phone on my account'))}" target="_blank" rel="noopener noreferrer">${T('אין לי גישה לטלפון', 'No access to my phone')}</a></p></div>`;
 }
 
 // The page an e-mailed reset link opens.
@@ -940,11 +944,11 @@ export function forgotStep(n, x = {}) {
     ${db.LIVE ? '' : html`<div class="fg-tabs" role="tablist"><button type="button" role="tab" aria-selected="true">${T('בקוד SMS', 'By SMS')}</button><button type="button" role="tab" aria-selected="false" data-action="fg-method" data-m="email">${T('בקישור למייל', 'By e-mail')}</button></div>`}
     <form data-form="fg-phone" novalidate><div class="field"><label for="fg-ph">${t('phone')}</label><input class="input" id="fg-ph" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="05X-XXXXXXX"></div>
       <p class="err" id="fg-err" role="alert"></p><button class="btn block" type="submit">${T('שלחו לי קוד אימות', 'Text me a code')}</button></form>`;
-  if (n === 2) return html`${head(T('הזינו את הקוד', 'Enter the code'), html`${T('אם המספר', 'If')} <bdi dir="ltr">${maskPhone(x.phone)}</bdi> ${T('רשום אצלנו, נשלח אליו עכשיו קוד בן 6 ספרות. הקוד תקף ל־10 דקות.', 'is registered, a 6-digit code is on its way. Valid for 10 minutes.')}`)}
-    ${x.demoCode ? html`<p class="fg-demo"><b>${T('מצב הדגמה', 'Demo mode')}</b>${T('שירות ה־SMS עוד לא מחובר, לכן הקוד מוצג כאן:', 'SMS is not connected yet, so the code is shown here:')} <code dir="ltr">${x.demoCode}</code></p>` : ''}
-    <form data-form="fg-code" novalidate><div class="field"><label for="fg-c">${T('קוד אימות', 'Verification code')}</label><input class="input fg-code" id="fg-c" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" required dir="ltr"></div>
-      <p class="err" id="fg-err" role="alert"></p><button class="btn block" type="submit">${T('אימות', 'Verify')}</button></form>
-    <p class="fg-alt"><button type="button" class="fg-link" data-action="fg-resend" data-cool="30">${T('לא קיבלתם? שליחה מחדש', 'Didn’t get it? Resend')}</button> · <button type="button" class="fg-link" data-action="auth-tab" data-tab="forgot">${T('מספר אחר', 'Another number')}</button></p>`;
+  if (n === 2) return html`<div class="otp-step"><button type="button" class="fg-back" data-action="auth-tab" data-tab="login">${he() ? '→' : '←'} ${T('חזרה לכניסה', 'Back to sign-in')}</button>
+    <p class="otp-k">${T('שחזור גישה', 'Account recovery')}</p><h1 class="otp-h">${T('הזינו את הקוד', 'Enter the code')}</h1>
+    ${otpHead(html`${T('אם המספר', 'If')} <bdi dir="ltr">${maskPhone(x.phone)}</bdi> ${T('רשום אצלנו, הקוד בדרך', 'is registered, the code is on its way')}`, x.demoCode)}
+    <form data-form="fg-code" novalidate>${otpField('fg-c')}<p class="err" id="fg-err" role="alert"></p><button class="btn block" type="submit">${T('אימות', 'Verify')}</button></form>
+    <p class="otp-links"><button type="button" class="fg-link" data-action="fg-resend" data-cool="30">${T('שלחו קוד חדש', 'Send a new code')}</button><span aria-hidden="true">·</span><button type="button" class="fg-link" data-action="auth-tab" data-tab="forgot">${T('מספר אחר', 'Another number')}</button></p></div>`;
   return html`${head(T('אומתתם בהצלחה', 'You’re verified'), html`${T('שם המשתמש שלכם:', 'Your username:')} <b dir="ltr">${x.username}</b>`)}
     <button class="btn block gold" type="button" data-action="fg-login">${T('כניסה לחשבון עכשיו', 'Sign me in now')}</button>
     <p class="fg-or">${T('או קבעו סיסמה חדשה', 'or set a new password')}</p>
@@ -1059,14 +1063,46 @@ export async function finishSignup(reg) {
   if (!db.LIVE && (bd || ad.length)) db.updateMe({ ...(bd ? { birthday: bd } : {}), ...(ad.length ? { addresses: ad } : {}) });
 }
 export function signupCodeStep(phone, demoCode, ctx = 'page') {
-  return html`<div class="su-step">${ctx === 'page' ? html`<button type="button" class="fg-back" data-action="su-back">${he() ? '→' : '←'} ${T('תיקון הפרטים', 'Edit my details')}</button>` : ''}
-    <p class="c3-k">${T('שלב אחרון', 'Last step')}</p><h2 class="auth-h">${T('אימות מספר הטלפון', 'Verify your phone')}</h2>
-    <p class="auth-sub">${T('שלחנו קוד בן 6 ספרות למספר', 'We texted a 6-digit code to')} <bdi dir="ltr">${maskPhone(phone)}</bdi>. ${T('הקוד תקף ל־10 דקות.', 'Valid for 10 minutes.')}</p>
-    ${demoCode ? html`<p class="fg-demo"><b>${T('מצב הדגמה', 'Demo mode')}</b>${T('שירות ה־SMS עוד לא מחובר, לכן הקוד מוצג כאן:', 'SMS is not connected yet, so the code is shown here:')} <code dir="ltr">${demoCode}</code></p>` : ''}
-    <form data-form="su-code" novalidate><div class="field"><label for="su-c">${T('קוד אימות', 'Verification code')}</label><input class="input fg-code" id="su-c" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" required dir="ltr"></div>
-      <p class="err" id="su-err" role="alert"></p><button class="btn block" type="submit">${T('אימות והצטרפות', 'Verify & join')}</button></form>
-    <p class="fg-alt"><button type="button" class="fg-link" data-action="su-resend" data-cool="30">${T('לא קיבלתם? שליחה מחדש', 'Didn’t get it? Resend')}</button></p></div>`;
+  const pop = ctx !== 'page';
+  return html`<div class="su-step otp-step">${pop ? '' : html`<button type="button" class="fg-back" data-action="su-back">${he() ? '→' : '←'} ${T('תיקון הפרטים', 'Edit my details')}</button>`}
+    <p class="otp-k">${pop ? 'SAY CLUB' : T('שלב אחרון', 'Last step')}</p><h2 class="otp-h" id="${pop ? 'pr-t' : 'su-h'}">${T('אימות מספר הטלפון', 'Verify your phone')}</h2>
+    ${otpHead(sentTo(maskPhone(phone)), demoCode)}
+    <form data-form="su-code" novalidate>${otpField('su-c')}<p class="err" id="su-err" role="alert"></p><button class="btn block" type="submit">${T('אימות והצטרפות', 'Verify & join')}</button></form>
+    <p class="otp-links"><button type="button" class="fg-link" data-action="su-resend" data-cool="30">${T('שלחו קוד חדש', 'Send a new code')}</button><span aria-hidden="true">·</span><button type="button" class="fg-link" data-action="su-back">${T('שינוי מספר הטלפון', 'Change phone number')}</button></p></div>`;
 }
+
+// ---------- SAY Club sheet: floating member cards, join form, welcome ----------
+const csI = (d) => raw(`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`);
+const BOW = '<svg class="cs-bow" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="csbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E9C6"/><stop offset=".55" stop-color="#C9A766"/><stop offset="1" stop-color="#8A6A36"/></linearGradient></defs><g fill="url(#csbg)"><path d="M32 20C22 3 5 5 9 16c3 8 17 6 23 4z"/><path d="M32 20C42 3 59 5 55 16c-3 8-17 6-23 4z"/><path d="M30 22l-8 17 5-2 2 3 4-17z"/><path d="M34 22l8 17-5-2-2 3-4-17z"/><rect x="28" y="16" width="8" height="8" rx="2.5"/></g><path d="M13 12c6-2 12 1 16 6M51 12c-6-2-12 1-16 6" fill="none" stroke="#6b5026" stroke-opacity=".45" stroke-width="1.1"/></svg>';
+export const clubArt = (big = false) => html`<div class="cs-art ${big ? 'big' : ''}" aria-hidden="true"><span class="cs-glow"></span><span class="cs-orb"></span>
+    <span class="cs-card back"></span>
+    <span class="cs-card front"><img src="assets/img/logo-wide-light.webp" alt="" width="923" height="350"><span class="cs-chip"></span><b>SAY CLUB</b><span class="cs-rib"></span>${raw(BOW)}</span>
+    <span class="cs-orb f"></span>${[1, 2, 3, 4, 5, 6].map((i) => html`<i class="cs-sp s${i}">✦</i>`)}</div>`;
+const csX = () => html`<button class="promo-x" type="button" data-action="promo-close" aria-label="${t('close')}">${csI('<path d="M6 6l12 12M18 6L6 18"/>')}</button><i class="cs-grip" aria-hidden="true"></i>`;
+// The join step; `v` refills it when coming back to change the phone number.
+export function clubJoin(v = {}) {
+  const fld = (name, icon, type, ac, ph, max) => html`<label class="cs-in">${csI(icon)}<input name="${name}" type="${type}" autocomplete="${ac}" required maxlength="${max}" placeholder="${ph}" aria-label="${ph}" value="${v[name] || ''}" ${raw(type === 'tel' ? 'inputmode="tel"' : type === 'email' ? 'autocapitalize="none" spellcheck="false"' : '')}></label>`;
+  return html`<p class="cs-k">SAY CLUB</p><h2 id="pr-t" class="cs-h">${T('הצטרפות למועדון', 'Join the club')}</h2>
+    <p class="cs-gold">${T('15% הנחה בקנייה הראשונה', '15% off your first order')}</p>
+    <p class="cs-perks">${T('ועוד: נקודות על כל קנייה ומתנה ביום ההולדת', 'Plus points on every order and a birthday gift')}</p>
+    <form class="cs-form" data-form="club-join" novalidate>
+      ${fld('name', '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-6.5 8-6.5s7 2 8 6.5"/>', 'text', 'name', T('שם מלא', 'Full name'), 80)}
+      ${fld('phone', '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>', 'tel', 'tel', T('מספר טלפון נייד', 'Mobile number'), 15)}
+      ${fld('email', '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/>', 'email', 'email', T('כתובת אימייל', 'Email address'), 120)}
+      ${fld('password', '<rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/>', 'password', 'new-password', T('בחרו סיסמה (6 תווים לפחות)', 'Choose a password (6+ characters)'), 80)}
+      <label class="cs-check"><input type="checkbox" name="newsletter" ${raw(v.newsletter ? 'checked' : '')}><span>${T('אני רוצה לקבל עדכונים על מוצרים חדשים והטבות', 'Send me news about new products and offers')}</span></label>
+      <p class="cc-err" role="alert"></p>
+      <button class="cs-go" type="submit">${T('שלחו לי קוד אימות', 'Text me a code')}</button>
+      <p class="cs-fine">${T('בהצטרפות אתם מאשרים את', 'By joining you accept the')} <a href="#/terms" data-action="promo-close">${T('התקנון', 'terms')}</a> ${T('ואת', 'and')} <a href="#/privacy" data-action="promo-close">${T('מדיניות הפרטיות', 'privacy policy')}</a></p>
+    </form>
+    <p class="cs-links"><a href="#/account" data-action="promo-close">${T('כבר חברים? התחברות', 'Already a member? Sign in')}</a><span aria-hidden="true">·</span><button type="button" data-action="promo-close">${T('לא עכשיו, תודה', 'Not now, thanks')}</button></p>`;
+}
+export const clubSheet = () => html`${csX()}${clubArt()}<div class="cs-body">${clubJoin()}</div>`;
+export const clubWelcome = () => html`${csX()}${clubArt(true)}<div class="cs-body cs-done">
+    <p class="cs-k">SAY CLUB</p><h2 id="pr-t" class="cs-h">${T('מזל טוב, אתם חברים!', 'Congratulations, you’re in!')}</h2>
+    <p class="cs-big">${T('15% הנחה בקנייה הראשונה', '15% off your first order')}</p>
+    <p class="cs-note">${T('ההנחה תחול אוטומטית בקופה — אתם כבר מחוברים לחשבון.', 'Applied automatically at checkout — you are signed in.')}</p>
+    <a class="cs-goldbtn" href="#/shop" data-action="promo-close">${T('לקנייה הראשונה שלי', 'Shop my first order')} <span aria-hidden="true">${he() ? '‹' : '›'}</span></a></div>`;
 // Messages for errors that can come from the server (sign-in, sign-up, recovery).
 export const authErr = (c) => ({
   network: T('אין חיבור לשרת. בדקו את האינטרנט ונסו שוב.', 'Cannot reach the server. Check your connection.'),
