@@ -2,7 +2,7 @@ const D = {
   he: {
     skip: 'דלג לתוכן הראשי', home: 'בית', shop: 'החנות', about: 'הסיפור שלנו', contact: 'צור קשר', club: 'מועדון לקוחות', wholesale: 'סיטונאים',
     search: 'חיפוש', cart: 'סל קניות', account: 'החשבון שלי', menu: 'תפריט', close: 'סגירה', langSwitch: 'English', langLabel: 'Switch to English',
-    tick1: 'משלוח חינם בהזמנה מעל 299₪', tick2: 'מחירי יבואן — ישר לצרכן', tick3: '15% הנחה למצטרפים חדשים למועדון', tick4: 'מועדון לקוחות חדש — הצטרפות ללא עלות', tick5: 'תמיכה ועזרה: 052-323-3310',
+    tick1: 'משלוח חינם בהזמנה מעל 299₪', tick2: 'מחירי יבואן — ישר לצרכן', tick3: '15% הנחה למצטרפים חדשים למועדון', tick4: 'מועדון לקוחות — הצטרפות ללא עלות', tick5: 'תמיכה ועזרה: 052-323-3310',
     pause: 'עצירת הודעות מתחלפות', play: 'הפעלת הודעות מתחלפות',
     heroEyebrow: 'Luxury Home Fragrances', heroTitle1: 'מפיצי ריח ותמציות שמן', heroTitle2: 'לבית ולעסק', heroText: 'מפיצי ריח, תמציות שמן, נרות ובשמי בית שנבחרו בקפידה — במחירי יבואן, ישר אליך הביתה.',
     shopNow: 'לחנות', discover: 'לגלות את הניחוחות', categories: 'קטגוריות', bestsellers: 'הנמכרים ביותר', newIn: 'חדש בבוטיק', viewAll: 'לכל המוצרים',
@@ -33,7 +33,7 @@ const D = {
   en: {
     skip: 'Skip to main content', home: 'Home', shop: 'Shop', about: 'Our Story', contact: 'Contact', club: 'Members Club', wholesale: 'Wholesale',
     search: 'Search', cart: 'Cart', account: 'My account', menu: 'Menu', close: 'Close', langSwitch: 'עברית', langLabel: 'החלפה לעברית',
-    tick1: 'Free shipping on orders over ₪299', tick2: 'Importer prices — direct to you', tick3: '15% off for new club members', tick4: 'New members club — free to join', tick5: 'Support: 052-323-3310',
+    tick1: 'Free shipping over ₪299', tick2: 'Importer prices — direct to you', tick3: '15% off for new club members', tick4: 'Members club — free to join', tick5: 'Support: 052-323-3310',
     pause: 'Pause rotating messages', play: 'Play rotating messages',
     heroEyebrow: 'Luxury Home Fragrances', heroTitle1: 'Diffusers and fragrance oils', heroTitle2: 'for home and business', heroText: 'Diffusers, fragrance oils, candles and home perfumes, carefully curated — at importer prices, delivered to your door.',
     shopNow: 'Shop now', discover: 'Discover scents', categories: 'Categories', bestsellers: 'Bestsellers', newIn: 'New in', viewAll: 'View all',

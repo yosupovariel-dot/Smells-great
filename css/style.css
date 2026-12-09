@@ -3811,7 +3811,6 @@ html,body{overflow-x:clip!important;max-width:100%}
 
 /* ===== Floating SAY CLUB tab: small, tucked on the right edge, no close button ===== */
 .vipf{position:fixed!important;z-index:69;right:-14px!important;left:auto!important;bottom:auto!important;top:58%!important;width:62px;height:76px;border:0;padding:0;background:none;cursor:pointer;transition:right .25s}
-.vipf:hover,.vipf:focus-visible{right:-4px!important}
 .vipf .vc{position:absolute;inset:0;border-radius:10px;box-shadow:0 10px 24px -10px rgba(0,0,0,.6),inset 0 0 0 1px rgba(226,200,143,.55)}
 .vipf .v1{background:linear-gradient(160deg,#E2C88F,#8a6a36);transform:rotate(10deg) translate(-6px,-10px);animation:vcUp 10s 3s ease-in-out infinite}
 .vipf .v2{background:linear-gradient(160deg,#2b241c,#16130F);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding-left:12px;color:#E2C88F}
@@ -4127,18 +4126,6 @@ body.page-lock{position:fixed;inset-inline:0;width:100%;overflow:hidden}
 .hh{padding-bottom:1.6rem}
 @media (max-width:900px){.hh .ch-media{height:clamp(270px,78vw,520px)!important}}
 
-/* CLUB: a tag hanging from the header's start edge, never over the text */
-.hdr .vipf{position:absolute!important;top:calc(100% - 1px)!important;bottom:auto!important;left:14px!important;right:auto!important;width:46px!important;height:56px!important;z-index:5;transition:transform .25s!important}
-[dir="ltr"] .hdr .vipf{left:auto!important;right:14px!important}
-.hdr .vipf:hover,.hdr .vipf:focus-visible{left:14px!important;transform:translateY(3px)}
-.hdr .vipf .v1{display:none}
-.hdr .vipf .v2{inset:0;padding:0!important;border-radius:0 0 10px 10px!important;box-shadow:0 10px 18px -10px rgba(0,0,0,.55),inset 0 0 0 1px rgba(226,200,143,.6)!important}
-.hdr .vipf .v2::before{content:"";position:absolute;top:0;left:6px;right:6px;height:3px;background:#E2C88F;border-radius:0 0 3px 3px}
-.hdr .vipf .v2 svg{width:15px;height:15px}
-.hdr .vipf .v2 b{font-size:.55rem;letter-spacing:.14em}
-body.scrolled .hdr .vipf{top:calc(100% - 22px)!important}
-@media (max-width:900px){body.scrolled .hdr .vipf{top:calc(100% - 13px)!important}.hdr .vipf{left:10px!important;width:42px!important;height:50px!important}}
-
 /* product page: centred head, four even spec tiles, centred price */
 .pdp-info .crumbs,.pdp-info .eyebrow,.pdp-info h1{text-align:center}
 .pdp-info .eyebrow{font-weight:800;letter-spacing:.06em;color:#9C7A43;font-size:.9rem}
@@ -4378,9 +4365,9 @@ html.a11y-stop .pdp .pg-slide img{animation:none}
 [dir="ltr"] .fab-top{right:auto!important;left:20px!important}
 @media (max-width:600px){.fab-top{right:14px!important;bottom:72px!important}}
 @media (max-width:760px){body:has(.consent:not(.out)) .fab-top{bottom:calc(var(--cs-h,150px) + 76px)!important}}
-.vipf{position:fixed!important;top:auto!important;right:auto!important;left:18px!important;bottom:90px!important;width:60px!important;height:60px!important;padding:0!important;border:0!important;border-radius:50%!important;background:none!important;z-index:71!important;cursor:pointer;transform:none!important;transition:transform .25s!important}
+.vipf{position:fixed!important;top:auto!important;right:auto!important;left:18px!important;bottom:90px!important;width:60px!important;height:60px!important;padding:0!important;border:0!important;border-radius:50%!important;background:none!important;z-index:71!important;cursor:pointer;transform:none!important;transition:opacity .25s!important}
 [dir="ltr"] .vipf{left:auto!important;right:18px!important}
-.vipf:hover,.vipf:focus-visible{transform:translateY(-2px)!important}
+@media (hover:hover){.vipf:hover .v2{filter:brightness(1.18)}}
 .vipf .v1{display:none!important}
 .vipf .v2{position:absolute!important;inset:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;padding:0!important;border-radius:50%!important;background:radial-gradient(circle at 35% 30%,#3a3128 0%,#16130F 70%)!important;box-shadow:0 0 0 2px #C9AD7A,0 0 0 4px rgba(22,19,15,.85),0 12px 24px -10px rgba(0,0,0,.6)!important;color:#E2C88F}
 .vipf .v2::before,.vipf .v2::after{display:none!important}
@@ -4737,3 +4724,48 @@ html.a11y-stop .cs-burst{animation:none!important}
 .cs-eye:focus-visible{outline:2px solid #A9874F;outline-offset:1px}
 @media (min-width:761px){.cs-art.sm,.cs-art.lock{--cw:126px;height:132px}}
 @media (max-height:720px){.cs-art.sm,.cs-art.lock{--cw:100px;height:100px}.cs-list{padding:.6rem .4rem;margin-bottom:.8rem}.cs-list svg{width:32px;height:32px;padding:6px}}
+
+/* ===== Header v3: SAY CLUB tab rising from the header into the top bar; roomy phone header ===== */
+.join-pill{display:none!important}
+.club-tab{position:absolute;z-index:3;bottom:100%;inset-inline-end:40px;display:inline-flex;align-items:center;gap:.5rem;height:32px;margin:0;padding:0 .95rem 0 .85rem;border:1px solid rgba(201,173,122,.7);border-bottom:0;border-radius:12px 12px 0 0;background:linear-gradient(180deg,#FFFDF8,#FBF8F3);color:#16130F;font:inherit;line-height:1;cursor:pointer;white-space:nowrap;box-shadow:0 -8px 18px -12px rgba(0,0,0,.7);transition:opacity .25s,background .25s}
+.club-tab svg{width:15px;height:15px;flex:none;fill:#A9874F}
+.club-tab b{font:700 .74rem/1 Rubik,sans-serif;letter-spacing:.2em;margin-inline-end:-.2em;color:#16130F}
+.club-tab .ct-txt{font-size:.84rem;font-weight:500;color:#6E5C42}
+.club-tab i{font:800 .68rem/1 Rubik,sans-serif;font-style:normal;padding:.22rem .48rem;border-radius:999px;background:linear-gradient(180deg,#E6CD95,#B38D4F);color:#16130F;box-shadow:inset 0 0 0 1px rgba(126,98,54,.25)}
+.club-tab:focus-visible{outline:2px solid #A9874F;outline-offset:2px}
+@media (hover:hover){.club-tab:hover{background:#fff}.club-tab:hover b{color:#7E6236}}
+body.scrolled .club-tab,body.menu-open .club-tab{opacity:0;pointer-events:none}
+.ticker .wrap{padding-inline-end:220px!important;padding-inline-start:220px!important}
+@media (max-width:900px){
+  .ticker .wrap{padding-inline:0!important}
+  .ticker-msg{padding-inline-start:12px!important;padding-inline-end:130px!important}
+  .club-tab{inset-inline-end:12px;height:27px;gap:.32rem;padding:0 .55rem 0 .5rem;border-radius:10px 10px 0 0}
+  .club-tab .ct-say,.club-tab .ct-txt,.club-tab.is-m i{display:none}
+  .ticker-msg .tk-join span{display:none}
+  .club-tab svg{width:13px;height:13px}
+  .club-tab b{font-size:.62rem;letter-spacing:.18em;margin-inline-end:-.18em}
+  .club-tab i{font-size:.62rem;padding:.2rem .4rem}
+  /* the row itself: two quiet icons each side, logo centred with air around it */
+  .hdr .wrap,body.scrolled .hdr .wrap{min-height:66px!important;padding-inline:12px!important;grid-template-columns:1fr auto 1fr!important}
+  .hdr .menu-btn,.hdr .m-search{width:44px!important;height:44px!important}
+  .hdr .m-search{margin-inline-start:46px!important}
+  .hdr .tools .m-ws,.hdr .tools .m-ws.m-lab{display:none!important}
+  .hdr .tools{gap:2px!important;justify-self:end}
+  .hdr .tools .m-lab{width:44px!important;height:44px!important;gap:0!important}
+  .hdr .tools .m-lab small{display:none!important}
+  .hdr .menu-btn svg,.hdr .m-search svg,.hdr .tools .m-lab svg{width:23px!important;height:23px!important;stroke-width:1.4!important}
+  .hdr .tools .m-lab .badge{top:4px!important;inset-inline-end:3px!important}
+  .hdr .brand.logo img,body.scrolled .hdr .brand.logo img{height:44px!important}
+}
+@media (max-width:380px){.ticker-msg{font-size:.72rem!important}}
+@media (max-width:340px){.ticker-msg .tk-more{display:none}.club-tab svg{display:none}.club-tab{padding:0 .45rem}.ticker-msg{padding-inline-end:96px!important;padding-inline-start:8px!important}}
+@media (max-width:360px){
+  .hdr .wrap,body.scrolled .hdr .wrap{padding-inline:8px!important}
+  .hdr .menu-btn,.hdr .m-search,.hdr .tools .m-lab{width:40px!important}
+  .hdr .m-search{margin-inline-start:40px!important}
+  .hdr .brand.logo img,body.scrolled .hdr .brand.logo img{height:38px!important}
+  .club-tab{inset-inline-end:8px;padding:0 .42rem;gap:.25rem}
+  .ticker-msg{padding-inline-end:122px!important}
+}
+/* keep the scrollbar's room when a sheet locks the page, so nothing shifts sideways on desktop */
+html{scrollbar-gutter:stable}

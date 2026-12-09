@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261208230833';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261208230833';
-import { CATEGORIES } from './data.js?v=261208230833';
-import * as db from './db.js?v=261208230833';
-import * as S from './views-shop.js?v=261208230833';
-import * as Lg from './views-legal.js?v=261208230833';
-import * as A from './views-admin.js?v=261208230833';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261209094509';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261209094509';
+import { CATEGORIES } from './data.js?v=261209094509';
+import * as db from './db.js?v=261209094509';
+import * as S from './views-shop.js?v=261209094509';
+import * as Lg from './views-legal.js?v=261209094509';
+import * as A from './views-admin.js?v=261209094509';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -29,6 +29,7 @@ function header() {
   <div class="ticker" role="region" aria-label="${getLang() === 'he' ? 'הודעות' : 'Announcements'}"><div class="wrap">
     <div class="ticker-track" aria-live="off">${msgs.map((k, i) => html`<p class="ticker-msg ${i ? '' : 'on'}" ${raw(i ? 'aria-hidden="true"' : '')}>${k === 'tick5' ? html`<a href="tel:+${PHONE_INTL}">${t(k)}</a>` : k === 'tick1' ? html`<span>${t(k)}</span><a class="tk-more" href="#/terms">${getLang() === 'he' ? 'לפרטים' : 'Details'}</a>` : (k === 'tick3' || k === 'tick4') && !db.me() ? html`<button class="tk-join" data-action="join-club" type="button">${t(k)}<span>${getLang() === 'he' ? 'להצטרפות' : 'Join'}</span></button>` : html`<span>${t(k)}</span>`}</p>`)}</div></div></div>
   <header class="hdr"><div class="wrap">
+    ${clubTab()}
     <button class="icon-btn menu-btn" data-action="menu" aria-label="${t('menu')}" aria-expanded="false" aria-controls="nav">${raw(ICONS.menu)}</button>
     <button class="icon-btn m-search" data-action="search-open" aria-label="${t('search')}" aria-haspopup="dialog">${raw(ICONS.search)}</button>
     <nav class="nav" id="nav" aria-label="${t('menu')}">
@@ -40,12 +41,20 @@ function header() {
     <div class="nav-bg" data-action="menu-close" aria-hidden="true"></div>
     <a class="brand logo" href="#/" aria-label="SAY Boutique — ${t('home')}"><img src="assets/img/logo-wide.webp" alt="SAY Boutique — Luxury Home Fragrances" width="923" height="350" fetchpriority="high"></a>
     <div class="tools">
-      ${db.me() ? '' : html`<button class="join-pill" data-action="join-club" type="button">${getLang() === 'he' ? 'מועדון חברים · 15%' : 'Club · 15% off'}</button>`}<a class="tool-link" href="#/rental">${getLang() === 'he' ? 'השכרה' : 'Rental'}</a><a class="tool-link" href="#/reviews">${getLang() === 'he' ? 'ביקורות' : 'Reviews'}</a><a class="tool-link" href="#/contact">${t('contact')}</a>
+      <a class="tool-link" href="#/rental">${getLang() === 'he' ? 'השכרה' : 'Rental'}</a><a class="tool-link" href="#/reviews">${getLang() === 'he' ? 'ביקורות' : 'Reviews'}</a><a class="tool-link" href="#/contact">${t('contact')}</a>
       <button class="icon-btn lang-btn" data-action="lang" lang="${getLang() === 'he' ? 'en' : 'he'}" aria-label="${t('langLabel')}">${getLang() === 'he' ? 'EN' : 'עב'}</button>
       <button class="icon-btn" data-action="search-open" aria-label="${t('search')}" aria-haspopup="dialog">${raw(ICONS.search)}</button>
       <a class="icon-btn m-ws m-lab" href="#/wholesale" aria-label="${t('wholesale')}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></svg><small>${t('wholesale')}</small></a><a class="icon-btn m-lab" href="#/account" aria-label="${t('account')}">${raw(ICONS.user)}<small>${getLang() === 'he' ? 'כניסה' : 'Sign in'}</small></a>
       <button class="icon-btn m-lab" data-action="cart-open" aria-label="${t('cart')} (${n})" aria-haspopup="dialog">${raw(ICONS.bag)}<small>${getLang() === 'he' ? 'סל' : 'Bag'}</small>${n ? html`<span class="badge" aria-hidden="true">${n}</span>` : ''}</button>
     </div></div></header>`;
+}
+
+// SAY CLUB tab: rises from the header into the top bar, on the end side. Guests see the 15% offer, members their points.
+function clubTab() {
+  const u = db.me(); const he = getLang() === 'he';
+  if ((u?.role && u.role !== 'customer') || /^#\/(checkout|done)/.test(location.hash)) return '';
+  const pts = u ? db.pointsOf(u) : 0;
+  return html`<button class="club-tab ${u ? 'is-m' : ''}" data-action="join-club" type="button" aria-label="${u ? (he ? `SAY CLUB — המועדון שלי, ${pts} נקודות` : `SAY CLUB — my club, ${pts} points`) : (he ? 'SAY CLUB — הצטרפות למועדון ו־15% הנחה' : 'SAY CLUB — join and get 15% off')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18l-2-10-5 4-2-6-2 6-5-4z"/></svg><b class="latin"><span class="ct-say">SAY </span>CLUB</b><span class="ct-txt">${u ? (he ? 'המועדון שלי' : 'My club') : (he ? 'הצטרפו וקבלו' : 'Join & get')}</span><i class="latin">${u ? (he ? `${pts} נק׳` : `${pts} pts`) : '15%'}</i></button>`;
 }
 
 // Mobile menu: guide, don't list. One clear next step, visual categories, social proof, reassurance.
