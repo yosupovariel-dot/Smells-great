@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261210191711';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261210191711';
-import { CATEGORIES } from './data.js?v=261210191711';
-import * as db from './db.js?v=261210191711';
-import * as S from './views-shop.js?v=261210191711';
-import * as Lg from './views-legal.js?v=261210191711';
-import * as A from './views-admin.js?v=261210191711';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261210193037';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261210193037';
+import { CATEGORIES } from './data.js?v=261210193037';
+import * as db from './db.js?v=261210193037';
+import * as S from './views-shop.js?v=261210193037';
+import * as Lg from './views-legal.js?v=261210193037';
+import * as A from './views-admin.js?v=261210193037';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -296,17 +296,23 @@ function startSlides() {
 }
 
 // ---------- Consent ----------
-// ---------- Sign-up promo (glass), 7s after load, only for visitors who aren't signed in ----------
-function maybePromo(delay = 7000, force = false) {
+// ---------- SAY CLUB invitation: once, after a calm 20 seconds of browsing, then not again for three days ----------
+const POP_KEY = 'say_club_pop';
+function maybePromo(delay = 20000, force = false) {
+  if (!force) {
+    let last = 0; try { last = +localStorage.getItem(POP_KEY) || 0; if (sessionStorage.getItem(POP_KEY)) return; } catch {}
+    if (Date.now() - last < 3 * 864e5) return;
+  }
   setTimeout(function show() {
-    if (db.me() || $('#promo') || (!force && /^#\/(account|admin|orders|courier|checkout)/.test(location.hash))) return;
-    if (document.body.classList.contains('cart-open') || $('#modal') || $('#search-ov')) { setTimeout(show, 2500); return; }
-    openSheet(force ? S.clubSheet() : S.clubIntro(), force ? 0 : 3000);
+    if (db.me() || $('#promo') || (!force && /^#\/(account|admin|orders|courier|checkout|club)/.test(location.hash))) return;
+    if (document.body.classList.contains('cart-open') || document.body.classList.contains('menu-open') || $('#modal') || $('#search-ov') || document.hidden) { setTimeout(show, 4000); return; }
+    if (!force) { try { localStorage.setItem(POP_KEY, String(Date.now())); sessionStorage.setItem(POP_KEY, '1'); } catch {} }
+    openSheet(force ? S.clubSheet() : S.clubIntro());
   }, delay);
 }
 // The club sheet (join → code → welcome). On an unprompted pop-up the close button waits `xDelay` ms.
 function openSheet(inner, xDelay = 0, cls = '') {
-  closePromo();
+  closePromo(false); $('#promo-out')?.remove();
   const w = document.createElement('div'); w.id = 'promo'; w.className = 'promo-bg';
   render(w, html`<div class="supromo cs ${cls}" role="dialog" aria-modal="true" aria-labelledby="pr-t" tabindex="-1">${inner}</div>`);
   const x = $('.promo-x', w); if (x && xDelay) { x.hidden = true; setTimeout(() => { x.hidden = false; x.classList.add('show'); }, xDelay); }
@@ -318,7 +324,13 @@ function openSheet(inner, xDelay = 0, cls = '') {
 const sheetStep = (tpl) => { const s = $('#promo .supromo'); if (!s) return null; render(s, tpl); s.scrollTop = 0; const x = $('.promo-x', s); if (x) x.classList.add('show'); return s; };
 const showWelcome = (box) => { if (box) { box.classList.add('done'); render(box, S.clubWelcome()); } else openSheet(S.clubWelcome(), 0, 'done'); $('#promo .supromo')?.focus({ preventScroll: true }); };
 let promoRelease;
-function closePromo() { const w = $('#promo'); if (!w) return; w.remove(); promoRelease?.(); promoRelease = null; unlockPage(); }
+// Closing glides the sheet away; opening another step replaces it at once.
+function closePromo(soft = true) {
+  const w = $('#promo'); if (!w) return;
+  promoRelease?.(); promoRelease = null; unlockPage();
+  if (!soft || matchMedia('(prefers-reduced-motion: reduce)').matches) { w.remove(); return; }
+  w.id = 'promo-out'; w.classList.remove('in'); w.classList.add('out'); setTimeout(() => w.remove(), 480);
+}
 
 function maybeConsent() {
   if (db.me() || location.hash.match(/^#\/(admin|orders|courier)/)) return;
@@ -435,9 +447,18 @@ function observeBuy() {
   buyObs.observe(btn);
 }
 function go() {
-  const prevY = lockY ?? scrollY; unlockPage(false); route();
-  if (!go.keep) { scrollTo(0, 0); $('#main')?.focus({ preventScroll: true }); } else scrollTo(0, prevY);
-  go.keep = false;
+  const run = () => {
+    const prevY = lockY ?? scrollY; unlockPage(false); route();
+    if (!go.keep) { scrollTo({ top: 0, behavior: 'instant' }); $('#main')?.focus({ preventScroll: true }); } else scrollTo({ top: prevY, behavior: 'instant' });
+    go.keep = false;
+  };
+  // Moving between pages: a soft cross-fade (the old page fades out, the new one rises in) where the browser supports it.
+  const soft = !go.keep && go.ready && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('a11y-stop');
+  go.ready = true;
+  if (!soft) { run(); return; }
+  const root = document.documentElement; root.classList.add('vt');
+  const soft_run = () => { run(); $('#main')?.classList.add('vt-in'); }; // the cross-fade already brings the page in
+  try { document.startViewTransition(soft_run).finished.finally(() => root.classList.remove('vt')); } catch { root.classList.remove('vt'); run(); }
 }
 const rerender = () => { go.keep = true; go(); };
 const bars = () => $$('.pbar').forEach((b) => (b.style.transform = `scaleX(${b.dataset.ratio})`));

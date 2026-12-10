@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261210191711';
-import { t, L, getLang } from './i18n.js?v=261210191711';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261210191711';
-import * as db from './db.js?v=261210191711';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261210193037';
+import { t, L, getLang } from './i18n.js?v=261210193037';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261210193037';
+import * as db from './db.js?v=261210193037';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -1111,7 +1111,7 @@ export async function finishSignup(reg) {
 export function signupCodeStep(phone, demoCode, ctx = 'page') {
   const pop = ctx !== 'page';
   return html`<div class="su-step otp-step">${pop ? '' : html`<button type="button" class="fg-back" data-action="su-back">${he() ? '→' : '←'} ${T('תיקון הפרטים', 'Edit my details')}</button>`}
-    <p class="otp-k">${pop ? 'SAY CLUB' : T('שלב אחרון', 'Last step')}</p><h2 class="otp-h" id="${pop ? 'pr-t' : 'su-h'}">${T('אימות מספר הטלפון', 'Verify your phone')}</h2>
+    ${pop ? '' : html`<p class="otp-k">${T('שלב אחרון', 'Last step')}</p>`}<h2 class="otp-h" id="${pop ? 'pr-t' : 'su-h'}">${T('אימות מספר הטלפון', 'Verify your phone')}</h2>
     ${otpHead(sentTo(maskPhone(phone)), demoCode)}
     <form data-form="su-code" novalidate>${otpField('su-c')}<p class="err" id="su-err" role="alert"></p><button class="btn block" type="submit">${T('אימות והצטרפות', 'Verify & join')}</button></form>
     <p class="otp-links"><button type="button" class="fg-link" data-action="su-resend" data-cool="30">${T('שלחו לי קוד חדש', 'Send me a new code')}</button><span aria-hidden="true">·</span><button type="button" class="fg-link" data-action="su-back">${T('שינוי מספר הטלפון', 'Change phone number')}</button></p></div>`;
@@ -1133,9 +1133,7 @@ const csX = () => html`<button class="promo-x" type="button" data-action="promo-
 // The join step; `v` refills it when coming back to change the phone number.
 export function clubJoin(v = {}) {
   const fld = (name, icon, type, ac, ph, max) => html`<label class="cs-in">${csI(icon)}<input name="${name}" type="${type}" autocomplete="${ac}" required maxlength="${max}" placeholder="${ph}" aria-label="${ph}" value="${v[name] || ''}" ${raw(type === 'tel' ? 'inputmode="tel"' : type === 'email' ? 'autocapitalize="none" spellcheck="false"' : '')}>${type === 'password' ? html`<button type="button" class="cs-eye" data-action="pw-eye" aria-pressed="false" aria-label="${T('הצגת הסיסמה', 'Show password')}">${csI('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>')}${csI('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 20L20 4"/>')}</button>` : ''}</label>`;
-  return html`<p class="cs-k">SAY CLUB</p><h2 id="pr-t" class="cs-h">${T('הצטרפות למועדון', 'Join the club')}</h2>
-    <p class="cs-gold">${T('15% הנחה בקנייה הראשונה', '15% off your first order')}</p>
-    <p class="cs-perks">${T('ועוד: נקודות על כל קנייה ומתנה ביום ההולדת', 'Plus points on every order and a birthday gift')}</p>
+  return html`<h2 id="pr-t" class="cs-h sr-only">${T('הצטרפות למועדון', 'Join the club')}</h2>
     <form class="cs-form" data-form="club-join" novalidate>
       ${fld('name', '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-6.5 8-6.5s7 2 8 6.5"/>', 'text', 'name', T('שם מלא', 'Full name'), 80)}
       ${fld('email', '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/>', 'email', 'email', T('כתובת מייל', 'Email address'), 120)}
@@ -1143,28 +1141,24 @@ export function clubJoin(v = {}) {
       ${fld('password', '<rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/>', 'password', 'new-password', T('סיסמה (6 תווים לפחות)', 'Password (6+ characters)'), 80)}
       <label class="cs-check"><input type="checkbox" name="newsletter" ${raw(v.newsletter ? 'checked' : '')}><span>${T('אני רוצה לקבל עדכונים על מוצרים חדשים והטבות', 'Send me news about new products and offers')}</span></label>
       <p class="cc-err" role="alert"></p>
-      <button class="cs-go" type="submit">${T('שלחו לי קוד אימות', 'Text me a code')} <span aria-hidden="true">${he() ? '‹' : '›'}</span></button>
+      <button class="cs-go" type="submit">${T('שלחו לי קוד אימות', 'Text me a code')}</button>
       <p class="cs-fine">${T('בהצטרפות אתם מאשרים את', 'By joining you accept the')} <a href="#/terms" data-action="promo-close">${T('התקנון', 'terms')}</a> ${T('ואת', 'and')} <a href="#/privacy" data-action="promo-close">${T('מדיניות הפרטיות', 'privacy policy')}</a></p>
     </form>
-    <p class="cs-links"><a href="#/account" data-action="promo-close">${T('כבר חברים? התחברות', 'Already a member? Sign in')}</a><span aria-hidden="true">·</span><button type="button" data-action="promo-close">${T('לא עכשיו, תודה', 'Not now, thanks')}</button></p>`;
+    <p class="cs-links"><a href="#/account" data-action="promo-close">${T('כבר חברים? התחברות', 'Already a member? Sign in')}</a></p>`;
 }
 export const clubIntro = () => html`${csX()}${clubArt('big')}<div class="cs-body cs-intro">
-    <p class="cs-k">SAY CLUB</p><h2 id="pr-t" class="cs-h">${T('מצטרפים ל־SAY CLUB', 'Join SAY CLUB')}</h2>
+    <h2 id="pr-t" class="cs-h">${T('מצטרפים ל־SAY CLUB', 'Join SAY CLUB')}</h2>
     <p class="cs-big">${T('15% הנחה בקנייה הראשונה', '15% off your first order')}</p>
-    <ul class="cs-list">
-      <li>${csI('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 9.8c0-1.2 1.1-2 2.5-2s2.5.8 2.5 1.9c0 2.6-5 1.6-5 4.3 0 1.1 1.1 1.9 2.5 1.9s2.5-.8 2.5-2"/>')}<span>${T('נקודות על כל קנייה', 'Points on every order')}</span></li>
-      <li>${csI('<path d="M20 12v8.5H4V12M2.5 7.5h19V12h-19zM12 20.5v-13M12 7.5C10 3 6.5 3 7 6c.3 1.5 5 1.5 5 1.5zm0 0c2-4.5 5.5-4.5 5-1.5-.3 1.5-5 1.5-5 1.5z"/>')}<span>${T('פינוק ביום ההולדת', 'A birthday treat')}</span></li>
-      <li>${csI('<path d="M12 3l2.1 5.4 5.4 2.1-5.4 2.1L12 18l-2.1-5.4-5.4-2.1 5.4-2.1z"/><path d="M19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>')}<span>${T('הטבות לחברים בלבד', 'Members-only offers')}</span></li>
-    </ul>
-    <button class="cs-goldbtn" type="button" data-action="club-start">${T('מצטרפים למועדון', 'Join the club')} <span aria-hidden="true">${he() ? '‹' : '›'}</span></button>
-    <p class="cs-links"><a href="#/account" data-action="promo-close">${T('כבר חברים? התחברות', 'Already a member? Sign in')}</a><span aria-hidden="true">·</span><button type="button" data-action="promo-close">${T('לא עכשיו, תודה', 'Not now, thanks')}</button></p></div>`;
+    <p class="cs-note">${T('ועוד נקודות על כל קנייה ומתנה ביום ההולדת', 'Plus points on every order and a birthday gift')}</p>
+    <button class="cs-goldbtn" type="button" data-action="club-start">${T('מצטרפים למועדון', 'Join the club')}</button>
+    <p class="cs-links"><a href="#/account" data-action="promo-close">${T('כבר חברים? התחברות', 'Already a member? Sign in')}</a></p></div>`;
 export const clubSheet = (v = {}) => html`${csX()}${clubArt('sm')}<div class="cs-body cs-formstep">${clubJoin(v)}</div>`;
 export const clubCode = (phone, demoCode) => html`${csX()}${clubArt('lock')}<div class="cs-body">${signupCodeStep(phone, demoCode, 'popup')}</div>`;
 export const clubWelcome = () => html`${csX()}${clubArt('big')}<div class="cs-body cs-done">
-    <p class="cs-k">SAY CLUB</p><h2 id="pr-t" class="cs-h">${T('מזל טוב, אתם חברים!', 'Congratulations, you’re in!')}</h2>
+    <h2 id="pr-t" class="cs-h">${T('מזל טוב, אתם חברים!', 'Congratulations, you’re in!')}</h2>
     <p class="cs-big">${T('15% הנחה בקנייה הראשונה', '15% off your first order')}</p>
     <p class="cs-note">${T('ההנחה תחול אוטומטית בקופה.', 'Applied automatically at checkout.')}</p>
-    <a class="cs-goldbtn" href="#/shop" data-action="promo-close">${T('לקנייה הראשונה שלי', 'Shop my first order')} <span aria-hidden="true">${he() ? '‹' : '›'}</span></a></div>`;
+    <a class="cs-goldbtn" href="#/shop" data-action="promo-close">${T('לקנייה הראשונה שלי', 'Shop my first order')}</a></div>`;
 // Messages for errors that can come from the server (sign-in, sign-up, recovery).
 export const authErr = (c) => ({
   network: T('אין חיבור לשרת. בדקו את האינטרנט ונסו שוב.', 'Cannot reach the server. Check your connection.'),
