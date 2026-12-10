@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261210193914';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261210193914';
-import { CATEGORIES } from './data.js?v=261210193914';
-import * as db from './db.js?v=261210193914';
-import * as S from './views-shop.js?v=261210193914';
-import * as Lg from './views-legal.js?v=261210193914';
-import * as A from './views-admin.js?v=261210193914';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261210195032';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261210195032';
+import { CATEGORIES } from './data.js?v=261210195032';
+import * as db from './db.js?v=261210195032';
+import * as S from './views-shop.js?v=261210195032';
+import * as Lg from './views-legal.js?v=261210195032';
+import * as A from './views-admin.js?v=261210195032';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -74,13 +74,13 @@ function mobileMenu() {
     <button class="mnp-search" data-action="search-open" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>${T2('חפשו מלון, בושם או מכשיר…', 'Search a hotel, perfume or device…')}</button>
     <a class="mnp-finder" href="#/finder"><span class="mnp-f-k">${T2('לא בטוחים?', 'Not sure?')}</span><b>${T2('מצאו את הריח שלכם ב־30 שניות', 'Find your scent in 30 seconds')}</b><i aria-hidden="true">${he ? '←' : '→'}</i></a>
     <p class="mnp-h">${T2('קטגוריות', 'Shop by category')}<a href="#/shop">${T2('לכל החנות', 'Shop all')}</a></p>
-    <div class="mnp-cats">${cats.map((c, k) => html`<a class="mnp-cat" href="#/shop/${c.id}" style-d="${k}"><span class="mnp-ci"><img src="${sm(c.id === 'diffusers' ? 'assets/products/say-150-white-front.webp' : c.id === 'bundles' ? 'assets/products/bnd-say150-1l.webp' : c.img)}" alt="" loading="lazy" width="200" height="200"></span><b>${c[getLang()]}</b><small>${c.n ? `${c.n} ${T2('מוצרים', 'items')}` : T2('בקרוב', 'Soon')}</small></a>`)}</div>
+    <div class="mnp-cats">${cats.map((c, k) => html`<a class="mnp-cat" href="#/shop/${c.id}" style-d="${k}"><span class="mnp-ci"><img data-src="${sm(c.id === 'diffusers' ? 'assets/products/say-150-white-front.webp' : c.id === 'bundles' ? 'assets/products/bnd-say150-1l.webp' : c.img)}" alt="" loading="lazy" width="200" height="200"></span><b>${c[getLang()]}</b><small>${c.n ? `${c.n} ${T2('מוצרים', 'items')}` : T2('בקרוב', 'Soon')}</small></a>`)}</div>
     <a class="mnp-deal" href="#/shop/bundles"><span class="mnp-deal-k">${T2('מבצעים', 'Deals')}</span><b>${T2('מארזים במחיר מיוחד', 'Bundles at a special price')}</b><small>${T2('+ 15% לחברי מועדון בהזמנה ראשונה · צבירת נקודות בכל רכישה', '+ 15% off a first order · points on every purchase')}</small></a>
     <p class="mnp-h">${T2('לעסקים', 'For business')}</p>
-    <div class="mnp-biz"><a href="#/wholesale"><span class="mnp-ci"><img src="${sm('assets/products/cat-oils.webp')}" alt="" loading="lazy" width="200" height="200"></span><b>${T2('רכישה סיטונאית', 'Wholesale buying')}</b><small>${T2('מחירים מ־5 ליטר', 'Prices from 5 L')}</small></a>
-      <a href="#/business/stands"><span class="mnp-ci"><img src="${sm('assets/products/set-stand.webp')}" alt="" loading="lazy" width="200" height="200"></span><b>${T2('לחנויות', 'For stores')}</b><small>${T2('סטנד מעוצב לחנות', 'A designed stand')}</small></a></div>
+    <div class="mnp-biz"><a href="#/wholesale"><span class="mnp-ci"><img data-src="${sm('assets/products/cat-oils.webp')}" alt="" loading="lazy" width="200" height="200"></span><b>${T2('רכישה סיטונאית', 'Wholesale buying')}</b><small>${T2('מחירים מ־5 ליטר', 'Prices from 5 L')}</small></a>
+      <a href="#/business/stands"><span class="mnp-ci"><img data-src="${sm('assets/products/set-stand.webp')}" alt="" loading="lazy" width="200" height="200"></span><b>${T2('לחנויות', 'For stores')}</b><small>${T2('סטנד מעוצב לחנות', 'A designed stand')}</small></a></div>
     ${best.length ? html`<p class="mnp-h">${T2('הכי אהובים עכשיו', 'Loved right now')}</p>
-    <div class="mnp-best">${best.map((p) => html`<a href="#/product/${p.id}"><span><img src="${sm(p.img)}" alt="" loading="lazy" width="120" height="120"></span><b>${p.name?.[getLang()] || p.name?.he}</b><em>${T2('רב מכר', 'Bestseller')}</em></a>`)}</div>` : ''}
+    <div class="mnp-best">${best.map((p) => html`<a href="#/product/${p.id}"><span><img data-src="${sm(p.img)}" alt="" loading="lazy" width="120" height="120"></span><b>${p.name?.[getLang()] || p.name?.he}</b><em>${T2('רב מכר', 'Bestseller')}</em></a>`)}</div>` : ''}
     <button class="mnp-lang" data-action="lang" type="button">${he ? 'English' : 'עברית'}</button>
     <button class="mnp-join" data-action="join-club" type="button"><span>✦</span>${T2('הצטרפות למועדון החברים — 15% הנחה', 'Join the club — 15% off')}</button>
     <nav class="mnp-links" aria-label="${T2('עוד', 'More')}"><a href="#/club">SAY CLUB</a><a href="#/business">SAY BUSINESS · ${T2('לעסקים', 'for business')}</a><a href="#/rental">${T2('מסלול שירות חודשי לעסקים', 'Monthly service for business')}</a><a href="#/wholesale">${T2('לעסקים וסיטונאים', 'For business')}</a><a href="#/reviews">${T2('לקוחות ממליצים', 'Reviews')}</a><a href="#/about">${t('about')}</a><a href="#/contact">${t('contact')}</a><a href="#/wholesale" class="mnp-sup">${T2('כניסה לספקים', 'Supplier login')}</a><a href="#/account">${u ? T2('החשבון שלי', 'My account') : T2('התחברות / הצטרפות למועדון', 'Sign in / join the club')}</a></nav>
@@ -397,8 +397,25 @@ function route() {
     sw.addEventListener('scroll', () => { if (sw.scrollWidth <= sw.clientWidth + 2) return; const f = $$('.pg-slide', sw)[Math.round(Math.abs(sw.scrollLeft) / sw.clientWidth)]; if (f?.dataset.i) mark(+f.dataset.i); }, { passive: true });
     if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting && sw.scrollWidth <= sw.clientWidth + 2 && x.target.dataset.i) mark(+x.target.dataset.i); }), { rootMargin: '-45% 0px -45% 0px' }); $$('.pg-slide', sw).forEach((f) => io.observe(f)); }
   }
-  applyA11y(); applyStyleAttrs(); startTicker(); bars(); startSlides(); startCatRail(); reelMotion(); floaters(); studioShots(); observeReveal(); observeBuy(); watchRails(); markCached(); fitPrices();
+  applyA11y(); applyStyleAttrs(); startTicker(); bars(); startSlides(); startCatRail(); reelMotion(); floaters(); studioShots(); observeReveal(); observeBuy(); watchRails(); markCached(); fitPrices(); settleFilms(); if (menuPics) loadMenuPics();
 }
+
+// Films wait for the photos in view: the still frame shows at once and the film follows, so the photos never queue
+// behind megabytes of video on a phone connection.
+let settleTok = 0;
+function settleFilms() {
+  const tok = ++settleTok; const vids = $$('video[data-src], video[data-poster]'); if (!vids.length) return;
+  const go = () => { if (tok !== settleTok) return; $$('video[data-poster]').forEach((v) => { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); }); $$('video[data-src]').forEach((v) => { v.src = v.dataset.src; v.removeAttribute('data-src'); if (v.autoplay && !v.closest('.hh-s:not(.on)')) v.play().catch(() => {}); }); filmAutoplay(); };
+  const waiting = $$('#main img').filter((i) => !i.complete && i.getBoundingClientRect().top < innerHeight * 1.2 && i.getBoundingClientRect().bottom > 0);
+  if (!waiting.length) { setTimeout(go, 150); return; }
+  let left = waiting.length; const one = () => { if (--left <= 0) go(); };
+  waiting.forEach((i) => { i.addEventListener('load', one, { once: true }); i.addEventListener('error', one, { once: true }); });
+  setTimeout(go, 2500);
+}
+// The phone menu's photos load once the page itself has settled (or the moment the menu opens).
+let menuPics = false;
+function loadMenuPics() { menuPics = true; $$('#nav img[data-src]').forEach((i) => { i.src = i.dataset.src; i.removeAttribute('data-src'); }); }
+addEventListener('load', () => setTimeout(() => (window.requestIdleCallback || setTimeout)(loadMenuPics), 3000), { once: true });
 
 // Card price rows stay on one line: where a sale row is too wide, drop the sale pill, then (rarely) the struck price.
 function fitPrices() {
@@ -548,7 +565,7 @@ let menuY = 0, menuRelease = null;
 function openMenu() {
   const nav = $('#nav'); if (!nav || nav.classList.contains('open')) return;
   menuY = window.scrollY; document.body.style.top = `-${menuY}px`; document.body.classList.add('menu-open');
-  nav.classList.add('open'); nav.scrollTop = 0; $('[data-action="menu"]')?.setAttribute('aria-expanded', 'true');
+  loadMenuPics(); nav.classList.add('open'); nav.scrollTop = 0; $('[data-action="menu"]')?.setAttribute('aria-expanded', 'true');
   menuRelease = trapFocus(nav, closeMenu);
 }
 function closeMenu() {

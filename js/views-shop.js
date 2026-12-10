@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261210193914';
-import { t, L, getLang } from './i18n.js?v=261210193914';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261210193914';
-import * as db from './db.js?v=261210193914';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261210195032';
+import { t, L, getLang } from './i18n.js?v=261210195032';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261210195032';
+import * as db from './db.js?v=261210195032';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -9,6 +9,10 @@ const T = (a, b) => (he() ? a : b);
 // Catalog images come in two sizes (name.webp ≤1400px, name-sm.webp ≤640px); cards/lists use the small one.
 // Hero films come in two sizes: name.mp4 (1920x1080) for desktop, name-m.mp4 (1280x720) for phones.
 const filmSrc = (v) => `${v}${matchMedia('(min-width: 900px)').matches ? '' : '-m'}.mp4`;
+// Product films that also come in the phone size (the others are light enough as they are).
+const FILM_M = new Set(['assets/video/say-100-film.mp4', 'assets/video/kit-14-film.mp4']);
+// Their still frames come in the same two sizes.
+const posterSrc = (v) => `${v}${matchMedia('(min-width: 900px)').matches ? '' : '-m'}.webp`;
 export const small = (src) => (/^assets\/products\/.+\.webp$/.test(src) && !src.endsWith('-sm.webp') ? src.replace(/\.webp$/, '-sm.webp') : src);
 export const media = (p, cls = '', eager = false, src = p.thumb || p.img, full = false) =>
   src
@@ -199,7 +203,7 @@ export function home() {
   const glassSubs = ['בעלי חיים', 'נופים', 'מותגים', 'דת ומסורת'];
   return html`
   <header class="ch hh" aria-labelledby="hero-t"><div class="ch-media hh-media" role="region" aria-roledescription="carousel" aria-label="${T('סרטונים', 'Films')}">
-      ${slides.map((x, i) => html`<figure class="hh-s ${i ? '' : 'on'}"><video src="${filmSrc(x.v)}" poster="${x.v}.webp" muted loop playsinline ${raw(i ? 'preload="none"' : 'autoplay preload="auto"')} aria-hidden="true"></video></figure>`)}
+      ${slides.map((x, i) => html`<figure class="hh-s ${i ? '' : 'on'}"><video data-src="${filmSrc(x.v)}" ${raw(i ? `data-poster="${posterSrc(x.v)}"` : `poster="${posterSrc(x.v)}"`)} muted loop playsinline ${raw(i ? 'preload="none"' : 'autoplay preload="auto"')} aria-hidden="true"></video></figure>`)}
       <div class="h-dots" aria-hidden="true">${slides.map((_, i) => html`<i class="${i ? '' : 'on'}"></i>`)}</div>
       <div class="sr-only">${slides.map((_, i) => html`<button data-action="slide" data-i="${i}" aria-label="${T('סרטון', 'Film')} ${i + 1}"></button>`)}</div></div>
     <div class="ch-body wrap">
@@ -236,7 +240,7 @@ export function home() {
     ${homeTiles(glassSubs.map((s2) => ({ img: subImg('glass', s2), title: subName(s2), sub: `${count((x) => x.cat === 'glass' && x.sub === s2)} ${T('עיצובים', 'designs')}`, href: `#/shop/glass/${encodeURIComponent(s2)}` })))}</div></section>
 
   <section class="hs" aria-labelledby="hs7"><div class="wrap">${homeHead('DUBAI PERFUMES', html`<span id="hs7">${T('בשמי דובאי', 'Dubai perfumes')}</span>`, '', '')}
-    <a class="hs-soon" href="#/shop/dubai"><img src="assets/products/cat-dubai.webp" alt="" loading="lazy" width="800" height="500"><span><em>${T('בקרוב', 'Coming soon')}</em><b>${T('ניחוחות עוצמתיים בהשראת עולם הבישום של דובאי', 'Bold scents inspired by the perfume world of Dubai')}</b></span></a></div></section>
+    <a class="hs-soon" href="#/shop/dubai"><img src="${small('assets/products/cat-dubai.webp')}" alt="" loading="lazy" width="800" height="500"><span><em>${T('בקרוב', 'Coming soon')}</em><b>${T('ניחוחות עוצמתיים בהשראת עולם הבישום של דובאי', 'Bold scents inspired by the perfume world of Dubai')}</b></span></a></div></section>
 
   <section class="hs" aria-labelledby="hs8"><div class="wrap">${homeHead('CLEANING & AMBIENCE', html`<span id="hs8">${T('ניקיון ומוצרים משלימים', 'Cleaning & essentials')}</span>`, '#/shop/home', T('לכל המוצרים', 'All products'))}
     ${homeTiles([{ img: 'assets/products/set-nikita.webp', title: T('סדרת NIKITA', 'NIKITA range'), sub: T('ניקוי מקצועי', 'Professional cleaning'), href: `#/shop/home/${encodeURIComponent('ניקוי מקצועי NIKITA')}` },
@@ -252,7 +256,7 @@ export function home() {
 
   <section class="pfilm hs-film" aria-labelledby="rl-t"><div class="wrap"><div class="pf-in">
     <div class="pf-copy"><h2 id="rl-t">${T('כך נראה SAY 100 בפעולה', 'SAY 100 in action')}</h2><p>${T('בשקט, SAY 100 ממלא את החלל בניחוח נעים ומעניק לבית אווירה יוקרתית שכיף לחזור אליה.', 'Quietly, SAY 100 fills the room with a pleasant scent and gives your home a luxurious feel to come back to.')}</p></div>
-    <figure class="pf-vid"><video src="${filmSrc('assets/video/bundles-film')}" poster="assets/video/bundles-film.webp" muted loop playsinline preload="metadata" width="1920" height="1080" aria-label="${T('סרטון תדמית של SAY', 'SAY brand film')}"></video>
+    <figure class="pf-vid"><video data-src="${filmSrc('assets/video/bundles-film')}" data-poster="${posterSrc('assets/video/bundles-film')}" muted loop playsinline preload="metadata" width="1920" height="1080" aria-label="${T('סרטון תדמית של SAY', 'SAY brand film')}"></video>
       <button class="pf-tap" type="button" data-action="film-toggle" aria-label="${T('הפעלה או עצירה של הסרטון', 'Play or pause the film')}"></button></figure>
     <div class="pf-buy">${(() => { const x = db.product('say-100'); return x ? html`<span><b>SAY 100</b>${x.was > minPrice(x) ? html`<s>${m(x.was)}</s>` : ''}<strong>${m(minPrice(x))}</strong></span>` : ''; })()}<a class="ch-go" href="#/product/say-100">${T('לרכישת SAY 100', 'Buy SAY 100')} <span aria-hidden="true">›</span></a></div>
   </div></div></section>
@@ -454,7 +458,7 @@ function catHero(cat) {
   const h = CAT_HERO[cat]; if (!h) return '';
   const [k, he1, en1, he2, en2, he3, en3, to, feats] = h; const c = CATEGORIES.find((x) => x.id === cat);
   const film = HERO_FILM[cat] || `assets/video/cat-${cat}`;
-  const media = CAT_FILMS.has(cat) ? html`<video src="${filmSrc(film)}" poster="${film}.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>` : html`<img src="${c?.img || ''}" alt="" width="1600" height="1000" fetchpriority="high">`;
+  const media = CAT_FILMS.has(cat) ? html`<video data-src="${filmSrc(film)}" poster="${posterSrc(film)}" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>` : html`<img src="${c?.img || ''}" alt="" width="1600" height="1000" fetchpriority="high">`;
   return html`<header class="ch"><div class="ch-media">${media}</div>
     <div class="ch-body wrap"><p class="ch-k latin">${k}</p><h1>${T(he1, en1)}</h1><p class="ch-d">${T(he2, en2)}</p>
       <button type="button" class="ch-go" data-action="cat-jump" data-to="${to}">${T(he3, en3)} <span aria-hidden="true">›</span></button>
@@ -655,7 +659,7 @@ export function productPage(id) {
   </div>
   ${p.video ? (() => { const fc = FILM_COPY[p.id] || [[L(p.name), L(p.name)], ['', '']]; return html`<section class="pfilm ${p.videoPortrait ? 'portrait' : ''}" aria-labelledby="pf-t"><div class="pf-in">
     <div class="pf-copy"><h2 id="pf-t">${T(...fc[0])}</h2><p>${T(...fc[1])}</p></div>
-    <figure class="pf-vid"><video src="${p.video}" poster="${p.videoPoster || ''}" muted loop playsinline preload="metadata" width="1280" height="720" aria-label="${T('סרטון', 'Film')} — ${L(p.name)}"></video>
+    <figure class="pf-vid"><video data-src="${FILM_M.has(p.video) ? filmSrc(p.video.replace(/\.mp4$/, '')) : p.video}" data-poster="${FILM_M.has(p.video) && p.videoPoster ? posterSrc(p.videoPoster.replace(/\.webp$/, '')) : p.videoPoster || ''}" muted loop playsinline preload="metadata" width="1280" height="720" aria-label="${T('סרטון', 'Film')} — ${L(p.name)}"></video>
       <button class="pf-tap" type="button" data-action="film-toggle" aria-label="${T('הפעלה או עצירה של הסרטון', 'Play or pause the film')}"></button>
       ${p.videoPortrait || p.videoSilent ? '' : html`<button class="pf-snd" type="button" data-action="film-sound" aria-pressed="false" aria-label="${T('הפעלת צליל', 'Turn sound on')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="snd-off" d="M17 9l4 6M21 9l-4 6"/><path class="snd-on" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>`}</figure>
   </div></section>`; })() : ''}

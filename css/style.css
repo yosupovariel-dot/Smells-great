@@ -4972,3 +4972,8 @@ html.a11y-stop{scroll-behavior:auto}
 @media (min-width:861px){
   .pdp .swipe .pg-slide img,.pdp .pg-slide img{border-radius:22px}
 }
+/* Photos fade in softly once they arrive (cards keep their slow hover zoom). */
+.card.pc .card-media img{transition:opacity .55s ease,transform 1.2s cubic-bezier(.22,.8,.24,1)!important}
+.pdp .pg-slide img{opacity:0;transition:opacity .5s ease}
+.pdp .pg-slide img.ld{opacity:1}
+html.a11y-stop .pdp .pg-slide img{transition:none}
