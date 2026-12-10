@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261210182058';
-import { t, L, getLang } from './i18n.js?v=261210182058';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261210182058';
-import * as db from './db.js?v=261210182058';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261210183143';
+import { t, L, getLang } from './i18n.js?v=261210183143';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261210183143';
+import * as db from './db.js?v=261210183143';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -182,7 +182,7 @@ export function home() {
   const count = (fn) => all.filter(fn).length;
   const slides = HOME_FILMS.map((x) => ({ ...x, p: x.pid ? db.product(x.pid) : null }));
   const oilSubs = [['בתי מלון ויוקרה', 'מלונות'], ['השראת בשמים יוקרתיים', 'בהשראת בשמים'], ['חנויות ורשתות מובילות', 'רשתות'], ['טבע וספא', 'אווירה וספא']];
-  const hairSets = [['Color Éclat', 'hair-ce-shampoo-2'], ['Açaí', 'hair-acai-shampoo-2'], ['Hydra Wave', 'hair-hw-shampoo-2'], ['Valour', 'hair-val-shampoo-2']];
+  const hairSets = [['Valour', 'ol-set-val'], ['Ordinaire', 'ol-set-ord'], ['Hydra Wave', 'ol-set-hw-mgs'], ['Color Éclat', 'ol-set-ce']];
   const glassSubs = ['בעלי חיים', 'נופים', 'מותגים', 'דת ומסורת'];
   return html`
   <header class="ch hh" aria-labelledby="hero-t"><div class="ch-media hh-media" role="region" aria-roledescription="carousel" aria-label="${T('סרטונים', 'Films')}">
@@ -217,7 +217,7 @@ export function home() {
   <section class="hs-club" aria-labelledby="hcl"><div class="wrap hs-club-in"><span class="hs-cl-k latin">SAY CLUB</span><p id="hcl"><b>${T('הצטרפו למועדון', 'Join the club')}</b>${T(' — 15% הנחה בהזמנה הראשונה, נקודות על כל קנייה ומתנה ביום ההולדת.', ' — 15% off your first order, points on every purchase and a birthday treat.')}</p><button class="ch-go" type="button" data-action="join-club">${T('להצטרפות', 'Join')} <span aria-hidden="true">›</span></button></div></section>
 
   <section class="hs" aria-labelledby="hs5"><div class="wrap">${homeHead('HAIR CARE · OLIÈRE PARIS', html`<span id="hs5">${T('טיפוח השיער', 'Hair care')}</span>`, '#/shop/hair', T('לכל מוצרי השיער', 'All hair care'))}
-    ${homeTiles(hairSets.map(([line, img]) => ({ img: `assets/products/set-${img.slice(5, -2)}.webp`, title: line, sub: T('ערכת טיפוח', 'Care set'), href: `#/shop/hair/${encodeURIComponent(line)}` })), 'sets')}</div></section>
+    ${homeTiles(hairSets.map(([line, img]) => ({ img: `assets/products/${img}.webp`, title: line, sub: T('ערכת טיפוח', 'Care set'), href: `#/shop/hair/${encodeURIComponent(line)}` })), 'sets')}</div></section>
 
   <section class="hs" aria-labelledby="hs6"><div class="wrap">${homeHead('GLASS ART', html`<span id="hs6">${T('תמונות זכוכית', 'Glass art')}</span>`, '#/shop/glass', T('לכל העיצובים', 'All designs'))}
     ${homeTiles(glassSubs.map((s2) => ({ img: subImg('glass', s2), title: subName(s2), sub: `${count((x) => x.cat === 'glass' && x.sub === s2)} ${T('עיצובים', 'designs')}`, href: `#/shop/glass/${encodeURIComponent(s2)}` })))}</div></section>
