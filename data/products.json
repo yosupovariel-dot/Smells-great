@@ -186,39 +186,39 @@
       "he": "זהב",
       "en": "Gold",
       "imgs": [
-       "assets/products/say-car-in-gold.webp"
+       "assets/products/say-car-st-gold.webp"
       ]
      },
      {
       "he": "כסף",
       "en": "Silver",
       "imgs": [
-       "assets/products/say-car-in-silver.webp"
+       "assets/products/say-car-st-silver.webp"
       ]
      },
      {
       "he": "שחור",
       "en": "Black",
       "imgs": [
-       "assets/products/say-car-in-black-angle.webp"
+       "assets/products/say-car-st-black-angle.webp"
       ]
      }
     ]
    }
   ],
-  "img": "assets/products/say-car-in-gold.webp",
+  "img": "assets/products/say-car-st-gold.webp",
   "gallery": [
-   "assets/products/say-car-in-silver.webp",
-   "assets/products/say-car-in-black-angle.webp",
-   "assets/products/say-car-in-black-side.webp",
-   "assets/products/say-car-in-silver-rear.webp",
-   "assets/products/say-car-in-top.webp",
-   "assets/products/say-car-st-gold.webp",
    "assets/products/say-car-st-silver.webp",
    "assets/products/say-car-st-black-angle.webp",
    "assets/products/say-car-st-black-side.webp",
    "assets/products/say-car-st-silver-rear.webp",
-   "assets/products/say-car-st-top.webp"
+   "assets/products/say-car-st-top.webp",
+   "assets/products/say-car-in-gold.webp",
+   "assets/products/say-car-in-silver.webp",
+   "assets/products/say-car-in-black-angle.webp",
+   "assets/products/say-car-in-black-side.webp",
+   "assets/products/say-car-in-silver-rear.webp",
+   "assets/products/say-car-in-top.webp"
   ],
   "fit": "cover",
   "upsellKit": true,
@@ -226,7 +226,7 @@
   "stock": 25,
   "tag": "best",
   "was": 249,
-  "rev": 14,
+  "rev": 15,
   "video": "assets/video/say-car-film.mp4",
   "videoPoster": "assets/video/say-car-film.webp",
   "videoSilent": true
@@ -7247,7 +7247,7 @@
   "active": true,
   "stock": 20,
   "tag": "new",
-  "rev": 1,
+  "rev": 2,
   "name": {
    "he": "מארז SAY CAR + תמציות שמן",
    "en": "SAY Car + oils bundle"
@@ -7267,7 +7267,7 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 2,
-    "img": "assets/products/bnd-car-in-2x100.webp"
+    "img": "assets/products/bnd-car-st-2x100.webp"
    },
    {
     "label": "מכשיר + 4×10 מ\"ל",
@@ -7275,7 +7275,7 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 4,
-    "img": "assets/products/bnd-car-in-4x10.webp"
+    "img": "assets/products/bnd-car-st-4x10.webp"
    },
    {
     "label": "מכשיר + 10×10 מ\"ל",
@@ -7283,7 +7283,7 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 10,
-    "img": "assets/products/bnd-car-in-10x10.webp"
+    "img": "assets/products/bnd-car-st-10x10.webp"
    },
    {
     "label": "2 מכשירים + 10×10 מ\"ל",
@@ -7291,19 +7291,19 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 10,
-    "img": "assets/products/bnd-car-in-2dev-10x10.webp"
+    "img": "assets/products/bnd-car-st-2dev-10x10.webp"
    }
   ],
   "picks": 1,
-  "img": "assets/products/bnd-car-in-2x100.webp",
+  "img": "assets/products/bnd-car-st-2x100.webp",
   "gallery": [
-   "assets/products/bnd-car-in-4x10.webp",
-   "assets/products/bnd-car-in-10x10.webp",
-   "assets/products/bnd-car-in-2dev-10x10.webp",
-   "assets/products/bnd-car-st-2x100.webp",
    "assets/products/bnd-car-st-4x10.webp",
    "assets/products/bnd-car-st-10x10.webp",
-   "assets/products/bnd-car-st-2dev-10x10.webp"
+   "assets/products/bnd-car-st-2dev-10x10.webp",
+   "assets/products/bnd-car-in-2x100.webp",
+   "assets/products/bnd-car-in-4x10.webp",
+   "assets/products/bnd-car-in-10x10.webp",
+   "assets/products/bnd-car-in-2dev-10x10.webp"
   ],
   "fit": "cover",
   "device": "say-car",
@@ -31858,8 +31858,9 @@
   "fit": "cover",
   "active": true,
   "stock": 500,
-  "rev": 10,
-  "thumb": "assets/products/glass-079-sq.webp"
+  "rev": 11,
+  "thumb": "assets/products/glass-079-sq.webp",
+  "wide": true
  },
  {
   "id": "glass-custom",
@@ -32122,7 +32123,7 @@
    "en": "OLIÈRE Color Éclat care set"
   },
   "short": {
-   "he": "ערכת Color Éclat · שמפו + מסכה + סרום",
+   "he": "ערכת שמפו + מסכה + סרום",
    "en": "Color Éclat set"
   },
   "desc": {
@@ -32178,7 +32179,7 @@
    "en": "OLIÈRE Color Éclat set"
   },
   "short": {
-   "he": "ערכת Color Éclat · שמפו + מסכה",
+   "he": "ערכת שמפו + מסכה",
    "en": "Color Éclat set"
   },
   "desc": {
@@ -32218,7 +32219,7 @@
    "en": "OLIÈRE Color Éclat set"
   },
   "short": {
-   "he": "ערכת Color Éclat · מסכה + סרום",
+   "he": "ערכת מסכה + סרום",
    "en": "Color Éclat set"
   },
   "desc": {
@@ -32258,7 +32259,7 @@
    "en": "OLIÈRE Color Éclat set"
   },
   "short": {
-   "he": "ערכת Color Éclat · שמפו + מסכה ללא שטיפה",
+   "he": "ערכת שמפו + מסכה ללא שטיפה",
    "en": "Color Éclat set"
   },
   "desc": {
@@ -32298,7 +32299,7 @@
    "en": "OLIÈRE Color Éclat set"
   },
   "short": {
-   "he": "ערכת Color Éclat · סדרה מלאה",
+   "he": "הסדרה המלאה",
    "en": "Color Éclat set"
   },
   "desc": {
@@ -32424,7 +32425,7 @@
    "en": "OLIÈRE Hydra Wave set"
   },
   "short": {
-   "he": "ערכת Hydra Wave · מסכה + גלייז",
+   "he": "ערכת מסכה + גלייז",
    "en": "Hydra Wave set"
   },
   "desc": {
@@ -32464,7 +32465,7 @@
    "en": "OLIÈRE Hydra Wave set"
   },
   "short": {
-   "he": "ערכת Hydra Wave · מסכה + סרום",
+   "he": "ערכת מסכה + סרום",
    "en": "Hydra Wave set"
   },
   "desc": {
@@ -32504,7 +32505,7 @@
    "en": "OLIÈRE Hydra Wave set"
   },
   "short": {
-   "he": "ערכת Hydra Wave · גלייז + מסכה ללא שטיפה",
+   "he": "ערכת גלייז + מסכה ללא שטיפה",
    "en": "Hydra Wave set"
   },
   "desc": {
@@ -32544,7 +32545,7 @@
    "en": "OLIÈRE Hydra Wave set"
   },
   "short": {
-   "he": "ערכת Hydra Wave · מסכה + גלייז + סרום",
+   "he": "ערכת מסכה + גלייז + סרום",
    "en": "Hydra Wave set"
   },
   "desc": {
@@ -32572,7 +32573,7 @@
    "en": "OLIÈRE Valour care set"
   },
   "short": {
-   "he": "ערכת Valour · שמפו + מסכה + סרום",
+   "he": "ערכת שמפו + מסכה + סרום",
    "en": "Valour set"
   },
   "desc": {
@@ -32628,7 +32629,7 @@
    "en": "OLIÈRE Valour set"
   },
   "short": {
-   "he": "ערכת Valour · שמפו + מסכה",
+   "he": "ערכת שמפו + מסכה",
    "en": "Valour set"
   },
   "desc": {
@@ -32668,7 +32669,7 @@
    "en": "OLIÈRE Valour set"
   },
   "short": {
-   "he": "ערכת Valour · שמפו + מסכה ללא שטיפה",
+   "he": "ערכת שמפו + מסכה ללא שטיפה",
    "en": "Valour set"
   },
   "desc": {
@@ -32708,7 +32709,7 @@
    "en": "OLIÈRE Valour set"
   },
   "short": {
-   "he": "ערכת Valour · סדרה מלאה",
+   "he": "הסדרה המלאה",
    "en": "Valour set"
   },
   "desc": {
@@ -32752,7 +32753,7 @@
    "en": "OLIÈRE Ordinaire set"
   },
   "short": {
-   "he": "ערכת Ordinaire · שמפו + מסכה + סרום",
+   "he": "ערכת שמפו + מסכה + סרום",
    "en": "Ordinaire set"
   },
   "desc": {
@@ -32794,7 +32795,7 @@
    "en": "OLIÈRE Ordinaire set"
   },
   "short": {
-   "he": "ערכת Ordinaire · שמפו + מסכה",
+   "he": "ערכת שמפו + מסכה",
    "en": "Ordinaire set"
   },
   "desc": {
@@ -32834,7 +32835,7 @@
    "en": "OLIÈRE Ordinaire set"
   },
   "short": {
-   "he": "ערכת Ordinaire · שמפו + מסכה ללא שטיפה",
+   "he": "ערכת שמפו + מסכה ללא שטיפה",
    "en": "Ordinaire set"
   },
   "desc": {
@@ -32874,7 +32875,7 @@
    "en": "OLIÈRE Ordinaire set"
   },
   "short": {
-   "he": "ערכת Ordinaire · סדרה מלאה",
+   "he": "הסדרה המלאה",
    "en": "Ordinaire set"
   },
   "desc": {

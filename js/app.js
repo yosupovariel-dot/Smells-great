@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261210183143';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261210183143';
-import { CATEGORIES } from './data.js?v=261210183143';
-import * as db from './db.js?v=261210183143';
-import * as S from './views-shop.js?v=261210183143';
-import * as Lg from './views-legal.js?v=261210183143';
-import * as A from './views-admin.js?v=261210183143';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261210191711';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261210191711';
+import { CATEGORIES } from './data.js?v=261210191711';
+import * as db from './db.js?v=261210191711';
+import * as S from './views-shop.js?v=261210191711';
+import * as Lg from './views-legal.js?v=261210191711';
+import * as A from './views-admin.js?v=261210191711';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -237,7 +237,7 @@ function pinchZoom(box) {
 }
 // Product photos shot on white: detect them and lift the product onto the boutique's cream "stage".
 function studioShots() {
-  $$('.pdp .pg-slide img:not(.pg-amb)').forEach((img) => {
+  $$('.pdp .pg-slide img').forEach((img) => {
     const test = () => { try { const c = document.createElement('canvas'); c.width = c.height = 24; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, 24, 24); const px = (a, b) => g.getImageData(a, b, 1, 1).data; const white = [[0, 0], [23, 0], [0, 23], [23, 23], [12, 0], [0, 12]].every(([a, b]) => { const d = px(a, b); return d[0] > 236 && d[1] > 236 && d[2] > 236; }); if (white) img.closest('.pg-slide').classList.add('studio'); } catch {} };
     if (img.complete && img.naturalWidth) test(); else img.addEventListener('load', test, { once: true });
   });
@@ -385,8 +385,20 @@ function route() {
     sw.addEventListener('scroll', () => { if (sw.scrollWidth <= sw.clientWidth + 2) return; const f = $$('.pg-slide', sw)[Math.round(Math.abs(sw.scrollLeft) / sw.clientWidth)]; if (f?.dataset.i) mark(+f.dataset.i); }, { passive: true });
     if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting && sw.scrollWidth <= sw.clientWidth + 2 && x.target.dataset.i) mark(+x.target.dataset.i); }), { rootMargin: '-45% 0px -45% 0px' }); $$('.pg-slide', sw).forEach((f) => io.observe(f)); }
   }
-  applyA11y(); applyStyleAttrs(); startTicker(); bars(); startSlides(); startCatRail(); reelMotion(); floaters(); studioShots(); observeReveal(); observeBuy(); watchRails(); markCached();
+  applyA11y(); applyStyleAttrs(); startTicker(); bars(); startSlides(); startCatRail(); reelMotion(); floaters(); studioShots(); observeReveal(); observeBuy(); watchRails(); markCached(); fitPrices();
 }
+
+// Card price rows stay on one line: where a sale row is too wide, drop the sale pill, then (rarely) the struck price.
+function fitPrices() {
+  requestAnimationFrame(() => {
+    const all = $$('.card.pc .cp .price'); all.forEach((x) => x.classList.remove('fit1', 'fit2'));
+    const over = (x) => x.scrollWidth > x.clientWidth + 1;
+    const a = all.filter(over); a.forEach((x) => x.classList.add('fit1'));
+    a.filter(over).forEach((x) => x.classList.add('fit2'));
+  });
+}
+let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitPrices, 200); });
+document.fonts?.ready.then(fitPrices);
 
 // Fade-in on scroll (skipped when reduced motion / a11y "stop animations" is on).
 let revealObs;

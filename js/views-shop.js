@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261210183143';
-import { t, L, getLang } from './i18n.js?v=261210183143';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261210183143';
-import * as db from './db.js?v=261210183143';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261210191711';
+import { t, L, getLang } from './i18n.js?v=261210191711';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261210191711';
+import * as db from './db.js?v=261210191711';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -30,9 +30,9 @@ const buyable = (p) => !p.quote && priced(p).length > 0;
 const waLink = (msg) => `https://wa.me/${PHONE_INTL}?text=${encodeURIComponent(msg || T('שלום, הגעתי דרך אתר SAY BOUTIQUE ואשמח לעזרה', 'Hi, I came from the SAY BOUTIQUE website'))}`;
 
 export function priceTag(p) {
-  if (p.quote || !priced(p).length) return html`<span class="price">${T('מחיר בהתאמה אישית', 'Price on request')}</span>`;
+  if (p.quote || !priced(p).length) return html`<span class="price pt-ask">${T('מחיר בהתאמה אישית', 'Price on request')}</span>`;
   const ws = db.me()?.role === 'wholesale';
-  const from = p.sizes.length > 1 ? T('החל מ־', 'From ') : '';
+  const from = p.sizes.length > 1 ? html`<small class="pt-from">${T('החל מ־', 'From ')}</small>` : '';
   const now = minPrice(p, ws); const was = !ws && p.was > now ? p.was : 0;
   return html`<span class="price">${was ? html`<em class="pt-sale">${T('מבצע', 'Sale')}</em><s class="pt-was">${m(was)}</s>` : ''}<b class="pt-now">${from}${m(now)}</b>${ws ? html`<s>${m(minPrice(p, false))}</s>` : ''}</span>`;
 }
@@ -95,23 +95,37 @@ const BENEFIT = {
   'say-mini': ['קומפקטי · לבית ולרכב', 'Compact · home and car'], 'say-fresh': ['עיצוב נקי · כחול כהה או לבן', 'Clean design · dark blue or white'],
   'say-style': ['עמוד דק ומעוצב · 3 גוונים', 'Slim designer column · 3 colours'], 'say-ads': ['מסך פרסום + בישום לעסק', 'Ad screen + scenting for business'],
 };
-// Quantity + add-to-cart right on the card.
+// Card buy area, one shape for every product: a dashed "what you choose" pill above a dark pill button.
+const ICON = {
+  cart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.1 10.1a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L20.8 8H6.1"/><circle cx="9.6" cy="19.4" r="1.3"/><circle cx="17.2" cy="19.4" r="1.3"/></svg>',
+  bottle: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 2.8h5v3.4h-5zM10.3 6.2v2.1c-2.3.8-3.6 2.6-3.6 4.9v5.6c0 1.3 1 2.4 2.4 2.4h5.8c1.3 0 2.4-1.1 2.4-2.4v-5.6c0-2.3-1.3-4.1-3.6-4.9V6.2"/></svg>',
+  layers: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 8.5 4.6-8.5 4.6-8.5-4.6z"/><path d="m3.5 12.2 8.5 4.6 8.5-4.6M3.5 16.2l8.5 4.6 8.5-4.6"/></svg>',
+  frame: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="m6.5 15.5 4-4 3 3 2-2 2.5 3"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5 5.6 16A7.5 7.5 0 1 1 8.3 18.7z"/></svg>',
+  dot: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg>',
+};
+const ic = (k) => raw(ICON[k]);
+const choose = (p, pill, icon, cta) => html`<div class="qa qa-alt"><a class="qa-pill" href="#/product/${p.id}" tabindex="-1" aria-hidden="true">${ic(icon)}<span>${pill}</span></a><a class="qa-add" href="#/product/${p.id}">${ic('cart')}<span>${cta}</span></a></div>`;
 function buyRow(p) {
-  // Same three-row shape as a regular buy row (pill · button · note) so every card in a row lines up.
-  if (p.quote || !priced(p).length) return html`<div class="qa qa-alt"><span class="qa-pill">${T('הצעה בוואטסאפ', 'Quote on WhatsApp')}</span><a class="qa-add" href="#/product/${p.id}">${T('לפרטים ומחיר', 'Details & price')}</a></div><small class="qa-note">${T('מענה מהיר', 'Fast reply')}</small>`;
-  if (p.glass) return html`<div class="qa qa-alt"><span class="qa-pill">${T('4 צורות לבחירה', '4 shapes')}</span><a class="qa-add" href="#/product/${p.id}">${T('לבחירת מידה', 'Choose a size')}</a></div><small class="qa-note">${T('או ', 'or ')}<a href="#/product/${p.id}">${T('מידה בהתאמה אישית', 'a custom size')}</a></small>`;
-  if (p.picks && picksVary(p)) return html`<div class="qa qa-alt"><span class="qa-pill">${T(`${p.sizes.length} הרכבים לבחירה`, `${p.sizes.length} versions`)}</span><a class="qa-add" href="#/product/${p.id}">${T('לבחירת המארז', 'Choose your bundle')}</a></div><small class="qa-note">${T('בוחרים הרכב וריחות', 'Pick a version and scents')}</small>`;
-  if (p.picks) return html`<div class="qa qa-alt"><span class="qa-pill">${p.picks === 1 ? T('ניחוח לבחירה', 'Pick a scent') : T(`${p.picks} ריחות לבחירה`, `${p.picks} scents to pick`)}</span><a class="qa-add" href="#/product/${p.id}">${T('לבחירת הריחות', 'Choose scents')}</a></div><small class="qa-note">${T('או ', 'or ')}<a href="#/product/${p.id}">${T('הפתיעו אותי', 'surprise me')}</a></small>`;
+  if (p.quote || !priced(p).length) return choose(p, T('הצעה בוואטסאפ', 'Quote on WhatsApp'), 'chat', T('לפרטים ומחיר', 'Details & price'));
+  if (p.glass) return choose(p, T('4 צורות לבחירה', '4 shapes'), 'frame', T('לבחירת מידה', 'Choose a size'));
+  if (p.picks && picksVary(p)) return choose(p, T(`${p.sizes.length} הרכבים לבחירה`, `${p.sizes.length} versions`), 'layers', T('לבחירת המארז', 'Choose your bundle'));
+  if (p.picks) return choose(p, p.picks === 1 ? T('ניחוח לבחירה', 'Pick a scent') : T(`${p.picks} ריחות לבחירה`, `${p.picks} scents to pick`), 'bottle', p.cat === 'bundles' ? T('לבחירת המארז', 'Choose your bundle') : T('לבחירת הריחות', 'Choose scents'));
+  if (p.sizes.length > 1) return choose(p, T(`${p.sizes.length} גדלים לבחירה`, `${p.sizes.length} sizes`), 'bottle', T('לבחירת גודל', 'Choose a size'));
+  const o = p.options?.[0];
+  if (o && o.values.length > 1) {
+    const scent = o.name?.he === 'ניחוח';
+    return choose(p, scent ? T(`${o.values.length} ניחוחות לבחירה`, `${o.values.length} scents`) : T(`${o.values.length} צבעים לבחירה`, `${o.values.length} colours`), scent ? 'bottle' : 'dot', scent ? T('לבחירת ניחוח', 'Choose a scent') : T('לבחירת צבע', 'Choose a colour'));
+  }
   return html`<div class="qa" data-id="${p.id}"><div class="qa-q" role="group" aria-label="${t('qty')}"><button type="button" data-action="qa-step" data-d="1" aria-label="${t('increase')}">+</button><output class="qa-n" aria-live="polite">1</output><button type="button" data-action="qa-step" data-d="-1" aria-label="${t('decrease')}">−</button></div>
-    <button type="button" class="qa-add" data-action="quick-add" data-id="${p.id}">${T('הוספה לסל', 'Add to bag')}</button></div>
-    <small class="qa-note">${p.sizes.length > 1 ? html`<a href="#/product/${p.id}">${T(`${p.sizes.length} גדלים לבחירה`, `${p.sizes.length} sizes`)}</a>` : p.options?.length ? html`<a href="#/product/${p.id}">${p.options[0].name?.he === 'ניחוח' ? T(`${p.options[0].values.length} ניחוחות לבחירה`, `${p.options[0].values.length} scents`) : T(`${p.options[0].values.length} צבעים לבחירה`, `${p.options[0].values.length} colours`)}</a>` : T('משלוח עד הבית', 'Home delivery')}</small>`;
+    <button type="button" class="qa-add" data-action="quick-add" data-id="${p.id}">${ic('cart')}<span>${T('הוספה לסל', 'Add to bag')}</span></button></div>`;
 }
 
 const swatch = (n) => /שחור.*לבן|לבן.*שחור/.test(n) ? 'sw-mix' : /לבן|white/i.test(n) ? 'sw-white' : /שחור|black/i.test(n) ? 'sw-black' : /ברונזה|נחושת|bronze/i.test(n) ? 'sw-bronze' : /כחול|blue/i.test(n) ? 'sw-blue' : /אדום|red/i.test(n) ? 'sw-red' : /כסף|כסוף|silver/i.test(n) ? 'sw-silver' : /זהב|gold/i.test(n) ? 'sw-gold' : /אפור|grey|gray/i.test(n) ? 'sw-grey' : 'sw-gold';
-// One card template for every product: logo · square image · kicker · name (2 lines) · price · buy row · note.
+// One card template for every product: photo fading into cream · gold kicker · name (2 lines) · price · choice pill · button.
 const cardKicker = (p) => p.picks && p.cat === 'oils' ? T('ערכת התנסות', 'Discovery kit')
   : p.cat === 'oils' ? (INSPIRED.has(p.sub) ? T('תמצית שמן בהשראת', 'Fragrance oil inspired by') : T('תמצית שמן', 'Fragrance oil'))
-  : p.cat === 'diffusers' ? T('מפיץ ריח', 'Scent diffuser') + ' · ' + (subName(p.sub).replace(/^ל?(בית|חדרים|עסקים)\s*ו?/, '').replace(/^חללים\s*/, 'חללים ') || '')
+  : p.cat === 'diffusers' ? (subName(p.sub).replace(/^ל?(בית|חדרים|עסקים)\s*ו?/, '').replace(/^חללים\s*/, 'חללים ') || T('מפיץ ריח', 'Scent diffuser'))
   : p.cat === 'bundles' ? T('מארז משתלם', 'Value bundle')
   : p.cat === 'hair' ? `OLIÈRE · ${p.sub}`
   : p.cat === 'home' ? subName(p.sub)
@@ -121,13 +135,12 @@ export function card(p, opts = {}) {
   if (opts.feature) return featureCard(p);
   const { main, alt, studio } = cardImgs(p);
   return html`<article class="card pc ${studio ? 'studio' : 'photo'}" data-pid="${p.id}">
-    <img class="card-logo" src="assets/img/logo-wide.webp" alt="" width="923" height="350" loading="lazy">
     <a class="card-media" href="#/product/${p.id}" tabindex="-1" aria-hidden="true">
       ${media(p, 'm1', false, main)}${alt ? media(p, 'm2', false, alt) : ''}
       ${p.tag ? html`<span class="card-tag in-media">${t('tag_' + p.tag)}</span>` : ''}
     </a>
     <div class="card-body">
-      <span class="ck">${cardKicker(p)}</span>
+      <span class="ck"><span>${cardKicker(p)}</span></span>
       <h3><a href="#/product/${p.id}">${L(p.short || p.name)}</a></h3>
       <div class="cp">${p.quote ? html`<span class="price"><b class="pt-now pt-q">${T('מחיר לפי התאמה', 'Tailored price')}</b></span>` : priceTag(p)}</div>
       ${buyRow(p)}
@@ -587,17 +600,17 @@ export function productPage(id) {
   if (!p || p.active === false) return null;
   const ws = db.me()?.role === 'wholesale';
   const gallery = [...new Set([p.pack, p.img, ...(p.gallery || [])].filter(Boolean))];
-  // Square scene photos sit in a shorter frame on phones: a soft, blurred copy of the photo fills the sides.
-  const amb = p.fit !== 'contain' && !p.wide && !p.glass;
+  // Square scene photos fill the full width on phones; glass photos (any shape) keep their own proportions.
+  const sq = p.fit !== 'contain' && !p.wide && !p.glass;
   const opt = p.options?.[0];
   const priceOf = (s) => (ws && s.wholesale ? s.wholesale : s.price);
   const pickList = p.picks ? (p.pickFrom || []).map((x) => db.product(x)).filter(Boolean) : [];
   const q0 = !(p.sizes[0].price > 0) && !p.glass; const n0 = q0 ? 0 : sizePicks(p, p.sizes[0]); const pt = pickTexts(n0 || p.picks || 1, p.cat === 'bundles');
   const groups = [...new Set(pickList.map((x) => x.sub))];
-  return html`<div class="wrap"><div class="pdp ${p.wide ? 'wide' : ''}">
+  return html`<div class="wrap"><div class="pdp ${p.wide || p.glass ? 'wide' : ''}">
     <div class="pdp-gallery">
       ${gallery.length > 1 ? html`<div class="pg-rail" role="group" aria-label="${T('תמונות המוצר', 'Product images')}">${gallery.map((g, i) => html`<button data-action="thumb" data-i="${i}" aria-label="${T('תמונה', 'Image')} ${i + 1}" aria-pressed="${i === 0}"><img src="${small(g)}" alt="" loading="lazy" width="120" height="120"></button>`)}</div>` : ''}
-      <div class="swipe ${p.fit === 'contain' ? 'contain' : ''}" aria-label="${T('תמונות המוצר', 'Product images')}">${gallery.map((g, i) => html`<figure class="pg-slide" data-i="${i}"><img data-action="zoom" tabindex="0" src="${g}" alt="${L(p.name)} ${i + 1}" width="1000" height="1250" ${raw(i ? 'loading="lazy"' : 'fetchpriority="high"')} decoding="async">${amb ? html`<img class="pg-amb" src="${small(g)}" alt="" aria-hidden="true" loading="lazy" decoding="async">` : ''}</figure>`)}</div>
+      <div class="swipe ${p.fit === 'contain' ? 'contain' : ''} ${sq ? 'sq' : ''}" aria-label="${T('תמונות המוצר', 'Product images')}">${gallery.map((g, i) => html`<figure class="pg-slide" data-i="${i}"><img data-action="zoom" tabindex="0" src="${g}" alt="${L(p.name)} ${i + 1}" width="${sq ? 1200 : 1000}" height="${sq ? 1200 : 1250}" ${raw(i ? 'loading="lazy"' : 'fetchpriority="high"')} decoding="async"></figure>`)}</div>
       ${gallery.length > 1 ? html`<div class="pg-count" dir="ltr" aria-hidden="true"><b id="pg-n">1</b> / ${gallery.length}</div><div class="swipe-dots" aria-hidden="true">${gallery.map((_, i) => html`<i class="${i ? '' : 'on'}"></i>`)}</div>` : ''}
     </div>
     <div class="pdp-info">
@@ -1359,10 +1372,10 @@ export function glassFileNote() {
 export function addedModal(p) {
   const set = p.related?.map((id) => db.product(id)).find((x) => x?.setItems) || null;
   const recs = complements(p, 6).filter((x) => buyable(x) && !x.addon && x.id !== set?.id && !db.cart().some((l) => l.pid === x.id)).slice(0, 3);
-  const row = (x) => html`<div class="on-it"><span class="on-img">${media(x)}</span><span class="on-t"><b>${L(x.short || x.name)}</b><small>${m(minPrice(x))}</small></span>${isDirect(x) ? html`<button class="on-add" data-action="added-add" data-id="${x.id}">${T('הוספה', 'Add')} +</button>` : html`<a class="on-add" href="#/product/${x.id}" data-action="modal-close">${T('לבחירה', 'Choose')}</a>`}</div>`;
+  const row = (x) => html`<div class="on-it"><span class="on-img">${media(x)}</span><span class="on-t"><b>${L(x.cat === 'hair' ? x.name : x.short || x.name)}</b><small>${m(minPrice(x))}</small></span>${isDirect(x) ? html`<button class="on-add" data-action="added-add" data-id="${x.id}">${T('הוספה', 'Add')} +</button>` : html`<a class="on-add" href="#/product/${x.id}" data-action="modal-close">${T('לבחירה', 'Choose')}</a>`}</div>`;
   return html`<div class="modal-bg on-bg"><div class="oln adm" role="dialog" aria-modal="true" aria-labelledby="adm-t">
     <button class="on-x" data-action="modal-close" aria-label="${t('close')}">×</button>
-    <p class="c3-k">${T('✓ נוסף לסל', '✓ Added to your bag')}</p><h2 id="adm-t">${L(p.short || p.name)}</h2>
+    <p class="c3-k">${T('✓ נוסף לסל', '✓ Added to your bag')}</p><h2 id="adm-t">${L(p.cat === 'hair' ? p.name : p.short || p.name)}</h2>
     ${set ? html`<a class="adm-set" href="#/product/${set.id}" data-action="modal-close"><span class="on-img">${media(set)}</span><span><em>${T('עסקה משתלמת', 'Better value')}</em><b>${L(set.short || set.name)}</b><small>${set.was ? html`<s>${m(set.was)}</s> ` : ''}${m(minPrice(set))} · ${T('כל הסדרה במארז אחד', 'the whole line in one set')}</small></span><i aria-hidden="true">${arrow()}</i></a>` : ''}
     ${recs.length ? html`<p class="on-sub">${p.cat === 'hair' ? T('משלים את הטיפול מאותה סדרה:', 'Completes the routine, same line:') : T('לקוחות הוסיפו גם:', 'Customers also added:')}</p><div class="on-list">${recs.map(row)}</div>` : ''}
     <div class="adm-cta"><button class="btn block" type="button" data-action="added-cart">${T('לסל ולתשלום', 'View bag & checkout')}</button><button class="on-skip" type="button" data-action="modal-close">${T('המשך קנייה', 'Keep shopping')}</button></div>
