@@ -8046,7 +8046,6 @@
   "active": true,
   "stock": 50,
   "was": 99,
-  "imgOrig": "assets/products/hair-ce-shampoo.webp",
   "staged": true,
   "rev": 10,
   "related": [
@@ -8085,7 +8084,6 @@
   "stock": 50,
   "was": 109,
   "rev": 10,
-  "imgOrig": "assets/products/hair-ce-mask.webp",
   "staged": true,
   "related": [
    "hair-set-ce",
@@ -8122,7 +8120,6 @@
   "active": true,
   "stock": 50,
   "was": 89,
-  "imgOrig": "assets/products/hair-ce-serum.webp",
   "staged": true,
   "rev": 10,
   "related": [
@@ -8161,7 +8158,6 @@
   "stock": 50,
   "was": 95,
   "rev": 10,
-  "imgOrig": "assets/products/hair-ce-leavein.webp",
   "staged": true,
   "related": [
    "hair-set-ce",
@@ -8169,202 +8165,6 @@
    "hair-set-ce-ms",
    "hair-ce-shampoo",
    "hair-ce-mask"
-  ]
- },
- {
-  "id": "hair-ce-moist",
-  "cat": "hair",
-  "sub": "Color Éclat",
-  "name": {
-   "he": "קרם לחות לשיער Color Éclat",
-   "en": "OLIÈRE Color Éclat Hair Moisturizer"
-  },
-  "desc": {
-   "he": "קרם לחות לשיער מסדרת Color Éclat של OLIÈRE Paris — טיפוח מקצועי בעיצוב נקי ויוקרתי.\n\nמועשר בתערובת שמנים — בין היתר ארגן, אבוקדו, ג׳וג׳ובה, זרעי ענבים ושמן מדופום (לפי התווית).\n\nלשימוש בבית ובמספרה. שאלות על התאמה לסוג השיער? כתבו לנו בוואטסאפ.",
-   "en": "Hair Moisturizer from the OLIÈRE Paris Color Éclat line — professional care in a clean, luxurious design."
-  },
-  "specs": [],
-  "sizes": [
-   {
-    "label": "יחידה",
-    "price": 79,
-    "wholesale": 57,
-    "cost": 32
-   }
-  ],
-  "img": "assets/products/hair-ce-moist-st.webp",
-  "gallery": [
-   "assets/products/hair-ce-moist.webp"
-  ],
-  "fit": "cover",
-  "active": true,
-  "stock": 50,
-  "was": 99,
-  "imgOrig": "assets/products/hair-ce-moist.webp",
-  "staged": true,
-  "rev": 10,
-  "related": [
-   "hair-set-ce",
-   "hair-set-ce-sm",
-   "hair-set-ce-ms",
-   "hair-ce-shampoo",
-   "hair-ce-mask"
-  ]
- },
- {
-  "id": "hair-ce-dandruff",
-  "cat": "hair",
-  "sub": "Color Éclat",
-  "name": {
-   "he": "שמפו נגד קשקשים Color Éclat",
-   "en": "OLIÈRE Color Éclat Anti-Dandruff Shampoo"
-  },
-  "desc": {
-   "he": "שמפו נגד קשקשים מסדרת Color Éclat של OLIÈRE Paris — טיפוח מקצועי בעיצוב נקי ויוקרתי.\n\nמועשר בתערובת שמנים — בין היתר ארגן, אבוקדו, ג׳וג׳ובה, זרעי ענבים ושמן מדופום (לפי התווית).\n\nלשימוש בבית ובמספרה. שאלות על התאמה לסוג השיער? כתבו לנו בוואטסאפ.",
-   "en": "Anti-Dandruff Shampoo from the OLIÈRE Paris Color Éclat line — professional care in a clean, luxurious design."
-  },
-  "specs": [],
-  "sizes": [
-   {
-    "label": "יחידה",
-    "price": 79,
-    "wholesale": 57,
-    "cost": 32
-   }
-  ],
-  "img": "assets/products/hair-ce-dandruff-st.webp",
-  "gallery": [
-   "assets/products/hair-ce-dandruff.webp"
-  ],
-  "fit": "cover",
-  "active": true,
-  "stock": 50,
-  "was": 99,
-  "imgOrig": "assets/products/hair-ce-dandruff.webp",
-  "staged": true,
-  "rev": 10,
-  "related": [
-   "hair-set-ce",
-   "hair-set-ce-sm",
-   "hair-set-ce-ms",
-   "hair-ce-shampoo",
-   "hair-ce-mask"
-  ]
- },
- {
-  "id": "hair-acai-shampoo",
-  "cat": "hair",
-  "sub": "Açaí",
-  "name": {
-   "he": "שמפו אסאי Açaí",
-   "en": "OLIÈRE Açaí Açaí Shampoo"
-  },
-  "desc": {
-   "he": "שמפו אסאי מסדרת Açaí של OLIÈRE Paris — טיפוח מקצועי בעיצוב נקי ויוקרתי.\n\nמועשר בתערובת שמנים — בין היתר ארגן, אבוקדו, ג׳וג׳ובה, זרעי ענבים ושמן מדופום (לפי התווית).\n\nלשימוש בבית ובמספרה. שאלות על התאמה לסוג השיער? כתבו לנו בוואטסאפ.",
-   "en": "Açaí Shampoo from the OLIÈRE Paris Açaí line — professional care in a clean, luxurious design."
-  },
-  "specs": [],
-  "sizes": [
-   {
-    "label": "יחידה",
-    "price": 79,
-    "wholesale": 57,
-    "cost": 32
-   }
-  ],
-  "img": "assets/products/hair-acai-shampoo-st.webp",
-  "gallery": [
-   "assets/products/hair-acai-shampoo.webp",
-   "assets/products/hair-acai-shampoo-1.webp"
-  ],
-  "fit": "cover",
-  "active": true,
-  "stock": 50,
-  "was": 99,
-  "imgOrig": "assets/products/hair-acai-shampoo.webp",
-  "staged": true,
-  "rev": 10,
-  "related": [
-   "hair-set-acai",
-   "hair-acai-mask"
-  ]
- },
- {
-  "id": "hair-acai-mask",
-  "cat": "hair",
-  "sub": "Açaí",
-  "name": {
-   "he": "מסכת אסאי Açaí",
-   "en": "OLIÈRE Açaí Açaí Mask"
-  },
-  "desc": {
-   "he": "מסכת אסאי מסדרת Açaí של OLIÈRE Paris — טיפוח מקצועי בעיצוב נקי ויוקרתי.\n\nמועשר בתערובת שמנים — בין היתר ארגן, אבוקדו, ג׳וג׳ובה, זרעי ענבים ושמן מדופום (לפי התווית).\n\nלשימוש בבית ובמספרה. שאלות על התאמה לסוג השיער? כתבו לנו בוואטסאפ.",
-   "en": "Açaí Mask from the OLIÈRE Paris Açaí line — professional care in a clean, luxurious design."
-  },
-  "specs": [],
-  "sizes": [
-   {
-    "label": "יחידה",
-    "price": 89,
-    "wholesale": 64,
-    "cost": 36
-   }
-  ],
-  "img": "assets/products/hair-acai-mask-st.webp",
-  "gallery": [
-   "assets/products/hair-acai-mask.webp",
-   "assets/products/hair-acai-mask-1.webp"
-  ],
-  "fit": "cover",
-  "active": true,
-  "stock": 50,
-  "was": 109,
-  "imgOrig": "assets/products/hair-acai-mask.webp",
-  "staged": true,
-  "rev": 10,
-  "related": [
-   "hair-set-acai",
-   "hair-acai-shampoo"
-  ]
- },
- {
-  "id": "hair-hw-shampoo",
-  "cat": "hair",
-  "sub": "Hydra Wave",
-  "name": {
-   "he": "שמפו לשיער Hydra Wave",
-   "en": "OLIÈRE Hydra Wave Hair Shampoo"
-  },
-  "desc": {
-   "he": "שמפו לשיער מסדרת Hydra Wave של OLIÈRE Paris — טיפוח מקצועי בעיצוב נקי ויוקרתי.\n\nמועשר בתערובת שמנים — בין היתר ארגן, אבוקדו, ג׳וג׳ובה, זרעי ענבים ושמן מדופום (לפי התווית).\n\nלשימוש בבית ובמספרה. שאלות על התאמה לסוג השיער? כתבו לנו בוואטסאפ.",
-   "en": "Hair Shampoo from the OLIÈRE Paris Hydra Wave line — professional care in a clean, luxurious design."
-  },
-  "specs": [],
-  "sizes": [
-   {
-    "label": "יחידה",
-    "price": 79,
-    "wholesale": 57,
-    "cost": 32
-   }
-  ],
-  "img": "assets/products/hair-hw-shampoo-st.webp",
-  "gallery": [
-   "assets/products/hair-hw-shampoo.webp"
-  ],
-  "fit": "cover",
-  "active": true,
-  "stock": 50,
-  "was": 99,
-  "imgOrig": "assets/products/hair-hw-shampoo.webp",
-  "staged": true,
-  "rev": 10,
-  "related": [
-   "hair-set-hw",
-   "hair-set-hw-mg",
-   "hair-set-hw-ms",
-   "hair-hw-mask",
-   "hair-hw-serum"
   ]
  },
  {
@@ -8394,14 +8194,11 @@
   "active": true,
   "stock": 50,
   "was": 109,
-  "imgOrig": "assets/products/hair-hw-mask.webp",
   "staged": true,
-  "rev": 10,
+  "rev": 11,
   "related": [
-   "hair-set-hw",
    "hair-set-hw-mg",
    "hair-set-hw-ms",
-   "hair-hw-shampoo",
    "hair-hw-serum"
   ]
  },
@@ -8432,14 +8229,11 @@
   "active": true,
   "stock": 50,
   "was": 89,
-  "imgOrig": "assets/products/hair-hw-serum.webp",
   "staged": true,
-  "rev": 10,
+  "rev": 11,
   "related": [
-   "hair-set-hw",
    "hair-set-hw-mg",
    "hair-set-hw-ms",
-   "hair-hw-shampoo",
    "hair-hw-mask"
   ]
  },
@@ -8470,14 +8264,11 @@
   "active": true,
   "stock": 50,
   "was": 95,
-  "imgOrig": "assets/products/hair-hw-leavein.webp",
   "staged": true,
-  "rev": 10,
+  "rev": 11,
   "related": [
-   "hair-set-hw",
    "hair-set-hw-mg",
    "hair-set-hw-ms",
-   "hair-hw-shampoo",
    "hair-hw-mask"
   ]
  },
@@ -8508,14 +8299,11 @@
   "active": true,
   "stock": 50,
   "was": 99,
-  "imgOrig": "assets/products/hair-hw-glaze.webp",
   "staged": true,
-  "rev": 10,
+  "rev": 11,
   "related": [
-   "hair-set-hw",
    "hair-set-hw-mg",
    "hair-set-hw-ms",
-   "hair-hw-shampoo",
    "hair-hw-mask"
   ]
  },
@@ -8546,7 +8334,6 @@
   "active": true,
   "stock": 50,
   "was": 99,
-  "imgOrig": "assets/products/hair-val-shampoo.webp",
   "staged": true,
   "rev": 10,
   "related": [
@@ -8584,7 +8371,6 @@
   "active": true,
   "stock": 50,
   "was": 109,
-  "imgOrig": "assets/products/hair-val-mask.webp",
   "staged": true,
   "rev": 10,
   "related": [
@@ -8622,7 +8408,6 @@
   "active": true,
   "stock": 50,
   "was": 89,
-  "imgOrig": "assets/products/hair-val-serum.webp",
   "staged": true,
   "rev": 10,
   "related": [
@@ -8660,7 +8445,6 @@
   "active": true,
   "stock": 50,
   "was": 95,
-  "imgOrig": "assets/products/hair-val-leavein.webp",
   "staged": true,
   "rev": 10,
   "related": [
@@ -8698,7 +8482,6 @@
   "active": true,
   "stock": 50,
   "was": 89,
-  "imgOrig": "assets/products/hair-ord-shampoo.webp",
   "staged": true,
   "rev": 10,
   "related": [
@@ -8737,7 +8520,6 @@
   "stock": 50,
   "was": 99,
   "rev": 10,
-  "imgOrig": "assets/products/hair-ord-mask.webp",
   "staged": true,
   "related": [
    "hair-set-ord",
@@ -8774,7 +8556,6 @@
   "active": true,
   "stock": 50,
   "was": 79,
-  "imgOrig": "assets/products/hair-ord-serum.webp",
   "staged": true,
   "rev": 10,
   "related": [
@@ -8812,7 +8593,6 @@
   "active": true,
   "stock": 50,
   "was": 89,
-  "imgOrig": "assets/products/hair-ord-leavein.webp",
   "staged": true,
   "rev": 10,
   "related": [
@@ -8822,39 +8602,6 @@
    "hair-ord-shampoo",
    "hair-ord-mask"
   ]
- },
- {
-  "id": "hair-st-mineral-wax",
-  "cat": "hair",
-  "sub": "Studio",
-  "name": {
-   "he": "ווקס מינרלי אקסטרה חזק Studio",
-   "en": "OLIÈRE Studio Mineral Wax Extra Strong"
-  },
-  "desc": {
-   "he": "ווקס מינרלי אקסטרה חזק מסדרת Studio של OLIÈRE Paris — טיפוח מקצועי בעיצוב נקי ויוקרתי.\n\nמועשר בתערובת שמנים — בין היתר ארגן, אבוקדו, ג׳וג׳ובה, זרעי ענבים ושמן מדופום (לפי התווית).\n\nלשימוש בבית ובמספרה. שאלות על התאמה לסוג השיער? כתבו לנו בוואטסאפ.",
-   "en": "Mineral Wax Extra Strong from the OLIÈRE Paris Studio line — professional care in a clean, luxurious design."
-  },
-  "specs": [],
-  "sizes": [
-   {
-    "label": "יחידה",
-    "price": 59,
-    "wholesale": 42,
-    "cost": 24
-   }
-  ],
-  "img": "assets/products/hair-st-mineral-wax-st.webp",
-  "gallery": [
-   "assets/products/hair-st-mineral-wax.webp"
-  ],
-  "fit": "cover",
-  "active": true,
-  "stock": 50,
-  "was": 75,
-  "imgOrig": "assets/products/hair-st-mineral-wax.webp",
-  "staged": true,
-  "rev": 10
  },
  {
   "id": "hair-st-clay-wax",
@@ -8883,73 +8630,6 @@
   "active": true,
   "stock": 50,
   "was": 75,
-  "imgOrig": "assets/products/hair-st-clay-wax.webp",
-  "staged": true,
-  "rev": 10
- },
- {
-  "id": "hair-st-spray",
-  "cat": "hair",
-  "sub": "Studio",
-  "name": {
-   "he": "ספריי לשיער — אחיזה חזקה Studio",
-   "en": "OLIÈRE Studio Hair Spray Strong Holding"
-  },
-  "desc": {
-   "he": "ספריי לשיער — אחיזה חזקה מסדרת Studio של OLIÈRE Paris — טיפוח מקצועי בעיצוב נקי ויוקרתי.\n\nמועשר בתערובת שמנים — בין היתר ארגן, אבוקדו, ג׳וג׳ובה, זרעי ענבים ושמן מדופום (לפי התווית).\n\nלשימוש בבית ובמספרה. שאלות על התאמה לסוג השיער? כתבו לנו בוואטסאפ.",
-   "en": "Hair Spray Strong Holding from the OLIÈRE Paris Studio line — professional care in a clean, luxurious design."
-  },
-  "specs": [],
-  "sizes": [
-   {
-    "label": "יחידה",
-    "price": 55,
-    "wholesale": 40,
-    "cost": 22
-   }
-  ],
-  "img": "assets/products/hair-st-spray-st.webp",
-  "gallery": [
-   "assets/products/hair-st-spray.webp"
-  ],
-  "fit": "cover",
-  "active": true,
-  "stock": 50,
-  "was": 69,
-  "imgOrig": "assets/products/hair-st-spray.webp",
-  "staged": true,
-  "rev": 10
- },
- {
-  "id": "hair-st-mousse",
-  "cat": "hair",
-  "sub": "Studio",
-  "name": {
-   "he": "מוס לנפח Studio",
-   "en": "OLIÈRE Studio Volumizing Hair Mousse"
-  },
-  "desc": {
-   "he": "מוס לנפח מסדרת Studio של OLIÈRE Paris — טיפוח מקצועי בעיצוב נקי ויוקרתי.\n\nמועשר בתערובת שמנים — בין היתר ארגן, אבוקדו, ג׳וג׳ובה, זרעי ענבים ושמן מדופום (לפי התווית).\n\nלשימוש בבית ובמספרה. שאלות על התאמה לסוג השיער? כתבו לנו בוואטסאפ.",
-   "en": "Volumizing Hair Mousse from the OLIÈRE Paris Studio line — professional care in a clean, luxurious design."
-  },
-  "specs": [],
-  "sizes": [
-   {
-    "label": "יחידה",
-    "price": 59,
-    "wholesale": 42,
-    "cost": 24
-   }
-  ],
-  "img": "assets/products/hair-st-mousse-st.webp",
-  "gallery": [
-   "assets/products/hair-st-mousse.webp"
-  ],
-  "fit": "cover",
-  "active": true,
-  "stock": 50,
-  "was": 75,
-  "imgOrig": "assets/products/hair-st-mousse.webp",
   "staged": true,
   "rev": 10
  },
@@ -8980,7 +8660,6 @@
   "active": true,
   "stock": 50,
   "was": 79,
-  "imgOrig": "assets/products/hair-st-color-fixer.webp",
   "staged": true,
   "rev": 10
  },
@@ -32319,88 +31998,6 @@
    "hair-ce-serum",
    "hair-ce-leavein"
   ]
- },
- {
-  "id": "hair-set-acai",
-  "cat": "hair",
-  "sub": "Açaí",
-  "name": {
-   "he": "ערכת Açaí — שמפו + מסכה",
-   "en": "OLIÈRE Açaí care set"
-  },
-  "short": {
-   "he": "ערכת Açaí המלאה",
-   "en": "Açaí full set"
-  },
-  "desc": {
-   "he": "כל סדרת Açaí של OLIÈRE Paris במארז אחד: שמפו + מסכה.\n\nבמקום לקנות כל מוצר בנפרד — הערכה המלאה במחיר משתלם, לטיפוח שלם מהחפיפה ועד הגימור.\n\nבערכה: שמפו אסאי Açaí, מסכת אסאי Açaí.",
-   "en": "The full OLIÈRE Açaí routine in one set, for less than buying each item."
-  },
-  "specs": [],
-  "sizes": [
-   {
-    "label": "ערכה",
-    "price": 139,
-    "wholesale": 104,
-    "cost": 63
-   }
-  ],
-  "was": 168,
-  "img": "assets/products/set-acai-shampoo.webp",
-  "gallery": [
-   "assets/products/hair-acai-shampoo.webp",
-   "assets/products/hair-acai-mask.webp"
-  ],
-  "fit": "cover",
-  "active": true,
-  "stock": 40,
-  "setItems": [
-   "hair-acai-shampoo",
-   "hair-acai-mask"
-  ],
-  "rev": 10
- },
- {
-  "id": "hair-set-hw",
-  "cat": "hair",
-  "sub": "Hydra Wave",
-  "name": {
-   "he": "ערכת Hydra Wave — שמפו + מסכה + סרום",
-   "en": "OLIÈRE Hydra Wave care set"
-  },
-  "short": {
-   "he": "ערכת Hydra Wave המלאה",
-   "en": "Hydra Wave full set"
-  },
-  "desc": {
-   "he": "כל סדרת Hydra Wave של OLIÈRE Paris במארז אחד: שמפו + מסכה + סרום.\n\nבמקום לקנות כל מוצר בנפרד — הערכה המלאה במחיר משתלם, לטיפוח שלם מהחפיפה ועד הגימור.\n\nבערכה: שמפו לשיער Hydra Wave, מסכה לשיער Hydra Wave, סרום לשיער מתולתל Hydra Wave.",
-   "en": "The full OLIÈRE Hydra Wave routine in one set, for less than buying each item."
-  },
-  "specs": [],
-  "sizes": [
-   {
-    "label": "ערכה",
-    "price": 199,
-    "wholesale": 149,
-    "cost": 90
-   }
-  ],
-  "was": 237,
-  "img": "assets/products/set-hw-shampoo.webp",
-  "gallery": [
-   "assets/products/hair-hw-shampoo.webp",
-   "assets/products/hair-hw-mask.webp",
-   "assets/products/hair-hw-serum.webp"
-  ],
-  "fit": "cover",
-  "active": true,
-  "stock": 40,
-  "setItems": [
-   "hair-hw-shampoo",
-   "hair-hw-mask",
-   "hair-hw-serum"
-  ],
-  "rev": 10
  },
  {
   "id": "hair-set-hw-mg",

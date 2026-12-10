@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261210195032';
-import { t, L, getLang } from './i18n.js?v=261210195032';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261210195032';
-import * as db from './db.js?v=261210195032';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261210200626';
+import { t, L, getLang } from './i18n.js?v=261210200626';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261210200626';
+import * as db from './db.js?v=261210200626';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -239,9 +239,6 @@ export function home() {
   <section class="hs" aria-labelledby="hs6"><div class="wrap">${homeHead('GLASS ART', html`<span id="hs6">${T('תמונות זכוכית', 'Glass art')}</span>`, '#/shop/glass', T('לכל העיצובים', 'All designs'))}
     ${homeTiles(glassSubs.map((s2) => ({ img: subImg('glass', s2), title: subName(s2), sub: `${count((x) => x.cat === 'glass' && x.sub === s2)} ${T('עיצובים', 'designs')}`, href: `#/shop/glass/${encodeURIComponent(s2)}` })))}</div></section>
 
-  <section class="hs" aria-labelledby="hs7"><div class="wrap">${homeHead('DUBAI PERFUMES', html`<span id="hs7">${T('בשמי דובאי', 'Dubai perfumes')}</span>`, '', '')}
-    <a class="hs-soon" href="#/shop/dubai"><img src="${small('assets/products/cat-dubai.webp')}" alt="" loading="lazy" width="800" height="500"><span><em>${T('בקרוב', 'Coming soon')}</em><b>${T('ניחוחות עוצמתיים בהשראת עולם הבישום של דובאי', 'Bold scents inspired by the perfume world of Dubai')}</b></span></a></div></section>
-
   <section class="hs" aria-labelledby="hs8"><div class="wrap">${homeHead('CLEANING & AMBIENCE', html`<span id="hs8">${T('ניקיון ומוצרים משלימים', 'Cleaning & essentials')}</span>`, '#/shop/home', T('לכל המוצרים', 'All products'))}
     ${homeTiles([{ img: 'assets/products/set-nikita.webp', title: T('סדרת NIKITA', 'NIKITA range'), sub: T('ניקוי מקצועי', 'Professional cleaning'), href: `#/shop/home/${encodeURIComponent('ניקוי מקצועי NIKITA')}` },
       { img: 'assets/products/finel-range-2-st.webp', title: T('מבשמים', 'Fragrances'), sub: T('בישום לבית ולכביסה', 'Home & laundry scent'), href: '#/product/finel-perfume' },
@@ -295,9 +292,8 @@ const CAT_SEARCH = {
   glass: [['איזו יצירה תספר את הסיפור שלכם?', 'Which piece tells your story?'], ['חפשו לפי סגנון, נושא או עיצוב ומצאו את התמונה שתשלים את החלל שלכם.', 'Search by style or subject and find the piece for your space.'], ['למשל: אריות, נוף, ברכת הבית…', 'e.g. lions, landscape, home blessing…']],
   home: [['כבר יודעים מה הבית שלכם צריך?', 'Know what your home needs?'], ['חפשו לפי מוצר, סדרה או ניחוח — ונמצא את הפתרון הנקי ביותר.', 'Search by product, line or scent.'], ['למשל: רובה, אבנית, מרכך, NIKITA…', 'e.g. grout, limescale, softener…']],
   bundles: [['מחפשים את המארז המושלם?', 'Looking for the perfect bundle?'], ['הקלידו דגם, נפח או סוג מארז — ונראה לכם מה הכי משתלם.', 'Type a model, volume or bundle type.'], ['למשל: מארז רכב, SAY 150, ליטר…', 'e.g. car kit, SAY 150, litre…']],
-  dubai: [['כבר מכירים את הבושם?', 'Already know the perfume?'], ['חפשו לפי שם או תו ריח.', 'Search by name or note.'], ['חפשו בושם', 'Search perfumes']],
 };
-const LIST_T = { oils: ['כל התמציות', 'All oils'], diffusers: ['כל המפיצים', 'All diffusers'], bundles: ['כל המארזים', 'All bundles'], hair: ['כל מוצרי השיער', 'All hair care'], home: ['כל מוצרי הניקיון', 'All cleaning'], glass: ['כל העיצובים', 'All designs'], dubai: ['כל הבשמים', 'All perfumes'] };
+const LIST_T = { oils: ['כל התמציות', 'All oils'], diffusers: ['כל המפיצים', 'All diffusers'], bundles: ['כל המארזים', 'All bundles'], hair: ['כל מוצרי השיער', 'All hair care'], home: ['כל מוצרי הניקיון', 'All cleaning'], glass: ['כל העיצובים', 'All designs'] };
 const listHead = (title, kicker) => html`<header class="lst-h"><span class="lst-k latin">${kicker || 'THE COLLECTION'}</span><h2>${title}</h2><i class="lst-orn" aria-hidden="true"></i></header>`;
 const sortBar = (q, sort, n, f = {}, scent = true) => { const active_ = (f.str ? 1 : 0) + (f.notes?.length || 0) + (f.stock ? 1 : 0) + (f.space ? 1 : 0) + (f.color ? 1 : 0) + (f.sub2 ? 1 : 0); return html`<div class="toolbar2">
   <div class="tb-btns">
@@ -445,8 +441,6 @@ const CAT_HERO = {
     [['leaf', 'לשימוש יומיומי', 'For everyday use'], ['flask', 'פורמולה מקצועית', 'Professional formula'], ['feather', 'שיער רך ומבריק', 'Soft, shiny hair'], ['drop', 'הזנה ועומק לחות', 'Deep nourishment']]],
   home: ['CLEANING & AMBIENCE', 'ניקיון ואווירה', 'Cleaning & ambience', 'מוצרי ניקיון איכותיים עם ניחוח יוקרתי שמשאירים את הבית נקי, רענן ומבושם לאורך זמן.', 'Quality cleaning products with a luxurious scent that lasts.', 'למגוון המוצרים', 'See the products', '#cat-start',
     [['leaf', 'איכות מקצועית', 'Professional quality'], ['house', 'לכל אזורי הבית', 'For every room'], ['flower', 'ניחוח עוצמתי', 'A strong scent'], ['sparkles', 'ניקיון עמוק ויעיל', 'Deep, effective clean']]],
-  dubai: ['DUBAI PERFUMES', 'בשמי דובאי', 'Dubai perfumes', 'ניחוחות עוצמתיים ומיוחדים בהשראת עולם הבישום של דובאי.', 'Bold, distinctive scents inspired by the perfume world of Dubai.', 'למגוון בשמי דובאי', 'Explore Dubai perfumes', '#cat-start',
-    [['mosque', 'השראה ממדינות המזרח', 'Inspired by the East'], ['bottle', 'ריכוז גבוה ועמיד', 'Concentrated & lasting'], ['diamond', 'איכות פרימיום', 'Premium quality'], ['crown', 'ניחוחות ייחודיים', 'Unique scents']]],
   custom: ['CUSTOM DESIGN', 'עיצוב והתאמה אישית', 'Custom design', 'מעלים תמונה, בוחרים צורה ומידה, ומקבלים יצירת זכוכית שהיא רק שלכם.', 'Upload a photo, pick a shape and size, and get glass art that is yours alone.', 'בואו נעצב', 'Start designing', '#cat-start',
     [['frame', 'מהתמונה שלכם', 'From your photo'], ['feather', 'כיתוב אישי', 'Personal text'], ['ruler', 'כל מידה', 'Any size'], ['diamond', 'זכוכית 6 מ"מ', '6 mm glass']]],
   glass: ['GLASS ART', 'תמונות זכוכית', 'Glass art', 'תמונות על זכוכית מחוסמת אקסטרה קליר — גלריה אמיתית על הקיר שלכם.', 'Prints on extra-clear tempered glass — a real gallery on your wall.', 'לכל העיצובים', 'All designs', '#cat-start',

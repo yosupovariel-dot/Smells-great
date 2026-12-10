@@ -1,9 +1,9 @@
 // Data layer. Currently backed by browser storage (demo / preview mode).
 // Every function here maps 1:1 to a future server API endpoint — swap the bodies for fetch() calls
 // when hosting is connected. Never trust the client for prices/roles in production: the server must re-validate.
-import { SEED_PRODUCTS } from './data.js?v=261210195032';
-import * as api from './api.js?v=261210195032';
-import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261210195032';
+import { SEED_PRODUCTS } from './data.js?v=261210200626';
+import * as api from './api.js?v=261210200626';
+import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261210200626';
 
 const K = (k) => 'say9_' + k;
 const read = (k, d) => { try { const v = localStorage.getItem(K(k)); return v ? JSON.parse(v) : d; } catch { return d; } };
@@ -33,7 +33,8 @@ export async function loadCatalog() {
   // so a browser holding an older copy never shows missing pictures. New catalog items are added.
   const byId = Object.fromEntries(fresh.map((p) => [p.id, p]));
   // A product whose catalog revision ("rev") is newer than the browser's copy is taken from the server whole (stock and visibility stay local).
-  const RETIRED = ['finel-range'];
+  // Products taken off the catalog (their pictures are gone too), dropped from browsers that still hold them.
+  const RETIRED = ['finel-range', 'hair-ce-moist', 'hair-ce-dandruff', 'hair-acai-shampoo', 'hair-acai-mask', 'hair-hw-shampoo', 'hair-st-mineral-wax', 'hair-st-spray', 'hair-st-mousse', 'hair-set-acai', 'hair-set-hw'];
   const merged = stored.filter((p) => !RETIRED.includes(p.id)).map((p) => { const f = byId[p.id]; if (!f) return p;
     if ((f.rev || 0) > (p.rev || 0)) return { ...f, stock: p.stock ?? f.stock, active: p.active ?? f.active };
     // Per-size pictures and scent counts also come from the server (matched by label; local prices stay).

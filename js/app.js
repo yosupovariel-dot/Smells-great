@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261210195032';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261210195032';
-import { CATEGORIES } from './data.js?v=261210195032';
-import * as db from './db.js?v=261210195032';
-import * as S from './views-shop.js?v=261210195032';
-import * as Lg from './views-legal.js?v=261210195032';
-import * as A from './views-admin.js?v=261210195032';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261210200626';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261210200626';
+import { CATEGORIES } from './data.js?v=261210200626';
+import * as db from './db.js?v=261210200626';
+import * as S from './views-shop.js?v=261210200626';
+import * as Lg from './views-legal.js?v=261210200626';
+import * as A from './views-admin.js?v=261210200626';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -61,7 +61,7 @@ function clubTab() {
 function mobileMenu() {
   const he = getLang() === 'he'; const T2 = (a, b) => (he ? a : b);
   const all = db.products().filter((p) => p.active !== false);
-  const cats = ['diffusers', 'oils', 'hair', 'home', 'glass', 'bundles', 'dubai'].map((id) => CATEGORIES.find((c) => c.id === id)).filter(Boolean).map((c) => ({ ...c, n: all.filter((p) => p.cat === c.id && !p.addon).length }));
+  const cats = ['diffusers', 'oils', 'hair', 'home', 'glass', 'bundles'].map((id) => CATEGORIES.find((c) => c.id === id)).filter(Boolean).map((c) => ({ ...c, n: all.filter((p) => p.cat === c.id && !p.addon).length }));
   const best = all.filter((p) => p.tag === 'best').slice(0, 3);
   const sm = (x) => (x || '').replace(/(?<!-sm)\.webp$/, '-sm.webp');
   const hr = new Date().getHours();
@@ -93,9 +93,9 @@ function footNav() {
   const he = getLang() === 'he'; const T2 = (a, b) => (he ? a : b);
   const all = db.products().filter((p) => p.active !== false);
   const live = CATEGORIES.filter((c) => all.some((p) => p.cat === c.id));
-  // Same set as the menu: the custom-design category lives inside glass; Dubai perfumes are listed (coming soon).
-  const shown = CATEGORIES.filter((c) => c.id !== 'custom' && (live.includes(c) || c.id === 'dubai'));
-  const soon = CATEGORIES.filter((c) => !live.includes(c) && c.id !== 'dubai');
+  // Same set as the menu: the custom-design category lives inside glass.
+  const shown = CATEGORIES.filter((c) => c.id !== 'custom' && live.includes(c));
+  const soon = CATEGORIES.filter((c) => !live.includes(c));
   const col = (title, links) => html`<div class="fn-col"><h2>${title}</h2><ul>${links.map(([h, l]) => html`<li><a href="${h}"><span>${l}</span></a></li>`)}</ul></div>`;
   return html`<nav class="fn" aria-label="${T2('ניווט תחתון', 'Footer')}">
     <div class="fn-col fn-shop"><h2>${t('shop')}</h2>
