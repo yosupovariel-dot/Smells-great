@@ -1,12 +1,14 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261209185931';
-import { t, L, getLang } from './i18n.js?v=261209185931';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261209185931';
-import * as db from './db.js?v=261209185931';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261210175438';
+import { t, L, getLang } from './i18n.js?v=261210175438';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261210175438';
+import * as db from './db.js?v=261210175438';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
 const T = (a, b) => (he() ? a : b);
 // Catalog images come in two sizes (name.webp ≤1400px, name-sm.webp ≤640px); cards/lists use the small one.
+// Hero films come in two sizes: name.mp4 (1920x1080) for desktop, name-m.mp4 (960x540) for phones.
+const filmSrc = (v) => `${v}${matchMedia('(min-width: 900px)').matches ? '' : '-m'}.mp4`;
 export const small = (src) => (/^assets\/products\/.+\.webp$/.test(src) && !src.endsWith('-sm.webp') ? src.replace(/\.webp$/, '-sm.webp') : src);
 export const media = (p, cls = '', eager = false, src = p.thumb || p.img, full = false) =>
   src
@@ -172,7 +174,7 @@ export function home() {
   const glassSubs = ['בעלי חיים', 'נופים', 'מותגים', 'דת ומסורת'];
   return html`
   <header class="ch hh" aria-labelledby="hero-t"><div class="ch-media hh-media" role="region" aria-roledescription="carousel" aria-label="${T('סרטונים', 'Films')}">
-      ${slides.map((x, i) => html`<figure class="hh-s ${i ? '' : 'on'}"><video src="${x.v}.mp4" poster="${x.v}.webp" muted loop playsinline ${raw(i ? 'preload="none"' : 'autoplay preload="auto"')} aria-hidden="true"></video></figure>`)}
+      ${slides.map((x, i) => html`<figure class="hh-s ${i ? '' : 'on'}"><video src="${filmSrc(x.v)}" poster="${x.v}.webp" muted loop playsinline ${raw(i ? 'preload="none"' : 'autoplay preload="auto"')} aria-hidden="true"></video></figure>`)}
       <div class="h-dots" aria-hidden="true">${slides.map((_, i) => html`<i class="${i ? '' : 'on'}"></i>`)}</div>
       <div class="sr-only">${slides.map((_, i) => html`<button data-action="slide" data-i="${i}" aria-label="${T('סרטון', 'Film')} ${i + 1}"></button>`)}</div></div>
     <div class="ch-body wrap">
@@ -225,7 +227,7 @@ export function home() {
 
   <section class="pfilm hs-film" aria-labelledby="rl-t"><div class="wrap"><div class="pf-in">
     <div class="pf-copy"><h2 id="rl-t">${T('כך נראה SAY 100 בפעולה', 'SAY 100 in action')}</h2><p>${T('בשקט, SAY 100 ממלא את החלל בניחוח נעים ומעניק לבית אווירה יוקרתית שכיף לחזור אליה.', 'Quietly, SAY 100 fills the room with a pleasant scent and gives your home a luxurious feel to come back to.')}</p></div>
-    <figure class="pf-vid"><video src="assets/video/bundles-film.mp4" poster="assets/video/bundles-film.webp" muted loop playsinline preload="metadata" width="1280" height="720" aria-label="${T('סרטון תדמית של SAY', 'SAY brand film')}"></video>
+    <figure class="pf-vid"><video src="${filmSrc('assets/video/bundles-film')}" poster="assets/video/bundles-film.webp" muted loop playsinline preload="metadata" width="1920" height="1080" aria-label="${T('סרטון תדמית של SAY', 'SAY brand film')}"></video>
       <button class="pf-tap" type="button" data-action="film-toggle" aria-label="${T('הפעלה או עצירה של הסרטון', 'Play or pause the film')}"></button></figure>
     <div class="pf-buy">${(() => { const x = db.product('say-100'); return x ? html`<span><b>SAY 100</b>${x.was > minPrice(x) ? html`<s>${m(x.was)}</s>` : ''}<strong>${m(minPrice(x))}</strong></span>` : ''; })()}<a class="ch-go" href="#/product/say-100">${T('לרכישת SAY 100', 'Buy SAY 100')} <span aria-hidden="true">›</span></a></div>
   </div></div></section>
@@ -427,7 +429,7 @@ function catHero(cat) {
   const h = CAT_HERO[cat]; if (!h) return '';
   const [k, he1, en1, he2, en2, he3, en3, to, feats] = h; const c = CATEGORIES.find((x) => x.id === cat);
   const film = HERO_FILM[cat] || `assets/video/cat-${cat}`;
-  const media = CAT_FILMS.has(cat) ? html`<video src="${film}.mp4" poster="${film}.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>` : html`<img src="${c?.img || ''}" alt="" width="1600" height="1000" fetchpriority="high">`;
+  const media = CAT_FILMS.has(cat) ? html`<video src="${filmSrc(film)}" poster="${film}.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>` : html`<img src="${c?.img || ''}" alt="" width="1600" height="1000" fetchpriority="high">`;
   return html`<header class="ch"><div class="ch-media">${media}</div>
     <div class="ch-body wrap"><p class="ch-k latin">${k}</p><h1>${T(he1, en1)}</h1><p class="ch-d">${T(he2, en2)}</p>
       <button type="button" class="ch-go" data-action="cat-jump" data-to="${to}">${T(he3, en3)} <span aria-hidden="true">›</span></button>
