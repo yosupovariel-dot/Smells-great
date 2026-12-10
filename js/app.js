@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261210175438';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261210175438';
-import { CATEGORIES } from './data.js?v=261210175438';
-import * as db from './db.js?v=261210175438';
-import * as S from './views-shop.js?v=261210175438';
-import * as Lg from './views-legal.js?v=261210175438';
-import * as A from './views-admin.js?v=261210175438';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261210182058';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261210182058';
+import { CATEGORIES } from './data.js?v=261210182058';
+import * as db from './db.js?v=261210182058';
+import * as S from './views-shop.js?v=261210182058';
+import * as Lg from './views-legal.js?v=261210182058';
+import * as A from './views-admin.js?v=261210182058';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -74,7 +74,7 @@ function mobileMenu() {
     <button class="mnp-search" data-action="search-open" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>${T2('חפשו מלון, בושם או מכשיר…', 'Search a hotel, perfume or device…')}</button>
     <a class="mnp-finder" href="#/finder"><span class="mnp-f-k">${T2('לא בטוחים?', 'Not sure?')}</span><b>${T2('מצאו את הריח שלכם ב־30 שניות', 'Find your scent in 30 seconds')}</b><i aria-hidden="true">${he ? '←' : '→'}</i></a>
     <p class="mnp-h">${T2('קטגוריות', 'Shop by category')}<a href="#/shop">${T2('לכל החנות', 'Shop all')}</a></p>
-    <div class="mnp-cats">${cats.map((c, k) => html`<a class="mnp-cat" href="#/shop/${c.id}" style-d="${k}"><span class="mnp-ci"><img src="${sm(c.id === 'diffusers' ? 'assets/products/say-150-3.webp' : c.img)}" alt="" loading="lazy" width="200" height="200"></span><b>${c[getLang()]}</b><small>${c.n ? `${c.n} ${T2('מוצרים', 'items')}` : T2('בקרוב', 'Soon')}</small></a>`)}</div>
+    <div class="mnp-cats">${cats.map((c, k) => html`<a class="mnp-cat" href="#/shop/${c.id}" style-d="${k}"><span class="mnp-ci"><img src="${sm(c.id === 'diffusers' ? 'assets/products/say-150-white-front.webp' : c.id === 'bundles' ? 'assets/products/bnd-say150-1l.webp' : c.img)}" alt="" loading="lazy" width="200" height="200"></span><b>${c[getLang()]}</b><small>${c.n ? `${c.n} ${T2('מוצרים', 'items')}` : T2('בקרוב', 'Soon')}</small></a>`)}</div>
     <a class="mnp-deal" href="#/shop/bundles"><span class="mnp-deal-k">${T2('מבצעים', 'Deals')}</span><b>${T2('מארזים במחיר מיוחד', 'Bundles at a special price')}</b><small>${T2('+ 15% לחברי מועדון בהזמנה ראשונה · צבירת נקודות בכל רכישה', '+ 15% off a first order · points on every purchase')}</small></a>
     <p class="mnp-h">${T2('לעסקים', 'For business')}</p>
     <div class="mnp-biz"><a href="#/wholesale"><span class="mnp-ci"><img src="${sm('assets/products/cat-oils.webp')}" alt="" loading="lazy" width="200" height="200"></span><b>${T2('רכישה סיטונאית', 'Wholesale buying')}</b><small>${T2('מחירים מ־5 ליטר', 'Prices from 5 L')}</small></a>
@@ -237,7 +237,7 @@ function pinchZoom(box) {
 }
 // Product photos shot on white: detect them and lift the product onto the boutique's cream "stage".
 function studioShots() {
-  $$('.pdp .pg-slide img').forEach((img) => {
+  $$('.pdp .pg-slide img:not(.pg-amb)').forEach((img) => {
     const test = () => { try { const c = document.createElement('canvas'); c.width = c.height = 24; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, 24, 24); const px = (a, b) => g.getImageData(a, b, 1, 1).data; const white = [[0, 0], [23, 0], [0, 23], [23, 23], [12, 0], [0, 12]].every(([a, b]) => { const d = px(a, b); return d[0] > 236 && d[1] > 236 && d[2] > 236; }); if (white) img.closest('.pg-slide').classList.add('studio'); } catch {} };
     if (img.complete && img.naturalWidth) test(); else img.addEventListener('load', test, { once: true });
   });
@@ -737,6 +737,26 @@ function shareToWhatsApp(text, file) {
 }
 function cartSelCount() { const n = $$('[data-input="cart-sel"]:checked').length; const b = $('[data-action="cart-rmsel"]'); if (b) { b.disabled = !n; const e = $('em', b); if (e) e.textContent = n; } const all = $('[data-input="cart-all"]'); const tot = $$('[data-input="cart-sel"]').length; if (all) all.checked = !!tot && n === tot; }
 function keepFocus(sel) { setTimeout(() => { const i = $(sel); if (i && document.activeElement !== i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 300); }
+// Show the gallery picture of the chosen option / version (or put it in front if the gallery lacks it).
+function jumpToImg(src) {
+  const want = src.replace(/-sm\.webp$/, '.webp'); const slides = $$('.pg-slide[data-i]'); let f = slides.find((x) => x.querySelector('img').getAttribute('src').replace(/-sm\.webp$/, '.webp') === want);
+  if (!f && slides[0]) { slides[0].querySelector('img').src = src; f = slides[0]; }
+  goSlide(f);
+}
+// The WhatsApp quote link names exactly what is chosen: version and scent / colour.
+function quoteLink() {
+  const a = $('.q-size a.q-wa'); const f = a?.closest('form'); if (!f) return;
+  const size = $$('input[name="size"][type="radio"]', f).length ? f.querySelector('input[name="size"]:checked')?.value : '';
+  a.href = a.dataset.base + encodeURIComponent(a.dataset.msg + S.quoteBits(size, f.querySelector('input[name="opt"]:checked')?.value));
+}
+// Bundle versions hold different numbers of scents: re-size the scent picker (0 = no oils in this version).
+function setPicks(n) {
+  const box = $('.pick-groups'); if (!box) return; const fs = box.closest('.pk'); if (fs) fs.hidden = !n;
+  if (!n || +box.dataset.max === n) return;
+  box.dataset.max = n; $$('[data-input="pick"]:checked').slice(n).forEach((c) => { c.checked = false; c.closest('.pk-chip')?.classList.remove('auto'); });
+  const pt = S.pickTexts(n, true); const h = $('.pk-ht'); if (h) h.textContent = pt.head; const hi = $('.pk-hint'); if (hi) hi.textContent = pt.hint; const st = $('.pk-st'); if (st) st.textContent = pt.sur;
+  $('[data-input="surprise"]')?.dispatchEvent(new Event('change', { bubbles: true }));
+}
 document.addEventListener('change', (e) => {
   const el = e.target; const k = el.dataset.input; if (!k) return;
   const map = { sort: 'sort', range: 'range', pcat: 'pcat', ur: 'ur', om: 'om', os: 'os' };
@@ -749,6 +769,16 @@ document.addEventListener('change', (e) => {
     const sl = $('.pp-sale'); if (sl) sl.hidden = !el.dataset.sale;
     if (note) note.hidden = !w || !!el.dataset.sale;
     const k = $('.ml10'); if (k) k.hidden = !/^10\s*מ"ל$|^10\s*ml$/i.test(el.value.trim());
+    // A version without a price is offered on request: no basket, a WhatsApp quote for exactly that version.
+    const qs = $('.q-size');
+    if (qs) {
+      const q = !!el.dataset.q; qs.hidden = !q; const br = $('.pdp .buy-row'); if (br) br.hidden = q;
+      if (q) { if (now) now.textContent = getLang() === 'he' ? 'מחיר בהצעה אישית' : 'Price on request'; if (was) was.hidden = true; if (sl) sl.hidden = true; if (note) note.hidden = true; }
+    }
+    quoteLink();
+    const shot = $('.sz-shot'); if (shot) { const b = el.dataset.bottle; shot.hidden = !b; if (b) { $('img', shot).src = b; $('.szs-l', shot).textContent = el.value; } }
+    if (el.dataset.img) jumpToImg(el.dataset.img);
+    const pbox = $('.pick-groups'); if (pbox) setPicks(el.dataset.q ? 0 : el.dataset.picks ? +el.dataset.picks : +pbox.dataset.base);
   }
   if (k === 'skin') {
     const he = getLang() === 'he'; const box = el.closest('.sk-grid'); const free = +box.dataset.free || 0; const each = +box.dataset.each || 0;
@@ -773,11 +803,7 @@ document.addEventListener('change', (e) => {
     const c = $('.gl-custom'); if (c) c.hidden = !custom; const br = $('.pdp .buy-row'); if (br) br.hidden = custom; const pp = $('#pdp-price'); if (pp) pp.hidden = custom; const uw = $('.gl-upwrap'); if (uw) uw.hidden = custom; const hg = $('.gl-hang'); if (hg) hg.hidden = custom;
     if (!custom) { const r = $(`.gl-sizes[data-shape="${el.value}"] input[name="size"]`); if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } }
   }
-  if (k === 'opt' && el.dataset.img) {
-    const want = el.dataset.img.replace(/-sm\.webp$/, '.webp'); const slides = $$('.pg-slide[data-i]'); let f = slides.find((x) => x.querySelector('img').getAttribute('src').replace(/-sm\.webp$/, '.webp') === want);
-    if (!f && slides[0]) { slides[0].querySelector('img').src = el.dataset.img; f = slides[0]; }
-    goSlide(f);
-  }
+  if (k === 'opt') { if (el.dataset.img) jumpToImg(el.dataset.img); quoteLink(); }
   if (k === 'use-points') { db.setUsePoints(el.checked); rerender(); return; }
   if (k === 'pick' || k === 'surprise') {
     const box = $('.pick-groups'); const max = +box.dataset.max; const sur = $('[data-input="surprise"]').checked;
@@ -810,10 +836,12 @@ document.addEventListener('submit', async (e) => {
   if (kind === 'add') {
     const d = new FormData(f); const qty = Math.max(1, Math.min(99, parseInt(d.get('qty')) || 1));
     const p = db.product(f.dataset.id); let opt = clean(d.get('opt') || '', 40);
-    if (p.picks) {
+    const sz = p.sizes.find((x) => x.label === d.get('size')); if (!p.glass && sz && !(sz.price > 0)) return;
+    const need = S.sizePicks(p, sz);
+    if (need) {
       const picks = d.getAll('pick').map((x) => clean(x, 40));
       if (d.get('surprise')) opt = (opt ? opt + ' · ' : '') + (getLang() === 'he' ? 'הפתיעו אותי' : 'Surprise me');
-      else if (picks.length !== p.picks) { $('#add-err').textContent = getLang() === 'he' ? `יש לבחור ${p.picks} ניחוחות (נבחרו ${picks.length})` : `Please choose ${p.picks} scents (${picks.length} chosen)`; $('.picker').scrollIntoView({ block: 'center' }); return; }
+      else if (picks.length !== need) { $('#add-err').textContent = getLang() === 'he' ? `יש לבחור ${need} ניחוחות (נבחרו ${picks.length})` : `Please choose ${need} scents (${picks.length} chosen)`; $('.picker').scrollIntoView({ block: 'center' }); return; }
       else opt = (opt ? opt + ' · ' : '') + picks.join(', ');
     }
     const skins = d.getAll('skin').map((x) => clean(x, 40)).slice(0, 20); const freeSk = (p.skinsFree ?? 1) * qty; const extraSk = skins.slice(freeSk);

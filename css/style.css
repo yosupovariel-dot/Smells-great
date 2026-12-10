@@ -3508,6 +3508,12 @@ html.a11y-stop .card.pc .card-media img,html.a11y-stop .card.pc .card-media::aft
 .c3-form .c3-in:nth-of-type(3){grid-column:1/-1}
 .ml10{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;margin:.2rem 0 1.1rem;padding:.9rem 1rem;background:#16130F;color:#cfc4b3;text-decoration:none;border-radius:14px;font-size:.85rem;line-height:1.5;animation:lineUp .5s both}
 .ml10[hidden]{display:none}
+/* The chosen volume's bottle, under the volume picker. */
+.sz-shot{display:grid;grid-template-columns:76px 1fr;gap:.9rem;align-items:center;margin:.1rem 0 1rem;padding:.5rem;border:1px solid rgba(22,19,15,.1);border-radius:14px;background:#faf8f5;animation:lineUp .4s both}
+.sz-shot[hidden]{display:none}
+.sz-shot img{width:76px;height:76px;object-fit:cover;border-radius:10px;display:block}
+.sz-shot figcaption{display:grid;gap:.15rem;font-size:.82rem;line-height:1.45;color:#6d655b}
+.sz-shot b{color:#16130F;font-size:.95rem;font-weight:600}
 .ml10 b{display:block;color:#E2C88F;font-size:.98rem}
 .ml10-ic{width:34px;height:34px;border-radius:50%;background:#2b241c;color:#E2C88F;display:grid;place-items:center}
 .ml10 i{font-style:normal;width:32px;height:32px;border-radius:50%;background:#E2C88F;color:#16130F;display:grid;place-items:center}
@@ -3538,7 +3544,7 @@ html.a11y-stop .card.pc .card-media img,html.a11y-stop .card.pc .card-media::aft
 .pp-sale{font:800 .78rem Rubik,sans-serif;letter-spacing:.06em;color:#fff;background:#C62828;padding:.3rem .65rem;border-radius:4px}
 .sw-opt span{display:inline-flex!important;align-items:center;gap:.5rem}
 .sw{width:18px;height:18px;border-radius:50%;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
-.sw-white{background:#f5f3ef}.sw-black{background:#1b1917}.sw-bronze{background:linear-gradient(135deg,#c0905e,#7d5532)}.sw-silver{background:linear-gradient(135deg,#eceff1,#9ea4aa)}.sw-gold{background:linear-gradient(135deg,#f0ddb3,#b8944f)}.sw-grey{background:#8a8a8a}
+.sw-white{background:#f5f3ef}.sw-black{background:#1b1917}.sw-bronze{background:linear-gradient(135deg,#c0905e,#7d5532)}.sw-silver{background:linear-gradient(135deg,#eceff1,#9ea4aa)}.sw-gold{background:linear-gradient(135deg,#f0ddb3,#b8944f)}.sw-grey{background:#8a8a8a}.sw-blue{background:linear-gradient(135deg,#2c3e66,#141d33)}.sw-red{background:linear-gradient(135deg,#c8413b,#86211d)}
 .sw-mix{background:linear-gradient(135deg,#f5f3ef 50%,#1b1917 50%)}
 @media (max-width:860px){
   .pdp .pg-slide{max-height:46svh}
@@ -4787,3 +4793,10 @@ html{scrollbar-gutter:stable}
   .hh .h-dots,[dir="ltr"] .hh .h-dots{z-index:3;left:auto!important;right:50%!important;transform:translateX(50%)!important}
 }
 @media (min-width:900px) and (max-width:1180px){.ch .ch-media,.hh .ch-media{--hx:20%}}
+/* Phone gallery: square scene photos in the shorter frame get a soft blurred fill instead of cream bands. */
+.pg-amb{display:none}
+@media (max-width:860px){
+  .pdp .pg-slide{position:relative;overflow:hidden}
+  .pdp .pg-slide img.pg-amb{display:block;position:absolute!important;inset:0;z-index:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;filter:blur(18px);transform:scale(1.25);opacity:.9;border-radius:0!important;box-shadow:none!important;animation:none!important;pointer-events:none;mix-blend-mode:normal!important}
+  .pdp .pg-slide img:not(.pg-amb){position:relative;z-index:1}
+}

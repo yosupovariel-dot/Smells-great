@@ -1,9 +1,9 @@
 // Data layer. Currently backed by browser storage (demo / preview mode).
 // Every function here maps 1:1 to a future server API endpoint — swap the bodies for fetch() calls
 // when hosting is connected. Never trust the client for prices/roles in production: the server must re-validate.
-import { SEED_PRODUCTS } from './data.js?v=261210175438';
-import * as api from './api.js?v=261210175438';
-import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261210175438';
+import { SEED_PRODUCTS } from './data.js?v=261210182058';
+import * as api from './api.js?v=261210182058';
+import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261210182058';
 
 const K = (k) => 'say9_' + k;
 const read = (k, d) => { try { const v = localStorage.getItem(K(k)); return v ? JSON.parse(v) : d; } catch { return d; } };
@@ -36,7 +36,9 @@ export async function loadCatalog() {
   const RETIRED = ['finel-range'];
   const merged = stored.filter((p) => !RETIRED.includes(p.id)).map((p) => { const f = byId[p.id]; if (!f) return p;
     if ((f.rev || 0) > (p.rev || 0)) return { ...f, stock: p.stock ?? f.stock, active: p.active ?? f.active };
-    return { ...p, img: f.img, thumb: f.thumb, gallery: f.gallery, pack: f.pack, options: f.options || p.options, video: f.video, videoPoster: f.videoPoster, videoPortrait: f.videoPortrait, videoSilent: f.videoSilent, short: f.short, related: f.related, setItems: f.setItems, device: f.device, pickFrom: f.pickFrom || p.pickFrom }; });
+    // Per-size pictures and scent counts also come from the server (matched by label; local prices stay).
+    const fs = Object.fromEntries((f.sizes || []).map((x) => [x.label, x])); const sizes = p.sizes.map((x) => (fs[x.label] ? { ...x, img: fs[x.label].img, picks: fs[x.label].picks, bottle: fs[x.label].bottle } : x));
+    return { ...p, sizes, fit: f.fit, wide: f.wide, img: f.img, thumb: f.thumb, gallery: f.gallery, pack: f.pack, options: f.options || p.options, video: f.video, videoPoster: f.videoPoster, videoPortrait: f.videoPortrait, videoSilent: f.videoSilent, short: f.short, related: f.related, setItems: f.setItems, device: f.device, pickFrom: f.pickFrom || p.pickFrom }; });
   for (const p of fresh) if (!stored.some((x) => x.id === p.id)) merged.push(p);
   write('products', merged);
   applyDemoPrices();

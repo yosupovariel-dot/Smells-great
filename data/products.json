@@ -73,41 +73,41 @@
       "he": "לבן קלאסי",
       "en": "White Classic",
       "imgs": [
-       "assets/products/say-room-office-11-n.webp"
+       "assets/products/say-room-office-white-right.webp"
       ]
      },
      {
       "he": "שחור קלאסי",
       "en": "Black Classic",
       "imgs": [
-       "assets/products/say-room-office-5.webp"
+       "assets/products/say-room-office-black-right.webp"
       ]
      }
     ]
    }
   ],
-  "img": "assets/products/say-room-office-11-n.webp",
+  "img": "assets/products/say-room-office-white-right.webp",
   "gallery": [
-   "assets/products/say-room-office-5.webp",
-   "assets/products/say-room-office-7.webp",
-   "assets/products/say-room-office-6.webp",
-   "assets/products/say-room-office-10.webp",
-   "assets/products/say-room-office-4.webp",
-   "assets/products/say-room-office-8.webp",
-   "assets/products/say-room-office-3.webp",
-   "assets/products/say-room-office-9.webp",
-   "assets/products/say-room-office-2.webp",
-   "assets/products/say-room-office-12.webp",
-   "assets/products/say-room-office-1.webp",
-   "assets/products/say-room-office-0.webp"
+   "assets/products/say-room-office-white-left.webp",
+   "assets/products/say-room-office-white-charging.webp",
+   "assets/products/say-room-office-white-back.webp",
+   "assets/products/say-room-office-white-top.webp",
+   "assets/products/say-room-office-black-right.webp",
+   "assets/products/say-room-office-black-front.webp",
+   "assets/products/say-room-office-black-left.webp",
+   "assets/products/say-room-office-black-side.webp",
+   "assets/products/say-room-office-black-interior.webp",
+   "assets/products/say-room-office-black-back.webp",
+   "assets/products/say-room-office-black-top.webp",
+   "assets/products/say-room-office-refill.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "upsellKit": true,
   "active": true,
   "stock": 25,
   "tag": "",
   "was": 279,
-  "rev": 12,
+  "rev": 13,
   "video": "assets/video/say-room-office-film.mp4",
   "videoPoster": "assets/video/say-room-office-film.webp",
   "videoSilent": true
@@ -183,61 +183,121 @@
     },
     "values": [
      {
-      "he": "ברונזה",
-      "en": "Bronze",
+      "he": "זהב",
+      "en": "Gold",
       "imgs": [
-       "assets/products/say-car-16-n.webp"
+       "assets/products/say-car-in-gold.webp"
       ]
      },
      {
-      "he": "לבן",
-      "en": "White",
+      "he": "כסף",
+      "en": "Silver",
       "imgs": [
-       "assets/products/say-car-17.webp"
+       "assets/products/say-car-in-silver.webp"
       ]
      },
      {
       "he": "שחור",
       "en": "Black",
       "imgs": [
-       "assets/products/say-car-15.webp"
+       "assets/products/say-car-in-black-angle.webp"
       ]
      }
     ]
    }
   ],
-  "img": "assets/products/say-car-16-n.webp",
+  "img": "assets/products/say-car-in-gold.webp",
   "gallery": [
-   "assets/products/say-car-17.webp",
-   "assets/products/say-car-15.webp",
-   "assets/products/say-car-13.webp",
-   "assets/products/say-car-20.webp",
-   "assets/products/say-car-12.webp",
-   "assets/products/say-car-11.webp",
-   "assets/products/say-car-1.webp",
-   "assets/products/say-car-18.webp",
-   "assets/products/say-car-2.webp",
-   "assets/products/say-car-0.webp",
-   "assets/products/say-car-10.webp",
-   "assets/products/say-car-14.webp",
-   "assets/products/say-car-9.webp",
-   "assets/products/say-car-19.webp",
-   "assets/products/say-car-7.webp",
-   "assets/products/say-car-8.webp",
-   "assets/products/say-car-6.webp",
-   "assets/products/say-car-4.webp",
-   "assets/products/say-car-3.webp"
+   "assets/products/say-car-in-silver.webp",
+   "assets/products/say-car-in-black-angle.webp",
+   "assets/products/say-car-in-black-side.webp",
+   "assets/products/say-car-in-silver-rear.webp",
+   "assets/products/say-car-in-top.webp",
+   "assets/products/say-car-st-gold.webp",
+   "assets/products/say-car-st-silver.webp",
+   "assets/products/say-car-st-black-angle.webp",
+   "assets/products/say-car-st-black-side.webp",
+   "assets/products/say-car-st-silver-rear.webp",
+   "assets/products/say-car-st-top.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "upsellKit": true,
   "active": true,
   "stock": 25,
   "tag": "best",
   "was": 249,
-  "rev": 13,
+  "rev": 14,
   "video": "assets/video/say-car-film.mp4",
   "videoPoster": "assets/video/say-car-film.webp",
   "videoSilent": true
+ },
+ {
+  "id": "say-mini",
+  "cat": "diffusers",
+  "sub": "לחדרים וחללים קטנים - עד 30 מ\"ר",
+  "name": {
+   "he": "SAY MINI",
+   "en": "SAY MINI"
+  },
+  "desc": {
+   "he": "SAY MINI — מפיץ ריח קומפקטי בעיצוב מינימליסטי, שמתאים גם לבית וגם לרכב: עומד על מדף או שולחן, ונצמד לפתח האוורור ברכב.\nבשלושה גוונים: שחור, אדום ולבן.\n\nלמפרט המלא, למחיר ולהתאמת ניחוח — כתבו לנו בוואטסאפ ונחזור אליכם עם הצעה.",
+   "en": "SAY MINI: a compact, minimalist diffuser for home and car. It stands on a shelf or clips onto a car air vent. In black, red and white. For full specs, price and scent matching, message us on WhatsApp."
+  },
+  "specs": [],
+  "sizes": [
+   {
+    "label": "יחידה",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0
+   }
+  ],
+  "quote": false,
+  "options": [
+   {
+    "name": {
+     "he": "צבע",
+     "en": "Color"
+    },
+    "values": [
+     {
+      "he": "שחור",
+      "en": "Black",
+      "imgs": [
+       "assets/products/say-mini-black.webp"
+      ]
+     },
+     {
+      "he": "אדום",
+      "en": "Red",
+      "imgs": [
+       "assets/products/say-mini-red.webp"
+      ]
+     },
+     {
+      "he": "לבן",
+      "en": "White",
+      "imgs": [
+       "assets/products/say-mini-white.webp"
+      ]
+     }
+    ]
+   }
+  ],
+  "img": "assets/products/say-mini-black.webp",
+  "gallery": [
+   "assets/products/say-mini-red.webp",
+   "assets/products/say-mini-white.webp",
+   "assets/products/say-mini-car-black.webp",
+   "assets/products/say-mini-car-red.webp",
+   "assets/products/say-mini-car-white.webp"
+  ],
+  "fit": "cover",
+  "upsellKit": true,
+  "active": true,
+  "stock": 25,
+  "tag": "new",
+  "rev": 1
  },
  {
   "id": "say-100",
@@ -313,39 +373,39 @@
       "he": "לבן נקי",
       "en": "White Clean",
       "imgs": [
-       "assets/products/say-100-6-n.webp"
+       "assets/products/say-100-white-front.webp"
       ]
      },
      {
       "he": "אפור מודרני",
       "en": "Grey Modern",
       "imgs": [
-       "assets/products/say-100-5.webp"
+       "assets/products/say-100-gray-front.webp"
       ]
      }
     ]
    }
   ],
-  "img": "assets/products/say-100-6-n.webp",
+  "img": "assets/products/say-100-white-front.webp",
   "gallery": [
-   "assets/products/say-100-5.webp",
-   "assets/products/say-100-11.webp",
-   "assets/products/say-100-0.webp",
-   "assets/products/say-100-1.webp",
-   "assets/products/say-100-7.webp",
-   "assets/products/say-100-3.webp",
-   "assets/products/say-100-10.webp",
-   "assets/products/say-100-2.webp",
-   "assets/products/say-100-8.webp",
-   "assets/products/say-100-4.webp",
-   "assets/products/say-100-9.webp"
+   "assets/products/say-100-white-left.webp",
+   "assets/products/say-100-white-side.webp",
+   "assets/products/say-100-white-open-front.webp",
+   "assets/products/say-100-white-open-angle.webp",
+   "assets/products/say-100-white-back.webp",
+   "assets/products/say-100-gray-front.webp",
+   "assets/products/say-100-gray-left.webp",
+   "assets/products/say-100-gray-right.webp",
+   "assets/products/say-100-gray-side.webp",
+   "assets/products/say-100-gray-open.webp",
+   "assets/products/say-100-gray-back.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "upsellKit": true,
   "active": true,
   "stock": 25,
   "tag": "",
-  "pack": "assets/products/say-100-6-n.webp",
+  "pack": "assets/products/say-100-white-front.webp",
   "was": 379,
   "video": "assets/video/say-100-film.mp4",
   "videoPoster": "assets/video/say-100-film.webp",
@@ -454,7 +514,7 @@
    }
   ],
   "skinsFree": 1,
-  "rev": 12
+  "rev": 13
  },
  {
   "id": "say-skin-extra",
@@ -567,36 +627,159 @@
       "he": "לבן מעוצב",
       "en": "White Design",
       "imgs": [
-       "assets/products/say-150-0-n.webp"
+       "assets/products/say-150-white-front.webp"
       ]
      },
      {
       "he": "שחור מעוצב",
       "en": "Black Design",
       "imgs": [
-       "assets/products/say-150-1.webp"
+       "assets/products/say-150-black-front.webp"
       ]
      }
     ]
    }
   ],
-  "img": "assets/products/say-150-0-n.webp",
+  "img": "assets/products/say-150-white-front.webp",
   "gallery": [
-   "assets/products/say-150-1.webp",
-   "assets/products/say-150-3.webp",
-   "assets/products/say-150-2.webp",
-   "assets/products/say-150-4.webp"
+   "assets/products/say-150-white-top.webp",
+   "assets/products/say-150-white-back.webp",
+   "assets/products/say-150-black-front.webp",
+   "assets/products/say-150-black-top.webp",
+   "assets/products/say-150-black-back.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "upsellKit": true,
   "active": true,
   "stock": 25,
   "tag": "best",
   "was": 429,
-  "rev": 12,
+  "rev": 13,
   "video": "assets/video/say-150-film.mp4",
   "videoPoster": "assets/video/say-150-film.webp",
   "videoSilent": true
+ },
+ {
+  "id": "say-fresh",
+  "cat": "diffusers",
+  "sub": "לבית וחללים בינונים - עד 150 מ\"ר",
+  "name": {
+   "he": "SAY FRESH",
+   "en": "SAY FRESH"
+  },
+  "desc": {
+   "he": "SAY FRESH — מפיץ ריח בעיצוב נקי ורך, שמשתלב בסלון, בחדר ובמשרד.\nבשני גוונים: כחול כהה ולבן.\n\nלמפרט המלא, למחיר ולהתאמת ניחוח — כתבו לנו בוואטסאפ ונחזור אליכם עם הצעה.",
+   "en": "SAY FRESH: a diffuser with a clean, soft design for the living room, bedroom or office. In dark blue and white. For full specs, price and scent matching, message us on WhatsApp."
+  },
+  "specs": [],
+  "sizes": [
+   {
+    "label": "יחידה",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0
+   }
+  ],
+  "quote": false,
+  "options": [
+   {
+    "name": {
+     "he": "צבע",
+     "en": "Color"
+    },
+    "values": [
+     {
+      "he": "כחול כהה",
+      "en": "Dark blue",
+      "imgs": [
+       "assets/products/say-fresh-dark.webp"
+      ]
+     },
+     {
+      "he": "לבן",
+      "en": "White",
+      "imgs": [
+       "assets/products/say-fresh-white.webp"
+      ]
+     }
+    ]
+   }
+  ],
+  "img": "assets/products/say-fresh-dark.webp",
+  "gallery": [
+   "assets/products/say-fresh-white.webp"
+  ],
+  "fit": "cover",
+  "upsellKit": true,
+  "active": true,
+  "stock": 25,
+  "tag": "new",
+  "rev": 1
+ },
+ {
+  "id": "say-style",
+  "cat": "diffusers",
+  "sub": "לבית וחללים בינונים - עד 150 מ\"ר",
+  "name": {
+   "he": "SAY STYLE",
+   "en": "SAY STYLE"
+  },
+  "desc": {
+   "he": "SAY STYLE — מפיץ ריח בעיצוב עמוד גבוה ודק, עם לחצני שליטה בחזית. פריט עיצובי שמשדרג כל פינה.\nבשלושה גוונים: שחור, לבן וזהב.\n\nלמפרט המלא, למחיר ולהתאמת ניחוח — כתבו לנו בוואטסאפ ונחזור אליכם עם הצעה.",
+   "en": "SAY STYLE: a tall, slim column diffuser with front controls. In black, white and gold. For full specs, price and scent matching, message us on WhatsApp."
+  },
+  "specs": [],
+  "sizes": [
+   {
+    "label": "יחידה",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0
+   }
+  ],
+  "quote": false,
+  "options": [
+   {
+    "name": {
+     "he": "צבע",
+     "en": "Color"
+    },
+    "values": [
+     {
+      "he": "שחור",
+      "en": "Black",
+      "imgs": [
+       "assets/products/say-style-black.webp"
+      ]
+     },
+     {
+      "he": "לבן",
+      "en": "White",
+      "imgs": [
+       "assets/products/say-style-white.webp"
+      ]
+     },
+     {
+      "he": "זהב",
+      "en": "Gold",
+      "imgs": [
+       "assets/products/say-style-gold.webp"
+      ]
+     }
+    ]
+   }
+  ],
+  "img": "assets/products/say-style-black.webp",
+  "gallery": [
+   "assets/products/say-style-white.webp",
+   "assets/products/say-style-gold.webp"
+  ],
+  "fit": "cover",
+  "upsellKit": true,
+  "active": true,
+  "stock": 25,
+  "tag": "new",
+  "rev": 1
  },
  {
   "id": "say-300",
@@ -692,40 +875,37 @@
       "he": "שחור לבן דקורטיבי",
       "en": "Black White Decorative",
       "imgs": [
-       "assets/products/say-300-3-n.webp"
+       "assets/products/say-300-white-angle.webp"
       ]
      },
      {
       "he": "שחור דקורטיבי",
       "en": "Black Decorative",
       "imgs": [
-       "assets/products/say-300-2.webp"
+       "assets/products/say-300-gray-angle.webp"
       ]
      }
     ]
    }
   ],
-  "img": "assets/products/say-300-3-n.webp",
+  "img": "assets/products/say-300-white-angle.webp",
   "gallery": [
-   "assets/products/say-300-2.webp",
-   "assets/products/say-300-10.webp",
-   "assets/products/say-300-11.webp",
-   "assets/products/say-300-5.webp",
-   "assets/products/say-300-4.webp",
-   "assets/products/say-300-7.webp",
-   "assets/products/say-300-6.webp",
-   "assets/products/say-300-8.webp",
-   "assets/products/say-300-9.webp",
-   "assets/products/say-300-1.webp",
-   "assets/products/say-300-0.webp"
+   "assets/products/say-300-white-front.webp",
+   "assets/products/say-300-white-side.webp",
+   "assets/products/say-300-white-back.webp",
+   "assets/products/say-300-gray-angle.webp",
+   "assets/products/say-300-gray-front.webp",
+   "assets/products/say-300-gray-side.webp",
+   "assets/products/say-300-gray-back.webp",
+   "assets/products/say-300-gray-top.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "upsellKit": true,
   "active": true,
   "stock": 25,
   "tag": "",
   "was": 899,
-  "rev": 12,
+  "rev": 13,
   "video": "assets/video/say-300-film.mp4",
   "videoPoster": "assets/video/say-300-film.webp",
   "videoSilent": true
@@ -802,26 +982,62 @@
   ],
   "quote": false,
   "options": [],
-  "img": "assets/products/say-400-0-n.webp",
+  "img": "assets/products/say-400-front.webp",
   "gallery": [
-   "assets/products/say-400-7.webp",
-   "assets/products/say-400-1.webp",
-   "assets/products/say-400-2.webp",
-   "assets/products/say-400-5.webp",
-   "assets/products/say-400-6.webp",
-   "assets/products/say-400-4.webp",
-   "assets/products/say-400-3.webp"
+   "assets/products/say-400-angle.webp",
+   "assets/products/say-400-side.webp",
+   "assets/products/say-400-back.webp",
+   "assets/products/say-400-bottle.webp",
+   "assets/products/say-400-base.webp",
+   "assets/products/say-400-remote.webp",
+   "assets/products/say-400-app-remote.webp"
   ],
-  "fit": "contain",
+  "fit": "cover",
   "upsellKit": true,
   "active": true,
   "stock": 25,
   "tag": "new",
   "was": 1890,
-  "rev": 12,
+  "rev": 13,
   "video": "assets/video/say-400-film.mp4",
   "videoPoster": "assets/video/say-400-film.webp",
   "videoSilent": true
+ },
+ {
+  "id": "say-ads",
+  "cat": "diffusers",
+  "sub": "לעסקים וחללים גדולים - מעל 150 מ\"ר",
+  "name": {
+   "he": "SAY ADS",
+   "en": "SAY ADS"
+  },
+  "desc": {
+   "he": "SAY ADS — מסך פרסום דיגיטלי עם מערכת בישום מובנית, לעסקים: מציג את המותג והמבצעים שלכם ומפיץ ניחוח בחלל באותו מכשיר.\nהמערכת נפתחת מלפנים לגישה נוחה למכל ולבקרה.\n\nלמפרט המלא, למחיר ולהתאמת ניחוח — כתבו לנו בוואטסאפ ונחזור אליכם עם הצעה.",
+   "en": "SAY ADS: a digital advertising screen with a built-in scenting system for businesses. It shows your brand and offers while it scents the space. The front opens for easy access to the tank and controls. For full specs, price and scent matching, message us on WhatsApp."
+  },
+  "specs": [],
+  "sizes": [
+   {
+    "label": "יחידה",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0
+   }
+  ],
+  "quote": false,
+  "options": [],
+  "img": "assets/products/say-ads-front-left.webp",
+  "gallery": [
+   "assets/products/say-ads-front-right.webp",
+   "assets/products/say-ads-back.webp",
+   "assets/products/say-ads-open.webp"
+  ],
+  "fit": "cover",
+  "upsellKit": true,
+  "active": true,
+  "stock": 25,
+  "tag": "new",
+  "rev": 1
  },
  {
   "id": "kit-14",
@@ -1065,25 +1281,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -1126,25 +1346,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -1187,25 +1411,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -1248,25 +1476,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -1309,25 +1541,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -1370,25 +1606,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -1431,25 +1671,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -1492,25 +1736,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -1553,25 +1801,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -1614,25 +1866,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -1675,25 +1931,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -1736,25 +1996,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -1797,25 +2061,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -1858,25 +2126,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -1919,25 +2191,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -1980,25 +2256,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -2041,25 +2321,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -2102,25 +2386,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -2163,25 +2451,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -2223,25 +2515,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -2284,25 +2580,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -2345,25 +2645,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -2406,25 +2710,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -2466,25 +2774,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -2526,25 +2838,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -2586,25 +2902,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -2646,25 +2966,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -2706,25 +3030,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -2766,25 +3094,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -2826,25 +3158,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -2886,25 +3222,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -2946,25 +3286,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -3006,25 +3350,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -3066,25 +3414,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -3126,25 +3478,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -3186,25 +3542,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -3246,25 +3606,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -3306,25 +3670,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -3366,25 +3734,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -3426,25 +3798,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -3486,25 +3862,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -3546,25 +3926,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -3606,25 +3990,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -3666,25 +4054,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -3726,25 +4118,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -3786,25 +4182,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -3846,25 +4246,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -3906,25 +4310,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -3966,25 +4374,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -4026,25 +4438,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -4086,25 +4502,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -4146,25 +4566,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -4206,25 +4630,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -4266,25 +4694,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -4326,25 +4758,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -4386,25 +4822,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -4446,25 +4886,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -4506,25 +4950,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -4566,25 +5014,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -4626,25 +5078,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -4686,25 +5142,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -4746,25 +5206,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -4806,25 +5270,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -4866,25 +5334,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -4926,25 +5398,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -4986,25 +5462,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -5046,25 +5526,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -5106,25 +5590,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -5166,25 +5654,29 @@
     "label": "100 מ\"ל",
     "price": 89,
     "wholesale": 62,
-    "cost": 28
+    "cost": 28,
+    "bottle": "assets/products/oil-bottle-100.webp"
    },
    {
     "label": "250 מ\"ל",
     "price": 179,
     "wholesale": 125,
-    "cost": 55
+    "cost": 55,
+    "bottle": "assets/products/oil-bottle-250.webp"
    },
    {
     "label": "500 מ\"ל",
     "price": 299,
     "wholesale": 210,
-    "cost": 95
+    "cost": 95,
+    "bottle": "assets/products/oil-bottle-500.webp"
    },
    {
     "label": "1 ליטר",
     "price": 499,
     "wholesale": 350,
-    "cost": 160
+    "cost": 160,
+    "bottle": "assets/products/oil-bottle-1l.webp"
    },
    {
     "label": "5 ליטר",
@@ -5207,27 +5699,65 @@
   "cat": "bundles",
   "sub": "מכשירי בישום + מילוי",
   "name": {
-   "he": "מארז SAY 100 עם ליטר תמצית",
-   "en": "SAY 100 + 1 L oil bundle"
+   "he": "מארז SAY 100 + תמציות שמן",
+   "en": "SAY 100 + oils bundle"
   },
   "desc": {
-   "he": "מארז משתלם במחיר מיוחד. לפרטים, בחירת ניחוחות והצעת מחיר — דברו איתנו בוואטסאפ ונתאים לכם את המארז.",
-   "en": "Special value bundle — message us on WhatsApp for pricing and scent choice."
+   "he": "מכשיר SAY 100 יחד עם תמציות שמן — במחיר מארז משתלם.\n\nההרכבים במארז: מכשיר + 1 ליטר · מכשיר + 2×500 מ\"ל · מכשיר + 4×250 מ\"ל · מכשיר + 5×100 מ\"ל · 3 מכשירים + 3×500 מ\"ל.\nניחוחות לבחירה מתוך כל קולקציית התמציות שלנו.\n\nלהרכב שאין לו מחיר באתר — שלחו לנו הודעה בוואטסאפ ונחזור אליכם עם הצעה.",
+   "en": "SAY 100 with fragrance oils at a bundle price. Choose a version and your scents. Versions without a price: message us on WhatsApp for a quote."
   },
   "specs": [],
   "sizes": [
    {
-    "label": "מארז",
+    "label": "מכשיר + 1 ליטר",
     "price": 649,
     "wholesale": 487,
-    "cost": 0
+    "cost": 0,
+    "picks": 1,
+    "img": "assets/products/bnd-say100-1l.webp"
+   },
+   {
+    "label": "מכשיר + 2×500 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 2,
+    "img": "assets/products/bnd-say100-2x500.webp"
+   },
+   {
+    "label": "מכשיר + 4×250 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 4,
+    "img": "assets/products/bnd-say100-4x250.webp"
+   },
+   {
+    "label": "מכשיר + 5×100 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 5,
+    "img": "assets/products/bnd-say100-5x100.webp"
+   },
+   {
+    "label": "3 מכשירים + 3×500 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 3,
+    "img": "assets/products/bnd-say100-3dev-3x500.webp"
    }
   ],
   "quote": false,
-  "img": "assets/products/bundle-1.webp",
-  "gallery": [],
+  "img": "assets/products/bnd-say100-1l.webp",
+  "gallery": [
+   "assets/products/bnd-say100-2x500.webp",
+   "assets/products/bnd-say100-4x250.webp",
+   "assets/products/bnd-say100-5x100.webp",
+   "assets/products/bnd-say100-3dev-3x500.webp"
+  ],
   "fit": "cover",
-  "wide": true,
   "active": true,
   "stock": 20,
   "was": 798,
@@ -5303,7 +5833,7 @@
    "oil-bubbles",
    "oil-pure-rain"
   ],
-  "rev": 11,
+  "rev": 12,
   "skins": [
    {
     "id": "s01",
@@ -5433,34 +5963,85 @@
    "say-100",
    "oil-king-david",
    "oil-hilton"
-  ]
+  ],
+  "short": {
+   "he": "SAY 100 + תמציות לבחירה",
+   "en": "SAY 100 + oils bundle"
+  }
  },
  {
   "id": "bundle-say150-1l",
   "cat": "bundles",
   "sub": "מכשירי בישום + מילוי",
   "name": {
-   "he": "מארז SAY 150 עם ליטר תמצית",
-   "en": "SAY 150 + 1 L oil bundle"
+   "he": "מארז SAY 150 + תמציות שמן",
+   "en": "SAY 150 + oils bundle"
   },
   "desc": {
-   "he": "מארז משתלם במחיר מיוחד. לפרטים, בחירת ניחוחות והצעת מחיר — דברו איתנו בוואטסאפ ונתאים לכם את המארז.",
-   "en": "Special value bundle — message us on WhatsApp for pricing and scent choice."
+   "he": "מכשיר SAY 150 יחד עם תמציות שמן — במחיר מארז משתלם.\n\nההרכבים במארז: מכשיר + 1 ליטר · מכשיר + 2×500 מ\"ל · מכשיר + 500 מ\"ל + 2×250 מ\"ל · מכשיר + 4×250 מ\"ל · מכשיר + 5×100 מ\"ל · מכשיר + 2×250 מ\"ל.\nניחוחות לבחירה מתוך כל קולקציית התמציות שלנו.\n\nלהרכב שאין לו מחיר באתר — שלחו לנו הודעה בוואטסאפ ונחזור אליכם עם הצעה.",
+   "en": "SAY 150 with fragrance oils at a bundle price. Choose a version and your scents. Versions without a price: message us on WhatsApp for a quote."
   },
   "specs": [],
   "sizes": [
    {
-    "label": "מארז",
+    "label": "מכשיר + 1 ליטר",
     "price": 679,
     "wholesale": 509,
-    "cost": 0
+    "cost": 0,
+    "picks": 1,
+    "img": "assets/products/bnd-say150-1l.webp"
+   },
+   {
+    "label": "מכשיר + 2×500 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 2,
+    "img": "assets/products/bnd-say150-2x500.webp"
+   },
+   {
+    "label": "מכשיר + 500 מ\"ל + 2×250 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 3,
+    "img": "assets/products/bnd-say150-500-2x250.webp"
+   },
+   {
+    "label": "מכשיר + 4×250 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 4,
+    "img": "assets/products/bnd-say150-4x250.webp"
+   },
+   {
+    "label": "מכשיר + 5×100 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 5,
+    "img": "assets/products/bnd-say150-5x100.webp"
+   },
+   {
+    "label": "מכשיר + 2×250 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 2,
+    "img": "assets/products/bnd-say150-2x250.webp"
    }
   ],
   "quote": false,
-  "img": "assets/products/hero-1.webp",
-  "gallery": [],
+  "img": "assets/products/bnd-say150-1l.webp",
+  "gallery": [
+   "assets/products/bnd-say150-2x500.webp",
+   "assets/products/bnd-say150-500-2x250.webp",
+   "assets/products/bnd-say150-4x250.webp",
+   "assets/products/bnd-say150-5x100.webp",
+   "assets/products/bnd-say150-2x250.webp"
+  ],
   "fit": "cover",
-  "wide": true,
   "active": true,
   "stock": 20,
   "was": 828,
@@ -5536,7 +6117,7 @@
    "oil-bubbles",
    "oil-pure-rain"
   ],
-  "rev": 11,
+  "rev": 12,
   "device": "say-150",
   "options": [
    {
@@ -5562,34 +6143,66 @@
    "oil-king-david",
    "oil-hilton"
   ],
-  "thumb": "assets/products/hero-1-sq.webp"
+  "short": {
+   "he": "SAY 150 + תמציות לבחירה",
+   "en": "SAY 150 + oils bundle"
+  }
  },
  {
   "id": "bundle-say300-1l",
   "cat": "bundles",
   "sub": "מכשירי בישום + מילוי",
   "name": {
-   "he": "מארז SAY 300 עם ליטר תמצית",
-   "en": "SAY 300 + 1 L oil bundle"
+   "he": "מארז SAY 300 + תמציות שמן",
+   "en": "SAY 300 + oils bundle"
   },
   "desc": {
-   "he": "מארז משתלם במחיר מיוחד. לפרטים, בחירת ניחוחות והצעת מחיר — דברו איתנו בוואטסאפ ונתאים לכם את המארז.",
-   "en": "Special value bundle — message us on WhatsApp for pricing and scent choice."
+   "he": "מכשיר SAY 300 יחד עם תמציות שמן — במחיר מארז משתלם.\n\nההרכבים במארז: מכשיר + 1 ליטר · מכשיר + 2×500 מ\"ל · מכשיר + 4×250 מ\"ל · מכשיר + 5×100 מ\"ל.\nניחוחות לבחירה מתוך כל קולקציית התמציות שלנו.\n\nלהרכב שאין לו מחיר באתר — שלחו לנו הודעה בוואטסאפ ונחזור אליכם עם הצעה.",
+   "en": "SAY 300 with fragrance oils at a bundle price. Choose a version and your scents. Versions without a price: message us on WhatsApp for a quote."
   },
   "specs": [],
   "sizes": [
    {
-    "label": "מארז",
+    "label": "מכשיר + 1 ליטר",
     "price": 999,
     "wholesale": 749,
-    "cost": 0
+    "cost": 0,
+    "picks": 1,
+    "img": "assets/products/bnd-say300-1l.webp"
+   },
+   {
+    "label": "מכשיר + 2×500 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 2,
+    "img": "assets/products/bnd-say300-2x500.webp"
+   },
+   {
+    "label": "מכשיר + 4×250 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 4,
+    "img": "assets/products/bnd-say300-4x250.webp"
+   },
+   {
+    "label": "מכשיר + 5×100 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 5,
+    "img": "assets/products/bnd-say300-5x100.webp"
    }
   ],
   "quote": false,
-  "img": "assets/products/hero-0.webp",
-  "gallery": [],
+  "img": "assets/products/bnd-say300-1l.webp",
+  "gallery": [
+   "assets/products/bnd-say300-2x500.webp",
+   "assets/products/bnd-say300-4x250.webp",
+   "assets/products/bnd-say300-5x100.webp"
+  ],
   "fit": "cover",
-  "wide": true,
   "active": true,
   "stock": 20,
   "was": 1198,
@@ -5665,7 +6278,7 @@
    "oil-bubbles",
    "oil-pure-rain"
   ],
-  "rev": 11,
+  "rev": 12,
   "device": "say-300",
   "options": [
    {
@@ -5691,34 +6304,716 @@
    "oil-king-david",
    "oil-hilton"
   ],
-  "thumb": "assets/products/hero-0-sq.webp"
+  "short": {
+   "he": "SAY 300 + תמציות לבחירה",
+   "en": "SAY 300 + oils bundle"
+  }
+ },
+ {
+  "id": "bundle-say400",
+  "cat": "bundles",
+  "sub": "מכשירי בישום + מילוי",
+  "specs": [],
+  "quote": false,
+  "active": true,
+  "stock": 20,
+  "tag": "new",
+  "rev": 1,
+  "name": {
+   "he": "מארז SAY 400 + תמציות שמן",
+   "en": "SAY 400 + oils bundle"
+  },
+  "short": {
+   "he": "SAY 400 + תמציות לבחירה",
+   "en": "SAY 400 + oils bundle"
+  },
+  "desc": {
+   "he": "מכשיר SAY 400 יחד עם תמציות שמן — במחיר מארז משתלם.\n\nההרכבים במארז: מכשיר + 1 ליטר · מכשיר + 2×500 מ\"ל · מכשיר + 4×250 מ\"ל · מכשיר + 5×100 מ\"ל.\nניחוחות לבחירה מתוך כל קולקציית התמציות שלנו.\n\nלהרכב שאין לו מחיר באתר — שלחו לנו הודעה בוואטסאפ ונחזור אליכם עם הצעה.",
+   "en": "SAY 400 with fragrance oils at a bundle price. Choose a version and your scents. Versions without a price: message us on WhatsApp for a quote."
+  },
+  "sizes": [
+   {
+    "label": "מכשיר + 1 ליטר",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 1,
+    "img": "assets/products/bnd-say400-1l.webp"
+   },
+   {
+    "label": "מכשיר + 2×500 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 2,
+    "img": "assets/products/bnd-say400-2x500.webp"
+   },
+   {
+    "label": "מכשיר + 4×250 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 4,
+    "img": "assets/products/bnd-say400-4x250.webp"
+   },
+   {
+    "label": "מכשיר + 5×100 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 5,
+    "img": "assets/products/bnd-say400-5x100.webp"
+   }
+  ],
+  "picks": 1,
+  "img": "assets/products/bnd-say400-1l.webp",
+  "gallery": [
+   "assets/products/bnd-say400-2x500.webp",
+   "assets/products/bnd-say400-4x250.webp",
+   "assets/products/bnd-say400-5x100.webp"
+  ],
+  "fit": "cover",
+  "device": "say-400",
+  "options": [],
+  "related": [
+   "kit-14",
+   "say-400",
+   "oil-king-david",
+   "oil-hilton"
+  ],
+  "pickFrom": [
+   "oil-bereshit",
+   "oil-royal-beach",
+   "oil-fattal",
+   "oil-kramim",
+   "oil-leonardo-boutique",
+   "oil-luxury-hotel",
+   "oil-carmel-forest",
+   "oil-resort",
+   "oil-king-david",
+   "oil-hilton",
+   "oil-queen-of-sheba",
+   "oil-renuar",
+   "oil-delta",
+   "oil-nautica",
+   "oil-gant",
+   "oil-castro",
+   "oil-mania",
+   "oil-factory",
+   "oil-say-boutique-signature",
+   "oil-boss",
+   "oil-calvin-klein",
+   "oil-tommy",
+   "oil-bleu-chanel",
+   "oil-creed",
+   "oil-abercrombie",
+   "oil-tom-ford",
+   "oil-baccarat",
+   "oil-paco-rabanne",
+   "oil-thomas-kosmala",
+   "oil-al-haramain",
+   "oil-212-sexy",
+   "oil-coco-chanel",
+   "oil-dior-sauvage",
+   "oil-dior-sport",
+   "oil-libre-ysl",
+   "oil-wild-bluebell",
+   "oil-black-orchid",
+   "oil-dior-homme",
+   "oil-tom-ford-beauty",
+   "oil-lacoste",
+   "oil-spa",
+   "oil-green-tea",
+   "oil-white-tea",
+   "oil-lemongrass",
+   "oil-mint",
+   "oil-lavender",
+   "oil-narcissus",
+   "oil-black-tea",
+   "oil-royal-amber",
+   "oil-time-rose",
+   "oil-golden",
+   "oil-vintage",
+   "oil-grand-heritage",
+   "oil-crisp-linen",
+   "oil-morning-dew",
+   "oil-white-musk",
+   "oil-imperial-jasmine",
+   "oil-white-sage",
+   "oil-golden-sandalwood",
+   "oil-sport",
+   "oil-tutti-frutti",
+   "oil-pure-vanilla",
+   "oil-vanilla-coffee",
+   "oil-lollipop",
+   "oil-sea-breeze",
+   "oil-soft-cotton",
+   "oil-zanzibar",
+   "oil-bubbles",
+   "oil-pure-rain"
+  ]
+ },
+ {
+  "id": "bundle-fresh",
+  "cat": "bundles",
+  "sub": "מכשירי בישום + מילוי",
+  "specs": [],
+  "quote": false,
+  "active": true,
+  "stock": 20,
+  "tag": "new",
+  "rev": 1,
+  "name": {
+   "he": "מארז SAY FRESH + תמציות שמן",
+   "en": "SAY FRESH + oils bundle"
+  },
+  "short": {
+   "he": "SAY FRESH + תמציות",
+   "en": "SAY FRESH + oils bundle"
+  },
+  "desc": {
+   "he": "מכשיר SAY FRESH יחד עם תמציות שמן — במחיר מארז משתלם.\n\nההרכבים במארז: מכשיר + 1 ליטר · מכשיר + 2×500 מ\"ל · מכשיר + 2×250 מ\"ל · מכשיר + 4×100 מ\"ל · 2 מכשירים + 2×250 מ\"ל · 2 מכשירים (ללא תמציות).\nניחוחות לבחירה מתוך כל קולקציית התמציות שלנו.\n\nלהרכב שאין לו מחיר באתר — שלחו לנו הודעה בוואטסאפ ונחזור אליכם עם הצעה.",
+   "en": "SAY FRESH with fragrance oils at a bundle price. Choose a version and your scents. Versions without a price: message us on WhatsApp for a quote."
+  },
+  "sizes": [
+   {
+    "label": "מכשיר + 1 ליטר",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 1,
+    "img": "assets/products/bnd-fresh-1l.webp"
+   },
+   {
+    "label": "מכשיר + 2×500 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 2,
+    "img": "assets/products/bnd-fresh-2x500.webp"
+   },
+   {
+    "label": "מכשיר + 2×250 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 2,
+    "img": "assets/products/bnd-fresh-2x250.webp"
+   },
+   {
+    "label": "מכשיר + 4×100 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 4,
+    "img": "assets/products/bnd-fresh-4x100.webp"
+   },
+   {
+    "label": "2 מכשירים + 2×250 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 2,
+    "img": "assets/products/bnd-fresh-2dev-2x250.webp"
+   },
+   {
+    "label": "2 מכשירים (ללא תמציות)",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 0,
+    "img": "assets/products/bnd-fresh-2dev.webp"
+   }
+  ],
+  "picks": 1,
+  "img": "assets/products/bnd-fresh-1l.webp",
+  "gallery": [
+   "assets/products/bnd-fresh-2x500.webp",
+   "assets/products/bnd-fresh-2x250.webp",
+   "assets/products/bnd-fresh-4x100.webp",
+   "assets/products/bnd-fresh-2dev-2x250.webp",
+   "assets/products/bnd-fresh-2dev.webp"
+  ],
+  "fit": "cover",
+  "device": "say-fresh",
+  "options": [
+   {
+    "name": {
+     "he": "צבע",
+     "en": "Color"
+    },
+    "values": [
+     {
+      "he": "כחול כהה",
+      "en": "Dark blue"
+     },
+     {
+      "he": "לבן",
+      "en": "White"
+     }
+    ]
+   }
+  ],
+  "related": [
+   "kit-14",
+   "say-fresh",
+   "oil-king-david",
+   "oil-hilton"
+  ],
+  "pickFrom": [
+   "oil-bereshit",
+   "oil-royal-beach",
+   "oil-fattal",
+   "oil-kramim",
+   "oil-leonardo-boutique",
+   "oil-luxury-hotel",
+   "oil-carmel-forest",
+   "oil-resort",
+   "oil-king-david",
+   "oil-hilton",
+   "oil-queen-of-sheba",
+   "oil-renuar",
+   "oil-delta",
+   "oil-nautica",
+   "oil-gant",
+   "oil-castro",
+   "oil-mania",
+   "oil-factory",
+   "oil-say-boutique-signature",
+   "oil-boss",
+   "oil-calvin-klein",
+   "oil-tommy",
+   "oil-bleu-chanel",
+   "oil-creed",
+   "oil-abercrombie",
+   "oil-tom-ford",
+   "oil-baccarat",
+   "oil-paco-rabanne",
+   "oil-thomas-kosmala",
+   "oil-al-haramain",
+   "oil-212-sexy",
+   "oil-coco-chanel",
+   "oil-dior-sauvage",
+   "oil-dior-sport",
+   "oil-libre-ysl",
+   "oil-wild-bluebell",
+   "oil-black-orchid",
+   "oil-dior-homme",
+   "oil-tom-ford-beauty",
+   "oil-lacoste",
+   "oil-spa",
+   "oil-green-tea",
+   "oil-white-tea",
+   "oil-lemongrass",
+   "oil-mint",
+   "oil-lavender",
+   "oil-narcissus",
+   "oil-black-tea",
+   "oil-royal-amber",
+   "oil-time-rose",
+   "oil-golden",
+   "oil-vintage",
+   "oil-grand-heritage",
+   "oil-crisp-linen",
+   "oil-morning-dew",
+   "oil-white-musk",
+   "oil-imperial-jasmine",
+   "oil-white-sage",
+   "oil-golden-sandalwood",
+   "oil-sport",
+   "oil-tutti-frutti",
+   "oil-pure-vanilla",
+   "oil-vanilla-coffee",
+   "oil-lollipop",
+   "oil-sea-breeze",
+   "oil-soft-cotton",
+   "oil-zanzibar",
+   "oil-bubbles",
+   "oil-pure-rain"
+  ]
+ },
+ {
+  "id": "bundle-style",
+  "cat": "bundles",
+  "sub": "מכשירי בישום + מילוי",
+  "specs": [],
+  "quote": false,
+  "active": true,
+  "stock": 20,
+  "tag": "new",
+  "rev": 1,
+  "name": {
+   "he": "מארז SAY STYLE + תמציות שמן",
+   "en": "SAY STYLE + oils bundle"
+  },
+  "short": {
+   "he": "SAY STYLE + תמציות",
+   "en": "SAY STYLE + oils bundle"
+  },
+  "desc": {
+   "he": "מכשיר SAY STYLE יחד עם תמציות שמן — במחיר מארז משתלם.\n\nההרכבים במארז: מכשיר + 1 ליטר · מכשיר + 2×500 מ\"ל · מכשיר + 4×250 מ\"ל · מכשיר + 5×100 מ\"ל.\nניחוחות לבחירה מתוך כל קולקציית התמציות שלנו.\n\nלהרכב שאין לו מחיר באתר — שלחו לנו הודעה בוואטסאפ ונחזור אליכם עם הצעה.",
+   "en": "SAY STYLE with fragrance oils at a bundle price. Choose a version and your scents. Versions without a price: message us on WhatsApp for a quote."
+  },
+  "sizes": [
+   {
+    "label": "מכשיר + 1 ליטר",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 1,
+    "img": "assets/products/bnd-style-1l.webp"
+   },
+   {
+    "label": "מכשיר + 2×500 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 2,
+    "img": "assets/products/bnd-style-2x500.webp"
+   },
+   {
+    "label": "מכשיר + 4×250 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 4,
+    "img": "assets/products/bnd-style-4x250.webp"
+   },
+   {
+    "label": "מכשיר + 5×100 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 5,
+    "img": "assets/products/bnd-style-5x100.webp"
+   }
+  ],
+  "picks": 1,
+  "img": "assets/products/bnd-style-1l.webp",
+  "gallery": [
+   "assets/products/bnd-style-2x500.webp",
+   "assets/products/bnd-style-4x250.webp",
+   "assets/products/bnd-style-5x100.webp"
+  ],
+  "fit": "cover",
+  "device": "say-style",
+  "options": [
+   {
+    "name": {
+     "he": "צבע",
+     "en": "Color"
+    },
+    "values": [
+     {
+      "he": "שחור",
+      "en": "Black"
+     },
+     {
+      "he": "לבן",
+      "en": "White"
+     },
+     {
+      "he": "זהב",
+      "en": "Gold"
+     }
+    ]
+   }
+  ],
+  "related": [
+   "kit-14",
+   "say-style",
+   "oil-king-david",
+   "oil-hilton"
+  ],
+  "pickFrom": [
+   "oil-bereshit",
+   "oil-royal-beach",
+   "oil-fattal",
+   "oil-kramim",
+   "oil-leonardo-boutique",
+   "oil-luxury-hotel",
+   "oil-carmel-forest",
+   "oil-resort",
+   "oil-king-david",
+   "oil-hilton",
+   "oil-queen-of-sheba",
+   "oil-renuar",
+   "oil-delta",
+   "oil-nautica",
+   "oil-gant",
+   "oil-castro",
+   "oil-mania",
+   "oil-factory",
+   "oil-say-boutique-signature",
+   "oil-boss",
+   "oil-calvin-klein",
+   "oil-tommy",
+   "oil-bleu-chanel",
+   "oil-creed",
+   "oil-abercrombie",
+   "oil-tom-ford",
+   "oil-baccarat",
+   "oil-paco-rabanne",
+   "oil-thomas-kosmala",
+   "oil-al-haramain",
+   "oil-212-sexy",
+   "oil-coco-chanel",
+   "oil-dior-sauvage",
+   "oil-dior-sport",
+   "oil-libre-ysl",
+   "oil-wild-bluebell",
+   "oil-black-orchid",
+   "oil-dior-homme",
+   "oil-tom-ford-beauty",
+   "oil-lacoste",
+   "oil-spa",
+   "oil-green-tea",
+   "oil-white-tea",
+   "oil-lemongrass",
+   "oil-mint",
+   "oil-lavender",
+   "oil-narcissus",
+   "oil-black-tea",
+   "oil-royal-amber",
+   "oil-time-rose",
+   "oil-golden",
+   "oil-vintage",
+   "oil-grand-heritage",
+   "oil-crisp-linen",
+   "oil-morning-dew",
+   "oil-white-musk",
+   "oil-imperial-jasmine",
+   "oil-white-sage",
+   "oil-golden-sandalwood",
+   "oil-sport",
+   "oil-tutti-frutti",
+   "oil-pure-vanilla",
+   "oil-vanilla-coffee",
+   "oil-lollipop",
+   "oil-sea-breeze",
+   "oil-soft-cotton",
+   "oil-zanzibar",
+   "oil-bubbles",
+   "oil-pure-rain"
+  ]
+ },
+ {
+  "id": "bundle-ads",
+  "cat": "bundles",
+  "sub": "מכשירי בישום + מילוי",
+  "specs": [],
+  "quote": false,
+  "active": true,
+  "stock": 20,
+  "tag": "new",
+  "rev": 1,
+  "name": {
+   "he": "מארז SAY ADS + תמציות שמן",
+   "en": "SAY ADS + oils bundle"
+  },
+  "short": {
+   "he": "SAY ADS + תמציות",
+   "en": "SAY ADS + oils bundle"
+  },
+  "desc": {
+   "he": "מסך הפרסום והבישום SAY ADS יחד עם תמציות שמן — במחיר מארז משתלם.\n\nההרכבים במארז: מכשיר + 1 ליטר · מכשיר + 2×500 מ\"ל.\nניחוחות לבחירה מתוך כל קולקציית התמציות שלנו.\n\nלהרכב שאין לו מחיר באתר — שלחו לנו הודעה בוואטסאפ ונחזור אליכם עם הצעה.",
+   "en": "SAY ADS with fragrance oils at a bundle price. Choose a version and your scents. Versions without a price: message us on WhatsApp for a quote."
+  },
+  "sizes": [
+   {
+    "label": "מכשיר + 1 ליטר",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 1,
+    "img": "assets/products/bnd-ads-1l.webp"
+   },
+   {
+    "label": "מכשיר + 2×500 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 2,
+    "img": "assets/products/bnd-ads-2x500.webp"
+   }
+  ],
+  "picks": 1,
+  "img": "assets/products/bnd-ads-1l.webp",
+  "gallery": [
+   "assets/products/bnd-ads-2x500.webp"
+  ],
+  "fit": "cover",
+  "device": "say-ads",
+  "options": [],
+  "related": [
+   "kit-14",
+   "say-ads",
+   "oil-king-david",
+   "oil-hilton"
+  ],
+  "pickFrom": [
+   "oil-bereshit",
+   "oil-royal-beach",
+   "oil-fattal",
+   "oil-kramim",
+   "oil-leonardo-boutique",
+   "oil-luxury-hotel",
+   "oil-carmel-forest",
+   "oil-resort",
+   "oil-king-david",
+   "oil-hilton",
+   "oil-queen-of-sheba",
+   "oil-renuar",
+   "oil-delta",
+   "oil-nautica",
+   "oil-gant",
+   "oil-castro",
+   "oil-mania",
+   "oil-factory",
+   "oil-say-boutique-signature",
+   "oil-boss",
+   "oil-calvin-klein",
+   "oil-tommy",
+   "oil-bleu-chanel",
+   "oil-creed",
+   "oil-abercrombie",
+   "oil-tom-ford",
+   "oil-baccarat",
+   "oil-paco-rabanne",
+   "oil-thomas-kosmala",
+   "oil-al-haramain",
+   "oil-212-sexy",
+   "oil-coco-chanel",
+   "oil-dior-sauvage",
+   "oil-dior-sport",
+   "oil-libre-ysl",
+   "oil-wild-bluebell",
+   "oil-black-orchid",
+   "oil-dior-homme",
+   "oil-tom-ford-beauty",
+   "oil-lacoste",
+   "oil-spa",
+   "oil-green-tea",
+   "oil-white-tea",
+   "oil-lemongrass",
+   "oil-mint",
+   "oil-lavender",
+   "oil-narcissus",
+   "oil-black-tea",
+   "oil-royal-amber",
+   "oil-time-rose",
+   "oil-golden",
+   "oil-vintage",
+   "oil-grand-heritage",
+   "oil-crisp-linen",
+   "oil-morning-dew",
+   "oil-white-musk",
+   "oil-imperial-jasmine",
+   "oil-white-sage",
+   "oil-golden-sandalwood",
+   "oil-sport",
+   "oil-tutti-frutti",
+   "oil-pure-vanilla",
+   "oil-vanilla-coffee",
+   "oil-lollipop",
+   "oil-sea-breeze",
+   "oil-soft-cotton",
+   "oil-zanzibar",
+   "oil-bubbles",
+   "oil-pure-rain"
+  ]
  },
  {
   "id": "bundle-5x100",
   "cat": "bundles",
   "sub": "מכשירי בישום + מילוי",
   "name": {
-   "he": "מארז 5 בקבוקים 100 מ\"ל",
-   "en": "5 × 100 ml oils bundle"
+   "he": "מארז תמציות שמן",
+   "en": "Fragrance oils bundle"
   },
   "desc": {
-   "he": "מארז משתלם במחיר מיוחד. לפרטים, בחירת ניחוחות והצעת מחיר — דברו איתנו בוואטסאפ ונתאים לכם את המארז.",
-   "en": "Special value bundle — message us on WhatsApp for pricing and scent choice."
+   "he": "תמציות השמן האהובות עליכם במארז אחד — במחיר משתלם יותר מקנייה בודדת.\n\nההרכבים במארז: 5×100 מ\"ל · 2×100 מ\"ל · 2×250 מ\"ל · 4×250 מ\"ל · 2×500 מ\"ל · 500 מ\"ל + 2×250 מ\"ל · 2×1 ליטר · 5×1 ליטר.\nניחוחות לבחירה מתוך כל קולקציית התמציות שלנו.\n\nלהרכב שאין לו מחיר באתר — שלחו לנו הודעה בוואטסאפ ונחזור אליכם עם הצעה.",
+   "en": "Your favourite fragrance oils in one bundle, for less than buying each. Choose a version and your scents. Versions without a price: message us on WhatsApp for a quote."
   },
   "specs": [],
   "sizes": [
    {
-    "label": "מארז",
+    "label": "5×100 מ\"ל",
     "price": 379,
     "wholesale": 284,
-    "cost": 0
+    "cost": 0,
+    "picks": 5,
+    "img": "assets/products/bnd-oil-5x100.webp"
+   },
+   {
+    "label": "2×100 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 2,
+    "img": "assets/products/bnd-oil-2x100.webp"
+   },
+   {
+    "label": "2×250 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 2,
+    "img": "assets/products/bnd-oil-2x250.webp"
+   },
+   {
+    "label": "4×250 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 4,
+    "img": "assets/products/bnd-oil-4x250.webp"
+   },
+   {
+    "label": "2×500 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 2,
+    "img": "assets/products/bnd-oil-2x500.webp"
+   },
+   {
+    "label": "500 מ\"ל + 2×250 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 3,
+    "img": "assets/products/bnd-oil-500-2x250.webp"
+   },
+   {
+    "label": "2×1 ליטר",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 2,
+    "img": "assets/products/bnd-oil-2x1l.webp"
+   },
+   {
+    "label": "5×1 ליטר",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 5,
+    "img": "assets/products/bnd-oil-5x1l.webp"
    }
   ],
   "quote": false,
-  "img": "assets/products/bundle-2.webp",
-  "gallery": [],
+  "img": "assets/products/bnd-oil-5x100.webp",
+  "gallery": [
+   "assets/products/bnd-oil-2x100.webp",
+   "assets/products/bnd-oil-2x250.webp",
+   "assets/products/bnd-oil-4x250.webp",
+   "assets/products/bnd-oil-2x500.webp",
+   "assets/products/bnd-oil-500-2x250.webp",
+   "assets/products/bnd-oil-2x1l.webp",
+   "assets/products/bnd-oil-5x1l.webp"
+  ],
   "fit": "cover",
-  "wide": true,
   "active": true,
   "stock": 20,
   "was": 445,
@@ -5794,12 +7089,17 @@
    "oil-bubbles",
    "oil-pure-rain"
   ],
-  "rev": 10,
+  "rev": 11,
   "short": {
-   "he": "מארז 5 בקבוקים × 100 מ\"ל",
-   "en": "5 × 100 ml oils bundle"
+   "he": "מארז תמציות לבחירה",
+   "en": "Fragrance oils bundle"
   },
-  "thumb": "assets/products/bundle-2-sq.webp"
+  "related": [
+   "kit-14",
+   "oil-king-david",
+   "oil-hilton",
+   "say-100"
+  ]
  },
  {
   "id": "bundle-car-kit",
@@ -5916,12 +7216,12 @@
     },
     "values": [
      {
-      "he": "ברונזה",
-      "en": "Bronze"
+      "he": "זהב",
+      "en": "Gold"
      },
      {
-      "he": "לבן",
-      "en": "White"
+      "he": "כסף",
+      "en": "Silver"
      },
      {
       "he": "שחור",
@@ -5937,6 +7237,483 @@
    "oil-hilton"
   ],
   "thumb": "assets/products/bundle-3-sq.webp"
+ },
+ {
+  "id": "bundle-car",
+  "cat": "bundles",
+  "sub": "מכשירי בישום + מילוי",
+  "specs": [],
+  "quote": false,
+  "active": true,
+  "stock": 20,
+  "tag": "new",
+  "rev": 1,
+  "name": {
+   "he": "מארז SAY CAR + תמציות שמן",
+   "en": "SAY Car + oils bundle"
+  },
+  "short": {
+   "he": "SAY CAR + תמציות לבחירה",
+   "en": "SAY Car + oils bundle"
+  },
+  "desc": {
+   "he": "מכשיר SAY CAR לרכב יחד עם תמציות שמן — במחיר מארז משתלם.\n\nההרכבים במארז: מכשיר + 2×100 מ\"ל · מכשיר + 4×10 מ\"ל · מכשיר + 10×10 מ\"ל · 2 מכשירים + 10×10 מ\"ל.\nניחוחות לבחירה מתוך כל קולקציית התמציות שלנו.\n\nלהרכב שאין לו מחיר באתר — שלחו לנו הודעה בוואטסאפ ונחזור אליכם עם הצעה.",
+   "en": "SAY Car with fragrance oils at a bundle price. Choose a version and your scents. Versions without a price: message us on WhatsApp for a quote."
+  },
+  "sizes": [
+   {
+    "label": "מכשיר + 2×100 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 2,
+    "img": "assets/products/bnd-car-in-2x100.webp"
+   },
+   {
+    "label": "מכשיר + 4×10 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 4,
+    "img": "assets/products/bnd-car-in-4x10.webp"
+   },
+   {
+    "label": "מכשיר + 10×10 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 10,
+    "img": "assets/products/bnd-car-in-10x10.webp"
+   },
+   {
+    "label": "2 מכשירים + 10×10 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 10,
+    "img": "assets/products/bnd-car-in-2dev-10x10.webp"
+   }
+  ],
+  "picks": 1,
+  "img": "assets/products/bnd-car-in-2x100.webp",
+  "gallery": [
+   "assets/products/bnd-car-in-4x10.webp",
+   "assets/products/bnd-car-in-10x10.webp",
+   "assets/products/bnd-car-in-2dev-10x10.webp",
+   "assets/products/bnd-car-st-2x100.webp",
+   "assets/products/bnd-car-st-4x10.webp",
+   "assets/products/bnd-car-st-10x10.webp",
+   "assets/products/bnd-car-st-2dev-10x10.webp"
+  ],
+  "fit": "cover",
+  "device": "say-car",
+  "options": [
+   {
+    "name": {
+     "he": "צבע",
+     "en": "Color"
+    },
+    "values": [
+     {
+      "he": "זהב",
+      "en": "Gold"
+     },
+     {
+      "he": "כסף",
+      "en": "Silver"
+     },
+     {
+      "he": "שחור",
+      "en": "Black"
+     }
+    ]
+   }
+  ],
+  "related": [
+   "kit-14",
+   "say-car",
+   "oil-king-david",
+   "oil-hilton"
+  ],
+  "pickFrom": [
+   "oil-bereshit",
+   "oil-royal-beach",
+   "oil-fattal",
+   "oil-kramim",
+   "oil-leonardo-boutique",
+   "oil-luxury-hotel",
+   "oil-carmel-forest",
+   "oil-resort",
+   "oil-king-david",
+   "oil-hilton",
+   "oil-queen-of-sheba",
+   "oil-renuar",
+   "oil-delta",
+   "oil-nautica",
+   "oil-gant",
+   "oil-castro",
+   "oil-mania",
+   "oil-factory",
+   "oil-say-boutique-signature",
+   "oil-boss",
+   "oil-calvin-klein",
+   "oil-tommy",
+   "oil-bleu-chanel",
+   "oil-creed",
+   "oil-abercrombie",
+   "oil-tom-ford",
+   "oil-baccarat",
+   "oil-paco-rabanne",
+   "oil-thomas-kosmala",
+   "oil-al-haramain",
+   "oil-212-sexy",
+   "oil-coco-chanel",
+   "oil-dior-sauvage",
+   "oil-dior-sport",
+   "oil-libre-ysl",
+   "oil-wild-bluebell",
+   "oil-black-orchid",
+   "oil-dior-homme",
+   "oil-tom-ford-beauty",
+   "oil-lacoste",
+   "oil-spa",
+   "oil-green-tea",
+   "oil-white-tea",
+   "oil-lemongrass",
+   "oil-mint",
+   "oil-lavender",
+   "oil-narcissus",
+   "oil-black-tea",
+   "oil-royal-amber",
+   "oil-time-rose",
+   "oil-golden",
+   "oil-vintage",
+   "oil-grand-heritage",
+   "oil-crisp-linen",
+   "oil-morning-dew",
+   "oil-white-musk",
+   "oil-imperial-jasmine",
+   "oil-white-sage",
+   "oil-golden-sandalwood",
+   "oil-sport",
+   "oil-tutti-frutti",
+   "oil-pure-vanilla",
+   "oil-vanilla-coffee",
+   "oil-lollipop",
+   "oil-sea-breeze",
+   "oil-soft-cotton",
+   "oil-zanzibar",
+   "oil-bubbles",
+   "oil-pure-rain"
+  ]
+ },
+ {
+  "id": "bundle-ro",
+  "cat": "bundles",
+  "sub": "מכשירי בישום + מילוי",
+  "specs": [],
+  "quote": false,
+  "active": true,
+  "stock": 20,
+  "tag": "new",
+  "rev": 1,
+  "name": {
+   "he": "מארז SAY room & office + תמציות שמן",
+   "en": "SAY Room & Office + oils bundle"
+  },
+  "short": {
+   "he": "SAY room & office + תמציות",
+   "en": "SAY Room & Office + oils bundle"
+  },
+  "desc": {
+   "he": "מכשיר SAY room & office יחד עם תמציות שמן — במחיר מארז משתלם.\n\nההרכבים במארז: מכשיר + 10 מ\"ל · מכשיר + 5×10 מ\"ל · מכשיר + 10×10 מ\"ל · מכשיר + 100 מ\"ל.\nניחוחות לבחירה מתוך כל קולקציית התמציות שלנו.\n\nלהרכב שאין לו מחיר באתר — שלחו לנו הודעה בוואטסאפ ונחזור אליכם עם הצעה.",
+   "en": "SAY Room & Office with fragrance oils at a bundle price. Choose a version and your scents. Versions without a price: message us on WhatsApp for a quote."
+  },
+  "sizes": [
+   {
+    "label": "מכשיר + 10 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 1,
+    "img": "assets/products/bnd-ro-10.webp"
+   },
+   {
+    "label": "מכשיר + 5×10 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 5,
+    "img": "assets/products/bnd-ro-5x10.webp"
+   },
+   {
+    "label": "מכשיר + 10×10 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 10,
+    "img": "assets/products/bnd-ro-10x10.webp"
+   },
+   {
+    "label": "מכשיר + 100 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 1,
+    "img": "assets/products/bnd-ro-100.webp"
+   }
+  ],
+  "picks": 1,
+  "img": "assets/products/bnd-ro-10.webp",
+  "gallery": [
+   "assets/products/bnd-ro-5x10.webp",
+   "assets/products/bnd-ro-10x10.webp",
+   "assets/products/bnd-ro-100.webp"
+  ],
+  "fit": "cover",
+  "device": "say-room-office",
+  "options": [
+   {
+    "name": {
+     "he": "צבע",
+     "en": "Color"
+    },
+    "values": [
+     {
+      "he": "לבן קלאסי",
+      "en": "White Classic"
+     },
+     {
+      "he": "שחור קלאסי",
+      "en": "Black Classic"
+     }
+    ]
+   }
+  ],
+  "related": [
+   "kit-14",
+   "say-room-office",
+   "oil-king-david",
+   "oil-hilton"
+  ],
+  "pickFrom": [
+   "oil-bereshit",
+   "oil-royal-beach",
+   "oil-fattal",
+   "oil-kramim",
+   "oil-leonardo-boutique",
+   "oil-luxury-hotel",
+   "oil-carmel-forest",
+   "oil-resort",
+   "oil-king-david",
+   "oil-hilton",
+   "oil-queen-of-sheba",
+   "oil-renuar",
+   "oil-delta",
+   "oil-nautica",
+   "oil-gant",
+   "oil-castro",
+   "oil-mania",
+   "oil-factory",
+   "oil-say-boutique-signature",
+   "oil-boss",
+   "oil-calvin-klein",
+   "oil-tommy",
+   "oil-bleu-chanel",
+   "oil-creed",
+   "oil-abercrombie",
+   "oil-tom-ford",
+   "oil-baccarat",
+   "oil-paco-rabanne",
+   "oil-thomas-kosmala",
+   "oil-al-haramain",
+   "oil-212-sexy",
+   "oil-coco-chanel",
+   "oil-dior-sauvage",
+   "oil-dior-sport",
+   "oil-libre-ysl",
+   "oil-wild-bluebell",
+   "oil-black-orchid",
+   "oil-dior-homme",
+   "oil-tom-ford-beauty",
+   "oil-lacoste",
+   "oil-spa",
+   "oil-green-tea",
+   "oil-white-tea",
+   "oil-lemongrass",
+   "oil-mint",
+   "oil-lavender",
+   "oil-narcissus",
+   "oil-black-tea",
+   "oil-royal-amber",
+   "oil-time-rose",
+   "oil-golden",
+   "oil-vintage",
+   "oil-grand-heritage",
+   "oil-crisp-linen",
+   "oil-morning-dew",
+   "oil-white-musk",
+   "oil-imperial-jasmine",
+   "oil-white-sage",
+   "oil-golden-sandalwood",
+   "oil-sport",
+   "oil-tutti-frutti",
+   "oil-pure-vanilla",
+   "oil-vanilla-coffee",
+   "oil-lollipop",
+   "oil-sea-breeze",
+   "oil-soft-cotton",
+   "oil-zanzibar",
+   "oil-bubbles",
+   "oil-pure-rain"
+  ]
+ },
+ {
+  "id": "bundle-mini",
+  "cat": "bundles",
+  "sub": "מכשירי בישום + מילוי",
+  "specs": [],
+  "quote": false,
+  "active": true,
+  "stock": 20,
+  "tag": "new",
+  "rev": 1,
+  "name": {
+   "he": "מארז SAY MINI + תמציות שמן",
+   "en": "SAY MINI + oils bundle"
+  },
+  "short": {
+   "he": "SAY MINI + תמציות",
+   "en": "SAY MINI + oils bundle"
+  },
+  "desc": {
+   "he": "מכשיר SAY MINI יחד עם תמציות שמן — במחיר מארז משתלם.\n\nההרכבים במארז: מכשיר + 5×10 מ\"ל · 2 מכשירים + 10×10 מ\"ל.\nניחוחות לבחירה מתוך כל קולקציית התמציות שלנו.\n\nלהרכב שאין לו מחיר באתר — שלחו לנו הודעה בוואטסאפ ונחזור אליכם עם הצעה.",
+   "en": "SAY MINI with fragrance oils at a bundle price. Choose a version and your scents. Versions without a price: message us on WhatsApp for a quote."
+  },
+  "sizes": [
+   {
+    "label": "מכשיר + 5×10 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 5,
+    "img": "assets/products/bnd-mini-1-5x10.webp"
+   },
+   {
+    "label": "2 מכשירים + 10×10 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 10,
+    "img": "assets/products/bnd-mini-2-10x10.webp"
+   }
+  ],
+  "picks": 1,
+  "img": "assets/products/bnd-mini-1-5x10.webp",
+  "gallery": [
+   "assets/products/bnd-mini-2-10x10.webp"
+  ],
+  "fit": "cover",
+  "device": "say-mini",
+  "options": [
+   {
+    "name": {
+     "he": "צבע",
+     "en": "Color"
+    },
+    "values": [
+     {
+      "he": "שחור",
+      "en": "Black"
+     },
+     {
+      "he": "אדום",
+      "en": "Red"
+     },
+     {
+      "he": "לבן",
+      "en": "White"
+     }
+    ]
+   }
+  ],
+  "related": [
+   "kit-14",
+   "say-mini",
+   "oil-king-david",
+   "oil-hilton"
+  ],
+  "pickFrom": [
+   "oil-bereshit",
+   "oil-royal-beach",
+   "oil-fattal",
+   "oil-kramim",
+   "oil-leonardo-boutique",
+   "oil-luxury-hotel",
+   "oil-carmel-forest",
+   "oil-resort",
+   "oil-king-david",
+   "oil-hilton",
+   "oil-queen-of-sheba",
+   "oil-renuar",
+   "oil-delta",
+   "oil-nautica",
+   "oil-gant",
+   "oil-castro",
+   "oil-mania",
+   "oil-factory",
+   "oil-say-boutique-signature",
+   "oil-boss",
+   "oil-calvin-klein",
+   "oil-tommy",
+   "oil-bleu-chanel",
+   "oil-creed",
+   "oil-abercrombie",
+   "oil-tom-ford",
+   "oil-baccarat",
+   "oil-paco-rabanne",
+   "oil-thomas-kosmala",
+   "oil-al-haramain",
+   "oil-212-sexy",
+   "oil-coco-chanel",
+   "oil-dior-sauvage",
+   "oil-dior-sport",
+   "oil-libre-ysl",
+   "oil-wild-bluebell",
+   "oil-black-orchid",
+   "oil-dior-homme",
+   "oil-tom-ford-beauty",
+   "oil-lacoste",
+   "oil-spa",
+   "oil-green-tea",
+   "oil-white-tea",
+   "oil-lemongrass",
+   "oil-mint",
+   "oil-lavender",
+   "oil-narcissus",
+   "oil-black-tea",
+   "oil-royal-amber",
+   "oil-time-rose",
+   "oil-golden",
+   "oil-vintage",
+   "oil-grand-heritage",
+   "oil-crisp-linen",
+   "oil-morning-dew",
+   "oil-white-musk",
+   "oil-imperial-jasmine",
+   "oil-white-sage",
+   "oil-golden-sandalwood",
+   "oil-sport",
+   "oil-tutti-frutti",
+   "oil-pure-vanilla",
+   "oil-vanilla-coffee",
+   "oil-lollipop",
+   "oil-sea-breeze",
+   "oil-soft-cotton",
+   "oil-zanzibar",
+   "oil-bubbles",
+   "oil-pure-rain"
+  ]
  },
  {
   "id": "nikita-c100",
@@ -6263,10 +8040,8 @@
     "cost": 32
    }
   ],
-  "img": "assets/products/hair-ce-shampoo-st.webp",
-  "gallery": [
-   "assets/products/hair-ce-shampoo.webp"
-  ],
+  "img": "assets/products/ol-ce-shampoo.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
@@ -6276,6 +8051,8 @@
   "rev": 10,
   "related": [
    "hair-set-ce",
+   "hair-set-ce-sm",
+   "hair-set-ce-ms",
    "hair-ce-mask",
    "hair-ce-serum"
   ]
@@ -6301,10 +8078,8 @@
     "cost": 36
    }
   ],
-  "img": "assets/products/hair-ce-mask-st.webp",
-  "gallery": [
-   "assets/products/hair-ce-mask.webp"
-  ],
+  "img": "assets/products/ol-ce-mask.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
@@ -6314,6 +8089,8 @@
   "staged": true,
   "related": [
    "hair-set-ce",
+   "hair-set-ce-sm",
+   "hair-set-ce-ms",
    "hair-ce-shampoo",
    "hair-ce-serum"
   ]
@@ -6339,10 +8116,8 @@
     "cost": 28
    }
   ],
-  "img": "assets/products/hair-ce-serum-st.webp",
-  "gallery": [
-   "assets/products/hair-ce-serum.webp"
-  ],
+  "img": "assets/products/ol-ce-serum.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
@@ -6352,6 +8127,8 @@
   "rev": 10,
   "related": [
    "hair-set-ce",
+   "hair-set-ce-sm",
+   "hair-set-ce-ms",
    "hair-ce-shampoo",
    "hair-ce-mask"
   ]
@@ -6377,17 +8154,22 @@
     "cost": 30
    }
   ],
-  "img": "assets/products/hair-ce-leavein-st.webp",
-  "gallery": [
-   "assets/products/hair-ce-leavein.webp"
-  ],
+  "img": "assets/products/ol-ce-leavein.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "was": 95,
   "rev": 10,
   "imgOrig": "assets/products/hair-ce-leavein.webp",
-  "staged": true
+  "staged": true,
+  "related": [
+   "hair-set-ce",
+   "hair-set-ce-sm",
+   "hair-set-ce-ms",
+   "hair-ce-shampoo",
+   "hair-ce-mask"
+  ]
  },
  {
   "id": "hair-ce-moist",
@@ -6420,7 +8202,14 @@
   "was": 99,
   "imgOrig": "assets/products/hair-ce-moist.webp",
   "staged": true,
-  "rev": 10
+  "rev": 10,
+  "related": [
+   "hair-set-ce",
+   "hair-set-ce-sm",
+   "hair-set-ce-ms",
+   "hair-ce-shampoo",
+   "hair-ce-mask"
+  ]
  },
  {
   "id": "hair-ce-dandruff",
@@ -6453,7 +8242,14 @@
   "was": 99,
   "imgOrig": "assets/products/hair-ce-dandruff.webp",
   "staged": true,
-  "rev": 10
+  "rev": 10,
+  "related": [
+   "hair-set-ce",
+   "hair-set-ce-sm",
+   "hair-set-ce-ms",
+   "hair-ce-shampoo",
+   "hair-ce-mask"
+  ]
  },
  {
   "id": "hair-acai-shampoo",
@@ -6565,6 +8361,8 @@
   "rev": 10,
   "related": [
    "hair-set-hw",
+   "hair-set-hw-mg",
+   "hair-set-hw-ms",
    "hair-hw-mask",
    "hair-hw-serum"
   ]
@@ -6590,10 +8388,8 @@
     "cost": 36
    }
   ],
-  "img": "assets/products/hair-hw-mask-st.webp",
-  "gallery": [
-   "assets/products/hair-hw-mask.webp"
-  ],
+  "img": "assets/products/ol-hw-mask.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
@@ -6603,6 +8399,8 @@
   "rev": 10,
   "related": [
    "hair-set-hw",
+   "hair-set-hw-mg",
+   "hair-set-hw-ms",
    "hair-hw-shampoo",
    "hair-hw-serum"
   ]
@@ -6628,10 +8426,8 @@
     "cost": 28
    }
   ],
-  "img": "assets/products/hair-hw-serum-st.webp",
-  "gallery": [
-   "assets/products/hair-hw-serum.webp"
-  ],
+  "img": "assets/products/ol-hw-serum.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
@@ -6641,6 +8437,8 @@
   "rev": 10,
   "related": [
    "hair-set-hw",
+   "hair-set-hw-mg",
+   "hair-set-hw-ms",
    "hair-hw-shampoo",
    "hair-hw-mask"
   ]
@@ -6666,17 +8464,22 @@
     "cost": 30
    }
   ],
-  "img": "assets/products/hair-hw-leavein-st.webp",
-  "gallery": [
-   "assets/products/hair-hw-leavein.webp"
-  ],
+  "img": "assets/products/ol-hw-leavein.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "was": 95,
   "imgOrig": "assets/products/hair-hw-leavein.webp",
   "staged": true,
-  "rev": 10
+  "rev": 10,
+  "related": [
+   "hair-set-hw",
+   "hair-set-hw-mg",
+   "hair-set-hw-ms",
+   "hair-hw-shampoo",
+   "hair-hw-mask"
+  ]
  },
  {
   "id": "hair-hw-glaze",
@@ -6699,17 +8502,22 @@
     "cost": 32
    }
   ],
-  "img": "assets/products/hair-hw-glaze-st.webp",
-  "gallery": [
-   "assets/products/hair-hw-glaze.webp"
-  ],
+  "img": "assets/products/ol-hw-glaze.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "was": 99,
   "imgOrig": "assets/products/hair-hw-glaze.webp",
   "staged": true,
-  "rev": 10
+  "rev": 10,
+  "related": [
+   "hair-set-hw",
+   "hair-set-hw-mg",
+   "hair-set-hw-ms",
+   "hair-hw-shampoo",
+   "hair-hw-mask"
+  ]
  },
  {
   "id": "hair-val-shampoo",
@@ -6732,10 +8540,8 @@
     "cost": 32
    }
   ],
-  "img": "assets/products/hair-val-shampoo-st.webp",
-  "gallery": [
-   "assets/products/hair-val-shampoo.webp"
-  ],
+  "img": "assets/products/ol-val-shampoo.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
@@ -6745,6 +8551,8 @@
   "rev": 10,
   "related": [
    "hair-set-val",
+   "hair-set-val-sm",
+   "hair-set-val-sl",
    "hair-val-mask",
    "hair-val-serum"
   ]
@@ -6770,10 +8578,8 @@
     "cost": 36
    }
   ],
-  "img": "assets/products/hair-val-mask-st.webp",
-  "gallery": [
-   "assets/products/hair-val-mask.webp"
-  ],
+  "img": "assets/products/ol-val-mask.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
@@ -6783,6 +8589,8 @@
   "rev": 10,
   "related": [
    "hair-set-val",
+   "hair-set-val-sm",
+   "hair-set-val-sl",
    "hair-val-shampoo",
    "hair-val-serum"
   ]
@@ -6808,10 +8616,8 @@
     "cost": 28
    }
   ],
-  "img": "assets/products/hair-val-serum-st.webp",
-  "gallery": [
-   "assets/products/hair-val-serum.webp"
-  ],
+  "img": "assets/products/ol-val-serum.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
@@ -6821,6 +8627,8 @@
   "rev": 10,
   "related": [
    "hair-set-val",
+   "hair-set-val-sm",
+   "hair-set-val-sl",
    "hair-val-shampoo",
    "hair-val-mask"
   ]
@@ -6846,17 +8654,22 @@
     "cost": 30
    }
   ],
-  "img": "assets/products/hair-val-leavein-st.webp",
-  "gallery": [
-   "assets/products/hair-val-leavein.webp"
-  ],
+  "img": "assets/products/ol-val-leavein.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "was": 95,
   "imgOrig": "assets/products/hair-val-leavein.webp",
   "staged": true,
-  "rev": 10
+  "rev": 10,
+  "related": [
+   "hair-set-val",
+   "hair-set-val-sm",
+   "hair-set-val-sl",
+   "hair-val-shampoo",
+   "hair-val-mask"
+  ]
  },
  {
   "id": "hair-ord-shampoo",
@@ -6879,17 +8692,22 @@
     "cost": 28
    }
   ],
-  "img": "assets/products/hair-ord-shampoo-st.webp",
-  "gallery": [
-   "assets/products/hair-ord-shampoo.webp"
-  ],
+  "img": "assets/products/ol-ord-shampoo.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "was": 89,
   "imgOrig": "assets/products/hair-ord-shampoo.webp",
   "staged": true,
-  "rev": 10
+  "rev": 10,
+  "related": [
+   "hair-set-ord",
+   "hair-set-ord-sm",
+   "hair-set-ord-sl",
+   "hair-ord-mask",
+   "hair-ord-serum"
+  ]
  },
  {
   "id": "hair-ord-mask",
@@ -6912,17 +8730,22 @@
     "cost": 32
    }
   ],
-  "img": "assets/products/hair-ord-mask-st.webp",
-  "gallery": [
-   "assets/products/hair-ord-mask.webp"
-  ],
+  "img": "assets/products/ol-ord-mask.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "was": 99,
   "rev": 10,
   "imgOrig": "assets/products/hair-ord-mask.webp",
-  "staged": true
+  "staged": true,
+  "related": [
+   "hair-set-ord",
+   "hair-set-ord-sm",
+   "hair-set-ord-sl",
+   "hair-ord-shampoo",
+   "hair-ord-serum"
+  ]
  },
  {
   "id": "hair-ord-serum",
@@ -6945,17 +8768,22 @@
     "cost": 26
    }
   ],
-  "img": "assets/products/hair-ord-serum-st.webp",
-  "gallery": [
-   "assets/products/hair-ord-serum.webp"
-  ],
+  "img": "assets/products/ol-ord-serum.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "was": 79,
   "imgOrig": "assets/products/hair-ord-serum.webp",
   "staged": true,
-  "rev": 10
+  "rev": 10,
+  "related": [
+   "hair-set-ord",
+   "hair-set-ord-sm",
+   "hair-set-ord-sl",
+   "hair-ord-shampoo",
+   "hair-ord-mask"
+  ]
  },
  {
   "id": "hair-ord-leavein",
@@ -6978,17 +8806,22 @@
     "cost": 28
    }
   ],
-  "img": "assets/products/hair-ord-leavein-st.webp",
-  "gallery": [
-   "assets/products/hair-ord-leavein.webp"
-  ],
+  "img": "assets/products/ol-ord-leavein.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "was": 89,
   "imgOrig": "assets/products/hair-ord-leavein.webp",
   "staged": true,
-  "rev": 10
+  "rev": 10,
+  "related": [
+   "hair-set-ord",
+   "hair-set-ord-sm",
+   "hair-set-ord-sl",
+   "hair-ord-shampoo",
+   "hair-ord-mask"
+  ]
  },
  {
   "id": "hair-st-mineral-wax",
@@ -7044,10 +8877,8 @@
     "cost": 24
    }
   ],
-  "img": "assets/products/hair-st-clay-wax-st.webp",
-  "gallery": [
-   "assets/products/hair-st-clay-wax.webp"
-  ],
+  "img": "assets/products/ol-st-clay-wax.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
@@ -7143,10 +8974,8 @@
     "cost": 26
    }
   ],
-  "img": "assets/products/hair-st-color-fixer-st.webp",
-  "gallery": [
-   "assets/products/hair-st-color-fixer.webp"
-  ],
+  "img": "assets/products/ol-st-color-fixer.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
@@ -29555,8 +31384,8 @@
    "en": "Finel Laundry fragrance spray"
   },
   "desc": {
-   "he": "תרסיס מבשם בריח מרכך כביסה — מתאים לבגדים, מצעים, וילונות, ספות ושטיחים. ריענון מהיר בלי כביסה.\n\nלמחיר ולהזמנה — כתבו לנו בוואטסאפ, ונשלח את המחירון המלא.",
-   "en": "Laundry fragrance spray by Finel. Message us for prices."
+   "he": "תרסיס מבשם בריח מרכך כביסה — לבגדים, מצעים, וילונות, ספות ושטיחים. ריענון מהיר בלי כביסה.\n\n23 ניחוחות לבחירה — מהמרככים הקלאסיים ועד ניחוחות בית מלון.",
+   "en": "Laundry fragrance spray by Finel for clothes, bedding, curtains, sofas and rugs. 23 scents."
   },
   "specs": [],
   "sizes": [
@@ -29567,15 +31396,36 @@
     "cost": 0
    }
   ],
-  "img": "assets/products/finel-range-4-st.webp",
+  "img": "assets/products/finel-spray-01.webp",
   "gallery": [
-   "assets/products/finel-range-4.webp"
+   "assets/products/finel-spray-02.webp",
+   "assets/products/finel-spray-03.webp",
+   "assets/products/finel-spray-04.webp",
+   "assets/products/finel-spray-05.webp",
+   "assets/products/finel-spray-06.webp",
+   "assets/products/finel-spray-07.webp",
+   "assets/products/finel-spray-08.webp",
+   "assets/products/finel-spray-09.webp",
+   "assets/products/finel-spray-10.webp",
+   "assets/products/finel-spray-11.webp",
+   "assets/products/finel-spray-12.webp",
+   "assets/products/finel-spray-13.webp",
+   "assets/products/finel-spray-14.webp",
+   "assets/products/finel-spray-15.webp",
+   "assets/products/finel-spray-16.webp",
+   "assets/products/finel-spray-17.webp",
+   "assets/products/finel-spray-18.webp",
+   "assets/products/finel-spray-19.webp",
+   "assets/products/finel-spray-20.webp",
+   "assets/products/finel-spray-21.webp",
+   "assets/products/finel-spray-22.webp",
+   "assets/products/finel-spray-23.webp"
   ],
   "fit": "cover",
   "active": true,
   "stock": 50,
-  "quote": true,
-  "rev": 9,
+  "quote": false,
+  "rev": 10,
   "options": [
    {
     "name": {
@@ -29584,30 +31434,169 @@
     },
     "values": [
      {
-      "he": "ארומה",
-      "en": "ארומה"
+      "he": "Final Hope",
+      "en": "Final Hope",
+      "imgs": [
+       "assets/products/finel-spray-01.webp"
+      ]
      },
      {
-      "he": "SOL",
-      "en": "SOL"
+      "he": "Final Lovely",
+      "en": "Final Lovely",
+      "imgs": [
+       "assets/products/finel-spray-02.webp"
+      ]
+     },
+     {
+      "he": "Final Pleasure",
+      "en": "Final Pleasure",
+      "imgs": [
+       "assets/products/finel-spray-03.webp"
+      ]
+     },
+     {
+      "he": "Final Pure",
+      "en": "Final Pure",
+      "imgs": [
+       "assets/products/finel-spray-04.webp"
+      ]
+     },
+     {
+      "he": "Final Show",
+      "en": "Final Show",
+      "imgs": [
+       "assets/products/finel-spray-05.webp"
+      ]
+     },
+     {
+      "he": "Harmony",
+      "en": "Harmony",
+      "imgs": [
+       "assets/products/finel-spray-06.webp"
+      ]
+     },
+     {
+      "he": "Sky",
+      "en": "Sky",
+      "imgs": [
+       "assets/products/finel-spray-07.webp"
+      ]
+     },
+     {
+      "he": "Sol",
+      "en": "Sol",
+      "imgs": [
+       "assets/products/finel-spray-08.webp"
+      ]
+     },
+     {
+      "he": "Stars",
+      "en": "Stars",
+      "imgs": [
+       "assets/products/finel-spray-09.webp"
+      ]
      },
      {
       "he": "Talc",
-      "en": "Talc"
+      "en": "Talc",
+      "imgs": [
+       "assets/products/finel-spray-10.webp"
+      ]
      },
      {
-      "he": "פינל VIP",
-      "en": "פינל VIP"
+      "he": "VIP",
+      "en": "VIP",
+      "imgs": [
+       "assets/products/finel-spray-11.webp"
+      ]
      },
      {
-      "he": "Final Harmony",
-      "en": "Final Harmony"
+      "he": "ארומה",
+      "en": "Aroma",
+      "imgs": [
+       "assets/products/finel-spray-12.webp"
+      ]
+     },
+     {
+      "he": "בית מלון",
+      "en": "Hotel",
+      "imgs": [
+       "assets/products/finel-spray-13.webp"
+      ]
+     },
+     {
+      "he": "בריח המרכך הוורוד",
+      "en": "Pink softener",
+      "imgs": [
+       "assets/products/finel-spray-14.webp"
+      ]
+     },
+     {
+      "he": "בריח המרכך הכחול",
+      "en": "Blue softener",
+      "imgs": [
+       "assets/products/finel-spray-15.webp"
+      ]
+     },
+     {
+      "he": "בריח המרכך הלבן",
+      "en": "White softener",
+      "imgs": [
+       "assets/products/finel-spray-16.webp"
+      ]
+     },
+     {
+      "he": "בריח המרכך הסגול",
+      "en": "Purple softener",
+      "imgs": [
+       "assets/products/finel-spray-17.webp"
+      ]
+     },
+     {
+      "he": "חגיגה",
+      "en": "Celebration",
+      "imgs": [
+       "assets/products/finel-spray-18.webp"
+      ]
+     },
+     {
+      "he": "חלומות",
+      "en": "Dreams",
+      "imgs": [
+       "assets/products/finel-spray-19.webp"
+      ]
+     },
+     {
+      "he": "ניחוחות",
+      "en": "Scents",
+      "imgs": [
+       "assets/products/finel-spray-20.webp"
+      ]
+     },
+     {
+      "he": "ניצני אושר",
+      "en": "Buds of Joy",
+      "imgs": [
+       "assets/products/finel-spray-21.webp"
+      ]
+     },
+     {
+      "he": "עתיד קסום",
+      "en": "Magic Future",
+      "imgs": [
+       "assets/products/finel-spray-22.webp"
+      ]
+     },
+     {
+      "he": "פנטזיה",
+      "en": "Fantasy",
+      "imgs": [
+       "assets/products/finel-spray-23.webp"
+      ]
      }
     ]
    }
   ],
-  "imgOrig": "assets/products/finel-range-4.webp",
-  "staged": true,
   "short": {
    "he": "מבשם כביסה — תרסיס",
    "en": "Finel Laundry fragrance spray"
@@ -30133,12 +32122,12 @@
    "en": "OLIÈRE Color Éclat care set"
   },
   "short": {
-   "he": "ערכת Color Éclat המלאה",
-   "en": "Color Éclat full set"
+   "he": "ערכת Color Éclat · שמפו + מסכה + סרום",
+   "en": "Color Éclat set"
   },
   "desc": {
-   "he": "כל סדרת Color Éclat של OLIÈRE Paris במארז אחד: שמפו + מסכה + סרום.\n\nבמקום לקנות כל מוצר בנפרד — הערכה המלאה במחיר משתלם, לטיפוח שלם מהחפיפה ועד הגימור.\n\nבערכה: שמפו לשיער Color Éclat, מסכה לשיער Color Éclat, סרום לשיער Color Éclat.",
-   "en": "The full OLIÈRE Color Éclat routine in one set, for less than buying each item."
+   "he": "סדרת Color Éclat של OLIÈRE Paris — לשיער יבש עד פגום.\n\nשמפו + מסכה + סרום במארז אחד — במחיר משתלם יותר מקנייה של כל מוצר בנפרד.\n\nבערכה: שמפו לשיער Color Éclat, מסכה לשיער Color Éclat, סרום לשיער Color Éclat.",
+   "en": "OLIÈRE Color Éclat: 3 products in one set, for less than buying each."
   },
   "specs": [],
   "sizes": [
@@ -30150,11 +32139,11 @@
    }
   ],
   "was": 237,
-  "img": "assets/products/set-ce-shampoo.webp",
+  "img": "assets/products/ol-set-ce.webp",
   "gallery": [
-   "assets/products/hair-ce-shampoo.webp",
-   "assets/products/hair-ce-mask.webp",
-   "assets/products/hair-ce-serum.webp"
+   "assets/products/ol-ce-shampoo.webp",
+   "assets/products/ol-ce-mask.webp",
+   "assets/products/ol-ce-serum.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -30164,7 +32153,171 @@
    "hair-ce-mask",
    "hair-ce-serum"
   ],
-  "rev": 10
+  "rev": 11
+ },
+ {
+  "id": "hair-set-ce-sm",
+  "cat": "hair",
+  "sub": "Color Éclat",
+  "specs": [],
+  "sizes": [
+   {
+    "label": "ערכה",
+    "price": 139,
+    "wholesale": 104,
+    "cost": 63
+   }
+  ],
+  "was": 168,
+  "fit": "cover",
+  "active": true,
+  "stock": 40,
+  "rev": 1,
+  "name": {
+   "he": "ערכת Color Éclat — שמפו + מסכה",
+   "en": "OLIÈRE Color Éclat set"
+  },
+  "short": {
+   "he": "ערכת Color Éclat · שמפו + מסכה",
+   "en": "Color Éclat set"
+  },
+  "desc": {
+   "he": "סדרת Color Éclat של OLIÈRE Paris — לשיער יבש עד פגום.\n\nשמפו + מסכה במארז אחד — במחיר משתלם יותר מקנייה של כל מוצר בנפרד.\n\nבערכה: שמפו לשיער Color Éclat, מסכה לשיער Color Éclat.",
+   "en": "OLIÈRE Color Éclat: 2 products in one set, for less than buying each."
+  },
+  "img": "assets/products/ol-set-ce-sm.webp",
+  "gallery": [
+   "assets/products/ol-ce-shampoo.webp",
+   "assets/products/ol-ce-mask.webp"
+  ],
+  "setItems": [
+   "hair-ce-shampoo",
+   "hair-ce-mask"
+  ]
+ },
+ {
+  "id": "hair-set-ce-ms",
+  "cat": "hair",
+  "sub": "Color Éclat",
+  "specs": [],
+  "sizes": [
+   {
+    "label": "ערכה",
+    "price": 129,
+    "wholesale": 97,
+    "cost": 58
+   }
+  ],
+  "was": 158,
+  "fit": "cover",
+  "active": true,
+  "stock": 40,
+  "rev": 1,
+  "name": {
+   "he": "ערכת Color Éclat — מסכה + סרום",
+   "en": "OLIÈRE Color Éclat set"
+  },
+  "short": {
+   "he": "ערכת Color Éclat · מסכה + סרום",
+   "en": "Color Éclat set"
+  },
+  "desc": {
+   "he": "סדרת Color Éclat של OLIÈRE Paris — לשיער יבש עד פגום.\n\nמסכה + סרום במארז אחד — במחיר משתלם יותר מקנייה של כל מוצר בנפרד.\n\nבערכה: מסכה לשיער Color Éclat, סרום לשיער Color Éclat.",
+   "en": "OLIÈRE Color Éclat: 2 products in one set, for less than buying each."
+  },
+  "img": "assets/products/ol-set-ce-ms.webp",
+  "gallery": [
+   "assets/products/ol-ce-mask.webp",
+   "assets/products/ol-ce-serum.webp"
+  ],
+  "setItems": [
+   "hair-ce-mask",
+   "hair-ce-serum"
+  ]
+ },
+ {
+  "id": "hair-set-ce-sl",
+  "cat": "hair",
+  "sub": "Color Éclat",
+  "specs": [],
+  "sizes": [
+   {
+    "label": "ערכה",
+    "price": 129,
+    "wholesale": 97,
+    "cost": 58
+   }
+  ],
+  "was": 154,
+  "fit": "cover",
+  "active": true,
+  "stock": 40,
+  "rev": 1,
+  "name": {
+   "he": "ערכת Color Éclat — שמפו + מסכה ללא שטיפה",
+   "en": "OLIÈRE Color Éclat set"
+  },
+  "short": {
+   "he": "ערכת Color Éclat · שמפו + מסכה ללא שטיפה",
+   "en": "Color Éclat set"
+  },
+  "desc": {
+   "he": "סדרת Color Éclat של OLIÈRE Paris — לשיער יבש עד פגום.\n\nשמפו + מסכה ללא שטיפה במארז אחד — במחיר משתלם יותר מקנייה של כל מוצר בנפרד.\n\nבערכה: שמפו לשיער Color Éclat, מסכה ללא שטיפה Color Éclat.",
+   "en": "OLIÈRE Color Éclat: 2 products in one set, for less than buying each."
+  },
+  "img": "assets/products/ol-set-ce-sl.webp",
+  "gallery": [
+   "assets/products/ol-ce-shampoo.webp",
+   "assets/products/ol-ce-leavein.webp"
+  ],
+  "setItems": [
+   "hair-ce-shampoo",
+   "hair-ce-leavein"
+  ]
+ },
+ {
+  "id": "hair-set-ce-all",
+  "cat": "hair",
+  "sub": "Color Éclat",
+  "specs": [],
+  "sizes": [
+   {
+    "label": "ערכה",
+    "price": 259,
+    "wholesale": 194,
+    "cost": 117
+   }
+  ],
+  "was": 312,
+  "fit": "cover",
+  "active": true,
+  "stock": 40,
+  "rev": 1,
+  "name": {
+   "he": "ערכת Color Éclat המלאה — 4 מוצרים",
+   "en": "OLIÈRE Color Éclat set"
+  },
+  "short": {
+   "he": "ערכת Color Éclat · סדרה מלאה",
+   "en": "Color Éclat set"
+  },
+  "desc": {
+   "he": "סדרת Color Éclat של OLIÈRE Paris — לשיער יבש עד פגום.\n\nכל מוצרי הטיפוח של הסדרה במארז אחד — במחיר משתלם יותר מקנייה של כל מוצר בנפרד.\n\nבערכה: שמפו לשיער Color Éclat, מסכה לשיער Color Éclat, סרום לשיער Color Éclat, מסכה ללא שטיפה Color Éclat.",
+   "en": "OLIÈRE Color Éclat: 4 products in one set, for less than buying each."
+  },
+  "img": "assets/products/ol-set-ce-all.webp",
+  "gallery": [
+   "assets/products/ol-ce-shampoo.webp",
+   "assets/products/ol-ce-mask.webp",
+   "assets/products/ol-ce-serum.webp",
+   "assets/products/ol-ce-leavein.webp"
+  ],
+  "setItems": [
+   "hair-ce-shampoo",
+   "hair-ce-mask",
+   "hair-ce-serum",
+   "hair-ce-leavein"
+  ]
  },
  {
   "id": "hair-set-acai",
@@ -30249,6 +32402,168 @@
   "rev": 10
  },
  {
+  "id": "hair-set-hw-mg",
+  "cat": "hair",
+  "sub": "Hydra Wave",
+  "specs": [],
+  "sizes": [
+   {
+    "label": "ערכה",
+    "price": 139,
+    "wholesale": 104,
+    "cost": 63
+   }
+  ],
+  "was": 168,
+  "fit": "cover",
+  "active": true,
+  "stock": 40,
+  "rev": 1,
+  "name": {
+   "he": "ערכת Hydra Wave — מסכה + גלייז",
+   "en": "OLIÈRE Hydra Wave set"
+  },
+  "short": {
+   "he": "ערכת Hydra Wave · מסכה + גלייז",
+   "en": "Hydra Wave set"
+  },
+  "desc": {
+   "he": "סדרת Hydra Wave של OLIÈRE Paris — לשיער מתולתל.\n\nמסכה + גלייז במארז אחד — במחיר משתלם יותר מקנייה של כל מוצר בנפרד.\n\nבערכה: מסכה לשיער Hydra Wave, גלייז לשיער Hydra Wave.",
+   "en": "OLIÈRE Hydra Wave: 2 products in one set, for less than buying each."
+  },
+  "img": "assets/products/ol-set-hw-mg.webp",
+  "gallery": [
+   "assets/products/ol-hw-mask.webp",
+   "assets/products/ol-hw-glaze.webp"
+  ],
+  "setItems": [
+   "hair-hw-mask",
+   "hair-hw-glaze"
+  ]
+ },
+ {
+  "id": "hair-set-hw-ms",
+  "cat": "hair",
+  "sub": "Hydra Wave",
+  "specs": [],
+  "sizes": [
+   {
+    "label": "ערכה",
+    "price": 129,
+    "wholesale": 97,
+    "cost": 58
+   }
+  ],
+  "was": 158,
+  "fit": "cover",
+  "active": true,
+  "stock": 40,
+  "rev": 1,
+  "name": {
+   "he": "ערכת Hydra Wave — מסכה + סרום",
+   "en": "OLIÈRE Hydra Wave set"
+  },
+  "short": {
+   "he": "ערכת Hydra Wave · מסכה + סרום",
+   "en": "Hydra Wave set"
+  },
+  "desc": {
+   "he": "סדרת Hydra Wave של OLIÈRE Paris — לשיער מתולתל.\n\nמסכה + סרום במארז אחד — במחיר משתלם יותר מקנייה של כל מוצר בנפרד.\n\nבערכה: מסכה לשיער Hydra Wave, סרום לשיער מתולתל Hydra Wave.",
+   "en": "OLIÈRE Hydra Wave: 2 products in one set, for less than buying each."
+  },
+  "img": "assets/products/ol-set-hw-ms.webp",
+  "gallery": [
+   "assets/products/ol-hw-mask.webp",
+   "assets/products/ol-hw-serum.webp"
+  ],
+  "setItems": [
+   "hair-hw-mask",
+   "hair-hw-serum"
+  ]
+ },
+ {
+  "id": "hair-set-hw-gl",
+  "cat": "hair",
+  "sub": "Hydra Wave",
+  "specs": [],
+  "sizes": [
+   {
+    "label": "ערכה",
+    "price": 129,
+    "wholesale": 97,
+    "cost": 58
+   }
+  ],
+  "was": 154,
+  "fit": "cover",
+  "active": true,
+  "stock": 40,
+  "rev": 1,
+  "name": {
+   "he": "ערכת Hydra Wave — גלייז + מסכה ללא שטיפה",
+   "en": "OLIÈRE Hydra Wave set"
+  },
+  "short": {
+   "he": "ערכת Hydra Wave · גלייז + מסכה ללא שטיפה",
+   "en": "Hydra Wave set"
+  },
+  "desc": {
+   "he": "סדרת Hydra Wave של OLIÈRE Paris — לשיער מתולתל.\n\nגלייז + מסכה ללא שטיפה במארז אחד — במחיר משתלם יותר מקנייה של כל מוצר בנפרד.\n\nבערכה: גלייז לשיער Hydra Wave, מסכה ללא שטיפה לתלתלים Hydra Wave.",
+   "en": "OLIÈRE Hydra Wave: 2 products in one set, for less than buying each."
+  },
+  "img": "assets/products/ol-set-hw-gl.webp",
+  "gallery": [
+   "assets/products/ol-hw-glaze.webp",
+   "assets/products/ol-hw-leavein.webp"
+  ],
+  "setItems": [
+   "hair-hw-glaze",
+   "hair-hw-leavein"
+  ]
+ },
+ {
+  "id": "hair-set-hw-mgs",
+  "cat": "hair",
+  "sub": "Hydra Wave",
+  "specs": [],
+  "sizes": [
+   {
+    "label": "ערכה",
+    "price": 199,
+    "wholesale": 149,
+    "cost": 90
+   }
+  ],
+  "was": 237,
+  "fit": "cover",
+  "active": true,
+  "stock": 40,
+  "rev": 1,
+  "name": {
+   "he": "ערכת Hydra Wave — מסכה + גלייז + סרום",
+   "en": "OLIÈRE Hydra Wave set"
+  },
+  "short": {
+   "he": "ערכת Hydra Wave · מסכה + גלייז + סרום",
+   "en": "Hydra Wave set"
+  },
+  "desc": {
+   "he": "סדרת Hydra Wave של OLIÈRE Paris — לשיער מתולתל.\n\nמסכה + גלייז + סרום במארז אחד — במחיר משתלם יותר מקנייה של כל מוצר בנפרד.\n\nבערכה: מסכה לשיער Hydra Wave, גלייז לשיער Hydra Wave, סרום לשיער מתולתל Hydra Wave.",
+   "en": "OLIÈRE Hydra Wave: 3 products in one set, for less than buying each."
+  },
+  "img": "assets/products/ol-set-hw-mgs.webp",
+  "gallery": [
+   "assets/products/ol-hw-mask.webp",
+   "assets/products/ol-hw-glaze.webp",
+   "assets/products/ol-hw-serum.webp"
+  ],
+  "setItems": [
+   "hair-hw-mask",
+   "hair-hw-glaze",
+   "hair-hw-serum"
+  ]
+ },
+ {
   "id": "hair-set-val",
   "cat": "hair",
   "sub": "Valour",
@@ -30257,12 +32572,12 @@
    "en": "OLIÈRE Valour care set"
   },
   "short": {
-   "he": "ערכת Valour המלאה",
-   "en": "Valour full set"
+   "he": "ערכת Valour · שמפו + מסכה + סרום",
+   "en": "Valour set"
   },
   "desc": {
-   "he": "כל סדרת Valour של OLIÈRE Paris במארז אחד: שמפו + מסכה + סרום.\n\nבמקום לקנות כל מוצר בנפרד — הערכה המלאה במחיר משתלם, לטיפוח שלם מהחפיפה ועד הגימור.\n\nבערכה: שמפו לשיער Valour, מסכה לשיער Valour, סרום לשיער Valour.",
-   "en": "The full OLIÈRE Valour routine in one set, for less than buying each item."
+   "he": "סדרת Valour של OLIÈRE Paris — לשיער לאחר החלקה.\n\nשמפו + מסכה + סרום במארז אחד — במחיר משתלם יותר מקנייה של כל מוצר בנפרד.\n\nבערכה: שמפו לשיער Valour, מסכה לשיער Valour, סרום לשיער Valour.",
+   "en": "OLIÈRE Valour: 3 products in one set, for less than buying each."
   },
   "specs": [],
   "sizes": [
@@ -30274,11 +32589,11 @@
    }
   ],
   "was": 237,
-  "img": "assets/products/set-val-shampoo.webp",
+  "img": "assets/products/ol-set-val.webp",
   "gallery": [
-   "assets/products/hair-val-shampoo.webp",
-   "assets/products/hair-val-mask.webp",
-   "assets/products/hair-val-serum.webp"
+   "assets/products/ol-val-shampoo.webp",
+   "assets/products/ol-val-mask.webp",
+   "assets/products/ol-val-serum.webp"
   ],
   "fit": "cover",
   "active": true,
@@ -30288,6 +32603,296 @@
    "hair-val-mask",
    "hair-val-serum"
   ],
-  "rev": 10
+  "rev": 11
+ },
+ {
+  "id": "hair-set-val-sm",
+  "cat": "hair",
+  "sub": "Valour",
+  "specs": [],
+  "sizes": [
+   {
+    "label": "ערכה",
+    "price": 139,
+    "wholesale": 104,
+    "cost": 63
+   }
+  ],
+  "was": 168,
+  "fit": "cover",
+  "active": true,
+  "stock": 40,
+  "rev": 1,
+  "name": {
+   "he": "ערכת Valour — שמפו + מסכה",
+   "en": "OLIÈRE Valour set"
+  },
+  "short": {
+   "he": "ערכת Valour · שמפו + מסכה",
+   "en": "Valour set"
+  },
+  "desc": {
+   "he": "סדרת Valour של OLIÈRE Paris — לשיער לאחר החלקה.\n\nשמפו + מסכה במארז אחד — במחיר משתלם יותר מקנייה של כל מוצר בנפרד.\n\nבערכה: שמפו לשיער Valour, מסכה לשיער Valour.",
+   "en": "OLIÈRE Valour: 2 products in one set, for less than buying each."
+  },
+  "img": "assets/products/ol-set-val-sm.webp",
+  "gallery": [
+   "assets/products/ol-val-shampoo.webp",
+   "assets/products/ol-val-mask.webp"
+  ],
+  "setItems": [
+   "hair-val-shampoo",
+   "hair-val-mask"
+  ]
+ },
+ {
+  "id": "hair-set-val-sl",
+  "cat": "hair",
+  "sub": "Valour",
+  "specs": [],
+  "sizes": [
+   {
+    "label": "ערכה",
+    "price": 129,
+    "wholesale": 97,
+    "cost": 58
+   }
+  ],
+  "was": 154,
+  "fit": "cover",
+  "active": true,
+  "stock": 40,
+  "rev": 1,
+  "name": {
+   "he": "ערכת Valour — שמפו + מסכה ללא שטיפה",
+   "en": "OLIÈRE Valour set"
+  },
+  "short": {
+   "he": "ערכת Valour · שמפו + מסכה ללא שטיפה",
+   "en": "Valour set"
+  },
+  "desc": {
+   "he": "סדרת Valour של OLIÈRE Paris — לשיער לאחר החלקה.\n\nשמפו + מסכה ללא שטיפה במארז אחד — במחיר משתלם יותר מקנייה של כל מוצר בנפרד.\n\nבערכה: שמפו לשיער Valour, מסכה ללא שטיפה Valour.",
+   "en": "OLIÈRE Valour: 2 products in one set, for less than buying each."
+  },
+  "img": "assets/products/ol-set-val-sl.webp",
+  "gallery": [
+   "assets/products/ol-val-shampoo.webp",
+   "assets/products/ol-val-leavein.webp"
+  ],
+  "setItems": [
+   "hair-val-shampoo",
+   "hair-val-leavein"
+  ]
+ },
+ {
+  "id": "hair-set-val-all",
+  "cat": "hair",
+  "sub": "Valour",
+  "specs": [],
+  "sizes": [
+   {
+    "label": "ערכה",
+    "price": 259,
+    "wholesale": 194,
+    "cost": 117
+   }
+  ],
+  "was": 312,
+  "fit": "cover",
+  "active": true,
+  "stock": 40,
+  "rev": 1,
+  "name": {
+   "he": "ערכת Valour המלאה — 4 מוצרים",
+   "en": "OLIÈRE Valour set"
+  },
+  "short": {
+   "he": "ערכת Valour · סדרה מלאה",
+   "en": "Valour set"
+  },
+  "desc": {
+   "he": "סדרת Valour של OLIÈRE Paris — לשיער לאחר החלקה.\n\nכל מוצרי הטיפוח של הסדרה במארז אחד — במחיר משתלם יותר מקנייה של כל מוצר בנפרד.\n\nבערכה: שמפו לשיער Valour, מסכה לשיער Valour, סרום לשיער Valour, מסכה ללא שטיפה Valour.",
+   "en": "OLIÈRE Valour: 4 products in one set, for less than buying each."
+  },
+  "img": "assets/products/ol-set-val-all.webp",
+  "gallery": [
+   "assets/products/ol-val-shampoo.webp",
+   "assets/products/ol-val-mask.webp",
+   "assets/products/ol-val-serum.webp",
+   "assets/products/ol-val-leavein.webp"
+  ],
+  "setItems": [
+   "hair-val-shampoo",
+   "hair-val-mask",
+   "hair-val-serum",
+   "hair-val-leavein"
+  ]
+ },
+ {
+  "id": "hair-set-ord",
+  "cat": "hair",
+  "sub": "Ordinaire",
+  "specs": [],
+  "sizes": [
+   {
+    "label": "ערכה",
+    "price": 169,
+    "wholesale": 127,
+    "cost": 76
+   }
+  ],
+  "was": 213,
+  "fit": "cover",
+  "active": true,
+  "stock": 40,
+  "rev": 1,
+  "name": {
+   "he": "ערכת Ordinaire — שמפו + מסכה + סרום",
+   "en": "OLIÈRE Ordinaire set"
+  },
+  "short": {
+   "he": "ערכת Ordinaire · שמפו + מסכה + סרום",
+   "en": "Ordinaire set"
+  },
+  "desc": {
+   "he": "סדרת Ordinaire של OLIÈRE Paris — לכל סוגי השיער.\n\nשמפו + מסכה + סרום במארז אחד — במחיר משתלם יותר מקנייה של כל מוצר בנפרד.\n\nבערכה: שמפו לשיער Ordinaire, מסכה לשיער Ordinaire, סרום לשיער Ordinaire.",
+   "en": "OLIÈRE Ordinaire: 3 products in one set, for less than buying each."
+  },
+  "img": "assets/products/ol-set-ord.webp",
+  "gallery": [
+   "assets/products/ol-ord-shampoo.webp",
+   "assets/products/ol-ord-mask.webp",
+   "assets/products/ol-ord-serum.webp"
+  ],
+  "setItems": [
+   "hair-ord-shampoo",
+   "hair-ord-mask",
+   "hair-ord-serum"
+  ]
+ },
+ {
+  "id": "hair-set-ord-sm",
+  "cat": "hair",
+  "sub": "Ordinaire",
+  "specs": [],
+  "sizes": [
+   {
+    "label": "ערכה",
+    "price": 119,
+    "wholesale": 89,
+    "cost": 54
+   }
+  ],
+  "was": 148,
+  "fit": "cover",
+  "active": true,
+  "stock": 40,
+  "rev": 1,
+  "name": {
+   "he": "ערכת Ordinaire — שמפו + מסכה",
+   "en": "OLIÈRE Ordinaire set"
+  },
+  "short": {
+   "he": "ערכת Ordinaire · שמפו + מסכה",
+   "en": "Ordinaire set"
+  },
+  "desc": {
+   "he": "סדרת Ordinaire של OLIÈRE Paris — לכל סוגי השיער.\n\nשמפו + מסכה במארז אחד — במחיר משתלם יותר מקנייה של כל מוצר בנפרד.\n\nבערכה: שמפו לשיער Ordinaire, מסכה לשיער Ordinaire.",
+   "en": "OLIÈRE Ordinaire: 2 products in one set, for less than buying each."
+  },
+  "img": "assets/products/ol-set-ord-sm.webp",
+  "gallery": [
+   "assets/products/ol-ord-shampoo.webp",
+   "assets/products/ol-ord-mask.webp"
+  ],
+  "setItems": [
+   "hair-ord-shampoo",
+   "hair-ord-mask"
+  ]
+ },
+ {
+  "id": "hair-set-ord-sl",
+  "cat": "hair",
+  "sub": "Ordinaire",
+  "specs": [],
+  "sizes": [
+   {
+    "label": "ערכה",
+    "price": 109,
+    "wholesale": 82,
+    "cost": 49
+   }
+  ],
+  "was": 138,
+  "fit": "cover",
+  "active": true,
+  "stock": 40,
+  "rev": 1,
+  "name": {
+   "he": "ערכת Ordinaire — שמפו + מסכה ללא שטיפה",
+   "en": "OLIÈRE Ordinaire set"
+  },
+  "short": {
+   "he": "ערכת Ordinaire · שמפו + מסכה ללא שטיפה",
+   "en": "Ordinaire set"
+  },
+  "desc": {
+   "he": "סדרת Ordinaire של OLIÈRE Paris — לכל סוגי השיער.\n\nשמפו + מסכה ללא שטיפה במארז אחד — במחיר משתלם יותר מקנייה של כל מוצר בנפרד.\n\nבערכה: שמפו לשיער Ordinaire, מסכה ללא שטיפה Ordinaire.",
+   "en": "OLIÈRE Ordinaire: 2 products in one set, for less than buying each."
+  },
+  "img": "assets/products/ol-set-ord-sl.webp",
+  "gallery": [
+   "assets/products/ol-ord-shampoo.webp",
+   "assets/products/ol-ord-leavein.webp"
+  ],
+  "setItems": [
+   "hair-ord-shampoo",
+   "hair-ord-leavein"
+  ]
+ },
+ {
+  "id": "hair-set-ord-all",
+  "cat": "hair",
+  "sub": "Ordinaire",
+  "specs": [],
+  "sizes": [
+   {
+    "label": "ערכה",
+    "price": 229,
+    "wholesale": 172,
+    "cost": 103
+   }
+  ],
+  "was": 282,
+  "fit": "cover",
+  "active": true,
+  "stock": 40,
+  "rev": 1,
+  "name": {
+   "he": "ערכת Ordinaire המלאה — 4 מוצרים",
+   "en": "OLIÈRE Ordinaire set"
+  },
+  "short": {
+   "he": "ערכת Ordinaire · סדרה מלאה",
+   "en": "Ordinaire set"
+  },
+  "desc": {
+   "he": "סדרת Ordinaire של OLIÈRE Paris — לכל סוגי השיער.\n\nכל מוצרי הטיפוח של הסדרה במארז אחד — במחיר משתלם יותר מקנייה של כל מוצר בנפרד.\n\nבערכה: שמפו לשיער Ordinaire, מסכה לשיער Ordinaire, סרום לשיער Ordinaire, מסכה ללא שטיפה Ordinaire.",
+   "en": "OLIÈRE Ordinaire: 4 products in one set, for less than buying each."
+  },
+  "img": "assets/products/ol-set-ord-all.webp",
+  "gallery": [
+   "assets/products/ol-ord-shampoo.webp",
+   "assets/products/ol-ord-mask.webp",
+   "assets/products/ol-ord-serum.webp",
+   "assets/products/ol-ord-leavein.webp"
+  ],
+  "setItems": [
+   "hair-ord-shampoo",
+   "hair-ord-mask",
+   "hair-ord-serum",
+   "hair-ord-leavein"
+  ]
  }
 ]
