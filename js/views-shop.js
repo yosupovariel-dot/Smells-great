@@ -7,7 +7,7 @@ const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
 const T = (a, b) => (he() ? a : b);
 // Catalog images come in two sizes (name.webp ≤1400px, name-sm.webp ≤640px); cards/lists use the small one.
-// Hero films come in two sizes: name.mp4 (1920x1080) for desktop, name-m.mp4 (960x540) for phones.
+// Hero films come in two sizes: name.mp4 (1920x1080) for desktop, name-m.mp4 (1280x720) for phones.
 const filmSrc = (v) => `${v}${matchMedia('(min-width: 900px)').matches ? '' : '-m'}.mp4`;
 export const small = (src) => (/^assets\/products\/.+\.webp$/.test(src) && !src.endsWith('-sm.webp') ? src.replace(/\.webp$/, '-sm.webp') : src);
 export const media = (p, cls = '', eager = false, src = p.thumb || p.img, full = false) =>
