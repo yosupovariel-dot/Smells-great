@@ -1644,7 +1644,7 @@ html,body{overflow-x:clip}
 .aud a[aria-selected="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--cream)}
 .aud a:hover{border-color:var(--ink-2)}
 /* ===== Glass sign-in ===== */
-.auth-page{position:relative;min-height:calc(100svh - 118px);display:grid;place-items:center;padding:clamp(2rem,6vw,4.5rem) 16px;overflow:hidden;background:#d9cdbb url("../assets/products/hero-0.webp") center/cover no-repeat}
+.auth-page{position:relative;min-height:calc(100svh - 118px);display:grid;place-items:center;padding:clamp(2rem,6vw,4.5rem) 16px;overflow:hidden;background:#d9cdbb url("../assets/products/hero-diffusers.webp") center/cover no-repeat}
 .auth-page.ws{background-image:url("../assets/products/sub-hotels-luxury.webp")}
 .auth-page::before{content:"";position:absolute;inset:-20px;background:inherit;filter:blur(6px) saturate(1.05);transform:scale(1.04)}
 .auth-page::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,rgba(251,248,243,.15),rgba(22,19,15,.35))}
@@ -4965,3 +4965,16 @@ html.a11y-stop{scroll-behavior:auto}
 .pdp .pg-slide img{opacity:0;transition:opacity .5s ease}
 .pdp .pg-slide img.ld{opacity:1}
 html.a11y-stop .pdp .pg-slide img{transition:none}
+
+/* Stone-counter hero photos (home slides + diffusers / oils / bundles headers): a slow, gentle push-in */
+.hh .hh-s picture,.ch .ch-media picture,.pf-pic picture{display:contents}
+.hh .hh-s img{display:block;width:100%;height:100%;object-fit:cover}
+.pf-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.hh .hh-s.on img,.ch .ch-media picture img{animation:say-push 16s cubic-bezier(.25,.6,.3,1) both;transform-origin:42% 62%}
+@keyframes say-push{from{transform:scale(1.001)}to{transform:scale(1.06)}}
+html.a11y-stop .hh .hh-s img,html.a11y-stop .ch .ch-media picture img{animation:none}
+@media (prefers-reduced-motion:reduce){.hh .hh-s img,.ch .ch-media picture img{animation:none}}
+@media (min-width:900px){
+  .hh .hh-s img{position:absolute;top:0;bottom:auto;left:calc(var(--hx) * -1);right:auto;width:calc(100% + var(--hx))!important;max-width:none!important;height:100%!important;object-fit:cover!important}
+  [dir="ltr"] .hh .hh-s img{left:0}
+}

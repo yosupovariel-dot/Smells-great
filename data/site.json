@@ -1,12 +1,5 @@
 {
  "site": {
-  "hero": [
-   "assets/products/hero-0.webp",
-   "assets/products/hero-1.webp",
-   "assets/products/hero-2.webp",
-   "assets/products/hero-3.webp",
-   "assets/products/hero-4.webp"
-  ],
   "subBanners": {
    "בתי מלון ויוקרה": "assets/products/sub-hotels-luxury.webp",
    "חנויות ורשתות מובילות": "assets/products/oil-say-boutique-signature.webp",
@@ -16,13 +9,6 @@
    "ניקיון ורעננות": "assets/products/oil-soft-cotton.webp",
    "מאפים ומתוקים": "assets/products/sub-bakery-sweets.webp"
   },
-  "oils": "assets/products/cat-oils.webp",
-  "bundles": [
-   "assets/products/bundle-0.webp",
-   "assets/products/bundle-1.webp",
-   "assets/products/bundle-2.webp",
-   "assets/products/bundle-3.webp"
-  ],
   "subEn": {
    "לחדרים וחללים קטנים - עד 30 מ\"ר": "Small rooms — up to 30 m²",
    "לבית וחללים בינונים - עד 150 מ\"ר": "Homes — up to 150 m²",

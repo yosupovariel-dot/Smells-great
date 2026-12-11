@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261210200626';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261210200626';
-import { CATEGORIES } from './data.js?v=261210200626';
-import * as db from './db.js?v=261210200626';
-import * as S from './views-shop.js?v=261210200626';
-import * as Lg from './views-legal.js?v=261210200626';
-import * as A from './views-admin.js?v=261210200626';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261211063758';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261211063758';
+import { CATEGORIES } from './data.js?v=261211063758';
+import * as db from './db.js?v=261211063758';
+import * as S from './views-shop.js?v=261211063758';
+import * as Lg from './views-legal.js?v=261211063758';
+import * as A from './views-admin.js?v=261211063758';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -77,7 +77,7 @@ function mobileMenu() {
     <div class="mnp-cats">${cats.map((c, k) => html`<a class="mnp-cat" href="#/shop/${c.id}" style-d="${k}"><span class="mnp-ci"><img data-src="${sm(c.id === 'diffusers' ? 'assets/products/say-150-white-front.webp' : c.id === 'bundles' ? 'assets/products/bnd-say150-1l.webp' : c.img)}" alt="" loading="lazy" width="200" height="200"></span><b>${c[getLang()]}</b><small>${c.n ? `${c.n} ${T2('מוצרים', 'items')}` : T2('בקרוב', 'Soon')}</small></a>`)}</div>
     <a class="mnp-deal" href="#/shop/bundles"><span class="mnp-deal-k">${T2('מבצעים', 'Deals')}</span><b>${T2('מארזים במחיר מיוחד', 'Bundles at a special price')}</b><small>${T2('+ 15% לחברי מועדון בהזמנה ראשונה · צבירת נקודות בכל רכישה', '+ 15% off a first order · points on every purchase')}</small></a>
     <p class="mnp-h">${T2('לעסקים', 'For business')}</p>
-    <div class="mnp-biz"><a href="#/wholesale"><span class="mnp-ci"><img data-src="${sm('assets/products/cat-oils.webp')}" alt="" loading="lazy" width="200" height="200"></span><b>${T2('רכישה סיטונאית', 'Wholesale buying')}</b><small>${T2('מחירים מ־5 ליטר', 'Prices from 5 L')}</small></a>
+    <div class="mnp-biz"><a href="#/wholesale"><span class="mnp-ci"><img data-src="${sm('assets/products/oil-bottle-1l.webp')}" alt="" loading="lazy" width="200" height="200"></span><b>${T2('רכישה סיטונאית', 'Wholesale buying')}</b><small>${T2('מחירים מ־5 ליטר', 'Prices from 5 L')}</small></a>
       <a href="#/business/stands"><span class="mnp-ci"><img data-src="${sm('assets/products/set-stand.webp')}" alt="" loading="lazy" width="200" height="200"></span><b>${T2('לחנויות', 'For stores')}</b><small>${T2('סטנד מעוצב לחנות', 'A designed stand')}</small></a></div>
     ${best.length ? html`<p class="mnp-h">${T2('הכי אהובים עכשיו', 'Loved right now')}</p>
     <div class="mnp-best">${best.map((p) => html`<a href="#/product/${p.id}"><span><img data-src="${sm(p.img)}" alt="" loading="lazy" width="120" height="120"></span><b>${p.name?.[getLang()] || p.name?.he}</b><em>${T2('רב מכר', 'Bestseller')}</em></a>`)}</div>` : ''}

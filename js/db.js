@@ -1,9 +1,9 @@
 // Data layer. Currently backed by browser storage (demo / preview mode).
 // Every function here maps 1:1 to a future server API endpoint — swap the bodies for fetch() calls
 // when hosting is connected. Never trust the client for prices/roles in production: the server must re-validate.
-import { SEED_PRODUCTS } from './data.js?v=261210200626';
-import * as api from './api.js?v=261210200626';
-import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261210200626';
+import { SEED_PRODUCTS } from './data.js?v=261211063758';
+import * as api from './api.js?v=261211063758';
+import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261211063758';
 
 const K = (k) => 'say9_' + k;
 const read = (k, d) => { try { const v = localStorage.getItem(K(k)); return v ? JSON.parse(v) : d; } catch { return d; } };
@@ -34,7 +34,7 @@ export async function loadCatalog() {
   const byId = Object.fromEntries(fresh.map((p) => [p.id, p]));
   // A product whose catalog revision ("rev") is newer than the browser's copy is taken from the server whole (stock and visibility stay local).
   // Products taken off the catalog (their pictures are gone too), dropped from browsers that still hold them.
-  const RETIRED = ['finel-range', 'hair-ce-moist', 'hair-ce-dandruff', 'hair-acai-shampoo', 'hair-acai-mask', 'hair-hw-shampoo', 'hair-st-mineral-wax', 'hair-st-spray', 'hair-st-mousse', 'hair-set-acai', 'hair-set-hw'];
+  const RETIRED = ['finel-range', 'hair-ce-moist', 'hair-ce-dandruff', 'hair-acai-shampoo', 'hair-acai-mask', 'hair-hw-shampoo', 'hair-st-mineral-wax', 'hair-st-spray', 'hair-st-mousse', 'hair-set-acai', 'hair-set-hw', 'bundle-car-kit'];
   const merged = stored.filter((p) => !RETIRED.includes(p.id)).map((p) => { const f = byId[p.id]; if (!f) return p;
     if ((f.rev || 0) > (p.rev || 0)) return { ...f, stock: p.stock ?? f.stock, active: p.active ?? f.active };
     // Per-size pictures and scent counts also come from the server (matched by label; local prices stay).
@@ -45,7 +45,7 @@ export async function loadCatalog() {
   applyDemoPrices();
 }
 // Placeholder prices + "before" prices until the owner sets real ones (applied once per browser; back-office edits win afterwards).
-const DEMO_PRICES = {"say-car": [199, 249], "say-room-office": [229, 279], "say-100": [299, 379], "say-150": [329, 429], "say-300": [699, 899], "say-400": [1490, 1890], "bundle-say100-1l": [649, 798], "bundle-say150-1l": [679, 828], "bundle-say300-1l": [999, 1198], "bundle-car-kit": [249, 298], "bundle-5x100": [379, 445], "kit-14": [99, 129], "kit-4": [99, 129]};
+const DEMO_PRICES = {"say-car": [199, 249], "say-room-office": [229, 279], "say-100": [299, 379], "say-150": [329, 429], "say-300": [699, 899], "say-400": [1490, 1890], "bundle-say100-1l": [649, 798], "bundle-say150-1l": [679, 828], "bundle-say300-1l": [999, 1198], "bundle-5x100": [379, 445], "kit-14": [99, 129], "kit-4": [99, 129]};
 function applyDemoPrices() {
   if (read('pricesV1', false)) return;
   const l = products().map((p) => { const d = DEMO_PRICES[p.id]; if (!d) return p; const sizes = p.sizes.map((s, i) => (i ? s : { ...s, price: d[0], wholesale: s.wholesale || Math.round(d[0] * 0.75) })); return { ...p, sizes, was: d[1], quote: false }; });

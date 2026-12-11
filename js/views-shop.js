@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261210200626';
-import { t, L, getLang } from './i18n.js?v=261210200626';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261210200626';
-import * as db from './db.js?v=261210200626';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261211063758';
+import { t, L, getLang } from './i18n.js?v=261211063758';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261211063758';
+import * as db from './db.js?v=261211063758';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -10,7 +10,7 @@ const T = (a, b) => (he() ? a : b);
 // Hero films come in two sizes: name.mp4 (1920x1080) for desktop, name-m.mp4 (1280x720) for phones.
 const filmSrc = (v) => `${v}${matchMedia('(min-width: 900px)').matches ? '' : '-m'}.mp4`;
 // Product films that also come in the phone size (the others are light enough as they are).
-const FILM_M = new Set(['assets/video/say-100-film.mp4', 'assets/video/kit-14-film.mp4']);
+const FILM_M = new Set(['assets/video/kit-14-film.mp4']);
 // Their still frames come in the same two sizes.
 const posterSrc = (v) => `${v}${matchMedia('(min-width: 900px)').matches ? '' : '-m'}.webp`;
 export const small = (src) => (/^assets\/products\/.+\.webp$/.test(src) && !src.endsWith('-sm.webp') ? src.replace(/\.webp$/, '-sm.webp') : src);
@@ -92,7 +92,7 @@ const BENEFIT = {
   'kit-14': ['14 × 10 מ"ל · בוחרים בעצמכם', '14 × 10 ml · your choice'], 'kit-4': ['4 × 30 מ"ל · מארז מתנה', '4 × 30 ml · gift box'],
   'bundle-say100-1l': ['SAY 100 + תמציות · 5 הרכבים', 'SAY 100 + oils · 5 versions'], 'bundle-say150-1l': ['SAY 150 + תמציות · 6 הרכבים', 'SAY 150 + oils · 6 versions'],
   'bundle-say300-1l': ['SAY 300 + תמציות · 4 הרכבים', 'SAY 300 + oils · 4 versions'], 'bundle-5x100': ['מ־2×100 מ"ל ועד 5×1 ליטר', 'From 2×100 ml to 5×1 L'],
-  'bundle-car-kit': ['כולל: SAY Car + 14 תמציות', 'Includes SAY Car + 14 oils'], 'bundle-say400': ['SAY 400 + תמציות · 4 הרכבים', 'SAY 400 + oils · 4 versions'],
+  'bundle-say400': ['SAY 400 + תמציות · 4 הרכבים', 'SAY 400 + oils · 4 versions'],
   'bundle-car': ['SAY CAR + תמציות · 4 הרכבים', 'SAY Car + oils · 4 versions'], 'bundle-ro': ['SAY room & office + תמציות', 'SAY Room & Office + oils'],
   'bundle-mini': ['SAY MINI + תמציות 10 מ"ל', 'SAY MINI + 10 ml oils'], 'bundle-fresh': ['SAY FRESH + תמציות · 6 הרכבים', 'SAY FRESH + oils · 6 versions'],
   'bundle-style': ['SAY STYLE + תמציות · 4 הרכבים', 'SAY STYLE + oils · 4 versions'], 'bundle-ads': ['מסך פרסום + בישום + תמציות', 'Ad screen + scenting + oils'],
@@ -153,11 +153,13 @@ export function card(p, opts = {}) {
 }
 
 // ---------- Home ----------
+// A wide stone-counter photo for desktop, a 16:9 one for phones.
+const heroPic = (base, first) => html`<picture><source media="(min-width: 900px)" srcset="${base}.webp"><img src="${base}-m.webp" alt="" width="1280" height="720" ${raw(first ? 'fetchpriority="high"' : 'loading="lazy"')}></picture>`;
 const HOME_FILMS = [
-  { v: 'assets/video/say-100-film', pid: 'say-100', href: '#/product/say-100', he: 'SAY 100', en: 'SAY 100', k: 'SCENT DIFFUSERS', t: ['יוקרה שמרגישים', 'Luxury you can feel'], e: ['בכל חלל.', 'in every space.'],
+  { img: 'assets/products/hero-diffusers', pid: 'say-100', href: '#/product/say-100', he: 'SAY 100', en: 'SAY 100', k: 'SCENT DIFFUSERS', t: ['יוקרה שמרגישים', 'Luxury you can feel'], e: ['בכל חלל.', 'in every space.'],
     d: ['מפיצי ריח שקטים בעיצוב יוקרתי — ריח של מלון בוטיק, בבית ובעסק.', 'Silent, beautifully designed diffusers — a boutique-hotel scent at home and at work.'], go: ['לכל מפיצי הריח', 'All diffusers'], to: '#/shop/diffusers' },
-  { v: 'assets/video/kit-14-film', pid: 'kit-14', href: '#/product/kit-14', he: 'ערכת 14 ריחות', en: '14-scent kit', k: 'PERFUME OILS', t: ['14 ריחות.', '14 scents.'], e: ['מסע אחד.', 'One journey.'],
-    d: ['פותחים, מריחים ומגלים את ריח החתימה שלכם — לפני שקונים בקבוק גדול.', 'Open, smell and find your signature scent before buying a big bottle.'], go: ['לכל תמציות השמן', 'All fragrance oils'], to: '#/shop/oils' },
+  { img: 'assets/products/hero-oils', href: '#/shop/oils', he: 'תמציות שמן', en: 'Fragrance oils', k: 'PERFUME OILS', t: ['כל ריח —', 'Every scent,'], e: ['זיכרון של מקום.', 'a memory of a place.'],
+    d: ['ריחות בהשראת מלונות ובשמים מובילים — מ־100 מ"ל ועד ליטר.', 'Scents inspired by hotels and fine perfumes — from 100 ml up to a litre.'], go: ['לכל תמציות השמן', 'All fragrance oils'], to: '#/shop/oils' },
   { v: 'assets/video/cat-hair', href: '#/shop/hair', he: 'טיפוח השיער · OLIÈRE', en: 'Hair care · OLIÈRE', k: 'HAIR CARE', t: ['טיפוח מקצועי', 'Professional care'], e: ['בניחוח יוקרתי.', 'with a luxury scent.'],
     d: ['שש סדרות של OLIÈRE Paris — שמפו, מסכות, סרומים ועיצוב.', 'Six OLIÈRE Paris lines — shampoos, masks, serums and styling.'], go: ['לכל מוצרי השיער', 'All hair care'], to: '#/shop/hair' },
   { v: 'assets/video/cat-glass', href: '#/shop/glass', he: 'תמונות זכוכית', en: 'Glass art', k: 'GLASS ART', t: ['גלריה אמיתית', 'A real gallery'], e: ['על הקיר שלכם.', 'on your wall.'],
@@ -169,7 +171,6 @@ export const HERO_SLIDES = [
   { pid: 'bundle-say300-1l', he: 'SAY 300 עם תמצית ליטר', en: 'SAY 300 with a litre of oil' },
   { pid: 'bundle-say150-1l', he: 'SAY 150 עם תמצית ליטר', en: 'SAY 150 with a litre of oil' },
   { pid: 'say-150', he: 'SAY 150, בשחור ובלבן', en: 'SAY 150, black and white' },
-  { pid: 'bundle-car-kit', he: 'SAY Car וערכת התנסות', en: 'SAY Car and discovery kit' },
 ];
 const FAMILY_EN = { 'בתי מלון ויוקרה': 'Hotels', 'חנויות ורשתות מובילות': 'Boutiques', 'השראת בשמים יוקרתיים': 'Fine fragrance', 'טבע וספא': 'Nature & spa', 'ניחוחות קלאסיים': 'Classics', 'ניקיון ורעננות': 'Fresh & clean', 'מאפים ומתוקים': 'Gourmand' };
 const arrow = () => (he() ? '←' : '→');
@@ -183,9 +184,9 @@ function sealSVG(text) {
 const subTiles = (cat) => { const c = CATEGORIES.find((x) => x.id === cat); const subs = (db.SITE.subs?.[c.he] || []).filter((s2) => active().some((p) => p.sub === s2));
   return html`<div class="hc-subs">${subs.map((s2) => html`<a class="hc-sub ${cat === 'diffusers' ? 'studio' : ''}" href="#/shop/${cat}/${encodeURIComponent(s2)}"><span class="hc-sub-img"><img src="${small(subImg(cat, s2))}" alt="" loading="lazy" width="400" height="300"></span><b>${subName(s2)}</b><small>${active().filter((p) => p.sub === s2).length} ${T('מוצרים', 'items')}</small></a>`)}</div>`; };
 // Featured bundles: honest anchor = the real price of the same items bought separately.
-const DEALS = [['bundle-say300-1l', [['say-300'], ['oil', '1 ליטר']]], ['bundle-say150-1l', [['say-150'], ['oil', '1 ליטר']]], ['bundle-say100-1l', [['say-100'], ['oil', '1 ליטר']]], ['bundle-car-kit', [['say-car'], ['kit-14']]], ['bundle-5x100', [['oil', '100 מ"ל', 5]]], ['kit-14', []]];
+const DEALS = [['bundle-say300-1l', [['say-300'], ['oil', '1 ליטר']]], ['bundle-say150-1l', [['say-150'], ['oil', '1 ליטר']]], ['bundle-say100-1l', [['say-100'], ['oil', '1 ליטר']]], ['bundle-5x100', [['oil', '100 מ"ל', 5]]], ['kit-14', []]];
 function dealsSection() {
-  const items = ['bundle-say150-1l', 'bundle-say300-1l', 'bundle-car-kit', 'bundle-say100-1l'].map((id) => db.product(id)).filter((p) => p && p.active !== false);
+  const items = ['bundle-say150-1l', 'bundle-say300-1l', 'bundle-car', 'bundle-say100-1l'].map((id) => db.product(id)).filter((p) => p && p.active !== false);
   if (!items.length) return '';
   return html`<section class="hs dl" aria-labelledby="dl-t"><div class="wrap">${homeHead('VALUE BUNDLES', html`<span id="dl-t">${T('מארזים משתלמים', 'Value bundles')}</span>`, '#/shop/bundles', T('לכל המארזים', 'All bundles'))}
     <div class="grid shop-grid">${items.map((p) => card(p))}</div></div></section>`;
@@ -203,7 +204,7 @@ export function home() {
   const glassSubs = ['בעלי חיים', 'נופים', 'מותגים', 'דת ומסורת'];
   return html`
   <header class="ch hh" aria-labelledby="hero-t"><div class="ch-media hh-media" role="region" aria-roledescription="carousel" aria-label="${T('סרטונים', 'Films')}">
-      ${slides.map((x, i) => html`<figure class="hh-s ${i ? '' : 'on'}"><video data-src="${filmSrc(x.v)}" ${raw(i ? `data-poster="${posterSrc(x.v)}"` : `poster="${posterSrc(x.v)}"`)} muted loop playsinline ${raw(i ? 'preload="none"' : 'autoplay preload="auto"')} aria-hidden="true"></video></figure>`)}
+      ${slides.map((x, i) => html`<figure class="hh-s ${i ? '' : 'on'}">${x.img ? heroPic(x.img, !i) : html`<video data-src="${filmSrc(x.v)}" ${raw(i ? `data-poster="${posterSrc(x.v)}"` : `poster="${posterSrc(x.v)}"`)} muted loop playsinline ${raw(i ? 'preload="none"' : 'autoplay preload="auto"')} aria-hidden="true"></video>`}</figure>`)}
       <div class="h-dots" aria-hidden="true">${slides.map((_, i) => html`<i class="${i ? '' : 'on'}"></i>`)}</div>
       <div class="sr-only">${slides.map((_, i) => html`<button data-action="slide" data-i="${i}" aria-label="${T('סרטון', 'Film')} ${i + 1}"></button>`)}</div></div>
     <div class="ch-body wrap">
@@ -252,9 +253,8 @@ export function home() {
         <div class="hs-ws-cta"><a class="ch-go" href="#/wholesale">${T('לסיטונאים', 'Wholesale')} <span aria-hidden="true">›</span></a><a class="hh-link" href="#/business/stands">${T('סטנדים לחנויות', 'Store stands')}</a></div></div></div></div></section>
 
   <section class="pfilm hs-film" aria-labelledby="rl-t"><div class="wrap"><div class="pf-in">
-    <div class="pf-copy"><h2 id="rl-t">${T('כך נראה SAY 100 בפעולה', 'SAY 100 in action')}</h2><p>${T('בשקט, SAY 100 ממלא את החלל בניחוח נעים ומעניק לבית אווירה יוקרתית שכיף לחזור אליה.', 'Quietly, SAY 100 fills the room with a pleasant scent and gives your home a luxurious feel to come back to.')}</p></div>
-    <figure class="pf-vid"><video data-src="${filmSrc('assets/video/bundles-film')}" data-poster="${posterSrc('assets/video/bundles-film')}" muted loop playsinline preload="metadata" width="1920" height="1080" aria-label="${T('סרטון תדמית של SAY', 'SAY brand film')}"></video>
-      <button class="pf-tap" type="button" data-action="film-toggle" aria-label="${T('הפעלה או עצירה של הסרטון', 'Play or pause the film')}"></button></figure>
+    <div class="pf-copy"><h2 id="rl-t">${T('SAY 100 — יוקרה שקטה', 'SAY 100: quiet luxury')}</h2><p>${T('בשקט, SAY 100 ממלא את החלל בניחוח נעים ומעניק לבית אווירה יוקרתית שכיף לחזור אליה.', 'Quietly, SAY 100 fills the room with a pleasant scent and gives your home a luxurious feel to come back to.')}</p></div>
+    <figure class="pf-vid pf-pic">${heroPic('assets/products/hero-say100', false)}</figure>
     <div class="pf-buy">${(() => { const x = db.product('say-100'); return x ? html`<span><b>SAY 100</b>${x.was > minPrice(x) ? html`<s>${m(x.was)}</s>` : ''}<strong>${m(minPrice(x))}</strong></span>` : ''; })()}<a class="ch-go" href="#/product/say-100">${T('לרכישת SAY 100', 'Buy SAY 100')} <span aria-hidden="true">›</span></a></div>
   </div></div></section>
 
@@ -356,7 +356,7 @@ export function shop(cat, q = '', sort = 'pop', sub = '', f = {}) {
           </div>
           <ul class="sx-stats"><li><b>${active().length}</b>${T('מוצרים', 'products')}</li><li><b>299 ₪</b>${T('משלוח חינם מעל', 'free shipping over')}</li><li><b>15%</b>${T('למצטרפים למועדון', 'for club members')}</li></ul>
         </div>
-        <div class="sx-bento">${[['diffusers', 'assets/products/hero-1.webp'], ['oils', 'assets/products/cat-oils.webp'], ['bundles', 'assets/products/bundle-0.webp'], ['kit', 'assets/products/kit-14.webp']].map(([id, img], i) => { const c = CATEGORIES.find((x) => x.id === id); const n = id === 'kit' ? 0 : active().filter((p) => p.cat === id).length; const href = id === 'kit' ? '#/product/kit-14' : `#/shop/${id}`;
+        <div class="sx-bento">${[['diffusers', 'assets/products/hero-diffusers-m.webp'], ['oils', 'assets/products/hero-oils-m.webp'], ['bundles', 'assets/products/hero-bundles-m.webp'], ['kit', 'assets/products/kit-14.webp']].map(([id, img], i) => { const c = CATEGORIES.find((x) => x.id === id); const n = id === 'kit' ? 0 : active().filter((p) => p.cat === id).length; const href = id === 'kit' ? '#/product/kit-14' : `#/shop/${id}`;
           return html`<a class="sx-t t${i}" href="${href}"><img src="${i ? small(img) : img}" alt="" width="800" height="800" ${raw(i ? 'loading="lazy"' : 'fetchpriority="high"')}><span><b>${c ? L(c) : T('ערכת התנסות', 'Discovery kit')}</b><small>${n ? `${n} ${T('מוצרים', 'items')}` : T('14 ריחות לבחירה', '14 scents to choose')}</small></span></a>`; })}</div>
       </div>
       ${CATEGORIES.some((x) => !cats.includes(x)) ? html`<p class="wrap sx-soon"><b>${T('בקרוב בבוטיק', 'Coming soon')}</b>${CATEGORIES.filter((x) => !cats.includes(x)).map((x) => html`<a href="#/shop/${x.id}">${L(x)}</a>`)}</p>` : ''}
@@ -371,7 +371,7 @@ export function shop(cat, q = '', sort = 'pop', sub = '', f = {}) {
 
   const subs = (db.SITE.subs?.[c?.he] || []).filter((s2) => active().some((p) => p.sub === s2));
   const soon = c && !active().some((p) => p.cat === cat);
-  const heroImg = sub ? subImg(cat, sub) : cat === 'diffusers' ? 'assets/products/cat-diffusers-grid.webp' : c?.img;
+  const heroImg = sub ? subImg(cat, sub) : cat === 'diffusers' ? 'assets/products/say-150-white-front.webp' : c?.img;
   const title = sub ? subName(sub) : cat ? catName(cat) : T('תוצאות חיפוש', 'Search results');
   if (cat === 'oils' && !sub && !q) {
     const worlds = subs.map((s2) => ({ s2, n: active().filter((p) => p.sub === s2 && !p.picks).length })).filter((x) => x.n).sort((x, y) => (y.s2 === 'בתי מלון ויוקרה') - (x.s2 === 'בתי מלון ויוקרה'));
@@ -399,7 +399,7 @@ export function shop(cat, q = '', sort = 'pop', sub = '', f = {}) {
     ${top ? html`${catHero(cat)}${cat === 'diffusers' ? dxQuick() : ''}` : html`    <header class="sp-head cat wrap">
       <div class="sp-head-t">${crumbs}<p class="kicker latin">${cat ? (CATEGORIES.find((x) => x.id === cat)?.en || '') : 'Search'}</p><h1>${title}</h1>
         ${c && !soon ? html`<p class="lead">${T(...(CAT_LEAD[cat] || [c.descHe, c.descEn]))}</p>` : ''}</div>
-      ${heroImg ? html`<figure class="sp-arch ${cat === 'diffusers' && !sub ? 'studio' : ''}"><img src="${heroImg}" alt="" width="900" height="1100" fetchpriority="high"></figure>` : html`<figure class="sp-arch empty"><img src="assets/img/mark.webp" alt="" width="180" height="156"></figure>`}
+      ${heroImg ? html`<figure class="sp-arch"><img src="${heroImg}" alt="" width="900" height="1100" fetchpriority="high"></figure>` : html`<figure class="sp-arch empty"><img src="assets/img/mark.webp" alt="" width="180" height="156"></figure>`}
     </header>`}
     <div class="wrap" id="cat-start">
       ${catTabs(cat)}
@@ -447,25 +447,20 @@ const CAT_HERO = {
     [['diamond', 'זכוכית מחוסמת 6 מ"מ', '6 mm tempered glass'], ['frame', '4 צורות לבחירה', '4 shapes'], ['ruler', 'מידה בהתאמה אישית', 'Custom sizes'], ['house', 'לבית ולעסק', 'Home & business']]],
 };
 // Real footage where we have it; product montages elsewhere.
-const HERO_FILM = { oils: 'assets/video/kit-14-film', diffusers: 'assets/video/say-100-film', bundles: 'assets/video/bundles-film' };
+const HERO_FILM = {};
+// Stone-counter photos (the new product line) instead of a film.
+const HERO_PIC = { diffusers: 'assets/products/hero-diffusers', oils: 'assets/products/hero-oils', bundles: 'assets/products/hero-bundles' };
 function catHero(cat) {
   const h = CAT_HERO[cat]; if (!h) return '';
   const [k, he1, en1, he2, en2, he3, en3, to, feats] = h; const c = CATEGORIES.find((x) => x.id === cat);
   const film = HERO_FILM[cat] || `assets/video/cat-${cat}`;
-  const media = CAT_FILMS.has(cat) ? html`<video data-src="${filmSrc(film)}" poster="${posterSrc(film)}" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>` : html`<img src="${c?.img || ''}" alt="" width="1600" height="1000" fetchpriority="high">`;
+  const media = HERO_PIC[cat] ? heroPic(HERO_PIC[cat], true) : CAT_FILMS.has(cat) ? html`<video data-src="${filmSrc(film)}" poster="${posterSrc(film)}" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>` : html`<img src="${c?.img || ''}" alt="" width="1600" height="1000" fetchpriority="high">`;
   return html`<header class="ch"><div class="ch-media">${media}</div>
     <div class="ch-body wrap"><p class="ch-k latin">${k}</p><h1>${T(he1, en1)}</h1><p class="ch-d">${T(he2, en2)}</p>
       <button type="button" class="ch-go" data-action="cat-jump" data-to="${to}">${T(he3, en3)} <span aria-hidden="true">›</span></button>
       <ul class="ch-feats">${feats.map(([ic, fh, fe]) => html`<li><span class="ch-ic">${raw(`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg>`)}</span>${T(fh, fe)}</li>`)}</ul></div></header>`;
 }
 const CAT_FILMS = new Set(['diffusers', 'oils', 'bundles', 'hair', 'home', 'glass']);
-const CAT_LINE = { diffusers: ['שקט. בלי מים. רק ריח.', 'Silent. Waterless. Just scent.'], oils: ['כל ריח — זיכרון של מקום.', 'Every scent, a memory of a place.'], bundles: ['הכול במארז אחד.', 'Everything in one box.'],
-  hair: ['OLIÈRE Paris · טיפוח מקצועי', 'OLIÈRE Paris · professional care'], home: ['ניקיון שעושה שיפוץ.', 'Cleaning that renovates.'], glass: ['גלריה על הקיר שלכם.', 'A gallery on your wall.'] };
-function catFilm(cat) {
-  const c = CATEGORIES.find((x) => x.id === cat); const n = active().filter((p) => p.cat === cat && !(cat === 'oils' && p.picks)).length;
-  return html`<section class="cat-film" aria-label="${c ? L(c) : ''}"><video src="assets/video/cat-${cat}.mp4" poster="assets/video/cat-${cat}.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-    <div class="cf-in wrap"><b>${T(...(CAT_LINE[cat] || ['', '']))}</b><small>${n} ${T('מוצרים', 'products')}</small></div></section>`;
-}
 function dxQuick() {
   return html`<div class="wrap dx-q"><button type="button" class="qs" data-action="search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span><b>${T('יודעים מה אתם מחפשים?', 'Know what you want?')}</b>${T('הקליקו כאן וחפשו לפי דגם, חלל או ריח', 'Tap to search by model, space or scent')}</span><i>${T('חיפוש מהיר', 'Quick search')}</i></button></div>`;
 }
@@ -546,7 +541,6 @@ function glassPicker(p, priceOf) {
       <p class="gl-done" hidden>${T('מעולה! הבקשה מוכנה בוואטסאפ — נחזור אליכם עם הצעת מחיר.', 'Done — your request is ready on WhatsApp. We will reply with a quote.')}</p></div>`;
 }
 const FILM_COPY = {
-  'say-100': [['כך נראה SAY 100 בפעולה', 'SAY 100 in action'], ['בשקט, SAY 100 ממלא את החלל בניחוח נעים ומעניק לבית אווירה יוקרתית שכיף לחזור אליה.', 'Quietly, SAY 100 fills the room with a pleasant scent and gives your home a luxurious feel to come back to.']],
   'nikita-g20-spray': [['לכלוך שומני קשה? מתמוסס בקלות.', 'Tough grease? Gone.'], ['לפני ואחרי עם NIKITA G20 — ממיס ומסיר שומנים מתשתיות שונות.', 'Before and after with NIKITA G20.']],
   'nikita-p10': [['גרפיטי על הקיר? נעלם.', 'Graffiti? Gone.'], ['לפני ואחרי עם NIKITA P10 — להסרה וניקוי גרפיטי ושאריות צבע.', 'Before and after with NIKITA P10.']],
   'say-car': [['כך נראה SAY car', 'Meet SAY car'], ['קטן, נטען ושקט — SAY car מבשם את הרכב, הארון או חדר קטן, בשלושה גוונים מעוצבים.', 'Small, rechargeable and silent — SAY car scents your car, wardrobe or a small room.']],
@@ -1073,10 +1067,10 @@ export function clubPage() {
 
 // ---------- SAY BUSINESS: four paths + inquiry form ----------
 export function businessPage(path = '') {
-  const PATHS = [['wholesale', T('סיטונאות', 'Wholesale'), T('לחברות ניהול, חברות ניקיון, חנויות ועסקים.', 'For management companies, cleaning firms and shops.'), 'assets/products/say-300-3.webp'],
+  const PATHS = [['wholesale', T('סיטונאות', 'Wholesale'), T('לחברות ניהול, חברות ניקיון, חנויות ועסקים.', 'For management companies, cleaning firms and shops.'), 'assets/products/say-300-white-angle.webp'],
     ['branding', T('מיתוג אישי', 'Private label'), T('מוצרים במיתוג העסק שלכם — פרטים לאחר פנייה.', 'Products with your branding — details on request.'), 'assets/products/kit-4.webp'],
-    ['stands', T('סטנדים בנקודות מכירה', 'Point-of-sale stands'), T('סטנד עם מוצרי דוגמה בחנות, ואספקת מוצרים למכירה במחיר סיטונאי.', 'A stand with samples, and stock at wholesale prices.'), 'assets/products/hero-3.webp'],
-    ['rental', T('השכרת מפיצים', 'Diffuser rental'), T('השכרה חודשית הכוללת מילוי ושירות עד העסק.', 'Monthly rental with refills and service.'), 'assets/products/say-400-5.webp']];
+    ['stands', T('סטנדים בנקודות מכירה', 'Point-of-sale stands'), T('סטנד עם מוצרי דוגמה בחנות, ואספקת מוצרים למכירה במחיר סיטונאי.', 'A stand with samples, and stock at wholesale prices.'), 'assets/products/set-stand.webp'],
+    ['rental', T('השכרת מפיצים', 'Diffuser rental'), T('השכרה חודשית הכוללת מילוי ושירות עד העסק.', 'Monthly rental with refills and service.'), 'assets/products/say-400-front.webp']];
   return html`<div class="biz">
     <header class="biz-h wrap"><p class="c3-k">SAY BUSINESS</p><h1>${T('צומחים יחד עם SAY BOUTIQUE', 'Grow with SAY BOUTIQUE')}</h1>
       <p>${T('מחירי סיטונאות לחברות ניהול, חברות ניקיון וחנויות, אפשרויות מיתוג אישי וסטנדים עם מוצרי דוגמה לנקודות מכירה.', 'Wholesale prices, private label and point-of-sale stands.')}</p></header>
@@ -1226,10 +1220,10 @@ export function wholesalePage() {
   const banners = db.SITE.site?.subBanners || {};
   const P = 'assets/products/';
   const gal = [
-    [P + 'hero-1.webp', T('עמדת קבלה במלון', 'Hotel reception')], [P + 'say-400-5.webp', T('עמוד ריח ללובי', 'Lobby scent tower')],
-    [P + 'hero-3.webp', T('תצוגה בחנות', 'In-store display')], [P + 'say-300-3.webp', T('מכשיר לחלל גדול', 'Large-space unit')],
-    [P + 'say-100-12.webp', T('פינת המתנה', 'Waiting corner')], [P + 'say-room-office-11.webp', T('משרד וחדר ישיבות', 'Office & boardroom')],
-    [P + 'hero-0.webp', T('ספא וחדר טיפולים', 'Spa & treatment room')], [P + 'say-400-0.webp', T('סטנד עומד בכניסה', 'Entrance stand')],
+    [P + 'say-400-front.webp', T('SAY 400 · עמוד ריח ללובי', 'SAY 400 · lobby scent tower')], [P + 'say-300-white-angle.webp', T('SAY 300 · לחללים גדולים', 'SAY 300 · large spaces')],
+    [P + 'say-ads-front-left.webp', T('SAY ADS · מסך מבושם לחנות', 'SAY ADS · scented shop screen')], [P + 'say-150-white-front.webp', T('SAY 150 · לובי ואזור המתנה', 'SAY 150 · lobby & waiting area')],
+    [P + 'say-100-white-front.webp', T('SAY 100 · קליניקה ופינת המתנה', 'SAY 100 · clinic & waiting corner')], [P + 'say-room-office-white-left.webp', T('SAY room & office · משרד וחדר ישיבות', 'SAY room & office · office & boardroom')],
+    [P + 'say-style-gold.webp', T('SAY STYLE · לעמדת קבלה', 'SAY STYLE · reception desk')], [P + 'say-400-app-remote.webp', T('שליטה מהאפליקציה ובשלט', 'App & remote control')],
   ];
   const seg = [
     [T('מלונות וצימרים', 'Hotels & B&Bs'), T('האורח זוכר את הריח עוד לפני החדר.', 'Guests remember the scent before the room.'), banners['בתי מלון ויוקרה']],
@@ -1252,7 +1246,7 @@ export function wholesalePage() {
         <p class="wsx-lead">${T('לקוחות שוכחים מה אמרתם להם, אבל זוכרים איך הרגישו אצלכם. ריח חתימה הופך כניסה רגילה לחוויה של מלון יוקרה — ואנחנו דואגים לכל השאר.', 'Customers forget what you said, but remember how they felt. A signature scent turns an ordinary entrance into a luxury-hotel moment — we handle the rest.')}</p>
         <div class="wsx-cta">
           <a class="wsx-btn" href="${waLink()}" target="_blank" rel="noopener noreferrer">${T('לקבלת הצעה בוואטסאפ', 'Get a quote on WhatsApp')}</a>
-          <a class="wsx-link" href="#/wholesale" data-action="gd-jump" data-t="ws-gal">${T('ראו סטנדים בשטח', 'See stands in action')}</a>
+          <a class="wsx-link" href="#/wholesale" data-action="gd-jump" data-t="ws-gal">${T('למכשירים לעסקים', 'See the business line')}</a>
         </div>
         <p class="wsx-note2">${T('שיחה קצרה, בלי התחייבות. אתם מריחים קודם — מחליטים אחר כך.', 'A short chat, no commitment. You smell first, decide later.')}</p>
         <ul class="wsx-facts">
@@ -1261,10 +1255,10 @@ export function wholesalePage() {
           <li><b>${T('החל מ־5 ליטר', 'From 5 L')}</b><span>${T('מילוי במחיר סיטונאי', 'wholesale refills')}</span></li>
         </ul>
       </div>
-      <figure class="wsx-art"><img src="${P}hero-1.webp" alt="${T('מפיצי SAY בעמדת קבלה', 'SAY diffusers at a reception desk')}" width="1400" height="1000"></figure>
+      <figure class="wsx-art"><img src="${P}hero-diffusers-m.webp" alt="${T('מפיצי SAY על משטח אבן', 'SAY diffusers on a stone counter')}" width="1280" height="720"></figure>
     </div>
   </header>
-  <section class="wrap ws-sec" id="ws-gal"><p class="kicker">${T('סטנדים בשטח', 'Stands in action')}</p><h2>${T('ככה זה נראה אצלכם', 'How it looks at your place')}</h2>
+  <section class="wrap ws-sec" id="ws-gal"><p class="kicker">${T('הקולקציה לעסקים', 'The business line')}</p><h2>${T('מכשיר לכל חלל', 'A device for every space')}</h2>
     <div class="ws-gallery">${gal.map(([src, cap]) => html`<figure><img src="${src}" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`)}</div></section>
   <section class="wrap ws-sec"><h2>${T('ארבעה צעדים, אפס כאב ראש', 'Four steps, zero hassle')}</h2>
     <ol class="ws-steps">${steps.map(([h, d], i) => html`<li><span>${i + 1}</span><b>${h}</b><p>${d}</p></li>`)}</ol></section>
@@ -1278,7 +1272,7 @@ export function wholesalePage() {
 export function rentalPage() {
   const P = 'assets/products/';
   const wa = waLink(T('שלום, אשמח לפרטים על השכרת מפיץ ריח לעסק', 'Hi, I would like details about diffuser rental'));
-  const who = [['חנויות', 'Shops', 'לקוח שנעים לו — נשאר יותר.', 'Comfortable shoppers stay longer.', P + 'hero-3.webp'], ['מסעדות ובתי קפה', 'Restaurants & cafés', 'אווירה נקייה מהרגע שנכנסים.', 'A clean feel from the door.', P + 'sub-bakery-sweets.webp'], ['בניינים ולובאים', 'Buildings & lobbies', 'כניסה שמריחה כמו מלון.', 'An entrance that smells like a hotel.', P + 'sub-hotels-luxury.webp'], ['משרדים', 'Offices', 'צוות רענן, פגישות נעימות.', 'Fresh team, nicer meetings.', P + 'say-room-office-11.webp']];
+  const who = [['חנויות', 'Shops', 'לקוח שנעים לו — נשאר יותר.', 'Comfortable shoppers stay longer.', P + 'say-ads-front-left.webp'], ['מסעדות ובתי קפה', 'Restaurants & cafés', 'אווירה נקייה מהרגע שנכנסים.', 'A clean feel from the door.', P + 'sub-bakery-sweets.webp'], ['בניינים ולובאים', 'Buildings & lobbies', 'כניסה שמריחה כמו מלון.', 'An entrance that smells like a hotel.', P + 'sub-hotels-luxury.webp'], ['משרדים', 'Offices', 'צוות רענן, פגישות נעימות.', 'Fresh team, nicer meetings.', P + 'say-room-office-white-left.webp']];
   const steps = [['נפגשים ומריחים', 'We visit and sniff', 'מגיעים לעסק, מודדים את החלל ומביאים דוגמיות.', 'We measure your space and bring samples.'], ['מתקינים', 'We install', 'טכנאי מתקין את המכשיר על הקיר ומכוון עוצמה ושעות.', 'A technician mounts and tunes the device.'], ['מגיעים כל חודש', 'We come monthly', 'ביקור קבוע עם ריח חדש ומפתיע, מילוי ותחזוקה מלאה — בלי שתצטרכו לזכור כלום.', 'A regular visit with a new scent, refill and full maintenance.']];
   return html`<div class="rt">
   <header class="rt-hero">
@@ -1288,7 +1282,7 @@ export function rentalPage() {
       <p class="rt-lead">${T('חבילה חודשית שמותאמת לעסק שלכם: אנחנו מגיעים פעם בחודש עם ריח חדש ומפתיע, המכשיר עלינו — כולל תחזוקה מלאה. אתם רק נהנים מהמחמאות.', 'A monthly package tailored to your business: we visit once a month with a new scent, the device is on us — full maintenance included. You just enjoy the compliments.')}</p>
       <div class="rt-cta"><a class="rt-btn" href="${wa}" target="_blank" rel="noopener noreferrer">${T('לתיאום ביקור והרחה', 'Book a scent visit')}</a><span>${T('בלי התחייבות · בלי לקנות מכשיר', 'No commitment · no device to buy')}</span></div>
     </div>
-    <div class="rt-art"><figure><img src="${P}say-400-5.webp" alt="" width="1200" height="1200"></figure>
+    <div class="rt-art"><figure><img src="${P}say-400-front.webp" alt="" width="1254" height="1254"></figure>
       <p class="rt-tag"><b>${T('ביקור אחת לחודש', 'A visit every month')}</b>${T('ריח חדש · מכשיר · תחזוקה מלאה', 'New scent · device · full maintenance')}</p></div>
   </header>
 
