@@ -4,7 +4,7 @@ export const CATEGORIES = [
   { id: 'diffusers', he: 'מפיצי ריח', en: 'Diffusers', descHe: 'מכשירי בישום חכמים', descEn: 'Smart scent devices', img: 'assets/products/say-150-white-front.webp' },
   { id: 'oils', he: 'תמציות שמן', en: 'Fragrance Oils', descHe: 'בהשראת מלונות ובשמים', descEn: 'Hotel & perfume inspired', img: 'assets/products/oil-bottle-1l.webp' },
   { id: 'hair', he: 'טיפוח השיער', en: 'Hair Care', descHe: 'OLIÈRE Paris — טיפוח מקצועי לשיער', descEn: 'OLIÈRE Paris professional hair care', img: 'assets/products/ol-set-val-all.webp' },
-  { id: 'home', he: 'ניקיון ואווירה', en: 'Cleaning & Ambience', descHe: 'NIKITA ופינל — ניקיון שעושה שיפוץ', descEn: 'NIKITA & Finel cleaning', img: 'assets/products/cat-home.webp' },
+  { id: 'home', he: 'ניקיון ואווירה', en: 'Cleaning & Ambience', descHe: 'NIKITA ופינל — ניקיון שעושה שיפוץ', descEn: 'NIKITA & Finel cleaning', img: 'assets/products/set-nikita.webp' },
   { id: 'glass', he: 'תמונות זכוכית', en: 'Glass Art', descHe: 'תמונות זכוכית לקיר — מוכנות ובהתאמה אישית', descEn: 'Glass wall art, ready-made and custom', img: 'assets/products/cat-glass.webp' },
   { id: 'custom', he: 'עיצוב והתאמה אישית', en: 'Custom design', descHe: 'תמונת זכוכית מהתמונה שלכם', descEn: 'Glass art from your own photo', img: 'assets/products/glass-021.webp' },
   { id: 'bundles', he: 'מארזים משתלמים', en: 'Value Bundles', descHe: 'מכשיר + מילוי במחיר מיוחד', descEn: 'Device + refill deals', img: 'assets/products/bnd-say150-1l.webp' },

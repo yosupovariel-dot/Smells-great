@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261211063758';
-import { t, L, getLang } from './i18n.js?v=261211063758';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261211063758';
-import * as db from './db.js?v=261211063758';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261211065752';
+import { t, L, getLang } from './i18n.js?v=261211065752';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261211065752';
+import * as db from './db.js?v=261211065752';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -160,11 +160,11 @@ const HOME_FILMS = [
     d: ['מפיצי ריח שקטים בעיצוב יוקרתי — ריח של מלון בוטיק, בבית ובעסק.', 'Silent, beautifully designed diffusers — a boutique-hotel scent at home and at work.'], go: ['לכל מפיצי הריח', 'All diffusers'], to: '#/shop/diffusers' },
   { img: 'assets/products/hero-oils', href: '#/shop/oils', he: 'תמציות שמן', en: 'Fragrance oils', k: 'PERFUME OILS', t: ['כל ריח —', 'Every scent,'], e: ['זיכרון של מקום.', 'a memory of a place.'],
     d: ['ריחות בהשראת מלונות ובשמים מובילים — מ־100 מ"ל ועד ליטר.', 'Scents inspired by hotels and fine perfumes — from 100 ml up to a litre.'], go: ['לכל תמציות השמן', 'All fragrance oils'], to: '#/shop/oils' },
-  { v: 'assets/video/cat-hair', href: '#/shop/hair', he: 'טיפוח השיער · OLIÈRE', en: 'Hair care · OLIÈRE', k: 'HAIR CARE', t: ['טיפוח מקצועי', 'Professional care'], e: ['בניחוח יוקרתי.', 'with a luxury scent.'],
+  { img: 'assets/products/hero-hair', href: '#/shop/hair', he: 'טיפוח השיער · OLIÈRE', en: 'Hair care · OLIÈRE', k: 'HAIR CARE', t: ['טיפוח מקצועי', 'Professional care'], e: ['בניחוח יוקרתי.', 'with a luxury scent.'],
     d: ['שש סדרות של OLIÈRE Paris — שמפו, מסכות, סרומים ועיצוב.', 'Six OLIÈRE Paris lines — shampoos, masks, serums and styling.'], go: ['לכל מוצרי השיער', 'All hair care'], to: '#/shop/hair' },
   { v: 'assets/video/cat-glass', href: '#/shop/glass', he: 'תמונות זכוכית', en: 'Glass art', k: 'GLASS ART', t: ['גלריה אמיתית', 'A real gallery'], e: ['על הקיר שלכם.', 'on your wall.'],
     d: ['תמונות על זכוכית מחוסמת אקסטרה קליר — מוכנות או מהתמונה שלכם.', 'Prints on extra-clear tempered glass — ready-made or from your photo.'], go: ['לכל העיצובים', 'All designs'], to: '#/shop/glass' },
-  { v: 'assets/video/cat-home', href: '#/shop/home', he: 'ניקיון ואווירה', en: 'Cleaning & ambience', k: 'CLEANING & AMBIENCE', t: ['בית נקי', 'A clean home'], e: ['שמריח כמו מלון.', 'that smells like a hotel.'],
+  { img: 'assets/products/hero-home', href: '#/shop/home', he: 'ניקיון ואווירה', en: 'Cleaning & ambience', k: 'CLEANING & AMBIENCE', t: ['בית נקי', 'A clean home'], e: ['שמריח כמו מלון.', 'that smells like a hotel.'],
     d: ['NIKITA ופינל — ניקיון עמוק וניחוח שנשאר לאורך זמן.', 'NIKITA and Finel — deep cleaning and a scent that lasts.'], go: ['למגוון המוצרים', 'See the products'], to: '#/shop/home' },
 ];
 export const HERO_SLIDES = [
@@ -242,9 +242,9 @@ export function home() {
 
   <section class="hs" aria-labelledby="hs8"><div class="wrap">${homeHead('CLEANING & AMBIENCE', html`<span id="hs8">${T('ניקיון ומוצרים משלימים', 'Cleaning & essentials')}</span>`, '#/shop/home', T('לכל המוצרים', 'All products'))}
     ${homeTiles([{ img: 'assets/products/set-nikita.webp', title: T('סדרת NIKITA', 'NIKITA range'), sub: T('ניקוי מקצועי', 'Professional cleaning'), href: `#/shop/home/${encodeURIComponent('ניקוי מקצועי NIKITA')}` },
-      { img: 'assets/products/finel-range-2-st.webp', title: T('מבשמים', 'Fragrances'), sub: T('בישום לבית ולכביסה', 'Home & laundry scent'), href: '#/product/finel-perfume' },
-      { img: 'assets/products/finel-range-st.webp', title: T('חומרי שטיפה', 'Floor care'), sub: T('שמפו רצפות מרוכז', 'Concentrated floor shampoo'), href: '#/product/finel-floor' },
-      { img: 'assets/products/finel-range-5-st.webp', title: T('מרככים', 'Softeners'), sub: T('מרכך כביסה קומפקטי', 'Compact softener'), href: '#/product/finel-softener' }], 'sets')}</div></section>
+      { img: 'assets/products/finel-perfume-c.webp', title: T('מבשמים', 'Fragrances'), sub: T('בישום לבית ולכביסה', 'Home & laundry scent'), href: '#/product/finel-perfume' },
+      { img: 'assets/products/finel-floor-c.webp', title: T('חומרי שטיפה', 'Floor care'), sub: T('שמפו רצפות מרוכז', 'Concentrated floor shampoo'), href: '#/product/finel-floor' },
+      { img: 'assets/products/finel-softener-c.webp', title: T('מרככים', 'Softeners'), sub: T('מרכך כביסה קומפקטי', 'Compact softener'), href: '#/product/finel-softener' }], 'sets')}</div></section>
 
   <section class="hs" aria-labelledby="hs9"><div class="wrap">${homeHead('WHOLESALE & STORES', html`<span id="hs9">${T('סיטונאים וחנויות', 'Wholesale & stores')}</span>`, '#/wholesale', T('לכל הפרטים', 'All the details'))}
     <div class="hs-ws"><a class="hs-ws-img" href="#/business/stands"><img src="assets/products/set-stand.webp" alt="${T('סטנד SAY BOUTIQUE בחנות', 'A SAY BOUTIQUE store stand')}" loading="lazy" width="1000" height="1000"></a>
@@ -449,7 +449,7 @@ const CAT_HERO = {
 // Real footage where we have it; product montages elsewhere.
 const HERO_FILM = {};
 // Stone-counter photos (the new product line) instead of a film.
-const HERO_PIC = { diffusers: 'assets/products/hero-diffusers', oils: 'assets/products/hero-oils', bundles: 'assets/products/hero-bundles' };
+const HERO_PIC = { diffusers: 'assets/products/hero-diffusers', oils: 'assets/products/hero-oils', bundles: 'assets/products/hero-bundles', hair: 'assets/products/hero-hair', home: 'assets/products/hero-home' };
 function catHero(cat) {
   const h = CAT_HERO[cat]; if (!h) return '';
   const [k, he1, en1, he2, en2, he3, en3, to, feats] = h; const c = CATEGORIES.find((x) => x.id === cat);
@@ -460,7 +460,7 @@ function catHero(cat) {
       <button type="button" class="ch-go" data-action="cat-jump" data-to="${to}">${T(he3, en3)} <span aria-hidden="true">›</span></button>
       <ul class="ch-feats">${feats.map(([ic, fh, fe]) => html`<li><span class="ch-ic">${raw(`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg>`)}</span>${T(fh, fe)}</li>`)}</ul></div></header>`;
 }
-const CAT_FILMS = new Set(['diffusers', 'oils', 'bundles', 'hair', 'home', 'glass']);
+const CAT_FILMS = new Set(['glass']);
 function dxQuick() {
   return html`<div class="wrap dx-q"><button type="button" class="qs" data-action="search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span><b>${T('יודעים מה אתם מחפשים?', 'Know what you want?')}</b>${T('הקליקו כאן וחפשו לפי דגם, חלל או ריח', 'Tap to search by model, space or scent')}</span><i>${T('חיפוש מהיר', 'Quick search')}</i></button></div>`;
 }

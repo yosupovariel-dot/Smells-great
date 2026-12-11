@@ -7597,24 +7597,22 @@
     "cost": 36
    }
   ],
-  "img": "assets/products/nikita-c100-st.webp",
+  "img": "assets/products/nikita-c100-c.webp",
   "gallery": [
-   "assets/products/nikita-c100.webp",
-   "assets/products/nikita-c100-1.webp",
-   "assets/products/nikita-c100-2.webp",
-   "assets/products/nikita-c100-3.webp",
-   "assets/products/nikita-c100-4.webp",
-   "assets/products/nikita-c100-5.webp",
-   "assets/products/nikita-c100-6.webp",
-   "assets/products/nikita-c100-7.webp"
+   "assets/products/nikita-c100-1-c.webp",
+   "assets/products/nikita-c100-2-c.webp",
+   "assets/products/nikita-c100-3-c.webp",
+   "assets/products/nikita-c100-4-c.webp",
+   "assets/products/nikita-c100-5-c.webp",
+   "assets/products/nikita-c100-6-c.webp",
+   "assets/products/nikita-c100-7-c.webp"
   ],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "was": 109,
-  "imgOrig": "assets/products/nikita-c100.webp",
   "staged": true,
-  "rev": 7
+  "rev": 8
  },
  {
   "id": "nikita-c80",
@@ -7637,29 +7635,27 @@
     "cost": 32
    }
   ],
-  "img": "assets/products/nikita-c80-st.webp",
+  "img": "assets/products/nikita-c80-c.webp",
   "gallery": [
-   "assets/products/nikita-c80.webp",
-   "assets/products/nikita-c80-1.webp",
-   "assets/products/nikita-c80-2.webp",
-   "assets/products/nikita-c80-3.webp",
-   "assets/products/nikita-c80-4.webp",
-   "assets/products/nikita-c80-5.webp",
-   "assets/products/nikita-c80-6.webp",
-   "assets/products/nikita-c80-7.webp",
-   "assets/products/nikita-c80-8.webp",
-   "assets/products/nikita-c80-9.webp",
-   "assets/products/nikita-c80-10.webp",
-   "assets/products/nikita-c80-11.webp",
-   "assets/products/nikita-c80-12.webp"
+   "assets/products/nikita-c80-1-c.webp",
+   "assets/products/nikita-c80-2-c.webp",
+   "assets/products/nikita-c80-3-c.webp",
+   "assets/products/nikita-c80-4-c.webp",
+   "assets/products/nikita-c80-5-c.webp",
+   "assets/products/nikita-c80-6-c.webp",
+   "assets/products/nikita-c80-7-c.webp",
+   "assets/products/nikita-c80-8-c.webp",
+   "assets/products/nikita-c80-9-c.webp",
+   "assets/products/nikita-c80-10-c.webp",
+   "assets/products/nikita-c80-11-c.webp",
+   "assets/products/nikita-c80-12-c.webp"
   ],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "was": 99,
-  "imgOrig": "assets/products/nikita-c80.webp",
   "staged": true,
-  "rev": 7
+  "rev": 8
  },
  {
   "id": "nikita-c-one",
@@ -7682,19 +7678,17 @@
     "cost": 24
    }
   ],
-  "img": "assets/products/nikita-c-one-st.webp",
+  "img": "assets/products/nikita-c-one-c.webp",
   "gallery": [
-   "assets/products/nikita-c-one.webp",
-   "assets/products/nikita-c-one-1.webp",
-   "assets/products/nikita-c-one-2.webp"
+   "assets/products/nikita-c-one-1-c.webp",
+   "assets/products/nikita-c-one-2-c.webp"
   ],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "was": 75,
-  "imgOrig": "assets/products/nikita-c-one.webp",
   "staged": true,
-  "rev": 7
+  "rev": 8
  },
  {
   "id": "nikita-g20",
@@ -7717,17 +7711,14 @@
     "cost": 28
    }
   ],
-  "img": "assets/products/nikita-g20-st.webp",
-  "gallery": [
-   "assets/products/nikita-g20.webp"
-  ],
+  "img": "assets/products/nikita-g20-c.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "was": 85,
-  "imgOrig": "assets/products/nikita-g20.webp",
   "staged": true,
-  "rev": 7
+  "rev": 8
  },
  {
   "id": "nikita-g20-spray",
@@ -7750,10 +7741,8 @@
     "cost": 20
    }
   ],
-  "img": "assets/products/nikita-g20-spray-st.webp",
-  "gallery": [
-   "assets/products/nikita-g20-spray.webp"
-  ],
+  "img": "assets/products/nikita-g20-spray-c.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
@@ -7761,8 +7750,7 @@
   "video": "assets/video/nikita-g20-film.mp4",
   "videoPoster": "assets/video/nikita-g20-film.webp",
   "videoPortrait": true,
-  "rev": 7,
-  "imgOrig": "assets/products/nikita-g20-spray.webp",
+  "rev": 8,
   "staged": true
  },
  {
@@ -7786,27 +7774,25 @@
     "cost": 32
    }
   ],
-  "img": "assets/products/nikita-n-gel-st.webp",
+  "img": "assets/products/nikita-n-gel-c.webp",
   "gallery": [
-   "assets/products/nikita-n-gel.webp",
-   "assets/products/nikita-n-gel-1.webp",
-   "assets/products/nikita-n-gel-2.webp",
-   "assets/products/nikita-n-gel-3.webp",
-   "assets/products/nikita-n-gel-4.webp",
-   "assets/products/nikita-n-gel-5.webp",
-   "assets/products/nikita-n-gel-6.webp",
-   "assets/products/nikita-n-gel-7.webp",
-   "assets/products/nikita-n-gel-8.webp",
-   "assets/products/nikita-n-gel-9.webp",
-   "assets/products/nikita-n-gel-10.webp"
+   "assets/products/nikita-n-gel-1-c.webp",
+   "assets/products/nikita-n-gel-2-c.webp",
+   "assets/products/nikita-n-gel-3-c.webp",
+   "assets/products/nikita-n-gel-4-c.webp",
+   "assets/products/nikita-n-gel-5-c.webp",
+   "assets/products/nikita-n-gel-6-c.webp",
+   "assets/products/nikita-n-gel-7-c.webp",
+   "assets/products/nikita-n-gel-8-c.webp",
+   "assets/products/nikita-n-gel-9-c.webp",
+   "assets/products/nikita-n-gel-10-c.webp"
   ],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "was": 99,
-  "imgOrig": "assets/products/nikita-n-gel.webp",
   "staged": true,
-  "rev": 7
+  "rev": 8
  },
  {
   "id": "nikita-onyx",
@@ -7829,20 +7815,18 @@
     "cost": 24
    }
   ],
-  "img": "assets/products/nikita-onyx-st.webp",
+  "img": "assets/products/nikita-onyx-c.webp",
   "gallery": [
-   "assets/products/nikita-onyx.webp",
-   "assets/products/nikita-onyx-1.webp",
-   "assets/products/nikita-onyx-2.webp",
-   "assets/products/nikita-c-one-2.webp"
+   "assets/products/nikita-onyx-1-c.webp",
+   "assets/products/nikita-onyx-2-c.webp",
+   "assets/products/nikita-c-one-2-c.webp"
   ],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "was": 75,
-  "imgOrig": "assets/products/nikita-onyx.webp",
   "staged": true,
-  "rev": 12
+  "rev": 13
  },
  {
   "id": "nikita-p10",
@@ -7865,10 +7849,8 @@
     "cost": 24
    }
   ],
-  "img": "assets/products/nikita-p10-st.webp",
-  "gallery": [
-   "assets/products/nikita-p10.webp"
-  ],
+  "img": "assets/products/nikita-p10-c.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
@@ -7876,8 +7858,7 @@
   "video": "assets/video/nikita-p10-film.mp4",
   "videoPoster": "assets/video/nikita-p10-film.webp",
   "videoPortrait": true,
-  "rev": 8,
-  "imgOrig": "assets/products/nikita-p10.webp",
+  "rev": 9,
   "staged": true
  },
  {
@@ -30738,15 +30719,13 @@
     "cost": 0
    }
   ],
-  "img": "assets/products/finel-range-st.webp",
-  "gallery": [
-   "assets/products/finel-range.webp"
-  ],
+  "img": "assets/products/finel-floor-c.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 9,
+  "rev": 10,
   "options": [
    {
     "name": {
@@ -30777,7 +30756,6 @@
     ]
    }
   ],
-  "imgOrig": "assets/products/finel-range.webp",
   "staged": true,
   "short": {
    "he": "שמפו רצפות קומפקטי",
@@ -30805,15 +30783,13 @@
     "cost": 0
    }
   ],
-  "img": "assets/products/finel-range-1-st.webp",
-  "gallery": [
-   "assets/products/finel-range-1.webp"
-  ],
+  "img": "assets/products/finel-perfume-black-c.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 9,
+  "rev": 10,
   "options": [
    {
     "name": {
@@ -30840,7 +30816,6 @@
     ]
    }
   ],
-  "imgOrig": "assets/products/finel-range-1.webp",
   "staged": true,
   "short": {
    "he": "בישומית לכביסה",
@@ -30868,16 +30843,15 @@
     "cost": 0
    }
   ],
-  "img": "assets/products/finel-range-2-st.webp",
+  "img": "assets/products/finel-perfume-c.webp",
   "gallery": [
-   "assets/products/finel-range-2.webp",
-   "assets/products/finel-range-3.webp"
+   "assets/products/finel-perfume-2-c.webp"
   ],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 9,
+  "rev": 10,
   "options": [
    {
     "name": {
@@ -30908,7 +30882,6 @@
     ]
    }
   ],
-  "imgOrig": "assets/products/finel-range-2.webp",
   "staged": true,
   "short": {
    "he": "בישומית בריח מרכך כביסה",
@@ -31163,16 +31136,15 @@
     "cost": 0
    }
   ],
-  "img": "assets/products/finel-range-5-st.webp",
+  "img": "assets/products/finel-softener-c.webp",
   "gallery": [
-   "assets/products/finel-range-5.webp",
-   "assets/products/finel-range-7.webp"
+   "assets/products/finel-softener-2-c.webp"
   ],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 9,
+  "rev": 10,
   "options": [
    {
     "name": {
@@ -31203,7 +31175,6 @@
     ]
    }
   ],
-  "imgOrig": "assets/products/finel-range-5.webp",
   "staged": true,
   "short": {
    "he": "מרכך כביסה קומפקטי",
@@ -31231,15 +31202,13 @@
     "cost": 0
    }
   ],
-  "img": "assets/products/finel-range-6-st.webp",
-  "gallery": [
-   "assets/products/finel-range-6.webp"
-  ],
+  "img": "assets/products/finel-detergent-c.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 9,
+  "rev": 10,
   "options": [
    {
     "name": {
@@ -31266,7 +31235,6 @@
     ]
    }
   ],
-  "imgOrig": "assets/products/finel-range-6.webp",
   "staged": true,
   "short": {
    "he": "נוזל כביסה Super Compact",
@@ -31294,15 +31262,13 @@
     "cost": 0
    }
   ],
-  "img": "assets/products/finel-range-8-st.webp",
-  "gallery": [
-   "assets/products/finel-range-8.webp"
-  ],
+  "img": "assets/products/finel-dish-c.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 11,
+  "rev": 12,
   "short": {
    "he": "שמפו כלים כפפה",
    "en": "Finel Glove dish soap"
@@ -31330,15 +31296,13 @@
     "cost": 0
    }
   ],
-  "img": "assets/products/finel-range-9-st.webp",
-  "gallery": [
-   "assets/products/finel-range-9.webp"
-  ],
+  "img": "assets/products/finel-carpet-c.webp",
+  "gallery": [],
   "fit": "cover",
   "active": true,
   "stock": 50,
   "quote": true,
-  "rev": 11,
+  "rev": 12,
   "short": {
    "he": "שמפו קצף לשטיחים וריפוד",
    "en": "Finel Carpet & upholstery foam shampoo"
