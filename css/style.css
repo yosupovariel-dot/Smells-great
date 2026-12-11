@@ -3509,11 +3509,17 @@ html.a11y-stop .card.pc .card-media img,html.a11y-stop .card.pc .card-media::aft
 .ml10{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;margin:.2rem 0 1.1rem;padding:.9rem 1rem;background:#16130F;color:#cfc4b3;text-decoration:none;border-radius:14px;font-size:.85rem;line-height:1.5;animation:lineUp .5s both}
 .ml10[hidden]{display:none}
 /* The chosen volume's bottle, under the volume picker. */
-.sz-shot{display:grid;grid-template-columns:76px 1fr;gap:.9rem;align-items:center;margin:.1rem 0 1rem;padding:.5rem;border:1px solid rgba(22,19,15,.1);border-radius:14px;background:#faf8f5;animation:lineUp .4s both}
-.sz-shot[hidden]{display:none}
-.sz-shot img{width:76px;height:76px;object-fit:cover;border-radius:10px;display:block}
-.sz-shot figcaption{display:grid;gap:.15rem;font-size:.82rem;line-height:1.45;color:#6d655b}
-.sz-shot b{color:#16130F;font-size:.95rem;font-weight:600}
+/* the chosen bottle (.sz-shot) and the chosen colour / scent (.op-shot), right under the choices */
+.sz-shot,.op-shot{display:grid;grid-template-columns:96px 1fr;gap:.9rem;align-items:center;margin:.1rem 0 1rem;padding:.5rem;border:1px solid rgba(22,19,15,.1);border-radius:14px;background:#faf8f5;animation:lineUp .4s both}
+.sz-shot[hidden],.op-shot[hidden]{display:none}
+.sz-shot img,.op-shot img{width:96px;height:96px;object-fit:cover;border-radius:10px;display:block}
+.sz-shot figcaption,.op-shot figcaption{display:grid;gap:.15rem;font-size:.82rem;line-height:1.45;color:#6d655b}
+.sz-shot b,.op-shot b{color:#16130F;font-size:.95rem;font-weight:600}
+.op-shot{margin-top:-.2rem}
+/* a picked photo moves to the front of the gallery: the page must not follow it */
+.pdp-gallery,.pdp-gallery *{overflow-anchor:none}
+/* on desktop the main photo beside the choices already shows a device's colour */
+@media (min-width:861px){.op-shot.dup{display:none}}
 .ml10 b{display:block;color:#E2C88F;font-size:.98rem}
 .ml10-ic{width:34px;height:34px;border-radius:50%;background:#2b241c;color:#E2C88F;display:grid;place-items:center}
 .ml10 i{font-style:normal;width:32px;height:32px;border-radius:50%;background:#E2C88F;color:#16130F;display:grid;place-items:center}

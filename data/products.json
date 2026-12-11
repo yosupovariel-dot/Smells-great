@@ -5946,12 +5946,12 @@
     },
     "values": [
      {
-      "he": "לבן נקי",
-      "en": "White Clean"
-     },
-     {
       "he": "אפור מודרני",
       "en": "Grey Modern"
+     },
+     {
+      "he": "לבן נקי",
+      "en": "White Clean"
      }
     ]
    }
@@ -6703,16 +6703,16 @@
     },
     "values": [
      {
+      "he": "זהב",
+      "en": "Gold"
+     },
+     {
       "he": "שחור",
       "en": "Black"
      },
      {
       "he": "לבן",
       "en": "White"
-     },
-     {
-      "he": "זהב",
-      "en": "Gold"
      }
     ]
    }
@@ -7341,12 +7341,12 @@
     },
     "values": [
      {
-      "he": "לבן קלאסי",
-      "en": "White Classic"
-     },
-     {
       "he": "שחור קלאסי",
       "en": "Black Classic"
+     },
+     {
+      "he": "לבן קלאסי",
+      "en": "White Classic"
      }
     ]
    }
@@ -7484,16 +7484,16 @@
     },
     "values": [
      {
+      "he": "לבן",
+      "en": "White"
+     },
+     {
       "he": "שחור",
       "en": "Black"
      },
      {
       "he": "אדום",
       "en": "Red"
-     },
-     {
-      "he": "לבן",
-      "en": "White"
      }
     ]
    }

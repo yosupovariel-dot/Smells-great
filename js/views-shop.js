@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261211110600';
-import { t, L, getLang } from './i18n.js?v=261211110600';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261211110600';
-import * as db from './db.js?v=261211110600';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261211111602';
+import { t, L, getLang } from './i18n.js?v=261211111602';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261211111602';
+import * as db from './db.js?v=261211111602';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -580,6 +580,15 @@ function specBoxes(p) {
     ['<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9.5l4 5M21 9.5l-4 5"/>', T('רעש', 'Noise'), noiseS], ['<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3M7 10.5v3"/>', T('הפעלה', 'Power source'), srcS]].filter((x) => x[2]).slice(0, 4);
   return html`<ul class="pdp-specs n${items.length}">${items.map(([ic, k, v]) => html`<li>${raw(`<svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>`)}<span><small>${k}</small><b>${v}</b></span></li>`)}</ul>`;
 }
+// The photo of a chosen colour / scent: the product's own, or for a bundle its diffuser in that colour.
+const optPhoto = (p, v) => v.imgs?.[0] || (p.device && db.product(p.device)?.options?.[0]?.values.find((x) => x.he === v.he)?.imgs?.[0]) || '';
+// A small card right under the colour choices showing the chosen colour, so it is seen without scrolling up to the gallery.
+function optShot(p, opt) {
+  const v = opt.values[0]; const src = optPhoto(p, v); if (!src) return '';
+  const dev = !opt.values[0].imgs?.[0] && p.device && db.product(p.device);
+  const sub = dev ? html`${T('המכשיר במארז', 'The diffuser in the bundle')} · ${L(dev.name)}` : opt.name?.he === 'צבע' ? T('כך זה נראה בצבע שבחרתם', 'How it looks in your colour') : L(p.name);
+  return html`<figure class="op-shot ${dev ? '' : 'dup'}" aria-live="polite"><img src="${small(src)}" alt="${L(p.name)} — ${L(v)}" width="600" height="600" loading="lazy"><figcaption><b>${T(`ה${opt.name.he} שבחרתם`, `Your ${String(opt.name.en || 'choice').toLowerCase()}`)} · <span class="ops-l">${L(v)}</span></b><span>${sub}</span></figcaption></figure>`;
+}
 const fitBlock = (p) => FIT[p.id] ? html`<div class="fit"><b>${T('מתאים ל:', 'Suits:')}</b>${FIT[p.id].map((x) => html`<span>${x}</span>`)}${(spec(p, 'שטח כיסוי').match(/עד\s*[\d,]+\s*מ"[רק]/) || [])[0] ? html`<em>${(spec(p, 'שטח כיסוי').match(/עד\s*[\d,]+\s*מ"[רק]/))[0]}</em>` : ''}</div>` : '';
 
 function perUnit(p, s, priceOf) {
@@ -626,8 +635,8 @@ export function productPage(id) {
         </fieldset>` : html`<input type="hidden" name="size" value="${p.sizes[0].label}">`}
         ${p.sizes.some((s) => s.bottle) ? html`<figure class="sz-shot" ${raw(p.sizes[0].bottle ? '' : 'hidden')}><img src="${small(p.sizes[0].bottle || p.sizes.find((s) => s.bottle).bottle)}" alt="" width="600" height="600" loading="lazy"><figcaption><b>${T('הבקבוק', 'The bottle')} · <span class="szs-l">${p.sizes[0].label}</span></b><span>${T('תמצית שמן למפיצי ריח, בבקבוק SAY Boutique', 'Fragrance oil for diffusers, in a SAY Boutique bottle')}</span></figcaption></figure>` : ''}
         ${opt ? html`<fieldset class="sizes"><legend>${L(opt.name)}</legend>
-          ${opt.values.map((v, i) => html`<label class="size-opt sw-opt"><input type="radio" name="opt" value="${v.he}" ${raw(i ? '' : 'checked')} data-input="opt" data-img="${v.imgs?.[0] || ''}"><span>${opt.name?.he === 'ניחוח' ? '' : html`<i class="sw ${swatch(v.he)}" aria-hidden="true"></i>`}${L(v)}</span></label>`)}
-        </fieldset>` : ''}
+          ${opt.values.map((v, i) => html`<label class="size-opt sw-opt"><input type="radio" name="opt" value="${v.he}" ${raw(i ? '' : 'checked')} data-input="opt" data-img="${v.imgs?.[0] || ''}" data-shot="${small(optPhoto(p, v))}"><span>${opt.name?.he === 'ניחוח' ? '' : html`<i class="sw ${swatch(v.he)}" aria-hidden="true"></i>`}${L(v)}</span></label>`)}
+        </fieldset>${optShot(p, opt)}` : ''}
         ${p.skins?.length ? skinPicker(p) : ''}
         ${p.picks ? html`<fieldset class="picker pk" aria-describedby="pick-count" ${raw(n0 ? '' : 'hidden')}><legend class="pk-head"><span><b class="pk-ht">${pt.head}</b><small>${T('פתחו עולם ריח וסמנו את מה שמסקרן אתכם', 'Open a scent world and tap what intrigues you')}</small></span><span id="pick-count" class="pk-count" aria-live="polite">0/${n0 || p.picks}</span></legend>
           <p class="pk-hint">${pt.hint}</p>

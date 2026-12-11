@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261211110600';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261211110600';
-import { CATEGORIES } from './data.js?v=261211110600';
-import * as db from './db.js?v=261211110600';
-import * as S from './views-shop.js?v=261211110600';
-import * as Lg from './views-legal.js?v=261211110600';
-import * as A from './views-admin.js?v=261211110600';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261211111602';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261211111602';
+import { CATEGORIES } from './data.js?v=261211111602';
+import * as db from './db.js?v=261211111602';
+import * as S from './views-shop.js?v=261211111602';
+import * as Lg from './views-legal.js?v=261211111602';
+import * as A from './views-admin.js?v=261211111602';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -802,10 +802,29 @@ function shareToWhatsApp(text, file) {
 function cartSelCount() { const n = $$('[data-input="cart-sel"]:checked').length; const b = $('[data-action="cart-rmsel"]'); if (b) { b.disabled = !n; const e = $('em', b); if (e) e.textContent = n; } const all = $('[data-input="cart-all"]'); const tot = $$('[data-input="cart-sel"]').length; if (all) all.checked = !!tot && n === tot; }
 function keepFocus(sel) { setTimeout(() => { const i = $(sel); if (i && document.activeElement !== i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 300); }
 // Show the gallery picture of the chosen option / version (or put it in front if the gallery lacks it).
-function jumpToImg(src) {
+// front: make it the main (first) picture and show it where the customer already is, without moving the page.
+function jumpToImg(src, front = false) {
   const want = src.replace(/-sm\.webp$/, '.webp'); const slides = $$('.pg-slide[data-i]'); let f = slides.find((x) => { const im = x.querySelector('img'); return (im.dataset.fl0 || im.getAttribute('src')).replace(/-sm\.webp$/, '.webp') === want; });
   if (!f && slides[0]) { const im = slides[0].querySelector('img'); delete im.dataset.fl0; im.src = src; f = slides[0]; floatDevices(); }
-  goSlide(f);
+  if (!front) return goSlide(f);
+  const sw = $('.swipe'); if (!f || !sw) return;
+  if (sw.firstElementChild !== f) {
+    // Number the photos (and the desktop thumbnails) in their new order, so the counter and dots stay right.
+    sw.prepend(f); const map = {}; $$('.pg-slide[data-i]', sw).forEach((x, k) => { map[x.dataset.i] = k; x.dataset.i = k; });
+    const rail = $('.pg-rail'); if (rail) $$('button', rail).sort((a, b) => map[a.dataset.i] - map[b.dataset.i]).forEach((b, k) => { b.dataset.i = k; b.setAttribute('aria-label', b.getAttribute('aria-label').replace(/\d+$/, k + 1)); rail.append(b); });
+  }
+  if (sw.scrollWidth > sw.clientWidth + 2) sw.scrollTo({ left: f.offsetLeft - sw.offsetLeft, behavior: 'auto' });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) f.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
+  const n = $('#pg-n'); if (n) n.textContent = '1';
+  $$('.swipe-dots i').forEach((d, k) => d.classList.toggle('on', !k));
+  $$('.pg-rail button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.i === f.dataset.i));
+}
+// The colour / scent card under the choices follows the pick.
+function optCard(el) {
+  const c = $('.op-shot'); const s = el.dataset.shot; if (!c || !s) return;
+  const im = $('img', c); const name = el.closest('label')?.textContent.trim() || el.value;
+  im.src = s; im.alt = `${$('.pdp-info h1')?.textContent.trim() || ''} — ${name}`; $('.ops-l', c).textContent = name;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) im.animate([{ opacity: 0.2, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'ease-out' });
 }
 // The WhatsApp quote link names exactly what is chosen: version and scent / colour.
 function quoteLink() {
@@ -841,7 +860,7 @@ document.addEventListener('change', (e) => {
     }
     quoteLink();
     const shot = $('.sz-shot'); if (shot) { const b = el.dataset.bottle; shot.hidden = !b; if (b) { $('img', shot).src = b; $('.szs-l', shot).textContent = el.value; } }
-    if (el.dataset.img) jumpToImg(el.dataset.img);
+    if (el.dataset.img) jumpToImg(el.dataset.img, !matchMedia('(max-width:860px)').matches);
     const pbox = $('.pick-groups'); if (pbox) setPicks(el.dataset.q ? 0 : el.dataset.picks ? +el.dataset.picks : +pbox.dataset.base);
   }
   if (k === 'skin') {
@@ -867,7 +886,7 @@ document.addEventListener('change', (e) => {
     const c = $('.gl-custom'); if (c) c.hidden = !custom; const br = $('.pdp .buy-row'); if (br) br.hidden = custom; const pp = $('#pdp-price'); if (pp) pp.hidden = custom; const uw = $('.gl-upwrap'); if (uw) uw.hidden = custom; const hg = $('.gl-hang'); if (hg) hg.hidden = custom;
     if (!custom) { const r = $(`.gl-sizes[data-shape="${el.value}"] input[name="size"]`); if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } }
   }
-  if (k === 'opt') { if (el.dataset.img) jumpToImg(el.dataset.img); quoteLink(); }
+  if (k === 'opt') { if (el.dataset.img) jumpToImg(el.dataset.img, true); optCard(el); quoteLink(); }
   if (k === 'use-points') { db.setUsePoints(el.checked); rerender(); return; }
   if (k === 'pick' || k === 'surprise') {
     const box = $('.pick-groups'); const max = +box.dataset.max; const sur = $('[data-input="surprise"]').checked;
