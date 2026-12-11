@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261211113310';
-import { t, L, getLang } from './i18n.js?v=261211113310';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261211113310';
-import * as db from './db.js?v=261211113310';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261211114134';
+import { t, L, getLang } from './i18n.js?v=261211114134';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261211114134';
+import * as db from './db.js?v=261211114134';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -10,7 +10,7 @@ const T = (a, b) => (he() ? a : b);
 // Hero films come in two sizes: name.mp4 (1920x1080) for desktop, name-m.mp4 (1280x720) for phones.
 const filmSrc = (v) => `${v}${matchMedia('(min-width: 900px)').matches ? '' : '-m'}.mp4`;
 // Product films that also come in the phone size (the others are light enough as they are).
-const FILM_M = new Set(['assets/video/kit-14-film.mp4']);
+const FILM_M = new Set(['assets/video/kit-14-film.mp4', 'assets/video/say-100-film.mp4']);
 // Their still frames come in the same two sizes.
 const posterSrc = (v) => `${v}${matchMedia('(min-width: 900px)').matches ? '' : '-m'}.webp`;
 export const small = (src) => (/^assets\/products\/.+\.webp$/.test(src) && !src.endsWith('-sm.webp') ? src.replace(/\.webp$/, '-sm.webp') : src);
@@ -550,6 +550,11 @@ const FILM_COPY = {
   'nikita-p10': [['גרפיטי על הקיר? נעלם.', 'Graffiti? Gone.'], ['לפני ואחרי עם NIKITA P10 — להסרה וניקוי גרפיטי ושאריות צבע.', 'Before and after with NIKITA P10.']],
   'say-car': [['כך נראה SAY car', 'Meet SAY car'], ['קטן, נטען ושקט — SAY car מבשם את הרכב, הארון או חדר קטן, בשלושה גוונים מעוצבים.', 'Small, rechargeable and silent — SAY car scents your car, wardrobe or a small room.']],
   'say-room-office': [['כך נראה SAY room & office', 'Meet SAY room & office'], ['קומפקטי ואלגנטי — ניחוח עדין ואחיד לחדר, למשרד או לקליניקה, בלבן או בשחור.', 'Compact and elegant — an even, gentle scent for a room, office or clinic.']],
+  'say-100': [['כך נראה SAY 100', 'Meet SAY 100'], ['ריח של מלון יוקרה בסלון ובמשרד — הפצה יבשה ושקטה, בלבן נקי או באפור מודרני.', 'A luxury-hotel scent for your living room or office — dry, silent diffusion in white or grey.']],
+  'say-mini': [['כך נראה SAY MINI', 'Meet SAY MINI'], ['קטן ומינימליסטי — עומד על המדף בבית ונצמד לפתח האוורור ברכב, בשחור, באדום או בלבן.', 'Small and minimal — on a shelf at home or clipped to the car vent, in black, red or white.']],
+  'say-fresh': [['כך נראה SAY FRESH', 'Meet SAY FRESH'], ['עיצוב נקי ורך שמשתלב בסלון, בחדר ובמשרד — בכחול כהה או בלבן.', 'A clean, soft design for the living room, bedroom or office — in dark blue or white.']],
+  'say-style': [['כך נראה SAY STYLE', 'Meet SAY STYLE'], ['עמוד גבוה ודק שהוא גם פריט עיצובי — בשחור, בלבן או בזהב.', 'A tall, slim column that is a design piece too — in black, white or gold.']],
+  'say-ads': [['כך נראה SAY ADS', 'Meet SAY ADS'], ['מסך פרסום ומערכת בישום במכשיר אחד — המותג שלכם על המסך, והניחוח בכל החלל.', 'An ad screen and a scent system in one — your brand on screen, your scent in the space.']],
   'say-150': [['כך נראה SAY 150', 'Meet SAY 150'], ['עיצוב יהלום מרשים ושליטה מהאפליקציה — ריח של מלון בוטיק בכל הבית.', 'A striking diamond design with app control — a boutique-hotel scent through the whole home.']],
   'say-300': [['כך נראה SAY 300', 'Meet SAY 300'], ['עוצמה שקטה לחללים גדולים — לובי, חנות או משרד, בשליטה מלאה מהטלפון.', 'Quiet power for large spaces — lobby, shop or office, fully controlled from your phone.']],
   'say-400': [['כך נראה SAY 400', 'Meet SAY 400'], ['עמוד בישום מקצועי לאולמות ולובים — נוכחות יוקרתית וניחוח שממלא כל חלל.', 'A professional scent tower for halls and lobbies.']],

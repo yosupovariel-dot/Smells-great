@@ -297,7 +297,10 @@
   "active": true,
   "stock": 25,
   "tag": "new",
-  "rev": 1
+  "rev": 1,
+  "video": "assets/video/say-mini-film.mp4",
+  "videoPoster": "assets/video/say-mini-film.webp",
+  "videoSilent": true
  },
  {
   "id": "say-100",
@@ -512,7 +515,9 @@
    }
   ],
   "skinsFree": 1,
-  "rev": 13
+  "rev": 13,
+  "video": "assets/video/say-100-film.mp4",
+  "videoPoster": "assets/video/say-100-film.webp"
  },
  {
   "id": "say-skin-extra",
@@ -712,7 +717,10 @@
   "active": true,
   "stock": 25,
   "tag": "new",
-  "rev": 1
+  "rev": 1,
+  "video": "assets/video/say-fresh-film.mp4",
+  "videoPoster": "assets/video/say-fresh-film.webp",
+  "videoSilent": true
  },
  {
   "id": "say-style",
@@ -777,7 +785,10 @@
   "active": true,
   "stock": 25,
   "tag": "new",
-  "rev": 1
+  "rev": 1,
+  "video": "assets/video/say-style-film.mp4",
+  "videoPoster": "assets/video/say-style-film.webp",
+  "videoSilent": true
  },
  {
   "id": "say-300",
@@ -1035,7 +1046,10 @@
   "active": true,
   "stock": 25,
   "tag": "new",
-  "rev": 1
+  "rev": 1,
+  "video": "assets/video/say-ads-film.mp4",
+  "videoPoster": "assets/video/say-ads-film.webp",
+  "videoSilent": true
  },
  {
   "id": "kit-14",
