@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261211111602';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261211111602';
-import { CATEGORIES } from './data.js?v=261211111602';
-import * as db from './db.js?v=261211111602';
-import * as S from './views-shop.js?v=261211111602';
-import * as Lg from './views-legal.js?v=261211111602';
-import * as A from './views-admin.js?v=261211111602';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261211113310';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261211113310';
+import { CATEGORIES } from './data.js?v=261211113310';
+import * as db from './db.js?v=261211113310';
+import * as S from './views-shop.js?v=261211113310';
+import * as Lg from './views-legal.js?v=261211113310';
+import * as A from './views-admin.js?v=261211113310';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -819,6 +819,20 @@ function jumpToImg(src, front = false) {
   $$('.swipe-dots i').forEach((d, k) => d.classList.toggle('on', !k));
   $$('.pg-rail button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.i === f.dataset.i));
 }
+// Bundle photos exist in every diffuser colour (data-cimg: colour -> photo).
+const curColour = () => $('input[name="opt"]:checked')?.value || '';
+const colourImg = (el) => { try { return JSON.parse(el.dataset.cimg || '{}')[curColour()] || ''; } catch { return ''; } };
+// Repaint every gallery picture (and its thumbnail) in the picked colour; true when the gallery has colour photos.
+function recolour() {
+  let any = false;
+  $$('.pg-slide img[data-cimg]').forEach((im) => {
+    const src = colourImg(im); if (!src) return; any = true;
+    if ((im.dataset.fl0 || im.getAttribute('src')) === src) return;
+    im.src = src; const t = $(`.pg-rail button[data-i="${im.closest('.pg-slide')?.dataset.i}"] img`);
+    if (t) t.src = /-sm\.webp$/.test(t.getAttribute('src') || '') ? src.replace(/\.webp$/, '-sm.webp') : src;
+  });
+  return any;
+}
 // The colour / scent card under the choices follows the pick.
 function optCard(el) {
   const c = $('.op-shot'); const s = el.dataset.shot; if (!c || !s) return;
@@ -860,7 +874,7 @@ document.addEventListener('change', (e) => {
     }
     quoteLink();
     const shot = $('.sz-shot'); if (shot) { const b = el.dataset.bottle; shot.hidden = !b; if (b) { $('img', shot).src = b; $('.szs-l', shot).textContent = el.value; } }
-    if (el.dataset.img) jumpToImg(el.dataset.img, !matchMedia('(max-width:860px)').matches);
+    if (el.dataset.img) jumpToImg(colourImg(el) || el.dataset.img, !matchMedia('(max-width:860px)').matches);
     const pbox = $('.pick-groups'); if (pbox) setPicks(el.dataset.q ? 0 : el.dataset.picks ? +el.dataset.picks : +pbox.dataset.base);
   }
   if (k === 'skin') {
@@ -886,7 +900,11 @@ document.addEventListener('change', (e) => {
     const c = $('.gl-custom'); if (c) c.hidden = !custom; const br = $('.pdp .buy-row'); if (br) br.hidden = custom; const pp = $('#pdp-price'); if (pp) pp.hidden = custom; const uw = $('.gl-upwrap'); if (uw) uw.hidden = custom; const hg = $('.gl-hang'); if (hg) hg.hidden = custom;
     if (!custom) { const r = $(`.gl-sizes[data-shape="${el.value}"] input[name="size"]`); if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } }
   }
-  if (k === 'opt') { if (el.dataset.img) jumpToImg(el.dataset.img, true); optCard(el); quoteLink(); }
+  if (k === 'opt') {
+    const sz = recolour() && $('input[name="size"]:checked');
+    const img = sz ? colourImg(sz) || sz.dataset.img : el.dataset.img;
+    if (img) jumpToImg(img, true); optCard(el); quoteLink();
+  }
   if (k === 'use-points') { db.setUsePoints(el.checked); rerender(); return; }
   if (k === 'pick' || k === 'surprise') {
     const box = $('.pick-groups'); const max = +box.dataset.max; const sur = $('[data-input="surprise"]').checked;

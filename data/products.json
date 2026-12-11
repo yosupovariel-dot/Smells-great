@@ -5712,7 +5712,11 @@
     "wholesale": 487,
     "cost": 0,
     "picks": 1,
-    "img": "assets/products/bnd-say100-1l.webp"
+    "img": "assets/products/bnd-say100-1l.webp",
+    "cimg": {
+     "לבן נקי": "assets/products/bnd-say100-1l-white.webp",
+     "אפור מודרני": "assets/products/bnd-say100-1l.webp"
+    }
    },
    {
     "label": "מכשיר + 2×500 מ\"ל",
@@ -5720,7 +5724,11 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 2,
-    "img": "assets/products/bnd-say100-2x500.webp"
+    "img": "assets/products/bnd-say100-2x500.webp",
+    "cimg": {
+     "לבן נקי": "assets/products/bnd-say100-2x500-white.webp",
+     "אפור מודרני": "assets/products/bnd-say100-2x500.webp"
+    }
    },
    {
     "label": "מכשיר + 4×250 מ\"ל",
@@ -5728,7 +5736,11 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 4,
-    "img": "assets/products/bnd-say100-4x250.webp"
+    "img": "assets/products/bnd-say100-4x250.webp",
+    "cimg": {
+     "לבן נקי": "assets/products/bnd-say100-4x250-white.webp",
+     "אפור מודרני": "assets/products/bnd-say100-4x250.webp"
+    }
    },
    {
     "label": "מכשיר + 5×100 מ\"ל",
@@ -5736,7 +5748,11 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 5,
-    "img": "assets/products/bnd-say100-5x100.webp"
+    "img": "assets/products/bnd-say100-5x100.webp",
+    "cimg": {
+     "לבן נקי": "assets/products/bnd-say100-5x100-white.webp",
+     "אפור מודרני": "assets/products/bnd-say100-5x100.webp"
+    }
    },
    {
     "label": "3 מכשירים + 3×500 מ\"ל",
@@ -5744,7 +5760,11 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 3,
-    "img": "assets/products/bnd-say100-3dev-3x500.webp"
+    "img": "assets/products/bnd-say100-3dev-3x500.webp",
+    "cimg": {
+     "לבן נקי": "assets/products/bnd-say100-3dev-3x500-white.webp",
+     "אפור מודרני": "assets/products/bnd-say100-3dev-3x500.webp"
+    }
    }
   ],
   "quote": false,
@@ -5987,7 +6007,11 @@
     "wholesale": 509,
     "cost": 0,
     "picks": 1,
-    "img": "assets/products/bnd-say150-1l.webp"
+    "img": "assets/products/bnd-say150-1l.webp",
+    "cimg": {
+     "שחור מעוצב": "assets/products/bnd-say150-1l-black.webp",
+     "לבן מעוצב": "assets/products/bnd-say150-1l.webp"
+    }
    },
    {
     "label": "מכשיר + 2×500 מ\"ל",
@@ -5995,7 +6019,11 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 2,
-    "img": "assets/products/bnd-say150-2x500.webp"
+    "img": "assets/products/bnd-say150-2x500.webp",
+    "cimg": {
+     "שחור מעוצב": "assets/products/bnd-say150-2x500-black.webp",
+     "לבן מעוצב": "assets/products/bnd-say150-2x500.webp"
+    }
    },
    {
     "label": "מכשיר + 500 מ\"ל + 2×250 מ\"ל",
@@ -6003,7 +6031,11 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 3,
-    "img": "assets/products/bnd-say150-500-2x250.webp"
+    "img": "assets/products/bnd-say150-500-2x250.webp",
+    "cimg": {
+     "שחור מעוצב": "assets/products/bnd-say150-500-2x250-black.webp",
+     "לבן מעוצב": "assets/products/bnd-say150-500-2x250.webp"
+    }
    },
    {
     "label": "מכשיר + 4×250 מ\"ל",
@@ -6011,7 +6043,11 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 4,
-    "img": "assets/products/bnd-say150-4x250.webp"
+    "img": "assets/products/bnd-say150-4x250.webp",
+    "cimg": {
+     "שחור מעוצב": "assets/products/bnd-say150-4x250-black.webp",
+     "לבן מעוצב": "assets/products/bnd-say150-4x250.webp"
+    }
    },
    {
     "label": "מכשיר + 5×100 מ\"ל",
@@ -6019,7 +6055,11 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 5,
-    "img": "assets/products/bnd-say150-5x100.webp"
+    "img": "assets/products/bnd-say150-5x100.webp",
+    "cimg": {
+     "שחור מעוצב": "assets/products/bnd-say150-5x100-black.webp",
+     "לבן מעוצב": "assets/products/bnd-say150-5x100.webp"
+    }
    },
    {
     "label": "מכשיר + 2×250 מ\"ל",
@@ -6027,7 +6067,11 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 2,
-    "img": "assets/products/bnd-say150-2x250.webp"
+    "img": "assets/products/bnd-say150-2x250.webp",
+    "cimg": {
+     "שחור מעוצב": "assets/products/bnd-say150-2x250-black.webp",
+     "לבן מעוצב": "assets/products/bnd-say150-2x250.webp"
+    }
    }
   ],
   "quote": false,
@@ -6166,7 +6210,11 @@
     "wholesale": 749,
     "cost": 0,
     "picks": 1,
-    "img": "assets/products/bnd-say300-1l.webp"
+    "img": "assets/products/bnd-say300-1l.webp",
+    "cimg": {
+     "שחור דקורטיבי": "assets/products/bnd-say300-1l-gray.webp",
+     "שחור לבן דקורטיבי": "assets/products/bnd-say300-1l.webp"
+    }
    },
    {
     "label": "מכשיר + 2×500 מ\"ל",
@@ -6174,7 +6222,11 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 2,
-    "img": "assets/products/bnd-say300-2x500.webp"
+    "img": "assets/products/bnd-say300-2x500.webp",
+    "cimg": {
+     "שחור דקורטיבי": "assets/products/bnd-say300-2x500-gray.webp",
+     "שחור לבן דקורטיבי": "assets/products/bnd-say300-2x500.webp"
+    }
    },
    {
     "label": "מכשיר + 4×250 מ\"ל",
@@ -6182,7 +6234,11 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 4,
-    "img": "assets/products/bnd-say300-4x250.webp"
+    "img": "assets/products/bnd-say300-4x250.webp",
+    "cimg": {
+     "שחור דקורטיבי": "assets/products/bnd-say300-4x250-gray.webp",
+     "שחור לבן דקורטיבי": "assets/products/bnd-say300-4x250.webp"
+    }
    },
    {
     "label": "מכשיר + 5×100 מ\"ל",
@@ -6190,7 +6246,11 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 5,
-    "img": "assets/products/bnd-say300-5x100.webp"
+    "img": "assets/products/bnd-say300-5x100.webp",
+    "cimg": {
+     "שחור דקורטיבי": "assets/products/bnd-say300-5x100-gray.webp",
+     "שחור לבן דקורטיבי": "assets/products/bnd-say300-5x100.webp"
+    }
    }
   ],
   "quote": false,
@@ -6480,7 +6540,11 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 1,
-    "img": "assets/products/bnd-fresh-1l.webp"
+    "img": "assets/products/bnd-fresh-1l.webp",
+    "cimg": {
+     "לבן": "assets/products/bnd-fresh-1l-white.webp",
+     "כחול כהה": "assets/products/bnd-fresh-1l.webp"
+    }
    },
    {
     "label": "מכשיר + 2×500 מ\"ל",
@@ -6488,7 +6552,11 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 2,
-    "img": "assets/products/bnd-fresh-2x500.webp"
+    "img": "assets/products/bnd-fresh-2x500.webp",
+    "cimg": {
+     "לבן": "assets/products/bnd-fresh-2x500-white.webp",
+     "כחול כהה": "assets/products/bnd-fresh-2x500.webp"
+    }
    },
    {
     "label": "מכשיר + 2×250 מ\"ל",
@@ -6496,7 +6564,11 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 2,
-    "img": "assets/products/bnd-fresh-2x250.webp"
+    "img": "assets/products/bnd-fresh-2x250.webp",
+    "cimg": {
+     "לבן": "assets/products/bnd-fresh-2x250-white.webp",
+     "כחול כהה": "assets/products/bnd-fresh-2x250.webp"
+    }
    },
    {
     "label": "מכשיר + 4×100 מ\"ל",
@@ -6504,7 +6576,11 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 4,
-    "img": "assets/products/bnd-fresh-4x100.webp"
+    "img": "assets/products/bnd-fresh-4x100.webp",
+    "cimg": {
+     "לבן": "assets/products/bnd-fresh-4x100-white.webp",
+     "כחול כהה": "assets/products/bnd-fresh-4x100.webp"
+    }
    },
    {
     "label": "2 מכשירים + 2×250 מ\"ל",
@@ -6512,7 +6588,11 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 2,
-    "img": "assets/products/bnd-fresh-2dev-2x250.webp"
+    "img": "assets/products/bnd-fresh-2dev-2x250.webp",
+    "cimg": {
+     "כחול כהה": "assets/products/bnd-fresh-2dev-2x250-blue.webp",
+     "לבן": "assets/products/bnd-fresh-2dev-2x250-white.webp"
+    }
    },
    {
     "label": "2 מכשירים (ללא תמציות)",
@@ -6520,7 +6600,11 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 0,
-    "img": "assets/products/bnd-fresh-2dev.webp"
+    "img": "assets/products/bnd-fresh-2dev.webp",
+    "cimg": {
+     "כחול כהה": "assets/products/bnd-fresh-2dev-blue.webp",
+     "לבן": "assets/products/bnd-fresh-2dev-white.webp"
+    }
    }
   ],
   "picks": 1,
@@ -6659,7 +6743,12 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 1,
-    "img": "assets/products/bnd-style-1l.webp"
+    "img": "assets/products/bnd-style-1l.webp",
+    "cimg": {
+     "שחור": "assets/products/bnd-style-1l-black.webp",
+     "לבן": "assets/products/bnd-style-1l-white.webp",
+     "זהב": "assets/products/bnd-style-1l.webp"
+    }
    },
    {
     "label": "מכשיר + 2×500 מ\"ל",
@@ -6667,7 +6756,12 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 2,
-    "img": "assets/products/bnd-style-2x500.webp"
+    "img": "assets/products/bnd-style-2x500.webp",
+    "cimg": {
+     "שחור": "assets/products/bnd-style-2x500-black.webp",
+     "לבן": "assets/products/bnd-style-2x500-white.webp",
+     "זהב": "assets/products/bnd-style-2x500.webp"
+    }
    },
    {
     "label": "מכשיר + 4×250 מ\"ל",
@@ -6675,7 +6769,12 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 4,
-    "img": "assets/products/bnd-style-4x250.webp"
+    "img": "assets/products/bnd-style-4x250.webp",
+    "cimg": {
+     "שחור": "assets/products/bnd-style-4x250-black.webp",
+     "לבן": "assets/products/bnd-style-4x250-white.webp",
+     "זהב": "assets/products/bnd-style-4x250.webp"
+    }
    },
    {
     "label": "מכשיר + 5×100 מ\"ל",
@@ -6683,7 +6782,12 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 5,
-    "img": "assets/products/bnd-style-5x100.webp"
+    "img": "assets/products/bnd-style-5x100.webp",
+    "cimg": {
+     "שחור": "assets/products/bnd-style-5x100-black.webp",
+     "לבן": "assets/products/bnd-style-5x100-white.webp",
+     "זהב": "assets/products/bnd-style-5x100.webp"
+    }
    }
   ],
   "picks": 1,
@@ -7128,7 +7232,12 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 2,
-    "img": "assets/products/bnd-car-st-2x100.webp"
+    "img": "assets/products/bnd-car-st-2x100.webp",
+    "cimg": {
+     "כסף": "assets/products/bnd-car-st-2x100-silver.webp",
+     "שחור": "assets/products/bnd-car-st-2x100-black.webp",
+     "זהב": "assets/products/bnd-car-st-2x100.webp"
+    }
    },
    {
     "label": "מכשיר + 4×10 מ\"ל",
@@ -7136,7 +7245,12 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 4,
-    "img": "assets/products/bnd-car-st-4x10.webp"
+    "img": "assets/products/bnd-car-st-4x10.webp",
+    "cimg": {
+     "כסף": "assets/products/bnd-car-st-4x10-silver.webp",
+     "שחור": "assets/products/bnd-car-st-4x10-black.webp",
+     "זהב": "assets/products/bnd-car-st-4x10.webp"
+    }
    },
    {
     "label": "מכשיר + 10×10 מ\"ל",
@@ -7144,7 +7258,12 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 10,
-    "img": "assets/products/bnd-car-st-10x10.webp"
+    "img": "assets/products/bnd-car-st-10x10.webp",
+    "cimg": {
+     "כסף": "assets/products/bnd-car-st-10x10-silver.webp",
+     "שחור": "assets/products/bnd-car-st-10x10-black.webp",
+     "זהב": "assets/products/bnd-car-st-10x10.webp"
+    }
    },
    {
     "label": "2 מכשירים + 10×10 מ\"ל",
@@ -7152,7 +7271,12 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 10,
-    "img": "assets/products/bnd-car-st-2dev-10x10.webp"
+    "img": "assets/products/bnd-car-st-2dev-10x10.webp",
+    "cimg": {
+     "כסף": "assets/products/bnd-car-st-2dev-10x10-silver.webp",
+     "שחור": "assets/products/bnd-car-st-2dev-10x10-black.webp",
+     "זהב": "assets/products/bnd-car-st-2dev-10x10.webp"
+    }
    }
   ],
   "picks": 1,
@@ -7297,7 +7421,11 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 1,
-    "img": "assets/products/bnd-ro-10.webp"
+    "img": "assets/products/bnd-ro-10.webp",
+    "cimg": {
+     "לבן קלאסי": "assets/products/bnd-ro-10-white.webp",
+     "שחור קלאסי": "assets/products/bnd-ro-10.webp"
+    }
    },
    {
     "label": "מכשיר + 5×10 מ\"ל",
@@ -7305,7 +7433,11 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 5,
-    "img": "assets/products/bnd-ro-5x10.webp"
+    "img": "assets/products/bnd-ro-5x10.webp",
+    "cimg": {
+     "לבן קלאסי": "assets/products/bnd-ro-5x10-white.webp",
+     "שחור קלאסי": "assets/products/bnd-ro-5x10.webp"
+    }
    },
    {
     "label": "מכשיר + 10×10 מ\"ל",
@@ -7313,7 +7445,11 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 10,
-    "img": "assets/products/bnd-ro-10x10.webp"
+    "img": "assets/products/bnd-ro-10x10.webp",
+    "cimg": {
+     "לבן קלאסי": "assets/products/bnd-ro-10x10-white.webp",
+     "שחור קלאסי": "assets/products/bnd-ro-10x10.webp"
+    }
    },
    {
     "label": "מכשיר + 100 מ\"ל",
@@ -7321,7 +7457,11 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 1,
-    "img": "assets/products/bnd-ro-100.webp"
+    "img": "assets/products/bnd-ro-100.webp",
+    "cimg": {
+     "לבן קלאסי": "assets/products/bnd-ro-100-white.webp",
+     "שחור קלאסי": "assets/products/bnd-ro-100.webp"
+    }
    }
   ],
   "picks": 1,
@@ -7458,7 +7598,12 @@
     "wholesale": 0,
     "cost": 0,
     "picks": 5,
-    "img": "assets/products/bnd-mini-1-5x10.webp"
+    "img": "assets/products/bnd-mini-1-5x10.webp",
+    "cimg": {
+     "שחור": "assets/products/bnd-mini-1-5x10-black.webp",
+     "אדום": "assets/products/bnd-mini-1-5x10-red.webp",
+     "לבן": "assets/products/bnd-mini-1-5x10.webp"
+    }
    },
    {
     "label": "2 מכשירים + 10×10 מ\"ל",

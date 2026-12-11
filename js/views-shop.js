@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261211111602';
-import { t, L, getLang } from './i18n.js?v=261211111602';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261211111602';
-import * as db from './db.js?v=261211111602';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261211113310';
+import { t, L, getLang } from './i18n.js?v=261211113310';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261211113310';
+import * as db from './db.js?v=261211113310';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -606,6 +606,9 @@ export function productPage(id) {
   if (!p || p.active === false) return null;
   const ws = db.me()?.role === 'wholesale';
   const gallery = [...new Set([p.pack, p.img, ...(p.gallery || [])].filter(Boolean))];
+  // Bundle photos come in every diffuser colour: each picture opens in the colour that is picked first.
+  const c0 = p.options?.[0]?.values[0]?.he; const cOf = (g) => p.sizes.find((s) => s.img === g && s.cimg)?.cimg;
+  const gsrc = (g) => cOf(g)?.[c0] || g;
   // Square scene photos fill the full width on phones; glass photos (any shape) keep their own proportions.
   const sq = p.fit !== 'contain' && !p.wide && !p.glass;
   const opt = p.options?.[0];
@@ -615,8 +618,8 @@ export function productPage(id) {
   const groups = [...new Set(pickList.map((x) => x.sub))];
   return html`<div class="wrap"><div class="pdp ${p.wide || p.glass ? 'wide' : ''}">
     <div class="pdp-gallery">
-      ${gallery.length > 1 ? html`<div class="pg-rail" role="group" aria-label="${T('תמונות המוצר', 'Product images')}">${gallery.map((g, i) => html`<button data-action="thumb" data-i="${i}" aria-label="${T('תמונה', 'Image')} ${i + 1}" aria-pressed="${i === 0}"><img src="${small(g)}" alt="" loading="lazy" width="120" height="120"></button>`)}</div>` : ''}
-      <div class="swipe ${p.fit === 'contain' ? 'contain' : ''} ${sq ? 'sq' : ''}" aria-label="${T('תמונות המוצר', 'Product images')}">${gallery.map((g, i) => html`<figure class="pg-slide" data-i="${i}"><img data-action="zoom" tabindex="0" src="${g}" alt="${L(p.name)} ${i + 1}" width="${sq ? 1200 : 1000}" height="${sq ? 1200 : 1250}" ${raw(i ? 'loading="lazy"' : 'fetchpriority="high"')} decoding="async"></figure>`)}</div>
+      ${gallery.length > 1 ? html`<div class="pg-rail" role="group" aria-label="${T('תמונות המוצר', 'Product images')}">${gallery.map((g, i) => html`<button data-action="thumb" data-i="${i}" aria-label="${T('תמונה', 'Image')} ${i + 1}" aria-pressed="${i === 0}"><img src="${small(gsrc(g))}" alt="" loading="lazy" width="120" height="120"></button>`)}</div>` : ''}
+      <div class="swipe ${p.fit === 'contain' ? 'contain' : ''} ${sq ? 'sq' : ''}" aria-label="${T('תמונות המוצר', 'Product images')}">${gallery.map((g, i) => html`<figure class="pg-slide" data-i="${i}"><img data-action="zoom" tabindex="0" src="${gsrc(g)}" data-cimg="${cOf(g) ? JSON.stringify(cOf(g)) : ''}" alt="${L(p.name)} ${i + 1}" width="${sq ? 1200 : 1000}" height="${sq ? 1200 : 1250}" ${raw(i ? 'loading="lazy"' : 'fetchpriority="high"')} decoding="async"></figure>`)}</div>
       ${gallery.length > 1 ? html`<div class="pg-count" dir="ltr" aria-hidden="true"><b id="pg-n">1</b> / ${gallery.length}</div><div class="swipe-dots" aria-hidden="true">${gallery.map((_, i) => html`<i class="${i ? '' : 'on'}"></i>`)}</div>` : ''}
       ${p.cat === 'diffusers' ? floatSwitch() : ''}
     </div>
@@ -631,7 +634,7 @@ export function productPage(id) {
           <a class="q-tel" href="tel:+${PHONE_INTL}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2"/></svg>${T('או התקשרו', 'Or call')} <b dir="ltr">${PHONE_DISPLAY}</b></a></div>` : html`
       <form data-form="add" data-id="${p.id}" novalidate>
         ${p.glass ? glassPicker(p, priceOf) : p.sizes.length > 1 ? html`<fieldset class="sizes"><legend>${p.cat === 'oils' ? T('נפח', 'Volume') : p.cat === 'bundles' ? T('הרכב המארז', 'Bundle') : t('size')}</legend>
-          ${p.sizes.map((s, i) => { const v = perUnit(p, s, priceOf); return html`<label class="size-opt"><input type="radio" name="size" value="${s.label}" ${raw(i ? '' : 'checked')} data-input="size" data-img="${s.img || ''}" data-bottle="${s.bottle ? small(s.bottle) : ''}" data-picks="${s.picks ?? ''}" data-q="${s.price > 0 ? '' : 1}" data-price="${priceOf(s)}" data-was="${cmpPrice(p, s, priceOf).was}" data-save="${cmpPrice(p, s, priceOf).save}" data-sale="${cmpPrice(p, s, priceOf).sale ? 1 : ''}"><span>${s.label}${v.save ? html`<em>−${v.save}%</em>` : ''}</span></label>`; })}
+          ${p.sizes.map((s, i) => { const v = perUnit(p, s, priceOf); return html`<label class="size-opt"><input type="radio" name="size" value="${s.label}" ${raw(i ? '' : 'checked')} data-input="size" data-img="${s.img || ''}" data-cimg="${s.cimg ? JSON.stringify(s.cimg) : ''}" data-bottle="${s.bottle ? small(s.bottle) : ''}" data-picks="${s.picks ?? ''}" data-q="${s.price > 0 ? '' : 1}" data-price="${priceOf(s)}" data-was="${cmpPrice(p, s, priceOf).was}" data-save="${cmpPrice(p, s, priceOf).save}" data-sale="${cmpPrice(p, s, priceOf).sale ? 1 : ''}"><span>${s.label}${v.save ? html`<em>−${v.save}%</em>` : ''}</span></label>`; })}
         </fieldset>` : html`<input type="hidden" name="size" value="${p.sizes[0].label}">`}
         ${p.sizes.some((s) => s.bottle) ? html`<figure class="sz-shot" ${raw(p.sizes[0].bottle ? '' : 'hidden')}><img src="${small(p.sizes[0].bottle || p.sizes.find((s) => s.bottle).bottle)}" alt="" width="600" height="600" loading="lazy"><figcaption><b>${T('הבקבוק', 'The bottle')} · <span class="szs-l">${p.sizes[0].label}</span></b><span>${T('תמצית שמן למפיצי ריח, בבקבוק SAY Boutique', 'Fragrance oil for diffusers, in a SAY Boutique bottle')}</span></figcaption></figure>` : ''}
         ${opt ? html`<fieldset class="sizes"><legend>${L(opt.name)}</legend>
