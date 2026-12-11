@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261211084252';
-import { t, L, getLang } from './i18n.js?v=261211084252';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261211084252';
-import * as db from './db.js?v=261211084252';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261211110600';
+import { t, L, getLang } from './i18n.js?v=261211110600';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261211110600';
+import * as db from './db.js?v=261211110600';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -650,13 +650,14 @@ export function productPage(id) {
       <ul class="trust" aria-label="${T('ההבטחה שלנו', 'Our promise')}"><li><b>${T('14 יום', '14 days')}</b><span>${T('להחזרה', 'to return')}</span></li><li><b>${T('7-10 ימים', '7–10 days')}</b><span>${T('עד הבית', 'delivery')}</span></li>${p.cat === 'diffusers' ? html`<li class="tr-war"><b>${T('שנה', '1 year')}</b><span>${T('אחריות יבואן', 'importer warranty')}</span></li>` : ''}<li class="tr-ssl"><b>SSL</b><span>${T('תשלום מאובטח', 'secure payment')}</span></li></ul>
       <ul class="perks"><li>${t('perk1')}</li><li>${t('perk2')}</li>${WARRANTY.has(p.id) ? html`<li>${T('שנת אחריות יבואן', '1-year importer warranty')}</li>` : ''}${p.cat === 'diffusers' ? html`<li><a href="#/guide">${T('מדריך שימוש ותחזוקה', 'Use & care guide')}</a></li>` : html`<li>${t('perk3')}</li>`}</ul>
     </div>
-  </div>
-  ${p.video ? (() => { const fc = FILM_COPY[p.id] || [[L(p.name), L(p.name)], ['', '']]; return html`<section class="pfilm ${p.videoPortrait ? 'portrait' : ''}" aria-labelledby="pf-t"><div class="pf-in">
+  </div></div>
+  ${p.video ? (() => { const fc = FILM_COPY[p.id] || [[L(p.name), L(p.name)], ['', '']]; return html`<section class="pfilm ${p.videoPortrait ? 'portrait' : ''}" aria-labelledby="pf-t"><div class="wrap"><div class="pf-in">
     <div class="pf-copy"><h2 id="pf-t">${T(...fc[0])}</h2><p>${T(...fc[1])}</p></div>
     <figure class="pf-vid"><video data-src="${FILM_M.has(p.video) ? filmSrc(p.video.replace(/\.mp4$/, '')) : p.video}" data-poster="${FILM_M.has(p.video) && p.videoPoster ? posterSrc(p.videoPoster.replace(/\.webp$/, '')) : p.videoPoster || ''}" muted loop playsinline preload="metadata" width="1280" height="720" aria-label="${T('סרטון', 'Film')} — ${L(p.name)}"></video>
       <button class="pf-tap" type="button" data-action="film-toggle" aria-label="${T('הפעלה או עצירה של הסרטון', 'Play or pause the film')}"></button>
       ${p.videoPortrait || p.videoSilent ? '' : html`<button class="pf-snd" type="button" data-action="film-sound" aria-pressed="false" aria-label="${T('הפעלת צליל', 'Turn sound on')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="snd-off" d="M17 9l4 6M21 9l-4 6"/><path class="snd-on" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>`}</figure>
-  </div></section>`; })() : ''}
+  </div></div></section>`; })() : ''}
+  <div class="wrap">
   ${p.specs?.length ? html`<section class="specs" aria-labelledby="spec-t"><h2 id="spec-t">${T('מפרט טכני', 'Specifications')}</h2><table class="spec-tbl"><tbody>${p.specs.map(([k, v]) => html`<tr><th scope="row">${k}</th><td>${v}</td></tr>`)}</tbody></table></section>` : ''}
   ${p.device && db.product(p.device) ? (() => { const d = db.product(p.device); return html`<section class="dev-in" aria-labelledby="dev-t"><header class="lst-h"><span class="lst-k latin">IN THE BOX</span><h2 id="dev-t">${T('המכשיר במארז', 'The diffuser in the box')}: ${L(d.name)}</h2><i class="lst-orn" aria-hidden="true"></i></header>
     <div class="dev-grid"><a class="dev-img" href="#/product/${d.id}"><img src="${d.pack || d.img}" alt="${L(d.name)}" loading="lazy" width="600" height="600"></a>
