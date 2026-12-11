@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261211070330';
-import { t, L, getLang } from './i18n.js?v=261211070330';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261211070330';
-import * as db from './db.js?v=261211070330';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261211080714';
+import { t, L, getLang } from './i18n.js?v=261211080714';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261211080714';
+import * as db from './db.js?v=261211080714';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -158,16 +158,17 @@ export function card(p, opts = {}) {
 export const FLOAT = new Set('say-100-gray-back say-100-gray-front say-100-gray-left say-100-gray-open say-100-gray-right say-100-gray-side say-100-white-back say-100-white-front say-100-white-left say-100-white-open-angle say-100-white-open-front say-100-white-side say-150-black-back say-150-black-front say-150-black-top say-150-white-back say-150-white-front say-150-white-top say-300-gray-angle say-300-gray-back say-300-gray-front say-300-gray-side say-300-gray-top say-300-white-angle say-300-white-back say-300-white-front say-300-white-side say-400-angle say-400-app-remote say-400-back say-400-base say-400-bottle say-400-front say-400-remote say-400-side say-ads-back say-ads-front-left say-ads-front-right say-ads-open say-car-st-black-angle say-car-st-black-side say-car-st-gold say-car-st-silver say-car-st-silver-rear say-car-st-top say-fresh-dark say-fresh-white say-mini-black say-mini-car-black say-mini-car-red say-mini-car-white say-mini-red say-mini-white say-room-office-black-back say-room-office-black-front say-room-office-black-interior say-room-office-black-left say-room-office-black-right say-room-office-black-side say-room-office-black-top say-room-office-refill say-room-office-white-back say-room-office-white-charging say-room-office-white-left say-room-office-white-right say-room-office-white-top say-style-black say-style-gold say-style-white'.split(' '));
 export const floatSwitch = () => html`<div class="flt" role="group" aria-label="${T('תצוגת המכשירים', 'Device view')}"><span>${T('תצוגה:', 'View:')}</span><button type="button" data-action="float" data-v="0" aria-pressed="true">${T('על השיש', 'On the counter')}</button><button type="button" data-action="float" data-v="1" aria-pressed="false">${T('מרחפים', 'Floating')}</button></div>`;
 const heroPic = (base, first) => html`<picture><source media="(min-width: 900px)" srcset="${base}.webp"><img src="${base}-m.webp" alt="" width="1280" height="720" ${raw(first ? 'fetchpriority="high"' : 'loading="lazy"')}></picture>`;
+// The home carousel keeps its product films.
 const HOME_FILMS = [
-  { img: 'assets/products/hero-diffusers', pid: 'say-100', href: '#/product/say-100', he: 'SAY 100', en: 'SAY 100', k: 'SCENT DIFFUSERS', t: ['יוקרה שמרגישים', 'Luxury you can feel'], e: ['בכל חלל.', 'in every space.'],
+  { v: 'assets/video/say-100-film', pid: 'say-100', href: '#/product/say-100', he: 'SAY 100', en: 'SAY 100', k: 'SCENT DIFFUSERS', t: ['יוקרה שמרגישים', 'Luxury you can feel'], e: ['בכל חלל.', 'in every space.'],
     d: ['מפיצי ריח שקטים בעיצוב יוקרתי — ריח של מלון בוטיק, בבית ובעסק.', 'Silent, beautifully designed diffusers — a boutique-hotel scent at home and at work.'], go: ['לכל מפיצי הריח', 'All diffusers'], to: '#/shop/diffusers' },
-  { img: 'assets/products/hero-oils', href: '#/shop/oils', he: 'תמציות שמן', en: 'Fragrance oils', k: 'PERFUME OILS', t: ['כל ריח —', 'Every scent,'], e: ['זיכרון של מקום.', 'a memory of a place.'],
-    d: ['ריחות בהשראת מלונות ובשמים מובילים — מ־100 מ"ל ועד ליטר.', 'Scents inspired by hotels and fine perfumes — from 100 ml up to a litre.'], go: ['לכל תמציות השמן', 'All fragrance oils'], to: '#/shop/oils' },
-  { img: 'assets/products/hero-hair', href: '#/shop/hair', he: 'טיפוח השיער · OLIÈRE', en: 'Hair care · OLIÈRE', k: 'HAIR CARE', t: ['טיפוח מקצועי', 'Professional care'], e: ['בניחוח יוקרתי.', 'with a luxury scent.'],
+  { v: 'assets/video/kit-14-film', pid: 'kit-14', href: '#/product/kit-14', he: 'ערכת 14 ריחות', en: '14-scent kit', k: 'PERFUME OILS', t: ['14 ריחות.', '14 scents.'], e: ['מסע אחד.', 'One journey.'],
+    d: ['פותחים, מריחים ומגלים את ריח החתימה שלכם — לפני שקונים בקבוק גדול.', 'Open, smell and find your signature scent before buying a big bottle.'], go: ['לכל תמציות השמן', 'All fragrance oils'], to: '#/shop/oils' },
+  { v: 'assets/video/cat-hair', href: '#/shop/hair', he: 'טיפוח השיער · OLIÈRE', en: 'Hair care · OLIÈRE', k: 'HAIR CARE', t: ['טיפוח מקצועי', 'Professional care'], e: ['בניחוח יוקרתי.', 'with a luxury scent.'],
     d: ['שש סדרות של OLIÈRE Paris — שמפו, מסכות, סרומים ועיצוב.', 'Six OLIÈRE Paris lines — shampoos, masks, serums and styling.'], go: ['לכל מוצרי השיער', 'All hair care'], to: '#/shop/hair' },
   { v: 'assets/video/cat-glass', href: '#/shop/glass', he: 'תמונות זכוכית', en: 'Glass art', k: 'GLASS ART', t: ['גלריה אמיתית', 'A real gallery'], e: ['על הקיר שלכם.', 'on your wall.'],
     d: ['תמונות על זכוכית מחוסמת אקסטרה קליר — מוכנות או מהתמונה שלכם.', 'Prints on extra-clear tempered glass — ready-made or from your photo.'], go: ['לכל העיצובים', 'All designs'], to: '#/shop/glass' },
-  { img: 'assets/products/hero-home', href: '#/shop/home', he: 'ניקיון ואווירה', en: 'Cleaning & ambience', k: 'CLEANING & AMBIENCE', t: ['בית נקי', 'A clean home'], e: ['שמריח כמו מלון.', 'that smells like a hotel.'],
+  { v: 'assets/video/cat-home', href: '#/shop/home', he: 'ניקיון ואווירה', en: 'Cleaning & ambience', k: 'CLEANING & AMBIENCE', t: ['בית נקי', 'A clean home'], e: ['שמריח כמו מלון.', 'that smells like a hotel.'],
     d: ['NIKITA ופינל — ניקיון עמוק וניחוח שנשאר לאורך זמן.', 'NIKITA and Finel — deep cleaning and a scent that lasts.'], go: ['למגוון המוצרים', 'See the products'], to: '#/shop/home' },
 ];
 export const HERO_SLIDES = [
