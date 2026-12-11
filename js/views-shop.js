@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261211080714';
-import { t, L, getLang } from './i18n.js?v=261211080714';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261211080714';
-import * as db from './db.js?v=261211080714';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261211084252';
+import { t, L, getLang } from './i18n.js?v=261211084252';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261211084252';
+import * as db from './db.js?v=261211084252';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -164,11 +164,11 @@ const HOME_FILMS = [
     d: ['מפיצי ריח שקטים בעיצוב יוקרתי — ריח של מלון בוטיק, בבית ובעסק.', 'Silent, beautifully designed diffusers — a boutique-hotel scent at home and at work.'], go: ['לכל מפיצי הריח', 'All diffusers'], to: '#/shop/diffusers' },
   { v: 'assets/video/kit-14-film', pid: 'kit-14', href: '#/product/kit-14', he: 'ערכת 14 ריחות', en: '14-scent kit', k: 'PERFUME OILS', t: ['14 ריחות.', '14 scents.'], e: ['מסע אחד.', 'One journey.'],
     d: ['פותחים, מריחים ומגלים את ריח החתימה שלכם — לפני שקונים בקבוק גדול.', 'Open, smell and find your signature scent before buying a big bottle.'], go: ['לכל תמציות השמן', 'All fragrance oils'], to: '#/shop/oils' },
-  { v: 'assets/video/cat-hair', href: '#/shop/hair', he: 'טיפוח השיער · OLIÈRE', en: 'Hair care · OLIÈRE', k: 'HAIR CARE', t: ['טיפוח מקצועי', 'Professional care'], e: ['בניחוח יוקרתי.', 'with a luxury scent.'],
+  { v: 'assets/video/hair-film', href: '#/shop/hair', he: 'טיפוח השיער · OLIÈRE', en: 'Hair care · OLIÈRE', k: 'HAIR CARE', t: ['טיפוח מקצועי', 'Professional care'], e: ['בניחוח יוקרתי.', 'with a luxury scent.'],
     d: ['שש סדרות של OLIÈRE Paris — שמפו, מסכות, סרומים ועיצוב.', 'Six OLIÈRE Paris lines — shampoos, masks, serums and styling.'], go: ['לכל מוצרי השיער', 'All hair care'], to: '#/shop/hair' },
-  { v: 'assets/video/cat-glass', href: '#/shop/glass', he: 'תמונות זכוכית', en: 'Glass art', k: 'GLASS ART', t: ['גלריה אמיתית', 'A real gallery'], e: ['על הקיר שלכם.', 'on your wall.'],
+  { v: 'assets/video/glass-film', href: '#/shop/glass', he: 'תמונות זכוכית', en: 'Glass art', k: 'GLASS ART', t: ['גלריה אמיתית', 'A real gallery'], e: ['על הקיר שלכם.', 'on your wall.'],
     d: ['תמונות על זכוכית מחוסמת אקסטרה קליר — מוכנות או מהתמונה שלכם.', 'Prints on extra-clear tempered glass — ready-made or from your photo.'], go: ['לכל העיצובים', 'All designs'], to: '#/shop/glass' },
-  { v: 'assets/video/cat-home', href: '#/shop/home', he: 'ניקיון ואווירה', en: 'Cleaning & ambience', k: 'CLEANING & AMBIENCE', t: ['בית נקי', 'A clean home'], e: ['שמריח כמו מלון.', 'that smells like a hotel.'],
+  { v: 'assets/video/home-film', href: '#/shop/home', he: 'ניקיון ואווירה', en: 'Cleaning & ambience', k: 'CLEANING & AMBIENCE', t: ['בית נקי', 'A clean home'], e: ['שמריח כמו מלון.', 'that smells like a hotel.'],
     d: ['NIKITA ופינל — ניקיון עמוק וניחוח שנשאר לאורך זמן.', 'NIKITA and Finel — deep cleaning and a scent that lasts.'], go: ['למגוון המוצרים', 'See the products'], to: '#/shop/home' },
 ];
 export const HERO_SLIDES = [
@@ -452,7 +452,7 @@ const CAT_HERO = {
     [['diamond', 'זכוכית מחוסמת 6 מ"מ', '6 mm tempered glass'], ['frame', '4 צורות לבחירה', '4 shapes'], ['ruler', 'מידה בהתאמה אישית', 'Custom sizes'], ['house', 'לבית ולעסק', 'Home & business']]],
 };
 // Real footage where we have it; product montages elsewhere.
-const HERO_FILM = {};
+const HERO_FILM = { glass: 'assets/video/glass-film' };
 // Stone-counter photos (the new product line) instead of a film.
 const HERO_PIC = { diffusers: 'assets/products/hero-diffusers', oils: 'assets/products/hero-oils', bundles: 'assets/products/hero-bundles', hair: 'assets/products/hero-hair', home: 'assets/products/hero-home' };
 function catHero(cat) {
