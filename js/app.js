@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261211065752';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261211065752';
-import { CATEGORIES } from './data.js?v=261211065752';
-import * as db from './db.js?v=261211065752';
-import * as S from './views-shop.js?v=261211065752';
-import * as Lg from './views-legal.js?v=261211065752';
-import * as A from './views-admin.js?v=261211065752';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261211070330';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261211070330';
+import { CATEGORIES } from './data.js?v=261211070330';
+import * as db from './db.js?v=261211070330';
+import * as S from './views-shop.js?v=261211070330';
+import * as Lg from './views-legal.js?v=261211070330';
+import * as A from './views-admin.js?v=261211070330';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -235,6 +235,19 @@ function pinchZoom(box) {
   window.addEventListener('mousemove', (e) => { if (!drag) return; x = drag.x + e.clientX - drag.px; y = drag.y + e.clientY - drag.py; clamp(); apply(false); });
   window.addEventListener('mouseup', () => { drag = null; });
 }
+// Devices: on the stone counter (default) or floating on the cream stage, remembered per visitor.
+const floatOn = () => { try { return localStorage.getItem('say9_float') === '1'; } catch { return false; } };
+function floatDevices() {
+  const on = floatOn();
+  $$('.flt button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.v === '1') === on)));
+  $$('.card.pc .card-media img, .pdp .pg-slide img, .pg-rail img').forEach((img) => {
+    const src0 = img.dataset.fl0 || img.getAttribute('src') || '';
+    const m = src0.match(/^assets\/products\/(.+?)(-sm)?\.webp$/);
+    const box = img.closest('.card, .pg-slide, .pg-rail button');
+    if (on && m && S.FLOAT.has(m[1])) { if (!img.dataset.fl0) { img.dataset.fl0 = src0; img.src = `assets/float/${m[1]}.webp`; } box?.classList.add('fl'); }
+    else if (img.dataset.fl0) { img.src = img.dataset.fl0; delete img.dataset.fl0; box?.classList.remove('fl'); }
+  });
+}
 // Product photos shot on white: detect them and lift the product onto the boutique's cream "stage".
 function studioShots() {
   $$('.pdp .pg-slide img').forEach((img) => {
@@ -397,7 +410,7 @@ function route() {
     sw.addEventListener('scroll', () => { if (sw.scrollWidth <= sw.clientWidth + 2) return; const f = $$('.pg-slide', sw)[Math.round(Math.abs(sw.scrollLeft) / sw.clientWidth)]; if (f?.dataset.i) mark(+f.dataset.i); }, { passive: true });
     if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting && sw.scrollWidth <= sw.clientWidth + 2 && x.target.dataset.i) mark(+x.target.dataset.i); }), { rootMargin: '-45% 0px -45% 0px' }); $$('.pg-slide', sw).forEach((f) => io.observe(f)); }
   }
-  applyA11y(); applyStyleAttrs(); startTicker(); bars(); startSlides(); startCatRail(); reelMotion(); floaters(); studioShots(); observeReveal(); observeBuy(); watchRails(); markCached(); fitPrices(); settleFilms(); if (menuPics) loadMenuPics();
+  applyA11y(); applyStyleAttrs(); startTicker(); bars(); startSlides(); startCatRail(); reelMotion(); floaters(); studioShots(); floatDevices(); observeReveal(); observeBuy(); watchRails(); markCached(); fitPrices(); settleFilms(); if (menuPics) loadMenuPics();
 }
 
 // Films wait for the photos in view: the still frame shows at once and the film follows, so the photos never queue
@@ -684,6 +697,7 @@ document.addEventListener('click', async (e) => {
     case 'cart-close': closeCart(); break;
     case 'slide': showSlide(+el.dataset.i); clearInterval(slideTimer); break;
     case 'slide-step': showSlide(slideIdx + +el.dataset.d); clearInterval(slideTimer); break;
+    case 'float': try { localStorage.setItem('say9_float', el.dataset.v === '1' ? '1' : '0'); } catch {} floatDevices(); break;
     case 'thumb': goSlide($(`.pg-slide[data-i="${+el.dataset.i}"]`), false); break;
     case 'go-cart': closeModal(); openCart(); break;
     case 'qa-step': { const n = el.closest('.qa')?.querySelector('.qa-n'); if (n) n.textContent = Math.max(1, Math.min(20, (+n.textContent || 1) + +el.dataset.d)); break; }
@@ -789,8 +803,8 @@ function cartSelCount() { const n = $$('[data-input="cart-sel"]:checked').length
 function keepFocus(sel) { setTimeout(() => { const i = $(sel); if (i && document.activeElement !== i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 300); }
 // Show the gallery picture of the chosen option / version (or put it in front if the gallery lacks it).
 function jumpToImg(src) {
-  const want = src.replace(/-sm\.webp$/, '.webp'); const slides = $$('.pg-slide[data-i]'); let f = slides.find((x) => x.querySelector('img').getAttribute('src').replace(/-sm\.webp$/, '.webp') === want);
-  if (!f && slides[0]) { slides[0].querySelector('img').src = src; f = slides[0]; }
+  const want = src.replace(/-sm\.webp$/, '.webp'); const slides = $$('.pg-slide[data-i]'); let f = slides.find((x) => { const im = x.querySelector('img'); return (im.dataset.fl0 || im.getAttribute('src')).replace(/-sm\.webp$/, '.webp') === want; });
+  if (!f && slides[0]) { const im = slides[0].querySelector('img'); delete im.dataset.fl0; im.src = src; f = slides[0]; floatDevices(); }
   goSlide(f);
 }
 // The WhatsApp quote link names exactly what is chosen: version and scent / colour.

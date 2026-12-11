@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261211065752';
-import { t, L, getLang } from './i18n.js?v=261211065752';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261211065752';
-import * as db from './db.js?v=261211065752';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261211070330';
+import { t, L, getLang } from './i18n.js?v=261211070330';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261211070330';
+import * as db from './db.js?v=261211070330';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -154,6 +154,9 @@ export function card(p, opts = {}) {
 
 // ---------- Home ----------
 // A wide stone-counter photo for desktop, a 16:9 one for phones.
+// Devices can also be shown floating on the cream stage (a transparent cut-out per photo in assets/float/); the visitor picks the look.
+export const FLOAT = new Set('say-100-gray-back say-100-gray-front say-100-gray-left say-100-gray-open say-100-gray-right say-100-gray-side say-100-white-back say-100-white-front say-100-white-left say-100-white-open-angle say-100-white-open-front say-100-white-side say-150-black-back say-150-black-front say-150-black-top say-150-white-back say-150-white-front say-150-white-top say-300-gray-angle say-300-gray-back say-300-gray-front say-300-gray-side say-300-gray-top say-300-white-angle say-300-white-back say-300-white-front say-300-white-side say-400-angle say-400-app-remote say-400-back say-400-base say-400-bottle say-400-front say-400-remote say-400-side say-ads-back say-ads-front-left say-ads-front-right say-ads-open say-car-st-black-angle say-car-st-black-side say-car-st-gold say-car-st-silver say-car-st-silver-rear say-car-st-top say-fresh-dark say-fresh-white say-mini-black say-mini-car-black say-mini-car-red say-mini-car-white say-mini-red say-mini-white say-room-office-black-back say-room-office-black-front say-room-office-black-interior say-room-office-black-left say-room-office-black-right say-room-office-black-side say-room-office-black-top say-room-office-refill say-room-office-white-back say-room-office-white-charging say-room-office-white-left say-room-office-white-right say-room-office-white-top say-style-black say-style-gold say-style-white'.split(' '));
+export const floatSwitch = () => html`<div class="flt" role="group" aria-label="${T('תצוגת המכשירים', 'Device view')}"><span>${T('תצוגה:', 'View:')}</span><button type="button" data-action="float" data-v="0" aria-pressed="true">${T('על השיש', 'On the counter')}</button><button type="button" data-action="float" data-v="1" aria-pressed="false">${T('מרחפים', 'Floating')}</button></div>`;
 const heroPic = (base, first) => html`<picture><source media="(min-width: 900px)" srcset="${base}.webp"><img src="${base}-m.webp" alt="" width="1280" height="720" ${raw(first ? 'fetchpriority="high"' : 'loading="lazy"')}></picture>`;
 const HOME_FILMS = [
   { img: 'assets/products/hero-diffusers', pid: 'say-100', href: '#/product/say-100', he: 'SAY 100', en: 'SAY 100', k: 'SCENT DIFFUSERS', t: ['יוקרה שמרגישים', 'Luxury you can feel'], e: ['בכל חלל.', 'in every space.'],
@@ -412,6 +415,7 @@ export function shop(cat, q = '', sort = 'pop', sub = '', f = {}) {
       ${soon ? html`<div class="soon-box"><p class="eyebrow latin">Coming soon</p><h2>${T('הקולקציה תעלה בקרוב', 'The collection is coming soon')}</h2><p>${T('אנחנו מכינים עבורכם קולקציה חדשה. רוצים לשמוע ראשונים או להזמין כבר עכשיו?', 'A new collection is on its way. Want to hear first or order now?')}</p><a class="btn" href="${waLink()}" target="_blank" rel="noopener noreferrer">${T('לפרטים בוואטסאפ', 'Ask on WhatsApp')}</a></div>` : html`
       ${list.length || q ? listHead(sub ? subName(sub) : q ? T('תוצאות החיפוש', 'Search results') : T(...(LIST_T[cat] || ['כל המוצרים', 'All products']))) : ''}
       ${sortBar(q, sort, list.length, f, true)}
+      ${cat === 'diffusers' && list.length ? floatSwitch() : ''}
       ${list.length ? html`<div class="grid shop-grid">${list.map((p) => card(p))}</div><p class="cat-none" hidden>${T('לא מצאנו התאמה. נסו מילה אחרת — או ', 'No match. Try another word — or ')}<a href="${waLink()}" target="_blank" rel="noopener noreferrer">${T('שאלו אותנו בוואטסאפ', 'ask us on WhatsApp')}</a></p>` : html`<div class="empty"><p>${T('לא נמצאו מוצרים בסינון הנוכחי. אפשר לשנות או לאפס את המסננים.', 'No products match these filters.')}</p><button class="btn ghost" data-action="filter-clear">${T('איפוס המסננים', 'Reset filters')}</button></div>`}`}
     </div></div><div class="block"></div>`;
 }
@@ -604,6 +608,7 @@ export function productPage(id) {
       ${gallery.length > 1 ? html`<div class="pg-rail" role="group" aria-label="${T('תמונות המוצר', 'Product images')}">${gallery.map((g, i) => html`<button data-action="thumb" data-i="${i}" aria-label="${T('תמונה', 'Image')} ${i + 1}" aria-pressed="${i === 0}"><img src="${small(g)}" alt="" loading="lazy" width="120" height="120"></button>`)}</div>` : ''}
       <div class="swipe ${p.fit === 'contain' ? 'contain' : ''} ${sq ? 'sq' : ''}" aria-label="${T('תמונות המוצר', 'Product images')}">${gallery.map((g, i) => html`<figure class="pg-slide" data-i="${i}"><img data-action="zoom" tabindex="0" src="${g}" alt="${L(p.name)} ${i + 1}" width="${sq ? 1200 : 1000}" height="${sq ? 1200 : 1250}" ${raw(i ? 'loading="lazy"' : 'fetchpriority="high"')} decoding="async"></figure>`)}</div>
       ${gallery.length > 1 ? html`<div class="pg-count" dir="ltr" aria-hidden="true"><b id="pg-n">1</b> / ${gallery.length}</div><div class="swipe-dots" aria-hidden="true">${gallery.map((_, i) => html`<i class="${i ? '' : 'on'}"></i>`)}</div>` : ''}
+      ${p.cat === 'diffusers' ? floatSwitch() : ''}
     </div>
     <div class="pdp-info">
       <div class="crumbs"><a href="#/">${t('home')}</a> / <a href="#/shop/${p.cat}">${catName(p.cat)}</a>${p.sub ? html` / <a href="#/shop/${p.cat}/${encodeURIComponent(p.sub)}">${subName(p.sub)}</a>` : ''}</div>
