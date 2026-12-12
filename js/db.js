@@ -1,9 +1,9 @@
 // Data layer. Currently backed by browser storage (demo / preview mode).
 // Every function here maps 1:1 to a future server API endpoint — swap the bodies for fetch() calls
 // when hosting is connected. Never trust the client for prices/roles in production: the server must re-validate.
-import { SEED_PRODUCTS } from './data.js?v=261211114134';
-import * as api from './api.js?v=261211114134';
-import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261211114134';
+import { SEED_PRODUCTS } from './data.js?v=261212170829';
+import * as api from './api.js?v=261212170829';
+import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261212170829';
 
 const K = (k) => 'say9_' + k;
 const read = (k, d) => { try { const v = localStorage.getItem(K(k)); return v ? JSON.parse(v) : d; } catch { return d; } };
@@ -39,8 +39,10 @@ export async function loadCatalog() {
     if ((f.rev || 0) > (p.rev || 0)) return { ...f, stock: p.stock ?? f.stock, active: p.active ?? f.active };
     // Per-size pictures and scent counts also come from the server (matched by label; local prices stay).
     const fs = Object.fromEntries((f.sizes || []).map((x) => [x.label, x])); const sizes = p.sizes.map((x) => (fs[x.label] ? { ...x, img: fs[x.label].img, cimg: fs[x.label].cimg, picks: fs[x.label].picks, bottle: fs[x.label].bottle } : x));
-    return { ...p, sizes, fit: f.fit, wide: f.wide, img: f.img, thumb: f.thumb, gallery: f.gallery, pack: f.pack, options: f.options || p.options, video: f.video, videoPoster: f.videoPoster, videoPortrait: f.videoPortrait, videoSilent: f.videoSilent, short: f.short, related: f.related, setItems: f.setItems, device: f.device, pickFrom: f.pickFrom || p.pickFrom }; });
+    return { ...p, sizes, cat: f.cat, sub: f.sub, fit: f.fit, wide: f.wide, img: f.img, thumb: f.thumb, gallery: f.gallery, pack: f.pack, options: f.options || p.options, video: f.video, videoPoster: f.videoPoster, videoPortrait: f.videoPortrait, videoSilent: f.videoSilent, short: f.short, related: f.related, setItems: f.setItems, device: f.device, pickFrom: f.pickFrom || p.pickFrom }; });
   for (const p of fresh) if (!stored.some((x) => x.id === p.id)) merged.push(p);
+  // The catalog's own order (small to large, bundles after devices); items only this browser has go last.
+  const pos = Object.fromEntries(fresh.map((p, i) => [p.id, i])); merged.sort((a, b) => (pos[a.id] ?? 1e6) - (pos[b.id] ?? 1e6));
   write('products', merged);
   applyDemoPrices();
 }

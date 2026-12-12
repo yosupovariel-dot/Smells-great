@@ -5005,3 +5005,53 @@ html .pdp .swipe .pg-slide.fl::after{content:"";display:block!important;position
 @media (prefers-reduced-motion:reduce){.card.pc.fl .card-media img,.card.pc.fl .card-media::after,html .pdp .swipe .pg-slide.fl img,html .pdp .swipe .pg-slide.fl::after{animation:none!important}}
 html.a11y-stop .card.pc.fl .card-media img,html.a11y-stop .card.pc.fl .card-media::after,html.a11y-stop .pdp .swipe .pg-slide.fl img,html.a11y-stop .pdp .swipe .pg-slide.fl::after{animation:none!important}
 @media (max-width:860px){.pdp .pdp-gallery:has(.flt) .pg-count{top:64px!important}}
+
+/* Category tabs on top of every shop page (in place of the breadcrumb), the active one centred. */
+.cat-top{padding-top:.9rem}
+.cat-top .cat-pills{margin:0 0 .9rem}
+@media (min-width:900px){.cat-top{padding-top:1.1rem}.cat-top .cat-pills{width:fit-content;max-width:100%;margin:0 auto 1.1rem}}
+/* Home: the way on to the whole category sits under the cards. */
+.hs-more{display:flex;justify-content:center;margin:1.5rem 0 0}
+.hs-more .hs-go{display:inline-flex;align-items:center;gap:.5rem;padding:.78rem 1.7rem;border:1px solid rgba(169,135,79,.55);border-radius:999px;background:#fff;font-weight:700;font-size:.95rem;color:#16130F;box-shadow:0 10px 20px -16px rgba(80,60,30,.6);transition:background .25s,color .25s,border-color .25s}
+.hs-more .hs-go:hover{background:#16130F;color:#FAF5EC;border-color:#16130F}
+/* Home: six category circles — 3 + 3 on phones, one row on desktop. */
+.hxc6 .hxc-row{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:1rem!important}
+.hxc6 .hxc-img{width:min(24vw,120px)!important;height:min(24vw,120px)!important}
+@media (min-width:900px){.hxc6 .hxc-row{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+/* Sub-category main image: same hero as the category, a little lower on desktop. */
+.ch-sub{padding-bottom:1rem}
+.ch-sub .ch-d{margin-bottom:.3rem}
+.ch-sub .ch-n{font-weight:700;color:#9C7A43;white-space:nowrap}
+@media (min-width:900px){
+  .ch.ch-sub{height:clamp(380px,58vh,600px)}
+  .ch-sub .ch-media img{object-position:50% 80%!important}
+  .ch-sub .ch-media.scene img{object-position:50% 50%!important}
+}
+/* Oils landing (owner mockups): step one — four moods as rounded photo cards with the words under them;
+   step two — six worlds in a 3×2 grid; then the whole collection with a name search and mood chips. */
+.oz2{padding-top:clamp(2.2rem,5vw,4rem)}
+.oz2-h{text-align:center;max-width:36rem;margin:0 auto 1.4rem}
+.oz2-k{margin:0 0 .5rem;font:700 .76rem/1.2 Heebo,Assistant,Arial,sans-serif;letter-spacing:.08em;color:#9C7A43}
+.oz .oz2-h h2{margin:0 0 .5rem;font-family:Heebo,Assistant,Arial,sans-serif;font-weight:800;font-size:clamp(1.8rem,6.6vw,2.6rem);line-height:1.12}
+.oz2-h p:last-child{margin:0;color:#3a332b;font-size:1rem;line-height:1.6;text-wrap:balance}
+.ozm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem .8rem}
+.ozm{display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:0;border:0;background:none;font:inherit;text-align:center;cursor:pointer;color:#16130F}
+.ozm-img{display:block;width:100%;aspect-ratio:1;border-radius:22px;overflow:hidden;background:#EDE4D6;box-shadow:0 18px 30px -24px rgba(60,40,20,.7);margin-bottom:.45rem;transition:box-shadow .3s}
+.ozm-img img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.18);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ozm:hover .ozm-img img{transform:scale(1.24)}
+.ozm b{font-size:1.08rem;font-weight:800}
+.ozm small{font-size:.84rem;line-height:1.45;color:#5a5047;text-wrap:balance}
+.ozm.on .ozm-img{box-shadow:0 0 0 3px #FAF5EC,0 0 0 5px #A9874F}
+.ozw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem .7rem}
+.ozw{display:flex;flex-direction:column;align-items:center;gap:.15rem;text-decoration:none;color:#16130F;text-align:center}
+.ozw-img{display:block;width:100%;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#EDE4D6;margin-bottom:.45rem;box-shadow:0 14px 24px -20px rgba(60,40,20,.7)}
+.ozw-img img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.16);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ozw:hover .ozw-img img{transform:scale(1.22)}
+.ozw b{font-size:.9rem;font-weight:700;line-height:1.25;text-wrap:balance}
+.ozw small{font-size:.74rem;color:#7a6d5e}
+.oz-all .oz-search{margin-top:.4rem}
+.ozc{display:flex;gap:.45rem;overflow-x:auto;scrollbar-width:none;margin:1.1rem 0 .3rem;padding:.15rem}
+.ozc::-webkit-scrollbar{display:none}
+.ozc button{flex:none;padding:.55rem 1.05rem;border-radius:999px;border:1px solid rgba(169,135,79,.5);background:#fff;font:inherit;font-size:.88rem;font-weight:600;color:#2a241d;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.ozc button.on{background:#16130F;color:#FAF5EC;border-color:#16130F}
+@media (min-width:900px){.ozm-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem}.ozw-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:1.2rem}}

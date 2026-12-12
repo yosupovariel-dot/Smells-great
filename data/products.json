@@ -1,118 +1,5 @@
 [
  {
-  "id": "say-room-office",
-  "cat": "diffusers",
-  "sub": "לחדרים וחללים קטנים - עד 30 מ\"ר",
-  "name": {
-   "he": "SAY room & office",
-   "en": "SAY Room & Office"
-  },
-  "desc": {
-   "he": "SAY Room & Office – חוויית מלון יוקרתית בכל חדר\nהטאץ' הסופי לעיצוב הבית והמשרד שלכם.\nמכשיר ה-SAY Room & Office הוא הפתרון המושלם ליצירת ניחוח חתימה יוקרתי וממכר. הוא משלב עיצוב מינימליסטי המשתלב בכל נישה עיצובית עם טכנולוגיית בישום שקטה וחכמה, שהופכת כל חלל קטן לבוטיק יוקרתי.\n למה דווקא SAY Room & Office?\nעיצוב שמשדרג את החדר: מראה מינימליסטי יוקרתי בלבן או שחור, שמוסיף תחכום לכל מדף או שולחן.\nשליטה מהטלפון: חיבור Bluetooth ואפליקציה ייעודית – מפעילים, מכבים ומתזמנים את הבישום ישירות מהסמארטפון.\nחופש מיקום מוחלט: לא צריך להתחשב בשקע חשמל – פועל על סוללות או כבל USB, כך שתוכלו למקם אותו בדיוק איפה שתרצו.\nשקט שמרגישים רק בריח: פעולה שקטה במיוחד (מתחת ל-35dB) שמאפשרת לכם ליהנות מאווירה נעימה מבלי לשמוע את המכשיר.\nחיסכון ויעילות: צריכת אנרגיה אפסית (1W בלבד) וקיבולת של 50 מ\"ל המבטיחה בישום רציף ואחיד לאורך זמן.\nחוויה יוקרתית: הופך כל חדר שינה, משרד או קליניקה למרחב נעים, מזמין ויוקרתי.",
-   "en": ""
-  },
-  "specs": [
-   [
-    "עיצוב",
-    "מינימליסטי, נקי ומודרני"
-   ],
-   [
-    "צבעים זמינים",
-    "שחור קלאסי, לבן קלאסי"
-   ],
-   [
-    "קיבולת בקבוק מילוי",
-    "50 מ\"ל (PET)"
-   ],
-   [
-    "שיטת התקנה",
-    "עצמאי / שולחני"
-   ],
-   [
-    "שטח כיסוי",
-    "עד 20 מ\"ר (אידיאלי לחדרי שינה, קליניקות, חדרי רחצה ומשרדים)"
-   ],
-   [
-    "שליטה ובקרה",
-    "חיבור Bluetooth ואפליקציה ייעודית – הפעלה, כיבוי ותזמון ישירות מהסמארטפון"
-   ],
-   [
-    "רמת רעש",
-    "שקט במיוחד (פחות מ-35dB) – פעולה שקטה ללא הפרעות"
-   ],
-   [
-    "טכנולוגיית הפצה",
-    "בישום דיגיטלי מתקדם לפיזור אחיד ורציף"
-   ],
-   [
-    "הספק",
-    "1W בלבד (חיסכון מקסימלי באנרגיה)"
-   ],
-   [
-    "מקור כוח",
-    "גמישות מלאה – פועל באמצעות סוללות או חיבור USB (למיקום ללא תלות בשקע)"
-   ]
-  ],
-  "sizes": [
-   {
-    "label": "יחידה",
-    "price": 229,
-    "wholesale": 172,
-    "cost": 103
-   }
-  ],
-  "quote": false,
-  "options": [
-   {
-    "name": {
-     "he": "צבע",
-     "en": "Color"
-    },
-    "values": [
-     {
-      "he": "לבן קלאסי",
-      "en": "White Classic",
-      "imgs": [
-       "assets/products/say-room-office-white-right.webp"
-      ]
-     },
-     {
-      "he": "שחור קלאסי",
-      "en": "Black Classic",
-      "imgs": [
-       "assets/products/say-room-office-black-right.webp"
-      ]
-     }
-    ]
-   }
-  ],
-  "img": "assets/products/say-room-office-white-right.webp",
-  "gallery": [
-   "assets/products/say-room-office-white-left.webp",
-   "assets/products/say-room-office-white-charging.webp",
-   "assets/products/say-room-office-white-back.webp",
-   "assets/products/say-room-office-white-top.webp",
-   "assets/products/say-room-office-black-right.webp",
-   "assets/products/say-room-office-black-front.webp",
-   "assets/products/say-room-office-black-left.webp",
-   "assets/products/say-room-office-black-side.webp",
-   "assets/products/say-room-office-black-interior.webp",
-   "assets/products/say-room-office-black-back.webp",
-   "assets/products/say-room-office-black-top.webp",
-   "assets/products/say-room-office-refill.webp"
-  ],
-  "fit": "cover",
-  "upsellKit": true,
-  "active": true,
-  "stock": 25,
-  "tag": "",
-  "was": 279,
-  "rev": 13,
-  "video": "assets/video/say-room-office-film.mp4",
-  "videoPoster": "assets/video/say-room-office-film.webp",
-  "videoSilent": true
- },
- {
   "id": "say-car",
   "cat": "diffusers",
   "sub": "לחדרים וחללים קטנים - עד 30 מ\"ר",
@@ -300,6 +187,119 @@
   "rev": 1,
   "video": "assets/video/say-mini-film.mp4",
   "videoPoster": "assets/video/say-mini-film.webp",
+  "videoSilent": true
+ },
+ {
+  "id": "say-room-office",
+  "cat": "diffusers",
+  "sub": "לחדרים וחללים קטנים - עד 30 מ\"ר",
+  "name": {
+   "he": "SAY room & office",
+   "en": "SAY Room & Office"
+  },
+  "desc": {
+   "he": "SAY Room & Office – חוויית מלון יוקרתית בכל חדר\nהטאץ' הסופי לעיצוב הבית והמשרד שלכם.\nמכשיר ה-SAY Room & Office הוא הפתרון המושלם ליצירת ניחוח חתימה יוקרתי וממכר. הוא משלב עיצוב מינימליסטי המשתלב בכל נישה עיצובית עם טכנולוגיית בישום שקטה וחכמה, שהופכת כל חלל קטן לבוטיק יוקרתי.\n למה דווקא SAY Room & Office?\nעיצוב שמשדרג את החדר: מראה מינימליסטי יוקרתי בלבן או שחור, שמוסיף תחכום לכל מדף או שולחן.\nשליטה מהטלפון: חיבור Bluetooth ואפליקציה ייעודית – מפעילים, מכבים ומתזמנים את הבישום ישירות מהסמארטפון.\nחופש מיקום מוחלט: לא צריך להתחשב בשקע חשמל – פועל על סוללות או כבל USB, כך שתוכלו למקם אותו בדיוק איפה שתרצו.\nשקט שמרגישים רק בריח: פעולה שקטה במיוחד (מתחת ל-35dB) שמאפשרת לכם ליהנות מאווירה נעימה מבלי לשמוע את המכשיר.\nחיסכון ויעילות: צריכת אנרגיה אפסית (1W בלבד) וקיבולת של 50 מ\"ל המבטיחה בישום רציף ואחיד לאורך זמן.\nחוויה יוקרתית: הופך כל חדר שינה, משרד או קליניקה למרחב נעים, מזמין ויוקרתי.",
+   "en": ""
+  },
+  "specs": [
+   [
+    "עיצוב",
+    "מינימליסטי, נקי ומודרני"
+   ],
+   [
+    "צבעים זמינים",
+    "שחור קלאסי, לבן קלאסי"
+   ],
+   [
+    "קיבולת בקבוק מילוי",
+    "50 מ\"ל (PET)"
+   ],
+   [
+    "שיטת התקנה",
+    "עצמאי / שולחני"
+   ],
+   [
+    "שטח כיסוי",
+    "עד 20 מ\"ר (אידיאלי לחדרי שינה, קליניקות, חדרי רחצה ומשרדים)"
+   ],
+   [
+    "שליטה ובקרה",
+    "חיבור Bluetooth ואפליקציה ייעודית – הפעלה, כיבוי ותזמון ישירות מהסמארטפון"
+   ],
+   [
+    "רמת רעש",
+    "שקט במיוחד (פחות מ-35dB) – פעולה שקטה ללא הפרעות"
+   ],
+   [
+    "טכנולוגיית הפצה",
+    "בישום דיגיטלי מתקדם לפיזור אחיד ורציף"
+   ],
+   [
+    "הספק",
+    "1W בלבד (חיסכון מקסימלי באנרגיה)"
+   ],
+   [
+    "מקור כוח",
+    "גמישות מלאה – פועל באמצעות סוללות או חיבור USB (למיקום ללא תלות בשקע)"
+   ]
+  ],
+  "sizes": [
+   {
+    "label": "יחידה",
+    "price": 229,
+    "wholesale": 172,
+    "cost": 103
+   }
+  ],
+  "quote": false,
+  "options": [
+   {
+    "name": {
+     "he": "צבע",
+     "en": "Color"
+    },
+    "values": [
+     {
+      "he": "לבן קלאסי",
+      "en": "White Classic",
+      "imgs": [
+       "assets/products/say-room-office-white-right.webp"
+      ]
+     },
+     {
+      "he": "שחור קלאסי",
+      "en": "Black Classic",
+      "imgs": [
+       "assets/products/say-room-office-black-right.webp"
+      ]
+     }
+    ]
+   }
+  ],
+  "img": "assets/products/say-room-office-white-right.webp",
+  "gallery": [
+   "assets/products/say-room-office-white-left.webp",
+   "assets/products/say-room-office-white-charging.webp",
+   "assets/products/say-room-office-white-back.webp",
+   "assets/products/say-room-office-white-top.webp",
+   "assets/products/say-room-office-black-right.webp",
+   "assets/products/say-room-office-black-front.webp",
+   "assets/products/say-room-office-black-left.webp",
+   "assets/products/say-room-office-black-side.webp",
+   "assets/products/say-room-office-black-interior.webp",
+   "assets/products/say-room-office-black-back.webp",
+   "assets/products/say-room-office-black-top.webp",
+   "assets/products/say-room-office-refill.webp"
+  ],
+  "fit": "cover",
+  "upsellKit": true,
+  "active": true,
+  "stock": 25,
+  "tag": "",
+  "was": 279,
+  "rev": 13,
+  "video": "assets/video/say-room-office-film.mp4",
+  "videoPoster": "assets/video/say-room-office-film.webp",
   "videoSilent": true
  },
  {
@@ -5707,9 +5707,527 @@
   "rev": 1
  },
  {
+  "id": "bundle-car",
+  "cat": "bundles",
+  "sub": "מארזים לרכב ולחדר",
+  "specs": [],
+  "quote": false,
+  "active": true,
+  "stock": 20,
+  "tag": "new",
+  "rev": 2,
+  "name": {
+   "he": "מארז SAY CAR + תמציות שמן",
+   "en": "SAY Car + oils bundle"
+  },
+  "short": {
+   "he": "SAY CAR + תמציות לבחירה",
+   "en": "SAY Car + oils bundle"
+  },
+  "desc": {
+   "he": "מכשיר SAY CAR לרכב יחד עם תמציות שמן — במחיר מארז משתלם.\n\nההרכבים במארז: מכשיר + 2×100 מ\"ל · מכשיר + 4×10 מ\"ל · מכשיר + 10×10 מ\"ל · 2 מכשירים + 10×10 מ\"ל.\nניחוחות לבחירה מתוך כל קולקציית התמציות שלנו.\n\nלהרכב שאין לו מחיר באתר — שלחו לנו הודעה בוואטסאפ ונחזור אליכם עם הצעה.",
+   "en": "SAY Car with fragrance oils at a bundle price. Choose a version and your scents. Versions without a price: message us on WhatsApp for a quote."
+  },
+  "sizes": [
+   {
+    "label": "מכשיר + 2×100 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 2,
+    "img": "assets/products/bnd-car-st-2x100.webp",
+    "cimg": {
+     "כסף": "assets/products/bnd-car-st-2x100-silver.webp",
+     "שחור": "assets/products/bnd-car-st-2x100-black.webp",
+     "זהב": "assets/products/bnd-car-st-2x100.webp"
+    }
+   },
+   {
+    "label": "מכשיר + 4×10 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 4,
+    "img": "assets/products/bnd-car-st-4x10.webp",
+    "cimg": {
+     "כסף": "assets/products/bnd-car-st-4x10-silver.webp",
+     "שחור": "assets/products/bnd-car-st-4x10-black.webp",
+     "זהב": "assets/products/bnd-car-st-4x10.webp"
+    }
+   },
+   {
+    "label": "מכשיר + 10×10 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 10,
+    "img": "assets/products/bnd-car-st-10x10.webp",
+    "cimg": {
+     "כסף": "assets/products/bnd-car-st-10x10-silver.webp",
+     "שחור": "assets/products/bnd-car-st-10x10-black.webp",
+     "זהב": "assets/products/bnd-car-st-10x10.webp"
+    }
+   },
+   {
+    "label": "2 מכשירים + 10×10 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 10,
+    "img": "assets/products/bnd-car-st-2dev-10x10.webp",
+    "cimg": {
+     "כסף": "assets/products/bnd-car-st-2dev-10x10-silver.webp",
+     "שחור": "assets/products/bnd-car-st-2dev-10x10-black.webp",
+     "זהב": "assets/products/bnd-car-st-2dev-10x10.webp"
+    }
+   }
+  ],
+  "picks": 1,
+  "img": "assets/products/bnd-car-st-2x100.webp",
+  "gallery": [
+   "assets/products/bnd-car-st-4x10.webp",
+   "assets/products/bnd-car-st-10x10.webp",
+   "assets/products/bnd-car-st-2dev-10x10.webp",
+   "assets/products/bnd-car-in-2x100.webp",
+   "assets/products/bnd-car-in-4x10.webp",
+   "assets/products/bnd-car-in-10x10.webp",
+   "assets/products/bnd-car-in-2dev-10x10.webp"
+  ],
+  "fit": "cover",
+  "device": "say-car",
+  "options": [
+   {
+    "name": {
+     "he": "צבע",
+     "en": "Color"
+    },
+    "values": [
+     {
+      "he": "זהב",
+      "en": "Gold"
+     },
+     {
+      "he": "כסף",
+      "en": "Silver"
+     },
+     {
+      "he": "שחור",
+      "en": "Black"
+     }
+    ]
+   }
+  ],
+  "related": [
+   "kit-14",
+   "say-car",
+   "oil-king-david",
+   "oil-hilton"
+  ],
+  "pickFrom": [
+   "oil-bereshit",
+   "oil-royal-beach",
+   "oil-fattal",
+   "oil-kramim",
+   "oil-leonardo-boutique",
+   "oil-luxury-hotel",
+   "oil-carmel-forest",
+   "oil-resort",
+   "oil-king-david",
+   "oil-hilton",
+   "oil-queen-of-sheba",
+   "oil-renuar",
+   "oil-delta",
+   "oil-nautica",
+   "oil-gant",
+   "oil-castro",
+   "oil-mania",
+   "oil-factory",
+   "oil-say-boutique-signature",
+   "oil-boss",
+   "oil-calvin-klein",
+   "oil-tommy",
+   "oil-bleu-chanel",
+   "oil-creed",
+   "oil-abercrombie",
+   "oil-tom-ford",
+   "oil-baccarat",
+   "oil-paco-rabanne",
+   "oil-thomas-kosmala",
+   "oil-al-haramain",
+   "oil-212-sexy",
+   "oil-coco-chanel",
+   "oil-dior-sauvage",
+   "oil-dior-sport",
+   "oil-libre-ysl",
+   "oil-wild-bluebell",
+   "oil-black-orchid",
+   "oil-dior-homme",
+   "oil-tom-ford-beauty",
+   "oil-lacoste",
+   "oil-spa",
+   "oil-green-tea",
+   "oil-white-tea",
+   "oil-lemongrass",
+   "oil-mint",
+   "oil-lavender",
+   "oil-narcissus",
+   "oil-black-tea",
+   "oil-royal-amber",
+   "oil-time-rose",
+   "oil-golden",
+   "oil-vintage",
+   "oil-grand-heritage",
+   "oil-crisp-linen",
+   "oil-morning-dew",
+   "oil-white-musk",
+   "oil-imperial-jasmine",
+   "oil-white-sage",
+   "oil-golden-sandalwood",
+   "oil-sport",
+   "oil-tutti-frutti",
+   "oil-pure-vanilla",
+   "oil-vanilla-coffee",
+   "oil-lollipop",
+   "oil-sea-breeze",
+   "oil-soft-cotton",
+   "oil-zanzibar",
+   "oil-bubbles",
+   "oil-pure-rain"
+  ]
+ },
+ {
+  "id": "bundle-mini",
+  "cat": "bundles",
+  "sub": "מארזים לרכב ולחדר",
+  "specs": [],
+  "quote": false,
+  "active": true,
+  "stock": 20,
+  "tag": "new",
+  "rev": 1,
+  "name": {
+   "he": "מארז SAY MINI + תמציות שמן",
+   "en": "SAY MINI + oils bundle"
+  },
+  "short": {
+   "he": "SAY MINI + תמציות",
+   "en": "SAY MINI + oils bundle"
+  },
+  "desc": {
+   "he": "מכשיר SAY MINI יחד עם תמציות שמן — במחיר מארז משתלם.\n\nההרכבים במארז: מכשיר + 5×10 מ\"ל · 2 מכשירים + 10×10 מ\"ל.\nניחוחות לבחירה מתוך כל קולקציית התמציות שלנו.\n\nלהרכב שאין לו מחיר באתר — שלחו לנו הודעה בוואטסאפ ונחזור אליכם עם הצעה.",
+   "en": "SAY MINI with fragrance oils at a bundle price. Choose a version and your scents. Versions without a price: message us on WhatsApp for a quote."
+  },
+  "sizes": [
+   {
+    "label": "מכשיר + 5×10 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 5,
+    "img": "assets/products/bnd-mini-1-5x10.webp",
+    "cimg": {
+     "שחור": "assets/products/bnd-mini-1-5x10-black.webp",
+     "אדום": "assets/products/bnd-mini-1-5x10-red.webp",
+     "לבן": "assets/products/bnd-mini-1-5x10.webp"
+    }
+   },
+   {
+    "label": "2 מכשירים + 10×10 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 10,
+    "img": "assets/products/bnd-mini-2-10x10.webp"
+   }
+  ],
+  "picks": 1,
+  "img": "assets/products/bnd-mini-1-5x10.webp",
+  "gallery": [
+   "assets/products/bnd-mini-2-10x10.webp"
+  ],
+  "fit": "cover",
+  "device": "say-mini",
+  "options": [
+   {
+    "name": {
+     "he": "צבע",
+     "en": "Color"
+    },
+    "values": [
+     {
+      "he": "לבן",
+      "en": "White"
+     },
+     {
+      "he": "שחור",
+      "en": "Black"
+     },
+     {
+      "he": "אדום",
+      "en": "Red"
+     }
+    ]
+   }
+  ],
+  "related": [
+   "kit-14",
+   "say-mini",
+   "oil-king-david",
+   "oil-hilton"
+  ],
+  "pickFrom": [
+   "oil-bereshit",
+   "oil-royal-beach",
+   "oil-fattal",
+   "oil-kramim",
+   "oil-leonardo-boutique",
+   "oil-luxury-hotel",
+   "oil-carmel-forest",
+   "oil-resort",
+   "oil-king-david",
+   "oil-hilton",
+   "oil-queen-of-sheba",
+   "oil-renuar",
+   "oil-delta",
+   "oil-nautica",
+   "oil-gant",
+   "oil-castro",
+   "oil-mania",
+   "oil-factory",
+   "oil-say-boutique-signature",
+   "oil-boss",
+   "oil-calvin-klein",
+   "oil-tommy",
+   "oil-bleu-chanel",
+   "oil-creed",
+   "oil-abercrombie",
+   "oil-tom-ford",
+   "oil-baccarat",
+   "oil-paco-rabanne",
+   "oil-thomas-kosmala",
+   "oil-al-haramain",
+   "oil-212-sexy",
+   "oil-coco-chanel",
+   "oil-dior-sauvage",
+   "oil-dior-sport",
+   "oil-libre-ysl",
+   "oil-wild-bluebell",
+   "oil-black-orchid",
+   "oil-dior-homme",
+   "oil-tom-ford-beauty",
+   "oil-lacoste",
+   "oil-spa",
+   "oil-green-tea",
+   "oil-white-tea",
+   "oil-lemongrass",
+   "oil-mint",
+   "oil-lavender",
+   "oil-narcissus",
+   "oil-black-tea",
+   "oil-royal-amber",
+   "oil-time-rose",
+   "oil-golden",
+   "oil-vintage",
+   "oil-grand-heritage",
+   "oil-crisp-linen",
+   "oil-morning-dew",
+   "oil-white-musk",
+   "oil-imperial-jasmine",
+   "oil-white-sage",
+   "oil-golden-sandalwood",
+   "oil-sport",
+   "oil-tutti-frutti",
+   "oil-pure-vanilla",
+   "oil-vanilla-coffee",
+   "oil-lollipop",
+   "oil-sea-breeze",
+   "oil-soft-cotton",
+   "oil-zanzibar",
+   "oil-bubbles",
+   "oil-pure-rain"
+  ]
+ },
+ {
+  "id": "bundle-ro",
+  "cat": "bundles",
+  "sub": "מארזים לרכב ולחדר",
+  "specs": [],
+  "quote": false,
+  "active": true,
+  "stock": 20,
+  "tag": "new",
+  "rev": 1,
+  "name": {
+   "he": "מארז SAY room & office + תמציות שמן",
+   "en": "SAY Room & Office + oils bundle"
+  },
+  "short": {
+   "he": "SAY room & office + תמציות",
+   "en": "SAY Room & Office + oils bundle"
+  },
+  "desc": {
+   "he": "מכשיר SAY room & office יחד עם תמציות שמן — במחיר מארז משתלם.\n\nההרכבים במארז: מכשיר + 10 מ\"ל · מכשיר + 5×10 מ\"ל · מכשיר + 10×10 מ\"ל · מכשיר + 100 מ\"ל.\nניחוחות לבחירה מתוך כל קולקציית התמציות שלנו.\n\nלהרכב שאין לו מחיר באתר — שלחו לנו הודעה בוואטסאפ ונחזור אליכם עם הצעה.",
+   "en": "SAY Room & Office with fragrance oils at a bundle price. Choose a version and your scents. Versions without a price: message us on WhatsApp for a quote."
+  },
+  "sizes": [
+   {
+    "label": "מכשיר + 10 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 1,
+    "img": "assets/products/bnd-ro-10.webp",
+    "cimg": {
+     "לבן קלאסי": "assets/products/bnd-ro-10-white.webp",
+     "שחור קלאסי": "assets/products/bnd-ro-10.webp"
+    }
+   },
+   {
+    "label": "מכשיר + 5×10 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 5,
+    "img": "assets/products/bnd-ro-5x10.webp",
+    "cimg": {
+     "לבן קלאסי": "assets/products/bnd-ro-5x10-white.webp",
+     "שחור קלאסי": "assets/products/bnd-ro-5x10.webp"
+    }
+   },
+   {
+    "label": "מכשיר + 10×10 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 10,
+    "img": "assets/products/bnd-ro-10x10.webp",
+    "cimg": {
+     "לבן קלאסי": "assets/products/bnd-ro-10x10-white.webp",
+     "שחור קלאסי": "assets/products/bnd-ro-10x10.webp"
+    }
+   },
+   {
+    "label": "מכשיר + 100 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 1,
+    "img": "assets/products/bnd-ro-100.webp",
+    "cimg": {
+     "לבן קלאסי": "assets/products/bnd-ro-100-white.webp",
+     "שחור קלאסי": "assets/products/bnd-ro-100.webp"
+    }
+   }
+  ],
+  "picks": 1,
+  "img": "assets/products/bnd-ro-10.webp",
+  "gallery": [
+   "assets/products/bnd-ro-5x10.webp",
+   "assets/products/bnd-ro-10x10.webp",
+   "assets/products/bnd-ro-100.webp"
+  ],
+  "fit": "cover",
+  "device": "say-room-office",
+  "options": [
+   {
+    "name": {
+     "he": "צבע",
+     "en": "Color"
+    },
+    "values": [
+     {
+      "he": "שחור קלאסי",
+      "en": "Black Classic"
+     },
+     {
+      "he": "לבן קלאסי",
+      "en": "White Classic"
+     }
+    ]
+   }
+  ],
+  "related": [
+   "kit-14",
+   "say-room-office",
+   "oil-king-david",
+   "oil-hilton"
+  ],
+  "pickFrom": [
+   "oil-bereshit",
+   "oil-royal-beach",
+   "oil-fattal",
+   "oil-kramim",
+   "oil-leonardo-boutique",
+   "oil-luxury-hotel",
+   "oil-carmel-forest",
+   "oil-resort",
+   "oil-king-david",
+   "oil-hilton",
+   "oil-queen-of-sheba",
+   "oil-renuar",
+   "oil-delta",
+   "oil-nautica",
+   "oil-gant",
+   "oil-castro",
+   "oil-mania",
+   "oil-factory",
+   "oil-say-boutique-signature",
+   "oil-boss",
+   "oil-calvin-klein",
+   "oil-tommy",
+   "oil-bleu-chanel",
+   "oil-creed",
+   "oil-abercrombie",
+   "oil-tom-ford",
+   "oil-baccarat",
+   "oil-paco-rabanne",
+   "oil-thomas-kosmala",
+   "oil-al-haramain",
+   "oil-212-sexy",
+   "oil-coco-chanel",
+   "oil-dior-sauvage",
+   "oil-dior-sport",
+   "oil-libre-ysl",
+   "oil-wild-bluebell",
+   "oil-black-orchid",
+   "oil-dior-homme",
+   "oil-tom-ford-beauty",
+   "oil-lacoste",
+   "oil-spa",
+   "oil-green-tea",
+   "oil-white-tea",
+   "oil-lemongrass",
+   "oil-mint",
+   "oil-lavender",
+   "oil-narcissus",
+   "oil-black-tea",
+   "oil-royal-amber",
+   "oil-time-rose",
+   "oil-golden",
+   "oil-vintage",
+   "oil-grand-heritage",
+   "oil-crisp-linen",
+   "oil-morning-dew",
+   "oil-white-musk",
+   "oil-imperial-jasmine",
+   "oil-white-sage",
+   "oil-golden-sandalwood",
+   "oil-sport",
+   "oil-tutti-frutti",
+   "oil-pure-vanilla",
+   "oil-vanilla-coffee",
+   "oil-lollipop",
+   "oil-sea-breeze",
+   "oil-soft-cotton",
+   "oil-zanzibar",
+   "oil-bubbles",
+   "oil-pure-rain"
+  ]
+ },
+ {
   "id": "bundle-say100-1l",
   "cat": "bundles",
-  "sub": "מכשירי בישום + מילוי",
+  "sub": "מארזים לבית",
   "name": {
    "he": "מארז SAY 100 + תמציות שמן",
    "en": "SAY 100 + oils bundle"
@@ -6004,7 +6522,7 @@
  {
   "id": "bundle-say150-1l",
   "cat": "bundles",
-  "sub": "מכשירי בישום + מילוי",
+  "sub": "מארזים לבית",
   "name": {
    "he": "מארז SAY 150 + תמציות שמן",
    "en": "SAY 150 + oils bundle"
@@ -6205,330 +6723,9 @@
   }
  },
  {
-  "id": "bundle-say300-1l",
-  "cat": "bundles",
-  "sub": "מכשירי בישום + מילוי",
-  "name": {
-   "he": "מארז SAY 300 + תמציות שמן",
-   "en": "SAY 300 + oils bundle"
-  },
-  "desc": {
-   "he": "מכשיר SAY 300 יחד עם תמציות שמן — במחיר מארז משתלם.\n\nההרכבים במארז: מכשיר + 1 ליטר · מכשיר + 2×500 מ\"ל · מכשיר + 4×250 מ\"ל · מכשיר + 5×100 מ\"ל.\nניחוחות לבחירה מתוך כל קולקציית התמציות שלנו.\n\nלהרכב שאין לו מחיר באתר — שלחו לנו הודעה בוואטסאפ ונחזור אליכם עם הצעה.",
-   "en": "SAY 300 with fragrance oils at a bundle price. Choose a version and your scents. Versions without a price: message us on WhatsApp for a quote."
-  },
-  "specs": [],
-  "sizes": [
-   {
-    "label": "מכשיר + 1 ליטר",
-    "price": 999,
-    "wholesale": 749,
-    "cost": 0,
-    "picks": 1,
-    "img": "assets/products/bnd-say300-1l.webp",
-    "cimg": {
-     "שחור דקורטיבי": "assets/products/bnd-say300-1l-gray.webp",
-     "שחור לבן דקורטיבי": "assets/products/bnd-say300-1l.webp"
-    }
-   },
-   {
-    "label": "מכשיר + 2×500 מ\"ל",
-    "price": 0,
-    "wholesale": 0,
-    "cost": 0,
-    "picks": 2,
-    "img": "assets/products/bnd-say300-2x500.webp",
-    "cimg": {
-     "שחור דקורטיבי": "assets/products/bnd-say300-2x500-gray.webp",
-     "שחור לבן דקורטיבי": "assets/products/bnd-say300-2x500.webp"
-    }
-   },
-   {
-    "label": "מכשיר + 4×250 מ\"ל",
-    "price": 0,
-    "wholesale": 0,
-    "cost": 0,
-    "picks": 4,
-    "img": "assets/products/bnd-say300-4x250.webp",
-    "cimg": {
-     "שחור דקורטיבי": "assets/products/bnd-say300-4x250-gray.webp",
-     "שחור לבן דקורטיבי": "assets/products/bnd-say300-4x250.webp"
-    }
-   },
-   {
-    "label": "מכשיר + 5×100 מ\"ל",
-    "price": 0,
-    "wholesale": 0,
-    "cost": 0,
-    "picks": 5,
-    "img": "assets/products/bnd-say300-5x100.webp",
-    "cimg": {
-     "שחור דקורטיבי": "assets/products/bnd-say300-5x100-gray.webp",
-     "שחור לבן דקורטיבי": "assets/products/bnd-say300-5x100.webp"
-    }
-   }
-  ],
-  "quote": false,
-  "img": "assets/products/bnd-say300-1l.webp",
-  "gallery": [
-   "assets/products/bnd-say300-2x500.webp",
-   "assets/products/bnd-say300-4x250.webp",
-   "assets/products/bnd-say300-5x100.webp"
-  ],
-  "fit": "cover",
-  "active": true,
-  "stock": 20,
-  "was": 1198,
-  "picks": 1,
-  "pickFrom": [
-   "oil-bereshit",
-   "oil-royal-beach",
-   "oil-fattal",
-   "oil-kramim",
-   "oil-leonardo-boutique",
-   "oil-luxury-hotel",
-   "oil-carmel-forest",
-   "oil-resort",
-   "oil-king-david",
-   "oil-hilton",
-   "oil-queen-of-sheba",
-   "oil-renuar",
-   "oil-delta",
-   "oil-nautica",
-   "oil-gant",
-   "oil-castro",
-   "oil-mania",
-   "oil-factory",
-   "oil-say-boutique-signature",
-   "oil-boss",
-   "oil-calvin-klein",
-   "oil-tommy",
-   "oil-bleu-chanel",
-   "oil-creed",
-   "oil-abercrombie",
-   "oil-tom-ford",
-   "oil-baccarat",
-   "oil-paco-rabanne",
-   "oil-thomas-kosmala",
-   "oil-al-haramain",
-   "oil-212-sexy",
-   "oil-coco-chanel",
-   "oil-dior-sauvage",
-   "oil-dior-sport",
-   "oil-libre-ysl",
-   "oil-wild-bluebell",
-   "oil-black-orchid",
-   "oil-dior-homme",
-   "oil-tom-ford-beauty",
-   "oil-lacoste",
-   "oil-spa",
-   "oil-green-tea",
-   "oil-white-tea",
-   "oil-lemongrass",
-   "oil-mint",
-   "oil-lavender",
-   "oil-narcissus",
-   "oil-black-tea",
-   "oil-royal-amber",
-   "oil-time-rose",
-   "oil-golden",
-   "oil-vintage",
-   "oil-grand-heritage",
-   "oil-crisp-linen",
-   "oil-morning-dew",
-   "oil-white-musk",
-   "oil-imperial-jasmine",
-   "oil-white-sage",
-   "oil-golden-sandalwood",
-   "oil-sport",
-   "oil-tutti-frutti",
-   "oil-pure-vanilla",
-   "oil-vanilla-coffee",
-   "oil-lollipop",
-   "oil-sea-breeze",
-   "oil-soft-cotton",
-   "oil-zanzibar",
-   "oil-bubbles",
-   "oil-pure-rain"
-  ],
-  "rev": 12,
-  "device": "say-300",
-  "options": [
-   {
-    "name": {
-     "he": "צבע",
-     "en": "Color"
-    },
-    "values": [
-     {
-      "he": "שחור לבן דקורטיבי",
-      "en": "Black White Decorative"
-     },
-     {
-      "he": "שחור דקורטיבי",
-      "en": "Black Decorative"
-     }
-    ]
-   }
-  ],
-  "related": [
-   "kit-14",
-   "say-300",
-   "oil-king-david",
-   "oil-hilton"
-  ],
-  "short": {
-   "he": "SAY 300 + תמציות לבחירה",
-   "en": "SAY 300 + oils bundle"
-  }
- },
- {
-  "id": "bundle-say400",
-  "cat": "bundles",
-  "sub": "מכשירי בישום + מילוי",
-  "specs": [],
-  "quote": false,
-  "active": true,
-  "stock": 20,
-  "tag": "new",
-  "rev": 1,
-  "name": {
-   "he": "מארז SAY 400 + תמציות שמן",
-   "en": "SAY 400 + oils bundle"
-  },
-  "short": {
-   "he": "SAY 400 + תמציות לבחירה",
-   "en": "SAY 400 + oils bundle"
-  },
-  "desc": {
-   "he": "מכשיר SAY 400 יחד עם תמציות שמן — במחיר מארז משתלם.\n\nההרכבים במארז: מכשיר + 1 ליטר · מכשיר + 2×500 מ\"ל · מכשיר + 4×250 מ\"ל · מכשיר + 5×100 מ\"ל.\nניחוחות לבחירה מתוך כל קולקציית התמציות שלנו.\n\nלהרכב שאין לו מחיר באתר — שלחו לנו הודעה בוואטסאפ ונחזור אליכם עם הצעה.",
-   "en": "SAY 400 with fragrance oils at a bundle price. Choose a version and your scents. Versions without a price: message us on WhatsApp for a quote."
-  },
-  "sizes": [
-   {
-    "label": "מכשיר + 1 ליטר",
-    "price": 0,
-    "wholesale": 0,
-    "cost": 0,
-    "picks": 1,
-    "img": "assets/products/bnd-say400-1l.webp"
-   },
-   {
-    "label": "מכשיר + 2×500 מ\"ל",
-    "price": 0,
-    "wholesale": 0,
-    "cost": 0,
-    "picks": 2,
-    "img": "assets/products/bnd-say400-2x500.webp"
-   },
-   {
-    "label": "מכשיר + 4×250 מ\"ל",
-    "price": 0,
-    "wholesale": 0,
-    "cost": 0,
-    "picks": 4,
-    "img": "assets/products/bnd-say400-4x250.webp"
-   },
-   {
-    "label": "מכשיר + 5×100 מ\"ל",
-    "price": 0,
-    "wholesale": 0,
-    "cost": 0,
-    "picks": 5,
-    "img": "assets/products/bnd-say400-5x100.webp"
-   }
-  ],
-  "picks": 1,
-  "img": "assets/products/bnd-say400-1l.webp",
-  "gallery": [
-   "assets/products/bnd-say400-2x500.webp",
-   "assets/products/bnd-say400-4x250.webp",
-   "assets/products/bnd-say400-5x100.webp"
-  ],
-  "fit": "cover",
-  "device": "say-400",
-  "options": [],
-  "related": [
-   "kit-14",
-   "say-400",
-   "oil-king-david",
-   "oil-hilton"
-  ],
-  "pickFrom": [
-   "oil-bereshit",
-   "oil-royal-beach",
-   "oil-fattal",
-   "oil-kramim",
-   "oil-leonardo-boutique",
-   "oil-luxury-hotel",
-   "oil-carmel-forest",
-   "oil-resort",
-   "oil-king-david",
-   "oil-hilton",
-   "oil-queen-of-sheba",
-   "oil-renuar",
-   "oil-delta",
-   "oil-nautica",
-   "oil-gant",
-   "oil-castro",
-   "oil-mania",
-   "oil-factory",
-   "oil-say-boutique-signature",
-   "oil-boss",
-   "oil-calvin-klein",
-   "oil-tommy",
-   "oil-bleu-chanel",
-   "oil-creed",
-   "oil-abercrombie",
-   "oil-tom-ford",
-   "oil-baccarat",
-   "oil-paco-rabanne",
-   "oil-thomas-kosmala",
-   "oil-al-haramain",
-   "oil-212-sexy",
-   "oil-coco-chanel",
-   "oil-dior-sauvage",
-   "oil-dior-sport",
-   "oil-libre-ysl",
-   "oil-wild-bluebell",
-   "oil-black-orchid",
-   "oil-dior-homme",
-   "oil-tom-ford-beauty",
-   "oil-lacoste",
-   "oil-spa",
-   "oil-green-tea",
-   "oil-white-tea",
-   "oil-lemongrass",
-   "oil-mint",
-   "oil-lavender",
-   "oil-narcissus",
-   "oil-black-tea",
-   "oil-royal-amber",
-   "oil-time-rose",
-   "oil-golden",
-   "oil-vintage",
-   "oil-grand-heritage",
-   "oil-crisp-linen",
-   "oil-morning-dew",
-   "oil-white-musk",
-   "oil-imperial-jasmine",
-   "oil-white-sage",
-   "oil-golden-sandalwood",
-   "oil-sport",
-   "oil-tutti-frutti",
-   "oil-pure-vanilla",
-   "oil-vanilla-coffee",
-   "oil-lollipop",
-   "oil-sea-breeze",
-   "oil-soft-cotton",
-   "oil-zanzibar",
-   "oil-bubbles",
-   "oil-pure-rain"
-  ]
- },
- {
   "id": "bundle-fresh",
   "cat": "bundles",
-  "sub": "מכשירי בישום + מילוי",
+  "sub": "מארזים לבית",
   "specs": [],
   "quote": false,
   "active": true,
@@ -6731,7 +6928,7 @@
  {
   "id": "bundle-style",
   "cat": "bundles",
-  "sub": "מכשירי בישום + מילוי",
+  "sub": "מארזים לבית",
   "specs": [],
   "quote": false,
   "active": true,
@@ -6914,9 +7111,330 @@
   ]
  },
  {
+  "id": "bundle-say300-1l",
+  "cat": "bundles",
+  "sub": "מארזים לעסקים",
+  "name": {
+   "he": "מארז SAY 300 + תמציות שמן",
+   "en": "SAY 300 + oils bundle"
+  },
+  "desc": {
+   "he": "מכשיר SAY 300 יחד עם תמציות שמן — במחיר מארז משתלם.\n\nההרכבים במארז: מכשיר + 1 ליטר · מכשיר + 2×500 מ\"ל · מכשיר + 4×250 מ\"ל · מכשיר + 5×100 מ\"ל.\nניחוחות לבחירה מתוך כל קולקציית התמציות שלנו.\n\nלהרכב שאין לו מחיר באתר — שלחו לנו הודעה בוואטסאפ ונחזור אליכם עם הצעה.",
+   "en": "SAY 300 with fragrance oils at a bundle price. Choose a version and your scents. Versions without a price: message us on WhatsApp for a quote."
+  },
+  "specs": [],
+  "sizes": [
+   {
+    "label": "מכשיר + 1 ליטר",
+    "price": 999,
+    "wholesale": 749,
+    "cost": 0,
+    "picks": 1,
+    "img": "assets/products/bnd-say300-1l.webp",
+    "cimg": {
+     "שחור דקורטיבי": "assets/products/bnd-say300-1l-gray.webp",
+     "שחור לבן דקורטיבי": "assets/products/bnd-say300-1l.webp"
+    }
+   },
+   {
+    "label": "מכשיר + 2×500 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 2,
+    "img": "assets/products/bnd-say300-2x500.webp",
+    "cimg": {
+     "שחור דקורטיבי": "assets/products/bnd-say300-2x500-gray.webp",
+     "שחור לבן דקורטיבי": "assets/products/bnd-say300-2x500.webp"
+    }
+   },
+   {
+    "label": "מכשיר + 4×250 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 4,
+    "img": "assets/products/bnd-say300-4x250.webp",
+    "cimg": {
+     "שחור דקורטיבי": "assets/products/bnd-say300-4x250-gray.webp",
+     "שחור לבן דקורטיבי": "assets/products/bnd-say300-4x250.webp"
+    }
+   },
+   {
+    "label": "מכשיר + 5×100 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 5,
+    "img": "assets/products/bnd-say300-5x100.webp",
+    "cimg": {
+     "שחור דקורטיבי": "assets/products/bnd-say300-5x100-gray.webp",
+     "שחור לבן דקורטיבי": "assets/products/bnd-say300-5x100.webp"
+    }
+   }
+  ],
+  "quote": false,
+  "img": "assets/products/bnd-say300-1l.webp",
+  "gallery": [
+   "assets/products/bnd-say300-2x500.webp",
+   "assets/products/bnd-say300-4x250.webp",
+   "assets/products/bnd-say300-5x100.webp"
+  ],
+  "fit": "cover",
+  "active": true,
+  "stock": 20,
+  "was": 1198,
+  "picks": 1,
+  "pickFrom": [
+   "oil-bereshit",
+   "oil-royal-beach",
+   "oil-fattal",
+   "oil-kramim",
+   "oil-leonardo-boutique",
+   "oil-luxury-hotel",
+   "oil-carmel-forest",
+   "oil-resort",
+   "oil-king-david",
+   "oil-hilton",
+   "oil-queen-of-sheba",
+   "oil-renuar",
+   "oil-delta",
+   "oil-nautica",
+   "oil-gant",
+   "oil-castro",
+   "oil-mania",
+   "oil-factory",
+   "oil-say-boutique-signature",
+   "oil-boss",
+   "oil-calvin-klein",
+   "oil-tommy",
+   "oil-bleu-chanel",
+   "oil-creed",
+   "oil-abercrombie",
+   "oil-tom-ford",
+   "oil-baccarat",
+   "oil-paco-rabanne",
+   "oil-thomas-kosmala",
+   "oil-al-haramain",
+   "oil-212-sexy",
+   "oil-coco-chanel",
+   "oil-dior-sauvage",
+   "oil-dior-sport",
+   "oil-libre-ysl",
+   "oil-wild-bluebell",
+   "oil-black-orchid",
+   "oil-dior-homme",
+   "oil-tom-ford-beauty",
+   "oil-lacoste",
+   "oil-spa",
+   "oil-green-tea",
+   "oil-white-tea",
+   "oil-lemongrass",
+   "oil-mint",
+   "oil-lavender",
+   "oil-narcissus",
+   "oil-black-tea",
+   "oil-royal-amber",
+   "oil-time-rose",
+   "oil-golden",
+   "oil-vintage",
+   "oil-grand-heritage",
+   "oil-crisp-linen",
+   "oil-morning-dew",
+   "oil-white-musk",
+   "oil-imperial-jasmine",
+   "oil-white-sage",
+   "oil-golden-sandalwood",
+   "oil-sport",
+   "oil-tutti-frutti",
+   "oil-pure-vanilla",
+   "oil-vanilla-coffee",
+   "oil-lollipop",
+   "oil-sea-breeze",
+   "oil-soft-cotton",
+   "oil-zanzibar",
+   "oil-bubbles",
+   "oil-pure-rain"
+  ],
+  "rev": 12,
+  "device": "say-300",
+  "options": [
+   {
+    "name": {
+     "he": "צבע",
+     "en": "Color"
+    },
+    "values": [
+     {
+      "he": "שחור לבן דקורטיבי",
+      "en": "Black White Decorative"
+     },
+     {
+      "he": "שחור דקורטיבי",
+      "en": "Black Decorative"
+     }
+    ]
+   }
+  ],
+  "related": [
+   "kit-14",
+   "say-300",
+   "oil-king-david",
+   "oil-hilton"
+  ],
+  "short": {
+   "he": "SAY 300 + תמציות לבחירה",
+   "en": "SAY 300 + oils bundle"
+  }
+ },
+ {
+  "id": "bundle-say400",
+  "cat": "bundles",
+  "sub": "מארזים לעסקים",
+  "specs": [],
+  "quote": false,
+  "active": true,
+  "stock": 20,
+  "tag": "new",
+  "rev": 1,
+  "name": {
+   "he": "מארז SAY 400 + תמציות שמן",
+   "en": "SAY 400 + oils bundle"
+  },
+  "short": {
+   "he": "SAY 400 + תמציות לבחירה",
+   "en": "SAY 400 + oils bundle"
+  },
+  "desc": {
+   "he": "מכשיר SAY 400 יחד עם תמציות שמן — במחיר מארז משתלם.\n\nההרכבים במארז: מכשיר + 1 ליטר · מכשיר + 2×500 מ\"ל · מכשיר + 4×250 מ\"ל · מכשיר + 5×100 מ\"ל.\nניחוחות לבחירה מתוך כל קולקציית התמציות שלנו.\n\nלהרכב שאין לו מחיר באתר — שלחו לנו הודעה בוואטסאפ ונחזור אליכם עם הצעה.",
+   "en": "SAY 400 with fragrance oils at a bundle price. Choose a version and your scents. Versions without a price: message us on WhatsApp for a quote."
+  },
+  "sizes": [
+   {
+    "label": "מכשיר + 1 ליטר",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 1,
+    "img": "assets/products/bnd-say400-1l.webp"
+   },
+   {
+    "label": "מכשיר + 2×500 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 2,
+    "img": "assets/products/bnd-say400-2x500.webp"
+   },
+   {
+    "label": "מכשיר + 4×250 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 4,
+    "img": "assets/products/bnd-say400-4x250.webp"
+   },
+   {
+    "label": "מכשיר + 5×100 מ\"ל",
+    "price": 0,
+    "wholesale": 0,
+    "cost": 0,
+    "picks": 5,
+    "img": "assets/products/bnd-say400-5x100.webp"
+   }
+  ],
+  "picks": 1,
+  "img": "assets/products/bnd-say400-1l.webp",
+  "gallery": [
+   "assets/products/bnd-say400-2x500.webp",
+   "assets/products/bnd-say400-4x250.webp",
+   "assets/products/bnd-say400-5x100.webp"
+  ],
+  "fit": "cover",
+  "device": "say-400",
+  "options": [],
+  "related": [
+   "kit-14",
+   "say-400",
+   "oil-king-david",
+   "oil-hilton"
+  ],
+  "pickFrom": [
+   "oil-bereshit",
+   "oil-royal-beach",
+   "oil-fattal",
+   "oil-kramim",
+   "oil-leonardo-boutique",
+   "oil-luxury-hotel",
+   "oil-carmel-forest",
+   "oil-resort",
+   "oil-king-david",
+   "oil-hilton",
+   "oil-queen-of-sheba",
+   "oil-renuar",
+   "oil-delta",
+   "oil-nautica",
+   "oil-gant",
+   "oil-castro",
+   "oil-mania",
+   "oil-factory",
+   "oil-say-boutique-signature",
+   "oil-boss",
+   "oil-calvin-klein",
+   "oil-tommy",
+   "oil-bleu-chanel",
+   "oil-creed",
+   "oil-abercrombie",
+   "oil-tom-ford",
+   "oil-baccarat",
+   "oil-paco-rabanne",
+   "oil-thomas-kosmala",
+   "oil-al-haramain",
+   "oil-212-sexy",
+   "oil-coco-chanel",
+   "oil-dior-sauvage",
+   "oil-dior-sport",
+   "oil-libre-ysl",
+   "oil-wild-bluebell",
+   "oil-black-orchid",
+   "oil-dior-homme",
+   "oil-tom-ford-beauty",
+   "oil-lacoste",
+   "oil-spa",
+   "oil-green-tea",
+   "oil-white-tea",
+   "oil-lemongrass",
+   "oil-mint",
+   "oil-lavender",
+   "oil-narcissus",
+   "oil-black-tea",
+   "oil-royal-amber",
+   "oil-time-rose",
+   "oil-golden",
+   "oil-vintage",
+   "oil-grand-heritage",
+   "oil-crisp-linen",
+   "oil-morning-dew",
+   "oil-white-musk",
+   "oil-imperial-jasmine",
+   "oil-white-sage",
+   "oil-golden-sandalwood",
+   "oil-sport",
+   "oil-tutti-frutti",
+   "oil-pure-vanilla",
+   "oil-vanilla-coffee",
+   "oil-lollipop",
+   "oil-sea-breeze",
+   "oil-soft-cotton",
+   "oil-zanzibar",
+   "oil-bubbles",
+   "oil-pure-rain"
+  ]
+ },
+ {
   "id": "bundle-ads",
   "cat": "bundles",
-  "sub": "מכשירי בישום + מילוי",
+  "sub": "מארזים לעסקים",
   "specs": [],
   "quote": false,
   "active": true,
@@ -7042,7 +7560,7 @@
  {
   "id": "bundle-5x100",
   "cat": "bundles",
-  "sub": "מכשירי בישום + מילוי",
+  "sub": "מארזי תמציות",
   "name": {
    "he": "מארז תמציות שמן",
    "en": "Fragrance oils bundle"
@@ -7215,524 +7733,6 @@
    "oil-king-david",
    "oil-hilton",
    "say-100"
-  ]
- },
- {
-  "id": "bundle-car",
-  "cat": "bundles",
-  "sub": "מכשירי בישום + מילוי",
-  "specs": [],
-  "quote": false,
-  "active": true,
-  "stock": 20,
-  "tag": "new",
-  "rev": 2,
-  "name": {
-   "he": "מארז SAY CAR + תמציות שמן",
-   "en": "SAY Car + oils bundle"
-  },
-  "short": {
-   "he": "SAY CAR + תמציות לבחירה",
-   "en": "SAY Car + oils bundle"
-  },
-  "desc": {
-   "he": "מכשיר SAY CAR לרכב יחד עם תמציות שמן — במחיר מארז משתלם.\n\nההרכבים במארז: מכשיר + 2×100 מ\"ל · מכשיר + 4×10 מ\"ל · מכשיר + 10×10 מ\"ל · 2 מכשירים + 10×10 מ\"ל.\nניחוחות לבחירה מתוך כל קולקציית התמציות שלנו.\n\nלהרכב שאין לו מחיר באתר — שלחו לנו הודעה בוואטסאפ ונחזור אליכם עם הצעה.",
-   "en": "SAY Car with fragrance oils at a bundle price. Choose a version and your scents. Versions without a price: message us on WhatsApp for a quote."
-  },
-  "sizes": [
-   {
-    "label": "מכשיר + 2×100 מ\"ל",
-    "price": 0,
-    "wholesale": 0,
-    "cost": 0,
-    "picks": 2,
-    "img": "assets/products/bnd-car-st-2x100.webp",
-    "cimg": {
-     "כסף": "assets/products/bnd-car-st-2x100-silver.webp",
-     "שחור": "assets/products/bnd-car-st-2x100-black.webp",
-     "זהב": "assets/products/bnd-car-st-2x100.webp"
-    }
-   },
-   {
-    "label": "מכשיר + 4×10 מ\"ל",
-    "price": 0,
-    "wholesale": 0,
-    "cost": 0,
-    "picks": 4,
-    "img": "assets/products/bnd-car-st-4x10.webp",
-    "cimg": {
-     "כסף": "assets/products/bnd-car-st-4x10-silver.webp",
-     "שחור": "assets/products/bnd-car-st-4x10-black.webp",
-     "זהב": "assets/products/bnd-car-st-4x10.webp"
-    }
-   },
-   {
-    "label": "מכשיר + 10×10 מ\"ל",
-    "price": 0,
-    "wholesale": 0,
-    "cost": 0,
-    "picks": 10,
-    "img": "assets/products/bnd-car-st-10x10.webp",
-    "cimg": {
-     "כסף": "assets/products/bnd-car-st-10x10-silver.webp",
-     "שחור": "assets/products/bnd-car-st-10x10-black.webp",
-     "זהב": "assets/products/bnd-car-st-10x10.webp"
-    }
-   },
-   {
-    "label": "2 מכשירים + 10×10 מ\"ל",
-    "price": 0,
-    "wholesale": 0,
-    "cost": 0,
-    "picks": 10,
-    "img": "assets/products/bnd-car-st-2dev-10x10.webp",
-    "cimg": {
-     "כסף": "assets/products/bnd-car-st-2dev-10x10-silver.webp",
-     "שחור": "assets/products/bnd-car-st-2dev-10x10-black.webp",
-     "זהב": "assets/products/bnd-car-st-2dev-10x10.webp"
-    }
-   }
-  ],
-  "picks": 1,
-  "img": "assets/products/bnd-car-st-2x100.webp",
-  "gallery": [
-   "assets/products/bnd-car-st-4x10.webp",
-   "assets/products/bnd-car-st-10x10.webp",
-   "assets/products/bnd-car-st-2dev-10x10.webp",
-   "assets/products/bnd-car-in-2x100.webp",
-   "assets/products/bnd-car-in-4x10.webp",
-   "assets/products/bnd-car-in-10x10.webp",
-   "assets/products/bnd-car-in-2dev-10x10.webp"
-  ],
-  "fit": "cover",
-  "device": "say-car",
-  "options": [
-   {
-    "name": {
-     "he": "צבע",
-     "en": "Color"
-    },
-    "values": [
-     {
-      "he": "זהב",
-      "en": "Gold"
-     },
-     {
-      "he": "כסף",
-      "en": "Silver"
-     },
-     {
-      "he": "שחור",
-      "en": "Black"
-     }
-    ]
-   }
-  ],
-  "related": [
-   "kit-14",
-   "say-car",
-   "oil-king-david",
-   "oil-hilton"
-  ],
-  "pickFrom": [
-   "oil-bereshit",
-   "oil-royal-beach",
-   "oil-fattal",
-   "oil-kramim",
-   "oil-leonardo-boutique",
-   "oil-luxury-hotel",
-   "oil-carmel-forest",
-   "oil-resort",
-   "oil-king-david",
-   "oil-hilton",
-   "oil-queen-of-sheba",
-   "oil-renuar",
-   "oil-delta",
-   "oil-nautica",
-   "oil-gant",
-   "oil-castro",
-   "oil-mania",
-   "oil-factory",
-   "oil-say-boutique-signature",
-   "oil-boss",
-   "oil-calvin-klein",
-   "oil-tommy",
-   "oil-bleu-chanel",
-   "oil-creed",
-   "oil-abercrombie",
-   "oil-tom-ford",
-   "oil-baccarat",
-   "oil-paco-rabanne",
-   "oil-thomas-kosmala",
-   "oil-al-haramain",
-   "oil-212-sexy",
-   "oil-coco-chanel",
-   "oil-dior-sauvage",
-   "oil-dior-sport",
-   "oil-libre-ysl",
-   "oil-wild-bluebell",
-   "oil-black-orchid",
-   "oil-dior-homme",
-   "oil-tom-ford-beauty",
-   "oil-lacoste",
-   "oil-spa",
-   "oil-green-tea",
-   "oil-white-tea",
-   "oil-lemongrass",
-   "oil-mint",
-   "oil-lavender",
-   "oil-narcissus",
-   "oil-black-tea",
-   "oil-royal-amber",
-   "oil-time-rose",
-   "oil-golden",
-   "oil-vintage",
-   "oil-grand-heritage",
-   "oil-crisp-linen",
-   "oil-morning-dew",
-   "oil-white-musk",
-   "oil-imperial-jasmine",
-   "oil-white-sage",
-   "oil-golden-sandalwood",
-   "oil-sport",
-   "oil-tutti-frutti",
-   "oil-pure-vanilla",
-   "oil-vanilla-coffee",
-   "oil-lollipop",
-   "oil-sea-breeze",
-   "oil-soft-cotton",
-   "oil-zanzibar",
-   "oil-bubbles",
-   "oil-pure-rain"
-  ]
- },
- {
-  "id": "bundle-ro",
-  "cat": "bundles",
-  "sub": "מכשירי בישום + מילוי",
-  "specs": [],
-  "quote": false,
-  "active": true,
-  "stock": 20,
-  "tag": "new",
-  "rev": 1,
-  "name": {
-   "he": "מארז SAY room & office + תמציות שמן",
-   "en": "SAY Room & Office + oils bundle"
-  },
-  "short": {
-   "he": "SAY room & office + תמציות",
-   "en": "SAY Room & Office + oils bundle"
-  },
-  "desc": {
-   "he": "מכשיר SAY room & office יחד עם תמציות שמן — במחיר מארז משתלם.\n\nההרכבים במארז: מכשיר + 10 מ\"ל · מכשיר + 5×10 מ\"ל · מכשיר + 10×10 מ\"ל · מכשיר + 100 מ\"ל.\nניחוחות לבחירה מתוך כל קולקציית התמציות שלנו.\n\nלהרכב שאין לו מחיר באתר — שלחו לנו הודעה בוואטסאפ ונחזור אליכם עם הצעה.",
-   "en": "SAY Room & Office with fragrance oils at a bundle price. Choose a version and your scents. Versions without a price: message us on WhatsApp for a quote."
-  },
-  "sizes": [
-   {
-    "label": "מכשיר + 10 מ\"ל",
-    "price": 0,
-    "wholesale": 0,
-    "cost": 0,
-    "picks": 1,
-    "img": "assets/products/bnd-ro-10.webp",
-    "cimg": {
-     "לבן קלאסי": "assets/products/bnd-ro-10-white.webp",
-     "שחור קלאסי": "assets/products/bnd-ro-10.webp"
-    }
-   },
-   {
-    "label": "מכשיר + 5×10 מ\"ל",
-    "price": 0,
-    "wholesale": 0,
-    "cost": 0,
-    "picks": 5,
-    "img": "assets/products/bnd-ro-5x10.webp",
-    "cimg": {
-     "לבן קלאסי": "assets/products/bnd-ro-5x10-white.webp",
-     "שחור קלאסי": "assets/products/bnd-ro-5x10.webp"
-    }
-   },
-   {
-    "label": "מכשיר + 10×10 מ\"ל",
-    "price": 0,
-    "wholesale": 0,
-    "cost": 0,
-    "picks": 10,
-    "img": "assets/products/bnd-ro-10x10.webp",
-    "cimg": {
-     "לבן קלאסי": "assets/products/bnd-ro-10x10-white.webp",
-     "שחור קלאסי": "assets/products/bnd-ro-10x10.webp"
-    }
-   },
-   {
-    "label": "מכשיר + 100 מ\"ל",
-    "price": 0,
-    "wholesale": 0,
-    "cost": 0,
-    "picks": 1,
-    "img": "assets/products/bnd-ro-100.webp",
-    "cimg": {
-     "לבן קלאסי": "assets/products/bnd-ro-100-white.webp",
-     "שחור קלאסי": "assets/products/bnd-ro-100.webp"
-    }
-   }
-  ],
-  "picks": 1,
-  "img": "assets/products/bnd-ro-10.webp",
-  "gallery": [
-   "assets/products/bnd-ro-5x10.webp",
-   "assets/products/bnd-ro-10x10.webp",
-   "assets/products/bnd-ro-100.webp"
-  ],
-  "fit": "cover",
-  "device": "say-room-office",
-  "options": [
-   {
-    "name": {
-     "he": "צבע",
-     "en": "Color"
-    },
-    "values": [
-     {
-      "he": "שחור קלאסי",
-      "en": "Black Classic"
-     },
-     {
-      "he": "לבן קלאסי",
-      "en": "White Classic"
-     }
-    ]
-   }
-  ],
-  "related": [
-   "kit-14",
-   "say-room-office",
-   "oil-king-david",
-   "oil-hilton"
-  ],
-  "pickFrom": [
-   "oil-bereshit",
-   "oil-royal-beach",
-   "oil-fattal",
-   "oil-kramim",
-   "oil-leonardo-boutique",
-   "oil-luxury-hotel",
-   "oil-carmel-forest",
-   "oil-resort",
-   "oil-king-david",
-   "oil-hilton",
-   "oil-queen-of-sheba",
-   "oil-renuar",
-   "oil-delta",
-   "oil-nautica",
-   "oil-gant",
-   "oil-castro",
-   "oil-mania",
-   "oil-factory",
-   "oil-say-boutique-signature",
-   "oil-boss",
-   "oil-calvin-klein",
-   "oil-tommy",
-   "oil-bleu-chanel",
-   "oil-creed",
-   "oil-abercrombie",
-   "oil-tom-ford",
-   "oil-baccarat",
-   "oil-paco-rabanne",
-   "oil-thomas-kosmala",
-   "oil-al-haramain",
-   "oil-212-sexy",
-   "oil-coco-chanel",
-   "oil-dior-sauvage",
-   "oil-dior-sport",
-   "oil-libre-ysl",
-   "oil-wild-bluebell",
-   "oil-black-orchid",
-   "oil-dior-homme",
-   "oil-tom-ford-beauty",
-   "oil-lacoste",
-   "oil-spa",
-   "oil-green-tea",
-   "oil-white-tea",
-   "oil-lemongrass",
-   "oil-mint",
-   "oil-lavender",
-   "oil-narcissus",
-   "oil-black-tea",
-   "oil-royal-amber",
-   "oil-time-rose",
-   "oil-golden",
-   "oil-vintage",
-   "oil-grand-heritage",
-   "oil-crisp-linen",
-   "oil-morning-dew",
-   "oil-white-musk",
-   "oil-imperial-jasmine",
-   "oil-white-sage",
-   "oil-golden-sandalwood",
-   "oil-sport",
-   "oil-tutti-frutti",
-   "oil-pure-vanilla",
-   "oil-vanilla-coffee",
-   "oil-lollipop",
-   "oil-sea-breeze",
-   "oil-soft-cotton",
-   "oil-zanzibar",
-   "oil-bubbles",
-   "oil-pure-rain"
-  ]
- },
- {
-  "id": "bundle-mini",
-  "cat": "bundles",
-  "sub": "מכשירי בישום + מילוי",
-  "specs": [],
-  "quote": false,
-  "active": true,
-  "stock": 20,
-  "tag": "new",
-  "rev": 1,
-  "name": {
-   "he": "מארז SAY MINI + תמציות שמן",
-   "en": "SAY MINI + oils bundle"
-  },
-  "short": {
-   "he": "SAY MINI + תמציות",
-   "en": "SAY MINI + oils bundle"
-  },
-  "desc": {
-   "he": "מכשיר SAY MINI יחד עם תמציות שמן — במחיר מארז משתלם.\n\nההרכבים במארז: מכשיר + 5×10 מ\"ל · 2 מכשירים + 10×10 מ\"ל.\nניחוחות לבחירה מתוך כל קולקציית התמציות שלנו.\n\nלהרכב שאין לו מחיר באתר — שלחו לנו הודעה בוואטסאפ ונחזור אליכם עם הצעה.",
-   "en": "SAY MINI with fragrance oils at a bundle price. Choose a version and your scents. Versions without a price: message us on WhatsApp for a quote."
-  },
-  "sizes": [
-   {
-    "label": "מכשיר + 5×10 מ\"ל",
-    "price": 0,
-    "wholesale": 0,
-    "cost": 0,
-    "picks": 5,
-    "img": "assets/products/bnd-mini-1-5x10.webp",
-    "cimg": {
-     "שחור": "assets/products/bnd-mini-1-5x10-black.webp",
-     "אדום": "assets/products/bnd-mini-1-5x10-red.webp",
-     "לבן": "assets/products/bnd-mini-1-5x10.webp"
-    }
-   },
-   {
-    "label": "2 מכשירים + 10×10 מ\"ל",
-    "price": 0,
-    "wholesale": 0,
-    "cost": 0,
-    "picks": 10,
-    "img": "assets/products/bnd-mini-2-10x10.webp"
-   }
-  ],
-  "picks": 1,
-  "img": "assets/products/bnd-mini-1-5x10.webp",
-  "gallery": [
-   "assets/products/bnd-mini-2-10x10.webp"
-  ],
-  "fit": "cover",
-  "device": "say-mini",
-  "options": [
-   {
-    "name": {
-     "he": "צבע",
-     "en": "Color"
-    },
-    "values": [
-     {
-      "he": "לבן",
-      "en": "White"
-     },
-     {
-      "he": "שחור",
-      "en": "Black"
-     },
-     {
-      "he": "אדום",
-      "en": "Red"
-     }
-    ]
-   }
-  ],
-  "related": [
-   "kit-14",
-   "say-mini",
-   "oil-king-david",
-   "oil-hilton"
-  ],
-  "pickFrom": [
-   "oil-bereshit",
-   "oil-royal-beach",
-   "oil-fattal",
-   "oil-kramim",
-   "oil-leonardo-boutique",
-   "oil-luxury-hotel",
-   "oil-carmel-forest",
-   "oil-resort",
-   "oil-king-david",
-   "oil-hilton",
-   "oil-queen-of-sheba",
-   "oil-renuar",
-   "oil-delta",
-   "oil-nautica",
-   "oil-gant",
-   "oil-castro",
-   "oil-mania",
-   "oil-factory",
-   "oil-say-boutique-signature",
-   "oil-boss",
-   "oil-calvin-klein",
-   "oil-tommy",
-   "oil-bleu-chanel",
-   "oil-creed",
-   "oil-abercrombie",
-   "oil-tom-ford",
-   "oil-baccarat",
-   "oil-paco-rabanne",
-   "oil-thomas-kosmala",
-   "oil-al-haramain",
-   "oil-212-sexy",
-   "oil-coco-chanel",
-   "oil-dior-sauvage",
-   "oil-dior-sport",
-   "oil-libre-ysl",
-   "oil-wild-bluebell",
-   "oil-black-orchid",
-   "oil-dior-homme",
-   "oil-tom-ford-beauty",
-   "oil-lacoste",
-   "oil-spa",
-   "oil-green-tea",
-   "oil-white-tea",
-   "oil-lemongrass",
-   "oil-mint",
-   "oil-lavender",
-   "oil-narcissus",
-   "oil-black-tea",
-   "oil-royal-amber",
-   "oil-time-rose",
-   "oil-golden",
-   "oil-vintage",
-   "oil-grand-heritage",
-   "oil-crisp-linen",
-   "oil-morning-dew",
-   "oil-white-musk",
-   "oil-imperial-jasmine",
-   "oil-white-sage",
-   "oil-golden-sandalwood",
-   "oil-sport",
-   "oil-tutti-frutti",
-   "oil-pure-vanilla",
-   "oil-vanilla-coffee",
-   "oil-lollipop",
-   "oil-sea-breeze",
-   "oil-soft-cotton",
-   "oil-zanzibar",
-   "oil-bubbles",
-   "oil-pure-rain"
   ]
  },
  {

@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261211114134';
-import { t, L, getLang } from './i18n.js?v=261211114134';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261211114134';
-import * as db from './db.js?v=261211114134';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261212170829';
+import { t, L, getLang } from './i18n.js?v=261212170829';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261212170829';
+import * as db from './db.js?v=261212170829';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -162,6 +162,8 @@ const heroPic = (base, first) => html`<picture><source media="(min-width: 900px)
 const HOME_FILMS = [
   { v: 'assets/video/say-100-film', pid: 'say-100', href: '#/product/say-100', he: 'SAY 100', en: 'SAY 100', k: 'SCENT DIFFUSERS', t: ['יוקרה שמרגישים', 'Luxury you can feel'], e: ['בכל חלל.', 'in every space.'],
     d: ['מפיצי ריח שקטים בעיצוב יוקרתי — ריח של מלון בוטיק, בבית ובעסק.', 'Silent, beautifully designed diffusers — a boutique-hotel scent at home and at work.'], go: ['לכל מפיצי הריח', 'All diffusers'], to: '#/shop/diffusers' },
+  { v: 'assets/video/bundles-film', pid: 'bundle-say100-1l', href: '#/shop/bundles', he: 'מארזים משתלמים', en: 'Value bundles', k: 'VALUE BUNDLES', t: ['מכשיר ותמצית', 'A device and an oil'], e: ['במארז אחד.', 'in one box.'],
+    d: ['מפיץ ריח ותמציות שמן במארז אחד — חוויית בישום שלמה, במחיר שמשתלם יותר.', 'A diffuser and fragrance oils in one box — the whole experience, for less.'], go: ['לכל המארזים', 'All bundles'], to: '#/shop/bundles' },
   { v: 'assets/video/kit-14-film', pid: 'kit-14', href: '#/product/kit-14', he: 'ערכת 14 ריחות', en: '14-scent kit', k: 'PERFUME OILS', t: ['14 ריחות.', '14 scents.'], e: ['מסע אחד.', 'One journey.'],
     d: ['פותחים, מריחים ומגלים את ריח החתימה שלכם — לפני שקונים בקבוק גדול.', 'Open, smell and find your signature scent before buying a big bottle.'], go: ['לכל תמציות השמן', 'All fragrance oils'], to: '#/shop/oils' },
   { v: 'assets/video/hair-film', href: '#/shop/hair', he: 'טיפוח השיער · OLIÈRE', en: 'Hair care · OLIÈRE', k: 'HAIR CARE', t: ['טיפוח מקצועי', 'Professional care'], e: ['בניחוח יוקרתי.', 'with a luxury scent.'],
@@ -192,12 +194,15 @@ const DEALS = [['bundle-say300-1l', [['say-300'], ['oil', '1 ליטר']]], ['bun
 function dealsSection() {
   const items = ['bundle-say150-1l', 'bundle-say300-1l', 'bundle-car', 'bundle-say100-1l'].map((id) => db.product(id)).filter((p) => p && p.active !== false);
   if (!items.length) return '';
-  return html`<section class="hs dl" aria-labelledby="dl-t"><div class="wrap">${homeHead('VALUE BUNDLES', html`<span id="dl-t">${T('מארזים משתלמים', 'Value bundles')}</span>`, '#/shop/bundles', T('לכל המארזים', 'All bundles'))}
-    <div class="grid shop-grid">${items.map((p) => card(p))}</div></div></section>`;
+  return html`<section class="hs dl" aria-labelledby="dl-t"><div class="wrap">${homeHead('VALUE BUNDLES', html`<span id="dl-t">${T('מארזים משתלמים', 'Value bundles')}</span>`)}
+    <div class="grid shop-grid">${items.map((p) => card(p))}</div>
+    ${homeGo('#/shop/bundles', T('לכל המארזים', 'All bundles'))}</div></section>`;
 }
 
 // Home: a slim band of films, then the shop in the owner's order.
-const homeHead = (k, h, href, go) => html`<header class="hs-h lst-h"><span class="lst-k latin">${k}</span><h2>${h}</h2><i class="lst-orn" aria-hidden="true"></i>${href ? html`<a class="hs-go" href="${href}">${go} <span aria-hidden="true">${arrow()}</span></a>` : ''}</header>`;
+const homeHead = (k, h) => html`<header class="hs-h lst-h"><span class="lst-k latin">${k}</span><h2>${h}</h2><i class="lst-orn" aria-hidden="true"></i></header>`;
+// The way on to the whole category sits under the cards, where the visitor has just finished looking.
+const homeGo = (href, go) => html`<p class="hs-more"><a class="hs-go" href="${href}">${go} <span aria-hidden="true">${arrow()}</span></a></p>`;
 const homeTiles = (items, cls = '') => html`<div class="hs-tiles ${cls}">${items.map((x) => html`<a class="hs-t" href="${x.href}"><span class="hs-ti ${x.studio ? 'studio' : ''}"><img src="${small(x.img)}" alt="" loading="lazy" width="500" height="500"></span><b>${x.title}</b>${x.sub ? html`<small>${x.sub}</small>` : ''}</a>`)}</div>`;
 export function home() {
   const all = active(); const P = (ids) => ids.map((id) => db.product(id)).filter((p) => p && p.active !== false && !p.addon);
@@ -222,35 +227,41 @@ export function home() {
 
   <ul class="usp" aria-label="${T('למה SAY', 'Why SAY')}"><li><b>5</b>${T('שנות פעילות', 'years in business')}</li><li><b>₪</b>${T('מחירי יבואן לצרכן', 'importer prices')}</li><li><b>✦</b>${T('התאמת ניחוח לבית ולעסק', 'scent matching for home & business')}</li><li><b>${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>')}</b>${T('משלוחים לכל הארץ', 'delivery nationwide')}</li></ul>
 
-  <nav class="hxc hxc4" aria-label="${t('categories')}"><div class="wrap"><div class="hxc-row">${[['diffusers', 'assets/products/say-150-white-front.webp'], ['oils'], ['bundles', 'assets/products/bnd-say150-1l.webp'], ['hair', 'assets/products/ol-set-ce-all.webp']].map(([id, img]) => { const c = CATEGORIES.find((x) => x.id === id); return c ? html`<a href="#/shop/${id}"><span class="hxc-img"><img src="${small(img || c.img)}" alt="" width="120" height="120" loading="lazy"></span><b>${L(c)}</b></a>` : ''; })}</div></div></nav>
+  <nav class="hxc hxc4 hxc6" aria-label="${t('categories')}"><div class="wrap"><div class="hxc-row">${[['diffusers', 'assets/products/say-150-white-front.webp'], ['bundles', 'assets/products/bnd-say150-1l.webp'], ['oils'], ['hair', 'assets/products/ol-set-ce-all.webp'], ['home', 'assets/products/set-nikita.webp'], ['glass']].map(([id, img]) => { const c = CATEGORIES.find((x) => x.id === id); return c ? html`<a href="#/shop/${id}"><span class="hxc-img"><img src="${small(img || c.img)}" alt="" width="120" height="120" loading="lazy"></span><b>${L(c)}</b></a>` : ''; })}</div></div></nav>
 
-  <section class="hs hxp" aria-labelledby="hs1"><div class="wrap">${homeHead('BEST SELLERS', html`<span id="hs1">${T('הכי נמכרים', 'Best sellers')}</span>`, '#/shop', T('לכל המוצרים', 'Shop all'))}
-    <div class="grid shop-grid hxp-grid">${P(['say-100', 'oil-king-david', 'say-150', 'kit-14']).map((p) => card(p))}</div></div></section>
+  <section class="hs hxp" aria-labelledby="hs1"><div class="wrap">${homeHead('BEST SELLERS', html`<span id="hs1">${T('הכי נמכרים', 'Best sellers')}</span>`)}
+    <div class="grid shop-grid hxp-grid">${P(['say-100', 'oil-king-david', 'say-150', 'kit-14']).map((p) => card(p))}</div>
+    ${homeGo('#/shop', T('לכל המוצרים', 'Shop all'))}</div></section>
 
   ${dealsSection()}
 
-  <section class="hs" aria-labelledby="hs3"><div class="wrap">${homeHead('SCENT DIFFUSERS', html`<span id="hs3">${T('מפיצי ריח', 'Scent diffusers')}</span>`, '#/shop/diffusers', T(`לכל ${count((x) => x.cat === 'diffusers')} המפיצים`, 'All diffusers'))}
-    <div class="grid shop-grid">${P(['say-car', 'say-100', 'say-150', 'say-300']).map((p) => card(p))}</div></div></section>
+  <section class="hs" aria-labelledby="hs3"><div class="wrap">${homeHead('SCENT DIFFUSERS', html`<span id="hs3">${T('מפיצי ריח', 'Scent diffusers')}</span>`)}
+    <div class="grid shop-grid">${P(['say-car', 'say-100', 'say-150', 'say-300']).map((p) => card(p))}</div>
+    ${homeGo('#/shop/diffusers', T(`לכל ${count((x) => x.cat === 'diffusers')} המפיצים`, 'All diffusers'))}</div></section>
 
-  <section class="hs" aria-labelledby="hs4"><div class="wrap">${homeHead('PERFUME OILS', html`<span id="hs4">${T('תמציות שמן', 'Fragrance oils')}</span>`, '#/shop/oils', T(`לכל ${count((x) => x.cat === 'oils' && !x.picks)} התמציות`, 'All oils'))}
+  <section class="hs" aria-labelledby="hs4"><div class="wrap">${homeHead('PERFUME OILS', html`<span id="hs4">${T('תמציות שמן', 'Fragrance oils')}</span>`)}
     <a class="hs-finder" href="#/finder"><span><small>${T('לא בטוחים?', 'Not sure?')}</small><b>${T('מצאו את הריח שלכם ב־30 שניות', 'Find your scent in 30 seconds')}</b></span><i aria-hidden="true">${arrow()}</i></a>
-    ${homeTiles(oilSubs.map(([s2, h]) => ({ img: subImg('oils', s2), title: T(h, subName(s2)), sub: `${count((x) => x.sub === s2)} ${T('ריחות', 'scents')}`, href: `#/shop/oils/${encodeURIComponent(s2)}` })))}</div></section>
+    ${homeTiles(oilSubs.map(([s2, h]) => ({ img: subImg('oils', s2), title: T(h, subName(s2)), sub: `${count((x) => x.sub === s2)} ${T('ריחות', 'scents')}`, href: `#/shop/oils/${encodeURIComponent(s2)}` })))}
+    ${homeGo('#/shop/oils', T(`לכל ${count((x) => x.cat === 'oils' && !x.picks)} התמציות`, 'All oils'))}</div></section>
 
   <section class="hs-club" aria-labelledby="hcl"><div class="wrap hs-club-in"><span class="hs-cl-k latin">SAY CLUB</span><p id="hcl"><b>${T('הצטרפו למועדון', 'Join the club')}</b>${T(' — 15% הנחה בהזמנה הראשונה, נקודות על כל קנייה ומתנה ביום ההולדת.', ' — 15% off your first order, points on every purchase and a birthday treat.')}</p><button class="ch-go" type="button" data-action="join-club">${T('להצטרפות', 'Join')} <span aria-hidden="true">›</span></button></div></section>
 
-  <section class="hs" aria-labelledby="hs5"><div class="wrap">${homeHead('HAIR CARE · OLIÈRE PARIS', html`<span id="hs5">${T('טיפוח השיער', 'Hair care')}</span>`, '#/shop/hair', T('לכל מוצרי השיער', 'All hair care'))}
-    ${homeTiles(hairSets.map(([line, img]) => ({ img: `assets/products/${img}.webp`, title: line, sub: T('ערכת טיפוח', 'Care set'), href: `#/shop/hair/${encodeURIComponent(line)}` })), 'sets')}</div></section>
+  <section class="hs" aria-labelledby="hs5"><div class="wrap">${homeHead('HAIR CARE · OLIÈRE PARIS', html`<span id="hs5">${T('טיפוח השיער', 'Hair care')}</span>`)}
+    ${homeTiles(hairSets.map(([line, img]) => ({ img: `assets/products/${img}.webp`, title: line, sub: T('ערכת טיפוח', 'Care set'), href: `#/shop/hair/${encodeURIComponent(line)}` })), 'sets')}
+    ${homeGo('#/shop/hair', T('לכל מוצרי השיער', 'All hair care'))}</div></section>
 
-  <section class="hs" aria-labelledby="hs6"><div class="wrap">${homeHead('GLASS ART', html`<span id="hs6">${T('תמונות זכוכית', 'Glass art')}</span>`, '#/shop/glass', T('לכל העיצובים', 'All designs'))}
-    ${homeTiles(glassSubs.map((s2) => ({ img: subImg('glass', s2), title: subName(s2), sub: `${count((x) => x.cat === 'glass' && x.sub === s2)} ${T('עיצובים', 'designs')}`, href: `#/shop/glass/${encodeURIComponent(s2)}` })))}</div></section>
+  <section class="hs" aria-labelledby="hs6"><div class="wrap">${homeHead('GLASS ART', html`<span id="hs6">${T('תמונות זכוכית', 'Glass art')}</span>`)}
+    ${homeTiles(glassSubs.map((s2) => ({ img: subImg('glass', s2), title: subName(s2), sub: `${count((x) => x.cat === 'glass' && x.sub === s2)} ${T('עיצובים', 'designs')}`, href: `#/shop/glass/${encodeURIComponent(s2)}` })))}
+    ${homeGo('#/shop/glass', T('לכל העיצובים', 'All designs'))}</div></section>
 
-  <section class="hs" aria-labelledby="hs8"><div class="wrap">${homeHead('CLEANING & AMBIENCE', html`<span id="hs8">${T('ניקיון ומוצרים משלימים', 'Cleaning & essentials')}</span>`, '#/shop/home', T('לכל המוצרים', 'All products'))}
+  <section class="hs" aria-labelledby="hs8"><div class="wrap">${homeHead('CLEANING & AMBIENCE', html`<span id="hs8">${T('ניקיון ומוצרים משלימים', 'Cleaning & essentials')}</span>`)}
     ${homeTiles([{ img: 'assets/products/set-nikita.webp', title: T('סדרת NIKITA', 'NIKITA range'), sub: T('ניקוי מקצועי', 'Professional cleaning'), href: `#/shop/home/${encodeURIComponent('ניקוי מקצועי NIKITA')}` },
       { img: 'assets/products/finel-perfume-c.webp', title: T('מבשמים', 'Fragrances'), sub: T('בישום לבית ולכביסה', 'Home & laundry scent'), href: '#/product/finel-perfume' },
       { img: 'assets/products/finel-floor-c.webp', title: T('חומרי שטיפה', 'Floor care'), sub: T('שמפו רצפות מרוכז', 'Concentrated floor shampoo'), href: '#/product/finel-floor' },
-      { img: 'assets/products/finel-softener-c.webp', title: T('מרככים', 'Softeners'), sub: T('מרכך כביסה קומפקטי', 'Compact softener'), href: '#/product/finel-softener' }], 'sets')}</div></section>
+      { img: 'assets/products/finel-softener-c.webp', title: T('מרככים', 'Softeners'), sub: T('מרכך כביסה קומפקטי', 'Compact softener'), href: '#/product/finel-softener' }], 'sets')}
+    ${homeGo('#/shop/home', T('לכל המוצרים', 'All products'))}</div></section>
 
-  <section class="hs" aria-labelledby="hs9"><div class="wrap">${homeHead('WHOLESALE & STORES', html`<span id="hs9">${T('סיטונאים וחנויות', 'Wholesale & stores')}</span>`, '#/wholesale', T('לכל הפרטים', 'All the details'))}
+  <section class="hs" aria-labelledby="hs9"><div class="wrap">${homeHead('WHOLESALE & STORES', html`<span id="hs9">${T('סיטונאים וחנויות', 'Wholesale & stores')}</span>`)}
     <div class="hs-ws"><a class="hs-ws-img" href="#/business/stands"><img src="assets/products/set-stand.webp" alt="${T('סטנד SAY BOUTIQUE בחנות', 'A SAY BOUTIQUE store stand')}" loading="lazy" width="1000" height="1000"></a>
       <div class="hs-ws-copy"><p>${T('מוכרים בחנות או מנהלים עסק? סטנד מעוצב של SAY BOUTIQUE עם מפיצים, תמציות ומוצרי טיפוח — במחירי סיטונאות ועם ליווי אישי.', 'Run a store or a business? A designed SAY BOUTIQUE stand with diffusers, oils and care — at wholesale prices, with personal support.')}</p>
         <ul class="hs-ws-l"><li>${T('מחירי סיטונאות מ־5 ליטר', 'Wholesale prices from 5 L')}</li><li>${T('סטנד מעוצב לחנות', 'A designed store stand')}</li><li>${T('מיתוג אישי ומפיצים לעסקים', 'Private label & business diffusers')}</li></ul>
@@ -322,13 +333,13 @@ export function filterSheet(f = {}, cat = '') {
     </form></aside></div>`;
 }
 
-const catTabs = (cat) => html`<nav class="cat-pills" aria-label="${t('categories')}">
+const catTabs = (cat) => html`<nav class="cat-pills" aria-label="${t('categories')}" data-center>
   <a href="#/shop" aria-current="${!cat}">${t('all')}</a>
   ${CATEGORIES.map((x) => { const n = active().filter((p) => p.cat === x.id).length; return html`<a href="#/shop/${x.id}" aria-current="${cat === x.id}">${L(x)}${n ? html`<small>${n}</small>` : html`<small class="soon">${T('בקרוב', 'soon')}</small>`}</a>`; })}
 </nav>`;
 
 export function shop(cat, q = '', sort = 'pop', sub = '', f = {}) {
-  if (cat === 'custom' && !q) { const pp = productPage('glass-custom'); return html`<div class="shop-page custom-pg">${catHero('custom')}<div id="cat-start"></div>${pp || ''}</div><div class="block"></div>`; }
+  if (cat === 'custom' && !q) { const pp = productPage('glass-custom'); return html`<div class="shop-page custom-pg"><div class="wrap cat-top">${catTabs('custom')}</div>${catHero('custom')}<div id="cat-start"></div>${pp || ''}</div><div class="block"></div>`; }
   let list = active();
   if (f.space) list = list.filter((p) => p.cat !== 'diffusers' || p.sub === f.space);
   if (f.color) list = list.filter((p) => p.cat !== 'diffusers' || (p.options?.[0]?.values || []).some((v) => (f.color === 'כסף' ? /כסף|כסוף|אפור|silver|grey/i : new RegExp(f.color)).test(v.he)));
@@ -343,14 +354,13 @@ export function shop(cat, q = '', sort = 'pop', sub = '', f = {}) {
   if (sort === 'high') list.sort((a, b) => minPrice(b) - minPrice(a));
   if (sort === 'name') list.sort((a, b) => L(a.name).localeCompare(L(b.name), getLang()));
   const c = CATEGORIES.find((x) => x.id === cat);
-  const crumbs = html`<nav class="crumbs" aria-label="${T('מיקום בעמוד', 'Breadcrumb')}"><a href="#/">${t('home')}</a><span aria-hidden="true">/</span>${cat ? html`<a href="#/shop">${t('shop')}</a>` : t('shop')}${sub ? html`<span aria-hidden="true">/</span><a href="#/shop/${cat}">${catName(cat)}</a>` : ''}</nav>`;
 
   // ---- Shop landing: curated rails per category ----
   if (!cat && !q) {
     const cats = CATEGORIES.filter((x) => active().some((p) => p.cat === x.id));
-    return html`<div class="shop-page">
+    return html`<div class="shop-page"><div class="wrap cat-top">${catTabs('')}</div>
       <header class="sx"><div class="wrap sx-in">
-        <div class="sx-copy">${crumbs}<p class="sx-k">The collection</p>
+        <div class="sx-copy"><p class="sx-k">The collection</p>
           <h1>${T('הבית שלכם,', 'Your home,')}<br><em>${T('בניחוח של מלון בוטיק.', 'scented like a boutique hotel.')}</em></h1>
           <p class="sx-lead">${T('מכשירי בישום, תמציות שמן ומארזים — במחירי יבואן, עד הבית. מאיפה תרצו להתחיל?', 'Diffusers, oils and bundles at importer prices. Where would you like to start?')}</p>
           <div class="sx-paths">
@@ -365,7 +375,7 @@ export function shop(cat, q = '', sort = 'pop', sub = '', f = {}) {
       </div>
       ${CATEGORIES.some((x) => !cats.includes(x)) ? html`<p class="wrap sx-soon"><b>${T('בקרוב בבוטיק', 'Coming soon')}</b>${CATEGORIES.filter((x) => !cats.includes(x)).map((x) => html`<a href="#/shop/${x.id}">${L(x)}</a>`)}</p>` : ''}
       </header>
-      <div class="wrap">${catTabs('')}
+      <div class="wrap">
         ${cats.map((x) => { const items = active().filter((p) => p.cat === x.id); return html`<section class="rail-sec" aria-labelledby="r-${x.id}">
           <header class="rail-h"><div><h2 id="r-${x.id}">${L(x)}</h2><p>${T(...(CAT_LEAD[x.id] || ['', '']))}</p></div><a class="u-link" href="#/shop/${x.id}">${T('לכל ה', 'All ')}${L(x)} (${items.length}) <span aria-hidden="true">${he() ? '←' : '→'}</span></a></header>
           ${(() => { const subs = (db.SITE.subs?.[x.he] || []).filter((s2) => active().some((p) => p.sub === s2)); return subs.length > 1 ? html`<nav class="stories mini" aria-label="${T('תת־קטגוריות', 'Subcategories')} — ${L(x)}">${subs.map((s2) => html`<a href="#/shop/${x.id}/${encodeURIComponent(s2)}"><span class="st-img ${x.id === 'diffusers' ? 'studio' : ''}"><img src="${small(subImg(x.id, s2))}" alt="" width="120" height="120" loading="lazy"></span><b>${subName(s2)}</b></a>`)}</nav>` : ''; })()}
@@ -378,35 +388,41 @@ export function shop(cat, q = '', sort = 'pop', sub = '', f = {}) {
   const heroImg = sub ? subImg(cat, sub) : cat === 'diffusers' ? 'assets/products/say-150-white-front.webp' : c?.img;
   const title = sub ? subName(sub) : cat ? catName(cat) : T('תוצאות חיפוש', 'Search results');
   if (cat === 'oils' && !sub && !q) {
-    const worlds = subs.map((s2) => ({ s2, n: active().filter((p) => p.sub === s2 && !p.picks).length })).filter((x) => x.n).sort((x, y) => (y.s2 === 'בתי מלון ויוקרה') - (x.s2 === 'בתי מלון ויוקרה'));
+    // Step one: pick a feeling (the four moods filter the collection). Step two: pick a world you already know.
     const kit = active().find((p) => p.picks === 14);
-    const moods = [['fresh', 'נקי ורגוע', 'Clean & calm', 'כמו מצעים של מלון, רגע אחרי שהחדר סודר.', 'Like hotel sheets, right after housekeeping.', 'ניקיון ורעננות'], ['sweet', 'מפנק ומתוק', 'Cosy & sweet', 'וניל, קפה ומאפה חם — הבית מחבק.', 'Vanilla, coffee, warm pastry — a hug.', 'מאפים ומתוקים'], ['floral', 'רך ופרחוני', 'Soft & floral', 'ורדים, פריחה ושקט של ספא.', 'Roses, blossom and spa calm.', 'טבע וספא'], ['rich', 'עמוק ויוקרתי', 'Rich & luxurious', 'הלובי של מלון חמישה כוכבים.', 'A five-star hotel lobby.', 'בתי מלון ויוקרה']];
+    const moods = [['fresh', 'נקי ורענן', 'Clean & fresh', 'כביסה נקייה, בריזה של ים ובוקר רענן.', 'Fresh laundry, a sea breeze, a crisp morning.', 'oil-sea-breeze'],
+      ['sweet', 'חמים ומתוק', 'Warm & sweet', 'וניל, קפה ומאפה חם — בית שמחבק.', 'Vanilla, coffee and warm pastry — a home that hugs.', 'oil-vanilla-coffee'],
+      ['floral', 'רך ופרחוני', 'Soft & floral', 'תה לבן, פריחה ושקט של ספא.', 'White tea, blossom and spa calm.', 'oil-white-tea'],
+      ['rich', 'עמוק ויוקרתי', 'Deep & luxurious', 'ענבר, עצים ולובי של מלון חמישה כוכבים.', 'Amber, woods and a five-star hotel lobby.', 'oil-royal-amber']];
+    const worlds = [['בתי מלון ויוקרה', 'בתי מלון ויוקרה'], ['חנויות ורשתות מובילות', 'חנויות ורשתות'], ['השראת בשמים יוקרתיים', 'השראת בשמי יוקרה'], ['טבע וספא', 'טבע וספא'], ['ניקיון ורעננות', 'ניקיון ורעננות'], ['מאפים ומתוקים', 'מאפים ומתוקים']]
+      .map(([s2, h]) => ({ s2, h, n: active().filter((p) => p.sub === s2 && !p.picks).length })).filter((x) => x.n);
     const items = list.filter((p) => !p.picks);
-    return html`<div class="shop-page oz">${catHero('oils')}
+    const on = f.notes || [];
+    return html`<div class="shop-page oz"><div class="wrap cat-top">${catTabs('oils')}</div>${catHero('oils')}
     <div class="wrap">
-      <form class="oz-search" role="search" data-form="oil-search"><label for="oz-q"><b>${T('מכירים כבר את הריח?', 'Already know the scent?')}</b>${T('חפשו לפי שם — מלון, בושם או ניחוח', 'Search by name — hotel, perfume or note')}</label>
-        <div class="oz-sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="oz-q" name="q" type="search" data-input="oz-q" maxlength="60" autocomplete="off" placeholder="${T('למשל: הילטון, וניל, טום פורד…', 'e.g. Hilton, vanilla, Tom Ford…')}"><button type="submit">${T('חיפוש', 'Search')}</button></div></form>
-      <section class="oz-moods" aria-labelledby="oz-m"><h2 id="oz-m">${T('איך אתם רוצים שהבית ירגיש?', 'How should your home feel?')}</h2>
-        <div class="oz-mgrid">${moods.map(([k, h, e, d, de, s2]) => html`<button type="button" class="oz-mood ${f.notes?.includes(k) ? 'on' : ''}" data-action="mood" data-k="${k}"><img src="${small(subImg('oils', s2))}" alt="" loading="lazy" width="500" height="500"><span><b>${T(h, e)}</b>${T(d, de)}</span></button>`)}</div>
+      <section class="oz-moods oz2" aria-labelledby="oz-m"><header class="oz2-h"><p class="oz2-k">${T('שלב ראשון · בחירה לפי אווירה', 'Step one · choose a mood')}</p><h2 id="oz-m">${T('לכל אווירה יש ריח.', 'Every mood has a scent.')}</h2><p>${T('בחרו את התחושה שתרצו ליצור וגלו את הניחוחות שמתאימים לכם.', 'Choose the feeling you want to create and discover the scents that suit you.')}</p></header>
+        <div class="ozm-grid">${moods.map(([k, h, e, d, de, pid]) => { const img = db.product(pid)?.img || subImg('oils', 'טבע וספא'); return html`<button type="button" class="ozm ${on.includes(k) ? 'on' : ''}" data-action="mood" data-k="${k}" aria-pressed="${on.includes(k)}"><span class="ozm-img"><img src="${small(img)}" alt="" loading="lazy" width="500" height="500"></span><b>${T(h, e)}</b><small>${T(d, de)}</small></button>`; })}</div>
         ${kit ? html`<a class="oz-kit" href="#/product/${kit.id}"><b>${T('עדיין לא בטוחים? אל תנחשו — תריחו.', 'Still unsure? Do not guess — smell.')}</b><span>${T('ערכת התנסות: 14 ריחות של 10 מ"ל', 'Discovery kit: 14 × 10 ml')} · ${m(minPrice(kit))}</span><i aria-hidden="true">${he() ? '←' : '→'}</i></a>` : ''}
       </section>
-      <section class="oz-worlds" aria-labelledby="oz-w"><h2 id="oz-w">${T('או בחרו עולם', 'Or pick a world')}</h2>
-        <div class="oz-wrail">${worlds.map(({ s2, n }) => html`<a class="oz-w" href="#/shop/oils/${encodeURIComponent(s2)}"><img src="${small(subImg('oils', s2))}" alt="" loading="lazy" width="500" height="650"><span><small>${n} ${T('ריחות', 'scents')}</small><b>${subName(s2)}</b></span></a>`)}</div>
+      <section class="oz-worlds oz2" aria-labelledby="oz-w"><header class="oz2-h"><p class="oz2-k">${T('שלב שני · בחירה לפי קטגוריה', 'Step two · choose a world')}</p><h2 id="oz-w">${T('ריחות מוכרים, חוויות אהובות.', 'Familiar scents, favourite places.')}</h2><p>${T('גלו את הניחוחות בהשראת המלונות, הרשתות והבשמים שאתם אוהבים.', 'Discover scents inspired by the hotels, stores and perfumes you love.')}</p></header>
+        <div class="ozw-grid">${worlds.map(({ s2, h, n }) => html`<a class="ozw" href="#/shop/oils/${encodeURIComponent(s2)}"><span class="ozw-img"><img src="${small(subImg('oils', s2))}" alt="" loading="lazy" width="500" height="500"></span><b>${T(h, subName(s2))}</b><small>${n} ${T('ריחות', 'scents')}</small></a>`)}</div>
       </section>
-      <section id="oz-all" class="oz-all">${listHead(f.notes?.length ? T('הריחות שמתאימים לכם', 'Your matches') : T('כל התמציות', 'All oils'))}
+      <section id="oz-all" class="oz-all">${listHead(on.length ? T('הריחות שמתאימים לכם', 'Your matches') : T('כל תמציות הריח', 'All fragrance oils'))}
+      <form class="oz-search" role="search" data-form="oil-search"><label for="oz-q"><b>${T('מכירים כבר את הריח?', 'Already know the scent?')}</b>${T('חפשו לפי שם — מלון, בושם או ניחוח', 'Search by name — hotel, perfume or note')}</label>
+        <div class="oz-sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="oz-q" name="q" type="search" data-input="oz-q" maxlength="60" autocomplete="off" placeholder="${T('למשל: הילטון, וניל, טום פורד…', 'e.g. Hilton, vanilla, Tom Ford…')}"><button type="submit">${T('חיפוש', 'Search')}</button></div></form>
+      <div class="ozc" role="group" aria-label="${T('סינון לפי אווירה', 'Filter by mood')}"><button type="button" class="${on.length ? '' : 'on'}" data-action="filter-clear" aria-pressed="${!on.length}">${T('הכל', 'All')}</button>${moods.map(([k, h, e]) => html`<button type="button" class="${on.includes(k) ? 'on' : ''}" data-action="mood" data-k="${k}" aria-pressed="${on.includes(k)}">${T(h, e)}</button>`)}</div>
       ${sortBar(q, sort, items.length, f)}
       <div class="grid shop-grid ox-grid">${items.map((p) => card(p))}</div></section>
     </div></div><div class="block"></div>`;
   }
   const top = CAT_HERO[cat] && !sub && !q;
-  return html`<div class="shop-page">
-    ${top ? html`${catHero(cat)}${cat === 'diffusers' ? dxQuick() : ''}` : html`    <header class="sp-head cat wrap">
-      <div class="sp-head-t">${crumbs}<p class="kicker latin">${cat ? (CATEGORIES.find((x) => x.id === cat)?.en || '') : 'Search'}</p><h1>${title}</h1>
+  return html`<div class="shop-page"><div class="wrap cat-top">${catTabs(cat)}</div>
+    ${top ? html`${catHero(cat)}${cat === 'diffusers' ? dxQuick() : ''}` : sub && !q && c ? subHero(cat, sub, list.length) : html`    <header class="sp-head cat wrap">
+      <div class="sp-head-t"><p class="kicker latin">${cat ? (CATEGORIES.find((x) => x.id === cat)?.en || '') : 'Search'}</p><h1>${title}</h1>
         ${c && !soon ? html`<p class="lead">${T(...(CAT_LEAD[cat] || [c.descHe, c.descEn]))}</p>` : ''}</div>
       ${heroImg ? html`<figure class="sp-arch"><img src="${heroImg}" alt="" width="900" height="1100" fetchpriority="high"></figure>` : html`<figure class="sp-arch empty"><img src="assets/img/mark.webp" alt="" width="180" height="156"></figure>`}
     </header>`}
     <div class="wrap" id="cat-start">
-      ${catTabs(cat)}
       ${subs.length > 1 ? html`<nav class="stories" aria-label="${T('תת־קטגוריות', 'Subcategories')}">
         <a href="#/shop/${cat}" aria-current="${!sub}"><span class="st-img all">${T('הכל', 'All')}</span><b>${T('הכל', 'All')}</b></a>
         ${subs.map((s2) => html`<a href="#/shop/${cat}/${encodeURIComponent(s2)}" aria-current="${s2 === sub}"><span class="st-img ${cat === 'diffusers' ? 'studio' : ''}"><img src="${small(subImg(cat, s2))}" alt="" width="160" height="160" loading="lazy"></span><b>${subName(s2)}</b></a>`)}
@@ -452,9 +468,9 @@ const CAT_HERO = {
     [['diamond', 'זכוכית מחוסמת 6 מ"מ', '6 mm tempered glass'], ['frame', '4 צורות לבחירה', '4 shapes'], ['ruler', 'מידה בהתאמה אישית', 'Custom sizes'], ['house', 'לבית ולעסק', 'Home & business']]],
 };
 // Real footage where we have it; product montages elsewhere.
-const HERO_FILM = { glass: 'assets/video/glass-film' };
-// Stone-counter photos (the new product line) instead of a film.
-const HERO_PIC = { diffusers: 'assets/products/hero-diffusers', oils: 'assets/products/hero-oils', bundles: 'assets/products/hero-bundles', hair: 'assets/products/hero-hair', home: 'assets/products/hero-home' };
+const HERO_FILM = { glass: 'assets/video/glass-film', diffusers: 'assets/video/say-100-film', oils: 'assets/video/kit-14-film', bundles: 'assets/video/bundles-film' };
+// Stone-counter photos where there is no brand film.
+const HERO_PIC = { hair: 'assets/products/hero-hair', home: 'assets/products/hero-home' };
 function catHero(cat) {
   const h = CAT_HERO[cat]; if (!h) return '';
   const [k, he1, en1, he2, en2, he3, en3, to, feats] = h; const c = CATEGORIES.find((x) => x.id === cat);
@@ -465,7 +481,29 @@ function catHero(cat) {
       <button type="button" class="ch-go" data-action="cat-jump" data-to="${to}">${T(he3, en3)} <span aria-hidden="true">›</span></button>
       <ul class="ch-feats">${feats.map(([ic, fh, fe]) => html`<li><span class="ch-ic">${raw(`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg>`)}</span>${T(fh, fe)}</li>`)}</ul></div></header>`;
 }
-const CAT_FILMS = new Set(['glass']);
+const CAT_FILMS = new Set(['glass', 'diffusers', 'oils', 'bundles']);
+// Every sub-category opens on its own main image: its products together on the stone counter, or its scene photo.
+const SUB_HERO = { 'לחדרים וחללים קטנים - עד 30 מ"ר': 'sub-dx-small', 'לבית וחללים בינונים - עד 150 מ"ר': 'sub-dx-home', 'לעסקים וחללים גדולים - מעל 150 מ"ר': 'sub-dx-biz',
+  'מארזים לרכב ולחדר': 'sub-bn-small', 'מארזים לבית': 'sub-bn-home', 'מארזים לעסקים': 'sub-bn-biz', 'מארזי תמציות': 'sub-bn-oils',
+  'ערכות התנסות – מומלץ ללקוחות חדשים!': 'sub-kits', 'Color Éclat': 'sub-hair-ce', 'Hydra Wave': 'sub-hair-hw', Valour: 'sub-hair-val', Ordinaire: 'sub-hair-ord', Studio: 'sub-hair-st',
+  'ניקוי מקצועי NIKITA': 'sub-home-nikita', 'פינל לבית': 'sub-home-finel' };
+const SUB_LEAD = {
+  'לחדרים וחללים קטנים - עד 30 מ"ר': ['מפיצים קומפקטיים לרכב, לחדר ולמשרד.', 'Compact diffusers for the car, a room or the office.'],
+  'לבית וחללים בינונים - עד 150 מ"ר': ['מפיצים שקטים לסלון, למטבח ולחדרים — עד 150 מ"ר.', 'Quiet diffusers for living spaces up to 150 m².'],
+  'לעסקים וחללים גדולים - מעל 150 מ"ר': ['בישום עוצמתי ללובי, לחנות ולמשרדים.', 'Powerful scenting for lobbies, stores and offices.'],
+  'מארזים לרכב ולחדר': ['מפיץ קטן ותמציות שמן במארז אחד.', 'A small diffuser and oils in one box.'],
+  'מארזים לבית': ['מפיץ לבית ותמציות שמן — כל מה שצריך כדי להתחיל.', 'A home diffuser and oils — all you need to start.'],
+  'מארזים לעסקים': ['מפיץ לעסק ותמציות בנפחים גדולים, בחיסכון אמיתי.', 'A business diffuser with large oils, real savings.'],
+  'מארזי תמציות': ['כמה תמציות במארז אחד — יותר ריחות, פחות כסף.', 'Several oils in one box — more scents for less.'],
+  'ערכות התנסות – מומלץ ללקוחות חדשים!': ['מריחים לפני שבוחרים — ערכות של בקבוקוני 10 מ"ל.', 'Smell before you choose — sets of 10 ml vials.'],
+};
+function subHero(cat, sub, n) {
+  const c = CATEGORIES.find((x) => x.id === cat); const base = SUB_HERO[sub];
+  const media = base ? heroPic(`assets/products/${base}`, true) : html`<img src="${subImg(cat, sub)}" alt="" width="1600" height="1600" fetchpriority="high">`;
+  const lead = SUB_LEAD[sub] || (cat === 'hair' ? ['קו טיפוח מקצועי של OLIÈRE Paris.', 'A professional OLIÈRE Paris care line.'] : [c?.descHe || '', c?.descEn || '']);
+  return html`<header class="ch ch-sub"><div class="ch-media ${base ? '' : 'scene'}">${media}</div>
+    <div class="ch-body wrap"><p class="ch-k latin">${c ? c.en : ''}</p><h1>${subName(sub)}</h1><p class="ch-d">${T(...lead)} <b class="ch-n">${n} ${T('מוצרים', 'items')}</b></p></div></header>`;
+}
 function dxQuick() {
   return html`<div class="wrap dx-q"><button type="button" class="qs" data-action="search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span><b>${T('יודעים מה אתם מחפשים?', 'Know what you want?')}</b>${T('הקליקו כאן וחפשו לפי דגם, חלל או ריח', 'Tap to search by model, space or scent')}</span><i>${T('חיפוש מהיר', 'Quick search')}</i></button></div>`;
 }

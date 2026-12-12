@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261211114134';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261211114134';
-import { CATEGORIES } from './data.js?v=261211114134';
-import * as db from './db.js?v=261211114134';
-import * as S from './views-shop.js?v=261211114134';
-import * as Lg from './views-legal.js?v=261211114134';
-import * as A from './views-admin.js?v=261211114134';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261212170829';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261212170829';
+import { CATEGORIES } from './data.js?v=261212170829';
+import * as db from './db.js?v=261212170829';
+import * as S from './views-shop.js?v=261212170829';
+import * as Lg from './views-legal.js?v=261212170829';
+import * as A from './views-admin.js?v=261212170829';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -35,7 +35,7 @@ function header() {
     <nav class="nav" id="nav" aria-label="${t('menu')}">
       <div class="mn-bar"><div class="mn-tick" aria-live="off"><small>SAY BOUTIQUE</small>${(getLang() === 'he' ? ['משלוח חינם בהזמנה מעל 299 ₪', '15% הנחה בהזמנה הראשונה למצטרפים', 'מחירי יבואן — ישר אליכם הביתה', 'החזרה עד 14 יום, בלי שאלות'] : ['Free shipping over ₪299', '15% off your first order for members', 'Importer prices, delivered home', '14-day returns']).map((x, i) => html`<p class="${i ? '' : 'on'}">${x}</p>`)}</div>
       <button class="icon-btn nav-close" data-action="menu-close" aria-label="${t('close')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
-      <span class="mn-desk">${navLink('#/shop', t('shop'))}${CATEGORIES.slice(0, 2).map((c) => navLink('#/shop/' + c.id, c[getLang()]))}${navLink('#/finder', getLang() === 'he' ? 'מציאת הריח שלי' : 'Scent finder')}${navLink('#/wholesale', t('wholesale'))}</span>
+      <span class="mn-desk">${navLink('#/shop', t('shop'))}${CATEGORIES.filter((c) => c.id === 'diffusers' || c.id === 'oils').map((c) => navLink('#/shop/' + c.id, c[getLang()]))}${navLink('#/finder', getLang() === 'he' ? 'מציאת הריח שלי' : 'Scent finder')}${navLink('#/wholesale', t('wholesale'))}</span>
       ${mobileMenu()}
     </nav>
     <div class="nav-bg" data-action="menu-close" aria-hidden="true"></div>
@@ -410,7 +410,7 @@ function route() {
     sw.addEventListener('scroll', () => { if (sw.scrollWidth <= sw.clientWidth + 2) return; const f = $$('.pg-slide', sw)[Math.round(Math.abs(sw.scrollLeft) / sw.clientWidth)]; if (f?.dataset.i) mark(+f.dataset.i); }, { passive: true });
     if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting && sw.scrollWidth <= sw.clientWidth + 2 && x.target.dataset.i) mark(+x.target.dataset.i); }), { rootMargin: '-45% 0px -45% 0px' }); $$('.pg-slide', sw).forEach((f) => io.observe(f)); }
   }
-  applyA11y(); applyStyleAttrs(); startTicker(); bars(); startSlides(); startCatRail(); reelMotion(); floaters(); studioShots(); floatDevices(); observeReveal(); observeBuy(); watchRails(); markCached(); fitPrices(); settleFilms(); if (menuPics) loadMenuPics();
+  applyA11y(); applyStyleAttrs(); centerTabs(); startTicker(); bars(); startSlides(); startCatRail(); reelMotion(); floaters(); studioShots(); floatDevices(); observeReveal(); observeBuy(); watchRails(); markCached(); fitPrices(); settleFilms(); if (menuPics) loadMenuPics();
 }
 
 // Films wait for the photos in view: the still frame shows at once and the film follows, so the photos never queue
@@ -442,6 +442,11 @@ function fitPrices() {
 let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitPrices, 200); });
 document.fonts?.ready.then(fitPrices);
 
+// Category tabs: the open category sits in the middle of the row, not cut off at its edge.
+function centerTabs() {
+  $$('.cat-pills[data-center]').forEach((row) => { const a = row.querySelector('[aria-current="true"]'); if (!a) return;
+    const r = row.getBoundingClientRect(), b = a.getBoundingClientRect(); row.scrollLeft += (b.left + b.width / 2) - (r.left + r.width / 2); });
+}
 // Fade-in on scroll (skipped when reduced motion / a11y "stop animations" is on).
 let revealObs;
 function observeReveal() {
