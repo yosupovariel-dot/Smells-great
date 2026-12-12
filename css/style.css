@@ -5153,3 +5153,15 @@ html.a11y-stop .pdp .pg-slide img.pg-float{animation:none}
 .pdp-info .trust.tr2{box-shadow:none!important;background:none!important;border-radius:0!important}
 .pdp-info .trust.tr2 li::before{display:none!important;content:none!important}
 .pdp .sizes .size-opt input:checked+span em{color:#3F6B3A}
+/* ===== No jumps: content fades in place (no sliding), pages cross-fade without rising ===== */
+.reveal{transform:none!important;transition:opacity .6s ease!important}
+.reveal:not(.in){opacity:0}
+::view-transition-old(page){animation:vtOut .18s ease both}
+::view-transition-new(page){animation:vtFade .36s ease both}
+@keyframes vtFade{from{opacity:0}}
+.hero.lux h1 .reveal-line,.hero.lux h1 em{animation-name:fadeOnly}
+@keyframes fadeOnly{from{opacity:0}}
+@keyframes lineUp{from{opacity:0}}
+@keyframes cardIn{from{opacity:0}}
+@keyframes dxIn{from{opacity:0}to{opacity:1}}
+@keyframes pageIn{from{opacity:0}}

@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261212171727';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261212171727';
-import { CATEGORIES } from './data.js?v=261212171727';
-import * as db from './db.js?v=261212171727';
-import * as S from './views-shop.js?v=261212171727';
-import * as Lg from './views-legal.js?v=261212171727';
-import * as A from './views-admin.js?v=261212171727';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261212173400';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261212173400';
+import { CATEGORIES } from './data.js?v=261212173400';
+import * as db from './db.js?v=261212173400';
+import * as S from './views-shop.js?v=261212173400';
+import * as Lg from './views-legal.js?v=261212173400';
+import * as A from './views-admin.js?v=261212173400';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -244,7 +244,8 @@ function floatDevices() {
     const src0 = img.dataset.fl0 || img.getAttribute('src') || '';
     const m = src0.match(/^assets\/products\/(.+?)(-sm)?\.webp$/);
     const box = img.closest('.card, .pg-slide, .pg-rail button');
-    if (on && m && S.FLOAT.has(m[1])) { if (!img.dataset.fl0) { img.dataset.fl0 = src0; img.src = `assets/float/${m[1]}.webp`; } box?.classList.add('fl'); }
+    const k = m && m[1].replace(/^card-/, '');
+    if (on && k && S.FLOAT.has(k)) { if (!img.dataset.fl0) { img.dataset.fl0 = src0; img.src = `assets/float/${k}.webp`; } box?.classList.add('fl'); }
     else if (img.dataset.fl0) { img.src = img.dataset.fl0; delete img.dataset.fl0; box?.classList.remove('fl'); }
   });
 }

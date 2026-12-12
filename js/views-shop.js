@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261212171727';
-import { t, L, getLang } from './i18n.js?v=261212171727';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261212171727';
-import * as db from './db.js?v=261212171727';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261212173400';
+import { t, L, getLang } from './i18n.js?v=261212173400';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261212173400';
+import * as db from './db.js?v=261212173400';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -42,10 +42,13 @@ export function priceTag(p) {
 }
 
 // Card image: a consistent "packshot" (oil bottle / clean device front), with a second look on hover.
+// Card photos re-shot to one framing (same height, width limit and baseline in every card); only the small file exists.
+const CARDS = new Set('bnd-ads-1l bnd-car-st-2x100 bnd-fresh-1l bnd-mini-1-5x10 bnd-oil-5x100 bnd-ro-10 bnd-say100-1l bnd-say150-1l bnd-say300-1l bnd-say400-1l bnd-style-1l finel-carpet-c finel-detergent-c finel-dish-c finel-floor-c finel-perfume-black-c finel-perfume-c finel-softener-c finel-spray-01 finel-spray-02 nikita-c-one-c nikita-c100-c nikita-c80-c nikita-g20-c nikita-g20-spray-c nikita-n-gel-c nikita-onyx-c nikita-p10-c ol-ce-leavein ol-ce-mask ol-ce-serum ol-ce-shampoo ol-hw-glaze ol-hw-leavein ol-hw-mask ol-hw-serum ol-ord-leavein ol-ord-mask ol-ord-serum ol-ord-shampoo ol-set-ce ol-set-ce-all ol-set-ce-ms ol-set-ce-shm ol-set-ce-sl ol-set-hw-gl ol-set-hw-mg ol-set-hw-mgs ol-set-hw-ms ol-set-ord ol-set-ord-all ol-set-ord-shm ol-set-ord-sl ol-set-val ol-set-val-all ol-set-val-shm ol-set-val-sl ol-st-clay-wax ol-st-color-fixer ol-val-leavein ol-val-mask ol-val-serum ol-val-shampoo say-100-gray-front say-100-white-front say-150-black-front say-150-white-front say-300-gray-angle say-300-white-angle say-400-front say-ads-front-left say-car-st-gold say-car-st-silver say-fresh-dark say-fresh-white say-mini-black say-mini-red say-room-office-black-right say-room-office-white-right say-style-black say-style-white'.split(' '));
+const cardOf = (src) => { const k = /^assets\/products\/(.+)\.webp$/.exec(src || '')?.[1]; return k && CARDS.has(k) ? `assets/products/card-${k}.webp` : src; };
 const cardImgs = (p) => {
-  const main = p.thumb || (p.cat === 'oils' ? p.img : p.pack || p.img);
+  const main = cardOf(p.thumb || (p.cat === 'oils' ? p.img : p.pack || p.img));
   const alt = p.cat === 'oils' ? ''
-    : p.options?.[0]?.values?.[1]?.imgs?.[0] || (p.pack && p.pack !== p.img ? p.img : '');
+    : cardOf(p.options?.[0]?.values?.[1]?.imgs?.[0] || (p.pack && p.pack !== p.img ? p.img : ''));
   const studio = p.fit === 'contain' && (p.pack || p.img) !== (p.cat === 'diffusers' && !p.pack && p.id === 'say-100' ? p.img : '');
   return { main, alt: alt !== main ? alt : '', studio: p.fit === 'contain' };
 };
@@ -131,8 +134,8 @@ const cardKicker = (p) => p.picks && p.cat === 'oils' ? T('ערכת התנסות
   : p.cat === 'oils' ? (INSPIRED.has(p.sub) ? T('תמצית שמן בהשראת', 'Fragrance oil inspired by') : T('תמצית שמן', 'Fragrance oil'))
   : p.cat === 'diffusers' ? (subName(p.sub).replace(/^ל?(בית|חדרים|עסקים)\s*ו?/, '').replace(/^חללים\s*/, 'חללים ') || T('מפיץ ריח', 'Scent diffuser'))
   : p.cat === 'bundles' ? T('מארז משתלם', 'Value bundle')
-  : p.cat === 'hair' ? `OLIÈRE · ${p.sub}`
-  : p.cat === 'home' ? subName(p.sub)
+  : p.cat === 'hair' ? 'OLIÈRE Paris'
+  : p.cat === 'home' ? subName(p.sub).replace(/\s*NIKITA$/, '')
   : p.cat === 'glass' ? T('תמונת זכוכית', 'Glass art') + (p.sub ? ' · ' + subName(p.sub) : '')
   : p.cat === 'custom' ? T('עיצוב אישי', 'Custom design') : catName(p.cat);
 export function card(p, opts = {}) {
