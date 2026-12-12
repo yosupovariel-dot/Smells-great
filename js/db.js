@@ -1,9 +1,9 @@
 // Data layer. Currently backed by browser storage (demo / preview mode).
 // Every function here maps 1:1 to a future server API endpoint — swap the bodies for fetch() calls
 // when hosting is connected. Never trust the client for prices/roles in production: the server must re-validate.
-import { SEED_PRODUCTS } from './data.js?v=261212170829';
-import * as api from './api.js?v=261212170829';
-import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261212170829';
+import { SEED_PRODUCTS } from './data.js?v=261212171727';
+import * as api from './api.js?v=261212171727';
+import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261212171727';
 
 const K = (k) => 'say9_' + k;
 const read = (k, d) => { try { const v = localStorage.getItem(K(k)); return v ? JSON.parse(v) : d; } catch { return d; } };
@@ -497,3 +497,7 @@ export function profileOf(u = me()) {
   const fields = [['name', !!full.name], ['phone', !!full.phone], ['email', !!full.email], ['birthday', !!full.birthday], ['address', (full.addresses || []).length > 0]];
   return { full, pct: Math.round((fields.filter(([, v]) => v).length / fields.length) * 100), missing: fields.filter(([, v]) => !v).map(([k]) => k) };
 }
+// Favourites (the heart on the product page), kept in this browser.
+export const favs = () => read('fav', []);
+export const isFav = (id) => favs().includes(id);
+export function toggleFav(id) { const f = favs(); const on = !f.includes(id); write('fav', on ? [...f, id] : f.filter((x) => x !== id)); return on; }

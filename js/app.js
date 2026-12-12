@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261212170829';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261212170829';
-import { CATEGORIES } from './data.js?v=261212170829';
-import * as db from './db.js?v=261212170829';
-import * as S from './views-shop.js?v=261212170829';
-import * as Lg from './views-legal.js?v=261212170829';
-import * as A from './views-admin.js?v=261212170829';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261212171727';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261212171727';
+import { CATEGORIES } from './data.js?v=261212171727';
+import * as db from './db.js?v=261212171727';
+import * as S from './views-shop.js?v=261212171727';
+import * as Lg from './views-legal.js?v=261212171727';
+import * as A from './views-admin.js?v=261212171727';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -83,7 +83,7 @@ function mobileMenu() {
     <div class="mnp-best">${best.map((p) => html`<a href="#/product/${p.id}"><span><img data-src="${sm(p.img)}" alt="" loading="lazy" width="120" height="120"></span><b>${p.name?.[getLang()] || p.name?.he}</b><em>${T2('רב מכר', 'Bestseller')}</em></a>`)}</div>` : ''}
     <button class="mnp-lang" data-action="lang" type="button">${he ? 'English' : 'עברית'}</button>
     <button class="mnp-join" data-action="join-club" type="button"><span>✦</span>${T2('הצטרפות למועדון החברים — 15% הנחה', 'Join the club — 15% off')}</button>
-    <nav class="mnp-links" aria-label="${T2('עוד', 'More')}"><a href="#/club">SAY CLUB</a><a href="#/business">SAY BUSINESS · ${T2('לעסקים', 'for business')}</a><a href="#/rental">${T2('מסלול שירות חודשי לעסקים', 'Monthly service for business')}</a><a href="#/wholesale">${T2('לעסקים וסיטונאים', 'For business')}</a><a href="#/reviews">${T2('לקוחות ממליצים', 'Reviews')}</a><a href="#/about">${t('about')}</a><a href="#/contact">${t('contact')}</a><a href="#/wholesale" class="mnp-sup">${T2('כניסה לספקים', 'Supplier login')}</a><a href="#/account">${u ? T2('החשבון שלי', 'My account') : T2('התחברות / הצטרפות למועדון', 'Sign in / join the club')}</a></nav>
+    <nav class="mnp-links" aria-label="${T2('עוד', 'More')}"><a href="#/club">SAY CLUB</a><a href="#/business">SAY BUSINESS · ${T2('לעסקים', 'for business')}</a><a href="#/rental">${T2('מסלול שירות חודשי לעסקים', 'Monthly service for business')}</a><a href="#/wholesale">${T2('לעסקים וסיטונאים', 'For business')}</a><a href="#/favorites">${T2('המועדפים שלי', 'My favourites')}</a><a href="#/reviews">${T2('לקוחות ממליצים', 'Reviews')}</a><a href="#/about">${t('about')}</a><a href="#/contact">${t('contact')}</a><a href="#/wholesale" class="mnp-sup">${T2('כניסה לספקים', 'Supplier login')}</a><a href="#/account">${u ? T2('החשבון שלי', 'My account') : T2('התחברות / הצטרפות למועדון', 'Sign in / join the club')}</a></nav>
     <ul class="mnp-trust"><li><b>${T2('משלוח חינם', 'Free shipping')}</b>${T2('מעל 299 ₪', 'over ₪299')}</li><li><b>${T2('14 יום', '14 days')}</b>${T2('להחזרה', 'returns')}</li><li><b>${T2('מחיר יבואן', 'Importer')}</b>${T2('ישר לצרכן', 'prices')}</li></ul>
     <a class="mnp-wa" href="https://wa.me/${PHONE_INTL}" target="_blank" rel="noopener noreferrer"><span class="mnp-dot" aria-hidden="true"></span><span><b>${T2('צריכים עזרה בבחירה?', 'Need help choosing?')}</b>${T2('כתבו לנו בוואטסאפ, אנחנו עונים מהר', 'WhatsApp us, we reply fast')}</span></a>
   </div>`;
@@ -101,7 +101,7 @@ function footNav() {
     <div class="fn-col fn-shop"><h2>${t('shop')}</h2>
       <ul class="fn-cats">${shown.map((c) => html`<li><a href="#/shop/${c.id}">${c.img ? html`<img src="${c.img.replace(/\.webp$/, '-sm.webp')}" alt="" width="40" height="40" loading="lazy">` : ''}<span>${c[getLang()]}${live.includes(c) ? '' : html`<em class="fn-new">${T2('בקרוב', 'Soon')}</em>`}</span></a></li>`)}<li><a href="#/wholesale"><img src="assets/products/set-stand-sm.webp" alt="" width="40" height="40" loading="lazy"><span>${T2('סיטונאים וחנויות', 'Wholesale & stores')}</span></a></li></ul>
       ${soon.length ? html`<p class="fn-soon"><b>${T2('בקרוב', 'Coming soon')}</b>${soon.map((c) => c[getLang()]).join(' · ')}</p>` : ''}</div>
-    ${col(t('service'), [['#/contact', t('contact')], ['#/account', T2('האזור האישי שלי', 'My account')], ['#/club', 'SAY CLUB'], ['#/business', 'SAY BUSINESS'], ['#/wholesale', t('wholesale')], ['#/rental', T2('השכרה', 'Rental')], ['#/finder', T2('מציאת הריח שלי', 'Scent finder')]])}
+    ${col(t('service'), [['#/contact', t('contact')], ['#/account', T2('האזור האישי שלי', 'My account')], ['#/favorites', T2('המועדפים שלי', 'My favourites')], ['#/club', 'SAY CLUB'], ['#/business', 'SAY BUSINESS'], ['#/wholesale', t('wholesale')], ['#/rental', T2('השכרה', 'Rental')], ['#/finder', T2('מציאת הריח שלי', 'Scent finder')]])}
     ${col(t('info'), [['#/about', t('about')], ['#/returns', t('returns')], ['#/terms', t('terms')], ['#/privacy', t('privacy')], ['#/accessibility', t('accessibility')]])}
   </nav>`;
 }
@@ -394,6 +394,7 @@ function route() {
     case 'rental': v = S.rentalPage(); break;
     case 'reviews': v = S.reviewsPage(); break;
     case 'guide': v = S.guide(); break;
+    case 'favorites': v = S.favorites(); title = (getLang() === 'he' ? 'המועדפים שלי' : 'My favourites') + ' | SAY Boutique'; break;
     case 'staff': location.hash = '#/account'; return;
     case 'finder': v = S.finder(state.finder); title = (getLang() === 'he' ? 'מציאת הריח שלי' : 'Scent finder') + ' | SAY Boutique'; break;
     case 'terms': v = Lg.terms(); break;
@@ -704,6 +705,11 @@ document.addEventListener('click', async (e) => {
     case 'slide-step': showSlide(slideIdx + +el.dataset.d); clearInterval(slideTimer); break;
     case 'float': try { localStorage.setItem('say9_float', el.dataset.v === '1' ? '1' : '0'); } catch {} floatDevices(); break;
     case 'thumb': goSlide($(`.pg-slide[data-i="${+el.dataset.i}"]`), false); break;
+    // Gallery arrows step through the photos in place; the expand button opens the photo in view full screen.
+    case 'pg-step': { const n = $$('.pdp .pg-slide[data-i]').length; const cur = +($('#pg-n')?.textContent || 1) - 1; goSlide($(`.pg-slide[data-i="${(cur + +el.dataset.d + n) % n}"]`), false); break; }
+    case 'pg-zoom': { const i = +($('#pg-n')?.textContent || 1) - 1; $(`.pg-slide[data-i="${i}"] img[data-action="zoom"]`)?.click(); break; }
+    case 'sk-open': { const w = $('#sk-wrap'); if (!w) break; w.hidden = !w.hidden; el.setAttribute('aria-expanded', String(!w.hidden)); if (!w.hidden) w.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); break; }
+    case 'fav': { const on = db.toggleFav(el.dataset.id); el.setAttribute('aria-pressed', String(on)); toast(getLang() === 'he' ? (on ? 'נשמר במועדפים' : 'הוסר מהמועדפים') : (on ? 'Saved to favourites' : 'Removed from favourites')); break; }
     case 'go-cart': closeModal(); openCart(); break;
     case 'qa-step': { const n = el.closest('.qa')?.querySelector('.qa-n'); if (n) n.textContent = Math.max(1, Math.min(20, (+n.textContent || 1) + +el.dataset.d)); break; }
     case 'quick-add': { const p = db.product(id); const n = Math.max(1, Math.min(20, +(el.closest('.qa')?.querySelector('.qa-n')?.textContent) || 1)); db.addToCart(id, p.sizes[0].label, n, p.options?.[0]?.values?.[0]?.he || ''); refreshCart?.(); toast(`${t('added')}: ${p.name[getLang()]}${n > 1 ? ` × ${n}` : ''}`); const q = el.closest('.qa')?.querySelector('.qa-n'); if (q) q.textContent = '1';
@@ -868,13 +874,16 @@ document.addEventListener('change', (e) => {
     const now = $('.pp-now'), was = $('.pp-was'), note = $('.pp-note'), w = +el.dataset.was || 0;
     if (now) now.textContent = fmt(+el.dataset.price);
     if (was) { was.hidden = !w; $('s', was).textContent = w ? fmt(w) : ''; }
-    const sl = $('.pp-sale'); if (sl) sl.hidden = !el.dataset.sale;
+    const sl = $('.pp-sale'); if (sl) { sl.hidden = !el.dataset.sale; sl.textContent = (+el.dataset.save ? `−${el.dataset.save}% ` : '') + (getLang() === 'he' ? 'מבצע' : 'Sale'); }
+    // Oils: the bottle of the chosen size floats over the scent's scene (shown in place), and the size is named next to the price.
+    $$('.szs-l').forEach((x) => (x.textContent = el.value));
+    const fl = $('.pg-float'); if (fl) { fl.hidden = !el.dataset.float; if (el.dataset.float) { fl.src = el.dataset.float; fl.alt = `${getLang() === 'he' ? 'הבקבוק' : 'The bottle'} · ${el.value}`; goSlide(fl.closest('.pg-slide'), false); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) fl.animate([{ opacity: 0, transform: 'translateY(14px) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' }); } }
     if (note) note.hidden = !w || !!el.dataset.sale;
     const k = $('.ml10'); if (k) k.hidden = !/^10\s*מ"ל$|^10\s*ml$/i.test(el.value.trim());
     // A version without a price is offered on request: no basket, a WhatsApp quote for exactly that version.
     const qs = $('.q-size');
     if (qs) {
-      const q = !!el.dataset.q; qs.hidden = !q; const br = $('.pdp .buy-row'); if (br) br.hidden = q;
+      const q = !!el.dataset.q; qs.hidden = !q; const br = $('.pdp .buy-row'); if (br) br.hidden = q; const qy = $('.pdp .pp-row .qty'); if (qy) qy.hidden = q;
       if (q) { if (now) now.textContent = getLang() === 'he' ? 'מחיר בהצעה אישית' : 'Price on request'; if (was) was.hidden = true; if (sl) sl.hidden = true; if (note) note.hidden = true; }
     }
     quoteLink();

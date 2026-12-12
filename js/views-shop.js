@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261212170829';
-import { t, L, getLang } from './i18n.js?v=261212170829';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261212170829';
-import * as db from './db.js?v=261212170829';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261212171727';
+import { t, L, getLang } from './i18n.js?v=261212171727';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261212171727';
+import * as db from './db.js?v=261212171727';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -561,6 +561,13 @@ function skinPicker(p) {
     <div class="sk-grid" data-free="${free}" data-each="${each}">${p.skins.map((k) => html`<label class="sk"><input type="checkbox" name="skin" value="${k.he}" data-input="skin" data-name="${L(k)}"><span><img src="${k.img}" alt="" loading="lazy" width="338" height="520"><b>${L(k)}</b></span></label>`)}</div>
     <p class="sk-hint">${T('לא בחרתם? נשלח את העיצוב האהוב ביותר.', 'No choice? We send our most-loved design.')}</p></fieldset>`;
 }
+// SAY 100 skins: a slim gift banner with three designs; the full choice opens on request, so the page stays short.
+function skinGift(p) {
+  return html`<div class="sk-gift"><span class="skg-t"><b>${T('טפט מעוצב במתנה!', 'A designer skin, free!')}</b><small>${T('בחרו עיצוב שילביש את המכשיר', 'Pick a design to dress your device')}</small></span>
+    <span class="skg-im" aria-hidden="true">${p.skins.slice(0, 3).map((k) => html`<img src="${k.img}" alt="" loading="lazy" width="338" height="520">`)}</span>
+    <button type="button" class="skg-btn" data-action="sk-open" aria-expanded="false" aria-controls="sk-wrap">${T('בחירת עיצוב', 'Choose design')}</button></div>
+  <div class="sk-wrap" id="sk-wrap" hidden>${skinPicker(p)}</div>`;
+}
 // Printed glass: shape first (rectangle / panoramic / square / custom), then the sizes of that shape.
 const SHAPES = [['rect', 'מלבן', 'Rectangle', '<rect x="3" y="6" width="18" height="12" rx="1"/>'], ['pano', 'פנורמי', 'Panoramic', '<rect x="1.5" y="8.5" width="21" height="7" rx="1"/>'], ['square', 'ריבוע', 'Square', '<rect x="5" y="5" width="14" height="14" rx="1"/>'], ['custom', 'התאמה אישית', 'Custom', '<rect x="4" y="4" width="16" height="16" rx="1" stroke-dasharray="3 2.5"/><path d="M9 12h6M12 9v6"/>']];
 function glassPicker(p, priceOf) {
@@ -641,14 +648,19 @@ function perUnit(p, s, priceOf) {
   return { save: save >= 5 ? save : 0 };
 }
 
-// Only models whose spec sheet states a 1-year importer warranty.
-const WARRANTY = new Set(['say-car', 'say-room-office', 'say-100', 'say-150', 'say-300', 'say-400']);
 
 export function productPage(id) {
   const p = db.product(id);
   if (!p || p.active === false) return null;
   const ws = db.me()?.role === 'wholesale';
-  const gallery = [...new Set([p.pack, p.img, ...(p.gallery || [])].filter(Boolean))];
+  // Oils: the scent's scene stays the main picture and the bottle of the chosen size floats over it;
+  // the bottles follow as thumbnails. They open on 250 ml, the size most homes start with.
+  const oilScene = p.cat === 'oils' && !p.picks && p.sizes.some((s) => s.bottle);
+  const d0 = oilScene ? Math.max(0, p.sizes.findIndex((s) => ml(s.label) === 250 && s.price > 0)) : 0; const s0 = p.sizes[d0];
+  const flt = (s) => (s?.bottle ? s.bottle.replace(/oil-bottle-(\w+)\.webp$/, 'oil-float-$1.webp') : '');
+  const gallery = oilScene ? [...new Set([p.img, ...p.sizes.map((s) => s.bottle).filter(Boolean)])] : [...new Set([p.pack, p.img, ...(p.gallery || [])].filter(Boolean))];
+  const bundles = p.cat === 'diffusers' ? active().filter((x) => x.device === p.id && !x.addon) : [];
+  const lead = (() => { const l = ((he() || !p.desc.en ? p.desc.he : p.desc.en) || '').split('\n')[0].trim(); const cut = l.indexOf('. '); return cut > 30 && cut < 140 ? l.slice(0, cut + 1) : l.length > 160 ? '' : l; })();
   // Bundle photos come in every diffuser colour: each picture opens in the colour that is picked first.
   const c0 = p.options?.[0]?.values[0]?.he; const cOf = (g) => p.sizes.find((s) => s.img === g && s.cimg)?.cimg;
   const gsrc = (g) => cOf(g)?.[c0] || g;
@@ -657,33 +669,36 @@ export function productPage(id) {
   const opt = p.options?.[0];
   const priceOf = (s) => (ws && s.wholesale ? s.wholesale : s.price);
   const pickList = p.picks ? (p.pickFrom || []).map((x) => db.product(x)).filter(Boolean) : [];
-  const q0 = !(p.sizes[0].price > 0) && !p.glass; const n0 = q0 ? 0 : sizePicks(p, p.sizes[0]); const pt = pickTexts(n0 || p.picks || 1, p.cat === 'bundles');
+  const q0 = !(s0.price > 0) && !p.glass; const n0 = q0 ? 0 : sizePicks(p, s0); const pt = pickTexts(n0 || p.picks || 1, p.cat === 'bundles');
   const groups = [...new Set(pickList.map((x) => x.sub))];
   return html`<div class="wrap"><div class="pdp ${p.wide || p.glass ? 'wide' : ''}">
     <div class="pdp-gallery">
       ${gallery.length > 1 ? html`<div class="pg-rail" role="group" aria-label="${T('תמונות המוצר', 'Product images')}">${gallery.map((g, i) => html`<button data-action="thumb" data-i="${i}" aria-label="${T('תמונה', 'Image')} ${i + 1}" aria-pressed="${i === 0}"><img src="${small(gsrc(g))}" alt="" loading="lazy" width="120" height="120"></button>`)}</div>` : ''}
-      <div class="swipe ${p.fit === 'contain' ? 'contain' : ''} ${sq ? 'sq' : ''}" aria-label="${T('תמונות המוצר', 'Product images')}">${gallery.map((g, i) => html`<figure class="pg-slide" data-i="${i}"><img data-action="zoom" tabindex="0" src="${gsrc(g)}" data-cimg="${cOf(g) ? JSON.stringify(cOf(g)) : ''}" alt="${L(p.name)} ${i + 1}" width="${sq ? 1200 : 1000}" height="${sq ? 1200 : 1250}" ${raw(i ? 'loading="lazy"' : 'fetchpriority="high"')} decoding="async"></figure>`)}</div>
+      <div class="pg-stage">
+      <div class="swipe ${p.fit === 'contain' ? 'contain' : ''} ${sq ? 'sq' : ''} ${oilScene || p.cat === 'oils' || p.glass ? 'scene' : 'prod'}" aria-label="${T('תמונות המוצר', 'Product images')}">${gallery.map((g, i) => html`<figure class="pg-slide ${i === 0 && oilScene ? 'has-float' : ''}" data-i="${i}"><img data-action="zoom" tabindex="0" src="${gsrc(g)}" data-cimg="${cOf(g) ? JSON.stringify(cOf(g)) : ''}" alt="${L(p.name)} ${i + 1}" width="${sq ? 1200 : 1000}" height="${sq ? 1200 : 1250}" ${raw(i ? 'loading="lazy"' : 'fetchpriority="high"')} decoding="async">${i === 0 && oilScene ? html`<img class="pg-float" src="${flt(s0)}" alt="${T('הבקבוק', 'The bottle')} · ${s0.label}" width="283" height="720" ${raw(flt(s0) ? '' : 'hidden')}>` : ''}</figure>`)}</div>
+      ${gallery.length > 1 ? html`<button type="button" class="pg-arr prev" data-action="pg-step" data-d="-1" aria-label="${T('התמונה הקודמת', 'Previous image')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="pg-arr next" data-action="pg-step" data-d="1" aria-label="${T('התמונה הבאה', 'Next image')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>` : ''}
+      <button type="button" class="pg-exp" data-action="pg-zoom" aria-label="${T('הגדלת התמונה', 'Enlarge image')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       ${gallery.length > 1 ? html`<div class="pg-count" dir="ltr" aria-hidden="true"><b id="pg-n">1</b> / ${gallery.length}</div><div class="swipe-dots" aria-hidden="true">${gallery.map((_, i) => html`<i class="${i ? '' : 'on'}"></i>`)}</div>` : ''}
+      </div>
       ${p.cat === 'diffusers' ? floatSwitch() : ''}
     </div>
     <div class="pdp-info">
-      <div class="crumbs"><a href="#/">${t('home')}</a> / <a href="#/shop/${p.cat}">${catName(p.cat)}</a>${p.sub ? html` / <a href="#/shop/${p.cat}/${encodeURIComponent(p.sub)}">${subName(p.sub)}</a>` : ''}</div>
       <p class="eyebrow">${p.sub ? subName(p.sub) : catName(p.cat)}</p>
       <h1>${p.cat === 'oils' && !p.picks ? html`<small class="insp">${INSPIRED.has(p.sub) ? T('תמצית שמן בהשראת', 'Fragrance oil inspired by') : T('תמצית שמן', 'Fragrance oil')}</small>` : ''}${L(p.name)}</h1>
+      ${lead && !BENEFIT[p.id] ? html`<p class="pdp-lead">${lead}</p>` : ''}
       ${specBoxes(p)}
-      ${p.quote ? html`<p class="price big" id="pdp-price">${T('מחיר בהתאמה אישית', 'Price on request')}</p>` : (() => { const c = cmpPrice(p, p.sizes[0], priceOf); return html`<div class="pp" id="pdp-price" aria-live="polite"><span class="pp-sale" ${raw(c.sale ? '' : 'hidden')}>${T('מבצע', 'Sale')}</span><span class="pp-was" ${raw(c.was ? '' : 'hidden')}><s>${c.was ? m(c.was) : ''}</s></span><strong class="pp-now">${q0 ? T('מחיר בהצעה אישית', 'Price on request') : m(priceOf(p.sizes[0]))}</strong>${ws ? html`<span class="ws">${t('wsPrice')}</span>` : ''}</div>${p.cat === 'oils' ? html`<p class="pp-note" ${raw(c.was && !c.sale ? '' : 'hidden')}>${T('המחיר המחוק: אותה כמות בבקבוקי 10 מ"ל', 'Crossed price: the same amount in 10 ml bottles')}</p>` : ''}`; })()}
+      ${p.quote ? html`<p class="price big" id="pdp-price">${T('מחיר בהתאמה אישית', 'Price on request')}</p>` : ''}
       ${p.quote ? html`<p>${he() ? p.desc.he.split('\n')[0] : p.desc.en || p.desc.he.split('\n')[0]}</p>${opt ? html`<p class="q-opts"><b>${L(opt.name)}:</b>${opt.values.map((v) => html`<span>${L(v)}</span>`)}</p>` : ''}
         <div class="q-row"><a class="q-wa" href="${waLink(T('שלום, אשמח להצעת מחיר עבור ', 'Hello, I would like a quote for ') + L(p.name))}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a15 15 0 01-5.6-4.9c-.7-1-1.2-2.1-1.2-3.2 0-1 .5-1.6.8-1.9.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z" fill="currentColor"/></svg>${T('לקבלת הצעת מחיר בוואטסאפ', 'Get a quote on WhatsApp')}</a>
           <a class="q-tel" href="tel:+${PHONE_INTL}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2"/></svg>${T('או התקשרו', 'Or call')} <b dir="ltr">${PHONE_DISPLAY}</b></a></div>` : html`
       <form data-form="add" data-id="${p.id}" novalidate>
         ${p.glass ? glassPicker(p, priceOf) : p.sizes.length > 1 ? html`<fieldset class="sizes"><legend>${p.cat === 'oils' ? T('נפח', 'Volume') : p.cat === 'bundles' ? T('הרכב המארז', 'Bundle') : t('size')}</legend>
-          ${p.sizes.map((s, i) => { const v = perUnit(p, s, priceOf); return html`<label class="size-opt"><input type="radio" name="size" value="${s.label}" ${raw(i ? '' : 'checked')} data-input="size" data-img="${s.img || ''}" data-cimg="${s.cimg ? JSON.stringify(s.cimg) : ''}" data-bottle="${s.bottle ? small(s.bottle) : ''}" data-picks="${s.picks ?? ''}" data-q="${s.price > 0 ? '' : 1}" data-price="${priceOf(s)}" data-was="${cmpPrice(p, s, priceOf).was}" data-save="${cmpPrice(p, s, priceOf).save}" data-sale="${cmpPrice(p, s, priceOf).sale ? 1 : ''}"><span>${s.label}${v.save ? html`<em>−${v.save}%</em>` : ''}</span></label>`; })}
+          ${p.sizes.map((s, i) => { const v = perUnit(p, s, priceOf); return html`<label class="size-opt"><input type="radio" name="size" value="${s.label}" ${raw(i === d0 ? 'checked' : '')} data-input="size" data-img="${s.img || ''}" data-cimg="${s.cimg ? JSON.stringify(s.cimg) : ''}" data-bottle="${s.bottle ? small(s.bottle) : ''}" data-float="${flt(s)}" data-picks="${s.picks ?? ''}" data-q="${s.price > 0 ? '' : 1}" data-price="${priceOf(s)}" data-was="${cmpPrice(p, s, priceOf).was}" data-save="${cmpPrice(p, s, priceOf).save}" data-sale="${cmpPrice(p, s, priceOf).sale ? 1 : ''}"><span>${s.label}${v.save ? html`<em>${T('חיסכון', 'Save')} ${v.save}%</em>` : ''}</span></label>`; })}
         </fieldset>` : html`<input type="hidden" name="size" value="${p.sizes[0].label}">`}
-        ${p.sizes.some((s) => s.bottle) ? html`<figure class="sz-shot" ${raw(p.sizes[0].bottle ? '' : 'hidden')}><img src="${small(p.sizes[0].bottle || p.sizes.find((s) => s.bottle).bottle)}" alt="" width="600" height="600" loading="lazy"><figcaption><b>${T('הבקבוק', 'The bottle')} · <span class="szs-l">${p.sizes[0].label}</span></b><span>${T('תמצית שמן למפיצי ריח, בבקבוק SAY Boutique', 'Fragrance oil for diffusers, in a SAY Boutique bottle')}</span></figcaption></figure>` : ''}
         ${opt ? html`<fieldset class="sizes"><legend>${L(opt.name)}</legend>
           ${opt.values.map((v, i) => html`<label class="size-opt sw-opt"><input type="radio" name="opt" value="${v.he}" ${raw(i ? '' : 'checked')} data-input="opt" data-img="${v.imgs?.[0] || ''}" data-shot="${small(optPhoto(p, v))}"><span>${opt.name?.he === 'ניחוח' ? '' : html`<i class="sw ${swatch(v.he)}" aria-hidden="true"></i>`}${L(v)}</span></label>`)}
-        </fieldset>${optShot(p, opt)}` : ''}
-        ${p.skins?.length ? skinPicker(p) : ''}
+        </fieldset>` : ''}
+        ${p.skins?.length ? skinGift(p) : ''}
         ${p.picks ? html`<fieldset class="picker pk" aria-describedby="pick-count" ${raw(n0 ? '' : 'hidden')}><legend class="pk-head"><span><b class="pk-ht">${pt.head}</b><small>${T('פתחו עולם ריח וסמנו את מה שמסקרן אתכם', 'Open a scent world and tap what intrigues you')}</small></span><span id="pick-count" class="pk-count" aria-live="polite">0/${n0 || p.picks}</span></legend>
           <p class="pk-hint">${pt.hint}</p>
           
@@ -693,17 +708,21 @@ export function productPage(id) {
           <div class="pick-groups pk-groups" data-max="${n0 || p.picks}" data-base="${p.picks}">${groups.map((g, gi) => { const xs = pickList.filter((x) => x.sub === g); return html`<button type="button" class="pk-cat" data-action="pk-open" data-g="${gi}" aria-expanded="false" aria-controls="pkp-${gi}"><span class="pk-g-img"><img src="${small(subImg('oils', g))}" alt="" loading="lazy" width="80" height="80"></span><span class="pk-g-t"><b>${subName(g)}</b><small>${xs.length} ${T('ריחות', 'scents')}</small></span><em class="pk-g-n" data-g="${gi}"></em></button>
             <div class="pk-g pk-panel" id="pkp-${gi}" data-g="${gi}" hidden><header class="pk-ph"><b>${subName(g)}</b><button type="button" class="pk-x" data-action="pk-open" data-g="${gi}">${T('סגירה', 'Close')}</button></header><div class="pk-chips">${xs.map((x) => html`<label class="pick pk-chip"><input type="checkbox" name="pick" value="${x.name.he}" data-input="pick" data-g="${gi}"><span>${L(x.name)}</span></label>`)}</div></div>`; })}</div>
         </fieldset>` : ''}
+        <div class="pp-row"><div class="pp-col">${oilScene ? html`<p class="sel-v">${T('נפח נבחר:', 'Selected:')} <b class="szs-l">${s0.label}</b></p>` : ''}${(() => { const c = cmpPrice(p, s0, priceOf); return html`<div class="pp" id="pdp-price" aria-live="polite"><span class="pp-sale" ${raw(c.sale ? '' : 'hidden')}>${c.save ? `−${c.save}% ` : ''}${T('מבצע', 'Sale')}</span><strong class="pp-now">${q0 ? T('מחיר בהצעה אישית', 'Price on request') : m(priceOf(s0))}</strong><span class="pp-was" ${raw(c.was ? '' : 'hidden')}><s>${c.was ? m(c.was) : ''}</s></span>${ws ? html`<span class="ws">${t('wsPrice')}</span>` : ''}</div>${p.cat === 'oils' ? html`<p class="pp-note" ${raw(c.was && !c.sale ? '' : 'hidden')}>${T('המחיר המחוק: אותה כמות בבקבוקי 10 מ"ל', 'Crossed price: the same amount in 10 ml bottles')}</p>` : ''}`; })()}</div>
+          <div class="qty" ${raw(q0 ? 'hidden' : '')}><button type="button" data-action="qty" data-d="-1" aria-label="${t('decrease')}">−</button><label class="sr-only" for="qty">${t('qty')}</label><input id="qty" name="qty" inputmode="numeric" value="1" maxlength="2"><button type="button" data-action="qty" data-d="1" aria-label="${t('increase')}">+</button></div></div>
         <div class="buy-row" ${raw(q0 ? 'hidden' : '')}>
-          <div class="qty"><button type="button" data-action="qty" data-d="-1" aria-label="${t('decrease')}">−</button><label class="sr-only" for="qty">${t('qty')}</label><input id="qty" name="qty" inputmode="numeric" value="1" maxlength="2"><button type="button" data-action="qty" data-d="1" aria-label="${t('increase')}">+</button></div>
           <button class="btn" type="submit" ${raw(p.stock === 0 ? 'disabled' : '')}>${p.stock === 0 ? t('outStock') : t('addToCart')}</button>
+          <button type="button" class="fav-btn" data-action="fav" data-id="${p.id}" aria-pressed="${db.isFav(p.id)}" aria-label="${T('שמירה במועדפים', 'Save to favourites')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7.1 4.5c2 0 3.7 1.1 4.9 2.8 1.2-1.7 2.9-2.8 4.9-2.8 3.5 0 5.7 3.4 4.4 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
         </div>
-        ${p.sizes.some((s) => !(s.price > 0)) ? html`<div class="q-row q-size" ${raw(q0 ? '' : 'hidden')}><p class="q-size-t">${T('את ההרכב הזה נתמחר בשבילכם אישית — כתבו לנו ונחזור מיד.', 'This version is priced on request — message us and we will reply right away.')}</p><a class="q-wa" data-base="https://wa.me/${PHONE_INTL}?text=" data-msg="${T('שלום, אשמח להצעת מחיר עבור ', 'Hello, I would like a quote for ') + L(p.name)}" href="${waLink(T('שלום, אשמח להצעת מחיר עבור ', 'Hello, I would like a quote for ') + L(p.name) + quoteBits(p.sizes.length > 1 ? p.sizes[0].label : '', opt?.values[0]?.he))}" target="_blank" rel="noopener noreferrer">${T('להצעת מחיר בוואטסאפ', 'Get a quote on WhatsApp')}</a></div>` : ''}
+        ${p.sizes.some((s) => !(s.price > 0)) ? html`<div class="q-row q-size" ${raw(q0 ? '' : 'hidden')}><p class="q-size-t">${T('את ההרכב הזה נתמחר בשבילכם אישית — כתבו לנו ונחזור מיד.', 'This version is priced on request — message us and we will reply right away.')}</p><a class="q-wa" data-base="https://wa.me/${PHONE_INTL}?text=" data-msg="${T('שלום, אשמח להצעת מחיר עבור ', 'Hello, I would like a quote for ') + L(p.name)}" href="${waLink(T('שלום, אשמח להצעת מחיר עבור ', 'Hello, I would like a quote for ') + L(p.name) + quoteBits(p.sizes.length > 1 ? s0.label : '', opt?.values[0]?.he))}" target="_blank" rel="noopener noreferrer">${T('להצעת מחיר בוואטסאפ', 'Get a quote on WhatsApp')}</a></div>` : ''}
         <p class="err" id="add-err" role="alert"></p>
       </form>`}
-      ${p.cat === 'oils' && db.product('kit-14') ? (() => { const kit = db.product('kit-14'); const per = Math.round(minPrice(kit) / 14); return html`<a class="ml10" href="#/product/${kit.id}" ${raw(ml(p.sizes[0].label) === 10 ? '' : 'hidden')}><span class="ml10-ic" aria-hidden="true">✦</span><span><b>${T('לוקחים 10 מ"ל כדי לנסות?', 'Trying a 10 ml?')}</b>${T(`הרכיבו ערכה של 14 ריחות לבחירתכם — ${m(minPrice(kit))} בלבד, כ־${per} ₪ לריח במקום ${m(p.sizes[0].price)}`, `Build a 14-scent kit — only ${m(minPrice(kit))}, about ₪${per} per scent`)}</span><i aria-hidden="true">${he() ? '←' : '→'}</i></a>`; })() : ''}
+      ${p.cat === 'oils' && !p.picks && db.product('kit-14') ? (() => { const kit = db.product('kit-14'); return html`<a class="pdp-kit" href="#/product/${kit.id}"><span><b>${T('עדיין מתלבטים בין הריחות?', 'Still choosing between scents?')}</b>${T(`ערכת התנסות 14 ריחות ב־${m(minPrice(kit))}`, `A 14-scent discovery kit for ${m(minPrice(kit))}`)}</span><i aria-hidden="true">${he() ? '←' : '→'}</i></a>`; })() : ''}
+      ${bundles.length ? html`<section class="pdp-bnd" aria-labelledby="pb-t"><p class="pb-h"><b id="pb-t">${T('השלימו את חוויית הריח שלכם', 'Complete your scent experience')}</b><span>${T('גלו את המארזים המשתלבים של', 'Discover the bundles made for')} ${L(p.name)}</span></p>
+        <div class="pb-row">${bundles.map((b) => html`<a class="pb" href="#/product/${b.id}"><span class="pb-img"><img src="${small(b.img)}" alt="" loading="lazy" width="160" height="160"></span><span class="pb-t"><b>${L(b.name)}</b><small>${T('מכשיר + תמציות שמן', 'Diffuser + oils')} · ${T('החל מ־', 'from ')}${m(minPrice(b))}</small></span><i aria-hidden="true">${he() ? '‹' : '›'}</i></a>`)}</div></section>` : ''}
       ${p.cat === 'oils' && p.sizes.length > 2 ? html`<p class="unit-note">${T('ככל שהבקבוק גדול יותר — המחיר למ"ל נמוך יותר. האחוז מציין את החיסכון לעומת 10 מ"ל.', 'Bigger bottles cost less per ml — the % shows the saving vs 10 ml.')}</p>` : ''}
-      <ul class="trust" aria-label="${T('ההבטחה שלנו', 'Our promise')}"><li><b>${T('14 יום', '14 days')}</b><span>${T('להחזרה', 'to return')}</span></li><li><b>${T('7-10 ימים', '7–10 days')}</b><span>${T('עד הבית', 'delivery')}</span></li>${p.cat === 'diffusers' ? html`<li class="tr-war"><b>${T('שנה', '1 year')}</b><span>${T('אחריות יבואן', 'importer warranty')}</span></li>` : ''}<li class="tr-ssl"><b>SSL</b><span>${T('תשלום מאובטח', 'secure payment')}</span></li></ul>
-      <ul class="perks"><li>${t('perk1')}</li><li>${t('perk2')}</li>${WARRANTY.has(p.id) ? html`<li>${T('שנת אחריות יבואן', '1-year importer warranty')}</li>` : ''}${p.cat === 'diffusers' ? html`<li><a href="#/guide">${T('מדריך שימוש ותחזוקה', 'Use & care guide')}</a></li>` : html`<li>${t('perk3')}</li>`}</ul>
+      <ul class="trust tr2" aria-label="${T('ההבטחה שלנו', 'Our promise')}"><li>${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>')}<span><b>${T('14 יום', '14 days')}</b>${T('להחזרה', 'to return')}</span></li><li>${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>')}<span><b>${T('משלוח עד הבית', 'Home delivery')}</b>${T('7-10 ימי עסקים', '7–10 business days')}</span></li>${p.cat === 'diffusers' ? html`<li class="tr-war">${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>')}<span><b>${T('שנת אחריות', '1-year warranty')}</b>${T('יבואן רשמי', 'official importer')}</span></li>` : ''}<li class="tr-ssl">${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>')}<span><b>${T('תשלום מאובטח', 'Secure payment')}</b>SSL</span></li></ul>
+      ${p.cat === 'diffusers' ? html`<a class="u-link pdp-guide" href="#/guide">${T('מדריך שימוש ותחזוקה', 'Use & care guide')} <span aria-hidden="true">${arrow()}</span></a>` : ''}
     </div>
   </div></div>
   ${p.video ? (() => { const fc = FILM_COPY[p.id] || [[L(p.name), L(p.name)], ['', '']]; return html`<section class="pfilm ${p.videoPortrait ? 'portrait' : ''}" aria-labelledby="pf-t"><div class="wrap"><div class="pf-in">
@@ -1428,4 +1447,11 @@ export function addedModal(p) {
     ${recs.length ? html`<p class="on-sub">${p.cat === 'hair' ? T('משלים את הטיפול מאותה סדרה:', 'Completes the routine, same line:') : T('לקוחות הוסיפו גם:', 'Customers also added:')}</p><div class="on-list">${recs.map(row)}</div>` : ''}
     <div class="adm-cta"><button class="btn block" type="button" data-action="added-cart">${T('לסל ולתשלום', 'View bag & checkout')}</button><button class="on-skip" type="button" data-action="modal-close">${T('המשך קנייה', 'Keep shopping')}</button></div>
   </div></div>`;
+}
+
+// Favourites: what the visitor saved with the heart on a product page.
+export function favorites() {
+  const items = db.favs().map((id) => db.product(id)).filter((p) => p && p.active !== false);
+  return html`<div class="wrap fav-page"><header class="lst-h"><span class="lst-k latin">FAVOURITES</span><h1>${T('המועדפים שלי', 'My favourites')}</h1><i class="lst-orn" aria-hidden="true"></i></header>
+    ${items.length ? html`<div class="grid shop-grid">${items.map((p) => card(p))}</div>` : html`<div class="empty"><p>${T('עוד לא שמרתם מוצרים. לחצו על הלב בעמוד מוצר כדי לשמור אותו כאן.', 'Nothing saved yet. Tap the heart on a product page to keep it here.')}</p><a class="btn" href="#/shop">${T('לחנות', 'To the shop')}</a></div>`}</div><div class="block"></div>`;
 }
