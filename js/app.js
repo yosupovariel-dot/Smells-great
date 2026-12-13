@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261213114344';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261213114344';
-import { CATEGORIES } from './data.js?v=261213114344';
-import * as db from './db.js?v=261213114344';
-import * as S from './views-shop.js?v=261213114344';
-import * as Lg from './views-legal.js?v=261213114344';
-import * as A from './views-admin.js?v=261213114344';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261213114605';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261213114605';
+import { CATEGORIES } from './data.js?v=261213114605';
+import * as db from './db.js?v=261213114605';
+import * as S from './views-shop.js?v=261213114605';
+import * as Lg from './views-legal.js?v=261213114605';
+import * as A from './views-admin.js?v=261213114605';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -826,7 +826,7 @@ function keepFocus(sel) { setTimeout(() => { const i = $(sel); if (i && document
 function jumpToImg(src) {
   if (galleryPick) return; // the customer is already looking at it
   const want = bare(src); const slides = $$('.gx-slide[data-i]'); let f = slides.find((x) => bare($('img[data-action="zoom"]', x)?.getAttribute('src')) === want);
-  if (!f && slides[0]) { const im = $('img[data-action="zoom"]', slides[0]); im.src = src; im.removeAttribute('data-full'); const t = $('.gx-thumbs button[data-i="0"] img'); if (t) t.src = /-sm\.webp$/.test(src) ? src : src.replace(/\.webp$/, '-sm.webp'); f = slides[0]; }
+  if (!f && slides[0]) { const im = $('img[data-action="zoom"]', slides[0]); im.src = src; im.removeAttribute('data-full'); const t = $('.gx-thumbs button[data-i="0"] img'); if (t) t.src = /-sm\.webp$/.test(t.getAttribute('src') || '') ? src.replace(/\.webp$/, '-sm.webp') : src; f = slides[0]; }
   choiceMove = Date.now(); goSlide(f);
 }
 // Bundle photos exist in every diffuser colour (data-cimg: colour -> photo).
