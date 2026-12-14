@@ -6,7 +6,7 @@ export const CATEGORIES = [
   { id: 'oils', he: 'תמציות שמן', en: 'Fragrance Oils', descHe: 'בהשראת מלונות ובשמים', descEn: 'Hotel & perfume inspired', img: 'assets/products/oil-bottle-1l.webp' },
   { id: 'hair', he: 'טיפוח השיער', en: 'Hair Care', descHe: 'OLIÈRE Paris — טיפוח מקצועי לשיער', descEn: 'OLIÈRE Paris professional hair care', img: 'assets/products/ol-set-val-all.webp' },
   { id: 'home', he: 'ניקיון ואווירה', en: 'Cleaning & Ambience', descHe: 'NIKITA ופינל — ניקיון שעושה שיפוץ', descEn: 'NIKITA & Finel cleaning', img: 'assets/products/set-nikita.webp' },
-  { id: 'glass', he: 'תמונות זכוכית', en: 'Glass Art', descHe: 'תמונות זכוכית לקיר — מוכנות ובהתאמה אישית', descEn: 'Glass wall art, ready-made and custom', img: 'assets/products/cat-glass.webp' },
+  { id: 'glass', he: 'תמונות זכוכית', en: 'Glass Art', descHe: 'תמונות זכוכית לקיר — מוכנות ובהתאמה אישית', descEn: 'Glass wall art, ready-made and custom', img: 'assets/products/cat-glass-art.webp' },
   { id: 'custom', he: 'עיצוב והתאמה אישית', en: 'Custom design', descHe: 'תמונת זכוכית מהתמונה שלכם', descEn: 'Glass art from your own photo', img: 'assets/products/glass-021.webp' },
 ];
 
@@ -15,11 +15,12 @@ export const SEED_PRODUCTS = [];
 // Complementary product mapping by category (cross-sell).
 export const COMPLEMENTS = {
   diffusers: ['kit-14', 'oil-luxury-hotel', 'oil-white-tea', 'oil-king-david', 'oil-hilton'],
-  oils: ['say-150', 'say-car', 'kit-14', 'say-room-office'],
+  oils: ['kit-14', 'say-100', 'say-150', 'say-car'],
   bundles: ['oil-king-david', 'oil-white-tea', 'oil-luxury-hotel', 'kit-14'],
   hair: ['hair-ce-shampoo', 'hair-ce-mask', 'hair-ce-serum', 'hair-ce-leavein'],
   home: ['nikita-c100', 'nikita-c80', 'nikita-onyx', 'nikita-n-gel'],
-  glass: ['say-150', 'kit-14', 'oil-king-david', 'say-room-office'],
+  glass: [],
+  custom: [],
 };
 
 // Elegant placeholder illustrations until real photos are imported.

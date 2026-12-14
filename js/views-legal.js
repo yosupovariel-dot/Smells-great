@@ -1,6 +1,6 @@
-import { html } from './util.js?v=261214154856';
-import { getLang } from './i18n.js?v=261214154856';
-import { PHONE_DISPLAY } from './util.js?v=261214154856';
+import { html } from './util.js?v=261214225303';
+import { getLang } from './i18n.js?v=261214225303';
+import { PHONE_DISPLAY } from './util.js?v=261214225303';
 
 const BIZ = 'SAY Boutique';
 const EMAIL = 'info@say-boutique.co.il';

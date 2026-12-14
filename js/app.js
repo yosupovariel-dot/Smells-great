@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261214154856';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261214154856';
-import { CATEGORIES } from './data.js?v=261214154856';
-import * as db from './db.js?v=261214154856';
-import * as S from './views-shop.js?v=261214154856';
-import * as Lg from './views-legal.js?v=261214154856';
-import * as A from './views-admin.js?v=261214154856';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261214225303';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261214225303';
+import { CATEGORIES } from './data.js?v=261214225303';
+import * as db from './db.js?v=261214225303';
+import * as S from './views-shop.js?v=261214225303';
+import * as Lg from './views-legal.js?v=261214225303';
+import * as A from './views-admin.js?v=261214225303';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -54,7 +54,8 @@ function clubTab() {
   const u = db.me(); const he = getLang() === 'he';
   if ((u?.role && u.role !== 'customer') || /^#\/(checkout|done)/.test(location.hash)) return '';
   const pts = u ? db.pointsOf(u) : 0;
-  return html`<button class="club-tab ${u ? 'is-m' : ''}" data-action="join-club" type="button" aria-label="${u ? (he ? `SAY CLUB — המועדון שלי, ${pts} נקודות` : `SAY CLUB — my club, ${pts} points`) : (he ? 'SAY CLUB — הצטרפות למועדון ו־15% הנחה' : 'SAY CLUB — join and get 15% off')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18l-2-10-5 4-2-6-2 6-5-4z"/></svg><b class="latin"><span class="ct-say">SAY </span>CLUB</b><span class="ct-txt">${u ? (he ? 'המועדון שלי' : 'My club') : (he ? 'הצטרפו וקבלו' : 'Join & get')}</span><i class="latin">${u ? (he ? `${pts} נק׳` : `${pts} pts`) : '15%'}</i></button>`;
+  // A glowing gold pill in the top bar (owner's mockup): crown, SAY CLUB, the club's name, a chevron.
+  return html`<button class="club-pill ${u ? 'is-m' : ''}" data-action="join-club" type="button" aria-label="${u ? (he ? `SAY CLUB — המועדון שלי, ${pts} נקודות` : `SAY CLUB — my club, ${pts} points`) : (he ? 'SAY CLUB — מועדון החברים: הצטרפו וקבלו 15% הנחה' : 'SAY CLUB — join and get 15% off')}"><i class="cp-glint" aria-hidden="true"></i><svg class="cp-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5h18M4 16l-1.2-9 5.2 4 4-6.5 4 6.5 5.2-4L20 16z"/><circle cx="12" cy="4.6" r="1"/><circle cx="2.8" cy="6.6" r=".9"/><circle cx="21.2" cy="6.6" r=".9"/></svg><span class="cp-w"><b class="latin">SAY CLUB</b><small>${u ? (he ? `המועדון שלי · ${pts} נק׳` : `My club · ${pts} pts`) : (he ? 'מועדון החברים' : 'Members club')}</small></span><span class="cp-ch" aria-hidden="true">${he ? '‹' : '›'}</span></button>`;
 }
 
 // Mobile menu: guide, don't list. One clear next step, visual categories, social proof, reassurance.
@@ -509,6 +510,9 @@ addEventListener('scroll', () => {
 // Product page: a pinned bar with the live price and a gold "add to cart" whenever the main button is out of view
 // (on phones also before it is reached, so the button is always at hand).
 let buyObs;
+let swapPending = null; // an upgrade picked in the bag sheet that still needs a choice on the product page
+// Takes one of the line that an upgrade replaces out of the bag.
+function dropLine({ from, fsize, fopt }) { const c = db.cart(); const i = c.findIndex((l) => l.pid === from && l.size === fsize && (l.opt || '') === (fopt || '')); if (i < 0) return; if (c[i].qty > 1) c[i].qty -= 1; else c.splice(i, 1); db.saveCart(c); }
 function observeBuy() {
   buyObs?.disconnect(); $('.buy-bar')?.remove();
   const btn = $('form[data-form="add"] [type="submit"]'); const p = location.hash.startsWith('#/product/') && db.product(location.hash.split('/')[2]);
@@ -701,9 +705,11 @@ document.addEventListener('click', async (e) => {
       const he = getLang() === 'he'; const num = (id) => parseFloat(String($(id)?.value || '').replace(',', '.'));
       const L2 = num('#gl-l'), W2 = num('#gl-w'); const err = $('#gl-err');
       if (!(L2 > 0 && L2 <= 600) || !(W2 > 0 && W2 <= 600)) { err.textContent = he ? 'נא לכתוב אורך ורוחב בסנטימטרים' : 'Please enter length and width in cm'; break; }
-      err.textContent = ''; const th = clean($('#gl-t')?.value || '', 40); const cap = clean($('#gl-cap')?.value || '', 80); const note = clean($('#gl-n')?.value || '', 400); const fl = $('#gl-f')?.files?.[0];
+      const photo = $('[name="shape"]:checked')?.value === 'photo' || !!el.dataset.up;
+      err.textContent = ''; const th = clean($('#gl-t')?.value || '', 40); const cap = photo ? clean($('#gl-cap')?.value || '', 80) : ''; const ded = photo ? '' : clean($('#gl-ded')?.value || '', 120); const note = clean($('#gl-n')?.value || '', 400); const fl = photo ? $('#gl-f')?.files?.[0] : null;
+      if (photo && !el.dataset.up && !fl) { err.textContent = he ? 'צרפו את התמונה שתרצו להדפיס' : 'Please attach your photo'; break; }
       const hang = $('[name="hang"]')?.checked ? clean($('[name="hangc"]:checked')?.value || '', 20) : '';
-      const txt = `שלום, אשמח להצעת מחיר לתמונת זכוכית בהתאמה אישית\n${el.dataset.name ? `דגם: ${clean(el.dataset.name, 80)}\n` : ''}מידה: ${L2} × ${W2} ס"מ\nעובי: ${th || '6 מ"מ – סטנדרט'}${cap ? `\nכיתוב: ${cap}` : ''}${hang ? `\nערכת תלייה: ${hang}` : ''}${note ? `\nהערות: ${note}` : ''}${fl ? '\n(מצורפת תמונה)' : ''}`;
+      const txt = `שלום, אשמח להצעת מחיר ${photo && !el.dataset.up ? 'להדפסת תמונה שלי על זכוכית' : 'לתמונת זכוכית בהתאמה אישית'}\n${el.dataset.name && !(photo && !el.dataset.up) ? `דגם: ${clean(el.dataset.name, 80)}\n` : ''}מידה: ${L2} × ${W2} ס"מ\nעובי: ${th || '6 מ"מ – סטנדרט'}${cap ? `\nכיתוב: ${cap}` : ''}${ded ? `\nכיתוב / הקדשה: ${ded}` : ''}${hang ? `\nערכת תלייה: ${hang}` : ''}${note ? `\nהערות: ${note}` : ''}${fl ? '\n(מצורפת תמונה)' : ''}`;
       shareToWhatsApp(txt, fl);
       const done = $('.gl-done'); if (done) done.hidden = false; break; }
     case 'gl-share': { shareToWhatsApp(getLang() === 'he' ? 'שלום, מצורפת התמונה להזמנת תמונת הזכוכית שלי' : 'Hi, here is the photo for my glass order', state.glFile); break; }
@@ -757,12 +763,17 @@ document.addEventListener('click', async (e) => {
     case 'go-cart': closeModal(); openCart(); break;
     case 'qa-step': { const n = el.closest('.qa')?.querySelector('.qa-n'); if (n) n.textContent = Math.max(1, Math.min(20, (+n.textContent || 1) + +el.dataset.d)); break; }
     case 'quick-add': { const p = db.product(id); const n = Math.max(1, Math.min(20, +(el.closest('.qa')?.querySelector('.qa-n')?.textContent) || 1)); db.addToCart(id, p.sizes[0].label, n, p.options?.[0]?.values?.[0]?.he || ''); refreshCart?.(); toast(`${t('added')}: ${p.name[getLang()]}${n > 1 ? ` × ${n}` : ''}`); const q = el.closest('.qa')?.querySelector('.qa-n'); if (q) q.textContent = '1';
-      if (p.cat === 'diffusers' && S.needsOil()) { modal(S.oilNudge('add')); break; }
-      modal(S.addedModal(p)); break;
+      modal(S.addedModal(p, p.sizes[0].label, p.options?.[0]?.values?.[0]?.he || '')); break;
       if (!document.body.classList.contains('cart-open')) openCart(); break; }
     case 'oil-later': closeModal(); openCart(); break;
-    case 'added-add': { const x = db.product(id); if (!x) break; db.addToCart(id, el.dataset.size || x.sizes[0].label, 1, el.dataset.size ? '' : x.options?.[0]?.values?.[0]?.he || ''); refreshCart?.(); toast(`${t('added')}: ${x.name[getLang()]}`); el.textContent = '✓'; el.disabled = true; break; }
+    case 'added-add': { const x = db.product(id); if (!x) break; db.addToCart(id, el.dataset.size || x.sizes[0].label, 1, el.dataset.size ? '' : x.options?.[0]?.values?.[0]?.he || ''); refreshCart?.(); toast(`${t('added')}: ${x.name[getLang()]}`); el.textContent = el.classList.contains('up-go') ? (getLang() === 'he' ? '✓ נוסף לסל' : '✓ Added') : '✓'; el.disabled = true; break; }
     case 'added-cart': closeModal(); openCart(); break;
+    // Upgrade in place: the line just added gives way to the set, the bigger bottle or the bigger print.
+    case 'up-swap': { const to = db.product(el.dataset.to); if (!to) break; dropLine({ from: el.dataset.from, fsize: el.dataset.fsize, fopt: el.dataset.fopt || '' });
+      db.addToCart(to.id, el.dataset.size || to.sizes[0].label, 1, el.dataset.opt || ''); refreshCart?.(); closeModal(); openCart();
+      toast(getLang() === 'he' ? `שודרג: ${to.name.he}${el.dataset.size && to.sizes.length > 1 ? ` · ${el.dataset.size}` : ''}` : `Upgraded: ${to.name.en}`); break; }
+    // Upgrade that needs a choice first (a bundle's oil): open it, and swap once it is added.
+    case 'up-go': { swapPending = { from: el.dataset.from, fsize: el.dataset.fsize, fopt: el.dataset.fopt || '', to: el.dataset.to }; closeModal(); location.hash = '#/product/' + el.dataset.to; break; }
     case 'skin-ask-pick': { const f = $('form[data-form="add"]'); const c = f && $$('[data-input="skin"]', f).find((x) => x.value === el.dataset.v); closeModal(); if (c) { c.checked = true; c.dispatchEvent(new Event('change', { bubbles: true })); } f?.requestSubmit(); break; }
     case 'skin-ask-skip': { const f = $('form[data-form="add"]'); closeModal(); if (f) { f.dataset.skinOk = '1'; f.requestSubmit(); } break; }
     case 'cart-edit': { const d = $('#drawer'); const on = !d.classList.contains('editing'); d.classList.toggle('editing', on); el.setAttribute('aria-pressed', String(on)); el.textContent = on ? (getLang() === 'he' ? 'סיום' : 'Done') : (getLang() === 'he' ? 'עריכה' : 'Edit'); if (!on) $$('[data-input="cart-sel"], [data-input="cart-all"]').forEach((c) => (c.checked = false)); cartSelCount(); break; }
@@ -947,10 +958,13 @@ document.addEventListener('change', (e) => {
     if (pv) { if (pv.src) URL.revokeObjectURL(pv.src); if (fl) { pv.src = URL.createObjectURL(fl); pv.hidden = false; } else pv.hidden = true; }
     if (fn && fl) fn.textContent = fl.name; state.glFile = fl || null; }
   if (k === 'gl-shape') {
-    const custom = el.value === 'custom';
+    const custom = el.value === 'custom' || el.value === 'photo'; const mode = custom ? el.value : 'std';
+    $$('.gl-custom [data-m]').forEach((x) => (x.hidden = !x.dataset.m.split(' ').includes(el.value)));
+    $$('.gl-d').forEach((x) => (x.hidden = x.dataset.mode !== mode));
     $$('.gl-sizes').forEach((g) => (g.hidden = custom || g.dataset.shape !== el.value));
     const c = $('.gl-custom'); if (c) c.hidden = !custom; const br = $('.pdp .buy-row'); if (br) br.hidden = custom; const pp = $('#pdp-price'); if (pp) pp.hidden = custom; const uw = $('.gl-upwrap'); if (uw) uw.hidden = custom; const hg = $('.gl-hang'); if (hg) hg.hidden = custom;
     if (!custom) { const r = $(`.gl-sizes[data-shape="${el.value}"] input[name="size"]`); if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } }
+    barPrice();
   }
   if (k === 'opt') {
     const sz = recolour() && $('input[name="size"]:checked');
@@ -1004,10 +1018,11 @@ document.addEventListener('submit', async (e) => {
     if (p.glass?.upload) { const cap = clean($('#gl-cap2')?.value || '', 80); const fl = $('#gl-f2')?.files?.[0]; if (!fl) { $('#add-err').textContent = getLang() === 'he' ? 'נא לצרף את התמונה שתרצו להדפיס' : 'Please attach your photo'; $('.gl-upwrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } state.glFile = fl; opt = (opt ? opt + ' · ' : '') + (getLang() === 'he' ? 'קובץ: ' : 'File: ') + clean(fl.name, 60) + (cap ? ` · ${getLang() === 'he' ? 'כיתוב' : 'Text'}: ${cap}` : ''); }
     $('#add-err').textContent = '';
     db.addToCart(f.dataset.id, d.get('size'), qty, opt); toast(t('added'));
+    if (swapPending && swapPending.to === f.dataset.id) { dropLine(swapPending); swapPending = null; toast(getLang() === 'he' ? 'שודרג למארז — המכשיר הבודד הוסר מהסל' : 'Upgraded — the single device left the bag'); } else swapPending = null;
     if (p.glass && d.get('hang')) db.addToCart('glass-hangers', 'יחידה', qty, clean(d.get('hangc') || 'שחור', 20));
     if (extraSk.length && db.product('say-skin-extra')) db.addToCart('say-skin-extra', 'יחידה', extraSk.length, clean(extraSk.join(', '), 200));
     if (p.glass?.upload && state.glFile) { modal(S.glassFileNote()); return; }
-    if (p.cat === 'diffusers' && S.needsOil()) modal(S.oilNudge('add')); else if (p.upsellKit && !db.cart().some((l) => db.product(l.pid)?.picks)) modal(S.kitUpsell()); else modal(S.addedModal(p));
+    modal(S.addedModal(p, d.get('size'), opt));
   }
   if (kind === 'club') {
     const email = clean(f.email.value, 120);

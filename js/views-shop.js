@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261214154856';
-import { t, L, getLang } from './i18n.js?v=261214154856';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261214154856';
-import * as db from './db.js?v=261214154856';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261214225303';
+import { t, L, getLang } from './i18n.js?v=261214225303';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261214225303';
+import * as db from './db.js?v=261214225303';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -14,6 +14,7 @@ const FILM_M = new Set(['assets/video/kit-14-film.mp4', 'assets/video/say-100-fi
 // Their still frames come in the same two sizes.
 const posterSrc = (v) => `${v}${matchMedia('(min-width: 900px)').matches ? '' : '-m'}.webp`;
 export const small = (src) => (/^assets\/products\/.+\.webp$/.test(src) && !src.endsWith('-sm.webp') ? src.replace(/\.webp$/, '-sm.webp') : src);
+const GIFT_SVG = '<i class="hxc-gift" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="hgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E2B3"/><stop offset=".5" stop-color="#D2B06A"/><stop offset="1" stop-color="#A9823F"/></linearGradient><linearGradient id="hgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A322A"/><stop offset="1" stop-color="#15120F"/></linearGradient></defs><rect x="9" y="21" width="30" height="21" rx="2.2" fill="url(#hgB)"/><rect x="6.5" y="15.5" width="35" height="7.5" rx="2" fill="#3F362D"/><rect x="6.5" y="15.5" width="35" height="1.4" rx=".7" fill="#fff" opacity=".14"/><rect x="21.6" y="15.5" width="4.8" height="26.5" fill="url(#hgG)"/><rect x="9" y="23" width="30" height="1" fill="#000" opacity=".25"/><path d="M24 15.6C19.5 7.2 10.6 8.4 13.2 13.6c1.5 2.7 6.6 2.4 10.8 2z" fill="url(#hgG)"/><path d="M24 15.6c4.5-8.4 13.4-7.2 10.8-2-1.5 2.7-6.6 2.4-10.8 2z" fill="url(#hgG)"/><path d="M22.4 16.2l-3.6 6.2M25.6 16.2l3.6 6.2" stroke="url(#hgG)" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="15.6" r="2.6" fill="#E7CF92"/></svg></i>';
 export const media = (p, cls = '', eager = false, src = p.thumb || p.img, full = false) =>
   src
     // Cards, lists and thumbnails never show wider than ~300px: the 560px file is sharp even on 3× screens (no srcset, so high-density phones don't pull the 1400px original).
@@ -227,7 +228,7 @@ export function home() {
 
   <ul class="usp" aria-label="${T('למה SAY', 'Why SAY')}"><li><b>5</b>${T('שנות פעילות', 'years in business')}</li><li><b>₪</b>${T('מחירי יבואן לצרכן', 'importer prices')}</li><li><b>✦</b>${T('התאמת ניחוח לבית ולעסק', 'scent matching for home & business')}</li><li><b>${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>')}</b>${T('משלוחים לכל הארץ', 'delivery nationwide')}</li></ul>
 
-  <nav class="hxc hxc4 hxc6" aria-label="${t('categories')}"><div class="wrap"><div class="hxc-row">${[['diffusers', 'assets/products/say-150-white-front.webp'], ['bundles', 'assets/products/bnd-say150-1l.webp'], ['oils'], ['hair', 'assets/products/ol-set-ce-all.webp'], ['home', 'assets/products/set-nikita.webp'], ['glass']].map(([id, img]) => { const c = CATEGORIES.find((x) => x.id === id); return c ? html`<a href="#/shop/${id}"><span class="hxc-img"><img src="${small(img || c.img)}" alt="" width="120" height="120" loading="lazy"></span><b>${L(c)}</b></a>` : ''; })}</div></div></nav>
+  <nav class="hxc hxc4 hxc6 hxc9" aria-label="${t('categories')}"><div class="wrap"><div class="hxc-row">${[['diffusers', 'assets/products/say-150-white-front.webp'], ['bundles', 'assets/products/bnd-say150-1l.webp'], ['oils'], ['hair', 'assets/products/ol-set-ce-all.webp'], ['home', 'assets/products/set-nikita.webp'], ['glass']].map(([id, img]) => { const c = CATEGORIES.find((x) => x.id === id); return c ? html`<a href="#/shop/${id}" class="${id === 'bundles' ? 'has-gift' : ''}">${id === 'bundles' ? raw(GIFT_SVG) : ''}<span class="hxc-img"><img src="${small(img || c.img)}" alt="" width="120" height="120" loading="lazy"></span><b>${L(c)}</b></a>` : ''; })}${[['#/business', 'assets/products/circ-biz.webp', T('לעסקים', 'For business')], ['#/wholesale', 'assets/products/set-stand.webp', T('סיטונאות', 'Wholesale')], ['#/rental', 'assets/products/say-400-front.webp', T('השכרה ומכירה', 'Rental & sales')]].map(([href, img, label]) => html`<a href="${href}" class="biz"><span class="hxc-img"><img src="${small(img)}" alt="" width="120" height="120" loading="lazy"></span><b>${label}</b></a>`)}</div></div></nav>
 
   <section class="hs hxp" aria-labelledby="hs1"><div class="wrap">${homeHead('BEST SELLERS', html`<span id="hs1">${T('הכי נמכרים', 'Best sellers')}</span>`)}
     <div class="grid shop-grid hxp-grid">${P(['say-100', 'oil-king-david', 'say-150', 'kit-14']).map((p) => card(p))}</div>
@@ -523,7 +524,9 @@ export function complements(p, n = 4) {
   const picks = [];
   const seen = new Set([p.id]); const add = (x) => { if (x && !seen.has(x.id) && x.active !== false && !x.addon) { seen.add(x.id); picks.push(x); } };
   for (const id of p.related || p.setItems || COMPLEMENTS[p.cat] || []) add(db.product(id));
-  for (const x of active()) if (picks.length < n && x.sub === p.sub) add(x);
+  const cat = p.cat === 'custom' ? 'glass' : p.cat;
+  for (const x of active()) if (picks.length < n && x.cat === cat && p.sub && x.sub === p.sub) add(x);
+  for (const x of active()) if (picks.length < n && x.cat === cat) add(x);
   return picks.slice(0, n);
 }
 
@@ -597,26 +600,35 @@ export function lineMedia(p, pid, opt) {
 }
 
 // Printed glass: shape first (rectangle / panoramic / square / custom), then the sizes of that shape.
-const SHAPES = [['rect', 'מלבן', 'Rectangle', '<rect x="3" y="6" width="18" height="12" rx="1"/>'], ['pano', 'פנורמי', 'Panoramic', '<rect x="1.5" y="8.5" width="21" height="7" rx="1"/>'], ['square', 'ריבוע', 'Square', '<rect x="5" y="5" width="14" height="14" rx="1"/>'], ['custom', 'התאמה אישית', 'Custom', '<rect x="4" y="4" width="16" height="16" rx="1" stroke-dasharray="3 2.5"/><path d="M9 12h6M12 9v6"/>']];
+const SHAPES = [['rect', 'מלבן', 'Rectangle', '<rect x="3" y="6" width="18" height="12" rx="1"/>'], ['pano', 'פנורמי', 'Panoramic', '<rect x="1.5" y="8.5" width="21" height="7" rx="1"/>'], ['square', 'ריבוע', 'Square', '<rect x="5" y="5" width="14" height="14" rx="1"/>'], ['custom', 'התאמה אישית', 'Custom', '<rect x="4" y="4" width="16" height="16" rx="1" stroke-dasharray="3 2.5"/><path d="M9 12h6M12 9v6"/>'], ['photo', 'מהתמונה שלכם', 'Your photo', '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>']];
 function glassPicker(p, priceOf) {
   const set = p.glass?.set || 1; const up = !!p.glass?.upload;
   const fileBlock = (sfx) => html`<div class="gl-up"><label class="gl-file" for="gl-f${sfx}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg><span><b>${T('צירוף קובץ תמונה', 'Attach a photo')}</b><small class="gl-fname" id="gl-fn${sfx}">${T('JPG או PNG, באיכות הכי גבוהה שיש לכם', 'JPG or PNG, best quality you have')}</small></span><input type="file" id="gl-f${sfx}" accept="image/*" data-input="gl-file" data-sfx="${sfx}"></label><img class="gl-prev" id="gl-pv${sfx}" alt="" hidden>
       <div class="field"><label for="gl-cap${sfx}">${T('כיתוב על התמונה (רשות)', 'Text on the print (optional)')}</label><input class="input" id="gl-cap${sfx}" maxlength="80" placeholder="${T('למשל: משפחת כהן · ברוכים הבאים', 'e.g. The Cohens · Welcome')}"></div></div>`;
-  return html`<fieldset class="gl-shape"><legend>${T('בחרו צורה', 'Choose a shape')}</legend><div class="gl-shapes">${SHAPES.map(([k, h, e, ic], i) => html`<label class="gl-sh"><input type="radio" name="shape" value="${k}" data-input="gl-shape" ${raw(i ? '' : 'checked')}><span>${raw(`<svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>`)}<b>${T(h, e)}</b></span></label>`)}</div></fieldset>
+  const shapes = up ? SHAPES.slice(0, 4) : SHAPES;
+  return html`<fieldset class="gl-shape"><legend>${T('בחרו צורה', 'Choose a shape')}</legend><div class="gl-shapes n${shapes.length}">${shapes.map(([k, h, e, ic], i) => html`<label class="gl-sh"><input type="radio" name="shape" value="${k}" data-input="gl-shape" ${raw(i ? '' : 'checked')}><span>${raw(`<svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>`)}<b>${T(h, e)}</b></span></label>`)}</div></fieldset>
     ${SHAPES.slice(0, 3).map(([k], gi) => html`<fieldset class="gl-sizes" data-shape="${k}" ${raw(gi ? 'hidden' : '')}><legend>${T('מידה (ס"מ)', 'Size (cm)')}${set > 1 ? html` <small>${set === 2 ? T('· מחיר לזוג', '· price per pair') : T('· מחיר לשלישייה', '· price per set of 3')}</small>` : ''}</legend>
       <div class="gl-grid">${p.sizes.filter((x) => x.shape === k).map((x, i) => html`<label class="gl-size"><input type="radio" name="size" value="${x.label}" data-input="size" data-price="${priceOf(x)}" data-was="0" data-save="0" ${raw(!gi && !i ? 'checked' : '')}><span><b dir="ltr">${x.dim.replace(' ס"מ', '')}</b><em>${m(priceOf(x))}</em></span></label>`)}</div></fieldset>`)}
     ${up ? html`<div class="gl-upwrap"><p class="gl-c-t">${T('התמונה שלכם', 'Your photo')}</p>${fileBlock('2')}</div>` : ''}
     <fieldset class="gl-hang"><label class="gl-hang-t"><input type="checkbox" name="hang" data-input="gl-hang"><span><b>${T('להוסיף ערכת תלייה', 'Add a hanging kit')}</b><small>+${m(10)}</small></span></label>
       <div class="gl-hcol" hidden>${[['שחור', 'Black', 'k'], ['כסף', 'Silver', 's'], ['זהב', 'Gold', 'g'], ['זהב מוברש', 'Brushed gold', 'b']].map(([h, e, c], i) => html`<label class="gl-hc"><input type="radio" name="hangc" value="${h}" ${raw(i ? '' : 'checked')}><span><i class="hc-${c}" aria-hidden="true"></i>${T(h, e)}</span></label>`)}</div></fieldset>
-    <div class="gl-custom" hidden><p class="gl-c-t">${T('ספרו לנו מה אתם צריכים — ונחזור עם הצעת מחיר.', 'Tell us what you need and we will send a quote.')}</p>
+    <div class="gl-custom" hidden>
+      <p class="gl-c-t" data-m="custom">${up ? T('ספרו לנו מה אתם צריכים — ונחזור עם הצעת מחיר.', 'Tell us what you need and we will send a quote.') : T('התאמה אישית לעיצוב הזה: מידה מדויקת, עובי זכוכית, כיתוב או הקדשה. ספרו לנו — ונחזור עם הדמיה והצעת מחיר.', 'This design made to measure: exact size, glass thickness, text or a dedication. Tell us and we will send a preview and a quote.')}</p>
+      <p class="gl-c-t" data-m="photo" hidden>${T('הדפסה מהתמונה שלכם: צרפו תמונה, כתבו מידה ועובי — ונחזור עם הדמיה והצעת מחיר.', 'Print your own photo: attach it, write the size and thickness, and we will send a preview and a quote.')}</p>
       <div class="gl-c-row"><div class="field"><label for="gl-l">${T('אורך (ס"מ)', 'Length (cm)')}</label><input class="input" id="gl-l" inputmode="decimal" maxlength="6" placeholder="120"></div>
         <div class="field"><label for="gl-w">${T('רוחב (ס"מ)', 'Width (cm)')}</label><input class="input" id="gl-w" inputmode="decimal" maxlength="6" placeholder="80"></div>
         <div class="field"><label for="gl-t">${T('עובי', 'Thickness')}</label><select class="input" id="gl-t"><option value="6 מ&quot;מ – סטנדרט">${T('6 מ"מ – סטנדרט', '6 mm – standard')}</option><option value="עובי אחר">${T('עובי אחר', 'Other')}</option></select></div></div>
-      ${fileBlock('')}
+      <div data-m="${up ? 'custom photo' : 'photo'}" ${raw(up ? '' : 'hidden')}>${fileBlock('')}</div>
+      ${up ? '' : html`<div class="field" data-m="custom"><label for="gl-ded">${T('כיתוב או הקדשה על התמונה (רשות)', 'Text or a dedication on the print (optional)')}</label><input class="input" id="gl-ded" maxlength="120" placeholder="${T('למשל: לאבא ואמא באהבה · משפחת לוי · ברוכים הבאים', 'e.g. With love · The Levis · Welcome')}"></div>`}
       <div class="field"><label for="gl-n">${T('מה עוד חשוב לנו לדעת? (רשות)', 'Anything else? (optional)')}</label><textarea class="input" id="gl-n" rows="3" maxlength="400" placeholder="${T('למשל: הדפסה של תמונה משלי, לוגו לעסק, צבעים מסוימים', 'e.g. my own photo, a business logo, specific colours')}"></textarea></div>
       <p class="err" id="gl-err" role="alert"></p>
-      <button type="button" class="btn block gl-go" data-action="gl-quote" data-name="${L(p.name)}">${T('שליחת בקשה להצעת מחיר', 'Request a quote')}</button>
+      <button type="button" class="btn block gl-go" data-action="gl-quote" data-name="${L(p.name)}" data-up="${up ? '1' : ''}">${T('שליחת בקשה להצעת מחיר', 'Request a quote')}</button>
       <p class="gl-done" hidden>${T('מעולה! הבקשה מוכנה בוואטסאפ — נחזור אליכם עם הצעת מחיר.', 'Done — your request is ready on WhatsApp. We will reply with a quote.')}</p></div>`;
+}
+function glassDesc(p, std) {
+  return html`<div class="gl-d" data-mode="std">${std}</div>
+    <div class="gl-d" data-mode="custom" hidden><p><b>${T(`התאמה אישית — ${L(p.name)}`, `Made to measure — ${L(p.name)}`)}</b></p><p>${T('אותו עיצוב, בהתאמה מלאה לקיר שלכם: מידה מדויקת באורך וברוחב, עובי זכוכית לבחירה, ותוספת כיתוב או הקדשה אישית על התמונה.', 'The same design made for your wall: the exact length and width, the glass thickness you need, and your own text or dedication on the print.')}</p><p>${T('ממלאים את הפרטים ושולחים — ונחזור אליכם עם הדמיה והצעת מחיר לפני שמתחילים לייצר.', 'Fill in the details and send — we will reply with a preview and a quote before we make it.')}</p></div>
+    <div class="gl-d" data-mode="photo" hidden><p><b>${T('תמונת זכוכית מהתמונה שלכם', 'Glass print of your own photo')}</b></p><p>${T('כל תמונה — משפחה, נוף, לוגו של העסק או ברכה — מודפסת על זכוכית מחוסמת אקסטרה קליר בעובי 6 מ"מ, בצבעים עמוקים וברק של גלריה.', 'Any photo — family, a view, your business logo or a blessing — printed on 6 mm extra-clear tempered glass with deep colour and a gallery shine.')}</p><p>${T('מצרפים את התמונה באיכות הכי גבוהה שיש, כותבים מידה ומוסיפים כיתוב אם רוצים — ונחזור עם הדמיה והצעת מחיר.', 'Attach the photo in the best quality you have, write the size and add text if you like — we will reply with a preview and a quote.')}</p></div>`;
 }
 const FILM_COPY = {
   'nikita-g20-spray': [['לכלוך שומני קשה? מתמוסס בקלות.', 'Tough grease? Gone.'], ['לפני ואחרי עם NIKITA G20 — ממיס ומסיר שומנים מתשתיות שונות.', 'Before and after with NIKITA G20.']],
@@ -763,7 +775,7 @@ export function productPage(id) {
       ${p.cat === 'diffusers' ? specBoxes(p) : dev ? specBoxes(dev) : ''}
       ${why ? html`<section class="pdp-why" aria-labelledby="why-t"><h2 id="why-t">${/^למה|^why/i.test(why.h) ? why.h : T(`למה לבחור ב־${L(p.name)}?`, `Why ${L(p.name)}?`)}</h2><ul>${why.pts.slice(0, 6).map((x) => html`<li>${x}</li>`)}</ul></section>` : ''}
       <section class="pdp-more" aria-labelledby="more-t"><h2 id="more-t">${T('מידע נוסף', 'More information')}</h2>
-        ${dp.map((s, i) => (s.lines.length ? acc(i === 0 ? (p.cat === 'diffusers' ? T(`על ${L(p.name)}`, `About ${L(p.name)}`) : T('על המוצר', 'About')) : s.h, html`${i === 0 ? fitBlock(p) : ''}${richText(s.lines.join('\n'))}`) : ''))}
+        ${dp.map((s, i) => (s.lines.length ? acc(i === 0 ? (p.cat === 'diffusers' ? T(`על ${L(p.name)}`, `About ${L(p.name)}`) : T('על המוצר', 'About')) : s.h, html`${i === 0 ? fitBlock(p) : ''}${i === 0 && p.glass && !p.glass.upload ? glassDesc(p, richText(s.lines.join('\n'))) : richText(s.lines.join('\n'))}`) : ''))}
         ${p.specs?.length ? acc(T('מפרט טכני', 'Specifications'), html`<table class="spec-tbl"><tbody>${p.specs.map(([k, v]) => html`<tr><th scope="row">${k}</th><td>${v}</td></tr>`)}</tbody></table>`) : ''}
         ${dev ? acc(T(`המכשיר במארז: ${L(dev.name)}`, `The diffuser in the box: ${L(dev.name)}`), html`<div class="dev-grid"><a class="dev-img" href="#/product/${dev.id}"><img src="${small(dev.pack || dev.img)}" alt="${L(dev.name)}" loading="lazy" width="600" height="600"></a><div class="dev-copy">${fitBlock(dev)}<div class="rich dev-rich">${richText((he() || !dev.desc.en ? dev.desc.he : dev.desc.en).split('\n').slice(0, 3).join('\n'))}</div>${dev.specs?.length ? html`<table class="spec-tbl"><tbody>${dev.specs.map(([k, v]) => html`<tr><th scope="row">${k}</th><td>${v}</td></tr>`)}</tbody></table>` : ''}<a class="u-link" href="#/product/${dev.id}">${T('לכל הפרטים על', 'Full details on')} ${L(dev.name)} <span aria-hidden="true">${arrow()}</span></a></div></div>`) : ''}
         ${p.cat === 'diffusers' || dev ? html`<a class="fold-link" href="#/guide">${T('מדריך שימוש ותחזוקה', 'Use & care guide')}<i aria-hidden="true">${he() ? '‹' : '›'}</i></a>` : ''}
@@ -955,7 +967,7 @@ export function cartDrawer() {
   const left = Math.max(0, FREE_SHIP - net);
   const ratio = Math.min(1, net / FREE_SHIP);
   const count = tt.lines.reduce((a, l) => a + l.qty, 0);
-  const pool = tt.lines.length ? complements(tt.lines[0].p, 8).filter((x) => buyable(x) && !tt.lines.some((l) => l.pid === x.id)) : [];
+  const pool = tt.lines.length ? complements(tt.lines[tt.lines.length - 1].p, 8).filter((x) => buyable(x) && !tt.lines.some((l) => l.pid === x.id)) : [];
   // Best add-on: the cheapest one that unlocks free shipping, else the first suggestion.
   const kit14 = db.product('kit-14'); const has10 = tt.lines.some((l) => ml(l.size) === 10) && kit14 && !tt.lines.some((l) => l.pid === kit14.id);
   const up = has10 ? kit14 : left ? (pool.filter((x) => minPrice(x) >= left).sort((a, b) => minPrice(a) - minPrice(b))[0] || pool[0]) : pool[0];
@@ -1494,19 +1506,120 @@ export function glassFileNote() {
     <button class="on-skip" data-action="oil-later">${T('אשלח אחר כך — להמשך הקנייה', 'Later — keep shopping')}</button></div></div>`;
 }
 
-// Shown after every add to bag: what goes with it (the full set for a series, oils for a diffuser…).
-export function addedModal(p) {
-  const set = p.related?.map((id) => db.product(id)).find((x) => x?.setItems) || null;
-  const recs = complements(p, 6).filter((x) => buyable(x) && !x.addon && x.id !== set?.id && !db.cart().some((l) => l.pid === x.id)).slice(0, 3);
-  // A scent oil is offered in its 100 ml bottle: that size's price, added straight from here.
+// The "added to bag" sheet, in the owner's mockup: the best-value upgrade on a dark card (a set that holds what was
+// just added, the device's bundle, a bigger bottle or a bigger print), three things that complete it, then checkout.
+const shortN = (x) => { const n = L(x.short || x.name); if (x.cat === 'home') return n.split(' — ')[0]; if (x.cat !== 'hair') return n; const a = n.split(' — '); return a.length > 1 ? a[1] : n.replace(/\s+[A-Za-zÀ-ÿ'’][A-Za-zÀ-ÿ'’ ]+$/, '') || n; };
+const pr = (x, label) => db.priceOf(x, label);
+const wsUser = () => db.me()?.role === 'wholesale';
+const fmtX = (r) => (Math.round(r * 10) / 10).toString();
+export function dealFor(p, size) {
+  const he2 = he();
+  if (p.cat === 'hair') {
+    const mine = p.setItems || [p.id];
+    const sets = active().filter((x) => x.setItems && x.id !== p.id && x.setItems.length > mine.length && mine.every((i2) => x.setItems.includes(i2)) && buyable(x) && x.was > minPrice(x));
+    sets.sort((a, b) => Math.abs(a.setItems.length - 3) - Math.abs(b.setItems.length - 3) || a.setItems.length - b.setItems.length);
+    const x = sets[0]; if (!x) return realDeal(p);
+    const now = pr(x, x.sizes[0].label); const parts = L(x.name).split(' — ');
+    return { x, size: x.sizes[0].label, swap: true, now, was: wsUser() ? 0 : x.was, save: wsUser() ? 0 : x.was - now,
+      title: x.setItems.length >= 3 ? T('שגרת טיפוח מושלמת', 'The complete routine') : T('הזוג המשלים', 'The perfect pair'), sub: parts[1] || L(x.name), kick: (parts[0] || '').replace(/^ערכת\s*/, ''), cta: T('שדרוג למארז המלא', 'Upgrade to the full set') };
+  }
+  if (p.cat === 'diffusers') {
+    const b = active().find((x) => x.cat === 'bundles' && x.device === p.id && x.sizes[0]?.price > 0);
+    const b0 = b || active().find((x) => x.cat === 'bundles' && x.device === p.id);
+    if (!b && b0) return { x: b0, size: b0.sizes[0].label, go: true, now: 0, was: 0, save: 0, title: T('מכשיר ותמציות במארז אחד', 'Device and oils in one bundle'), sub: `${L(p.short || p.name)} + ${T('תמציות לבחירה', 'oils of your choice')}`, kick: '', cta: T('למארז המשתלם', 'See the bundle') };
+    if (!b) return realDeal(p);
+    const now = pr(b, b.sizes[0].label); const oil = db.product('oil-king-david'); const sep = pr(p, p.sizes[0].label) + (oil ? pr(oil, '1 ליטר') : 0);
+    const was = wsUser() ? 0 : (b.was || sep); if (!(was > now) && !wsUser()) return realDeal(p);
+    return { x: b, size: b.sizes[0].label, go: true, now, was, save: was ? was - now : 0, title: T('מכשיר ותמצית במארז אחד', 'Device and oil in one bundle'), sub: `${L(p.short || p.name)} + ${T('תמצית 1 ליטר לבחירה', '1 L oil of your choice')}`, kick: '', cta: T('שדרוג למארז', 'Upgrade to the bundle') };
+  }
+  // A bigger bottle (oils) or a bigger print (glass): the next size up, with the honest gain — no invented "was" price.
+  const up = (list, key) => { const k = list.findIndex((z) => z.label === size); return k >= 0 && k < list.length - 1 ? [list[k], list[k + 1]] : null; };
+  if ((p.cat === 'oils' && !p.picks) || p.cat === 'glass' || p.cat === 'custom') {
+    const cur0 = p.sizes.find((z) => z.label === size); if (!cur0) return realDeal(p);
+    const list = p.sizes.filter((z) => z.price > 0 && (p.cat === 'oils' || z.shape === cur0.shape));
+    const pair = up(list); if (!pair) return realDeal(p); const [a, b2] = pair; const pa = pr(p, a.label), pb = pr(p, b2.label);
+    if (p.cat === 'oils') {
+      const r = ml(b2.label) / ml(a.label); const per = Math.round((1 - (pb / ml(b2.label)) / (pa / ml(a.label))) * 100);
+      return { x: p, size: b2.label, swap: true, now: pb, was: 0, save: 0, extra: pb - pa, pct: per > 0 ? per : 0, img: b2.bottle || '',
+        title: T(`שדרוג ל־${b2.label}`, `Upgrade to ${b2.label}`), sub: T(`פי ${fmtX(r)} יותר מאותו ריח${per > 0 ? ` · ${per}% פחות לכל מ"ל` : ''}`, `${fmtX(r)}× more of the same scent`), kick: L(p.name), cta: T('שדרוג לבקבוק הגדול', 'Upgrade to the bigger bottle') };
+    }
+    const area = (z) => { const n = String(z.dim).match(/(\d+)\s*×\s*(\d+)/); return n ? +n[1] * +n[2] : 0; };
+    const g = area(a) ? Math.round((area(b2) / area(a) - 1) * 100) : 0;
+    return { x: p, size: b2.label, swap: true, now: pb, was: 0, save: 0, extra: pb - pa,
+      title: T(`שדרוג ל־${b2.dim || b2.label}`, `Upgrade to ${b2.dim}`), sub: p.cat === 'custom' ? T(`תמונה גדולה ב־${g}% על הקיר — נוכחות של גלריה`, `${g}% more picture on the wall`) : T(`תמונה גדולה ב־${g}% על הקיר — אותו עיצוב, נוכחות של גלריה`, `${g}% more picture on the wall`), kick: L(p.name), cta: T('שדרוג למידה הגדולה', 'Upgrade the size') };
+  }
+  return realDeal(p);
+}
+// A matching item that is really on sale (its own catalogue "was" price) — never a made-up discount.
+const DEAL_FIRST = { bundles: ['bundle-5x100', 'kit-14'], oils: ['bundle-5x100', 'kit-14'], diffusers: ['kit-14', 'bundle-5x100'] };
+function realDeal(p) {
+  const cart = db.cart(); const seen = new Set();
+  const list = [...(DEAL_FIRST[p.cat] || []).map((id) => db.product(id)), ...complements(p, 12), ...active().filter((x) => x.cat === (p.cat === 'custom' ? 'glass' : p.cat))];
+  const x = list.find((y) => { if (!y || seen.has(y.id)) return false; seen.add(y.id); return y.id !== p.id && !(p.setItems || []).includes(y.id) && !(y.setItems && p.setItems && y.setItems.every((i2) => p.setItems.includes(i2))) && !y.addon && y.active !== false && buyable(y) && y.sizes[0]?.price > 0 && y.was > y.sizes[0].price && !cart.some((l) => l.pid === y.id); });
+  if (!x) return null;
+  const size = x.sizes[0].label; const now = pr(x, size); const ws = wsUser();
+  const was = ws ? 0 : x.was; const direct = isDirect(x);
+  return { x, size, add: direct, nav: !direct, now, was, save: was > now ? was - now : 0,
+    title: T('משלים במחיר מבצע', 'A matching item on sale'), sub: /\d/.test(size) && !shortN(x).includes(size) ? `${shortN(x)} · ${size}` : shortN(x), kick: '', cta: direct ? T('הוספה במחיר מבצע', 'Add at the sale price') : T('לבחירה במחיר מבצע', 'Choose at the sale price') };
+}
+// Three things that complete what was just added — same line, the right oils, glass that goes with glass.
+export function upCards(p, deal) {
+  const out = []; const seen = new Set([p.id, deal?.x?.id]); const cart = db.cart();
+  const push = (x, addon) => { if (!x || seen.has(x.id) || x.active === false || (x.addon && !addon) || !buyable(x) || cart.some((l) => l.pid === x.id)) return; seen.add(x.id); out.push(x); };
+  const best = (f) => active().filter(f).sort((a, b) => (POP[b.id] || 0) - (POP[a.id] || 0));
+  const OILS = ['oil-king-david', 'oil-white-tea', 'oil-hilton', 'oil-luxury-hotel', 'oil-queen-of-sheba'];
+  if (p.cat === 'hair') { (p.related || []).forEach((id) => push(db.product(id))); best((x) => x.cat === 'hair' && x.sub === p.sub).forEach((x) => push(x)); }
+  else if (p.cat === 'diffusers' || p.cat === 'bundles') { OILS.forEach((id) => out.length < 2 && push(db.product(id))); push(db.product('kit-14')); }
+  else if (p.cat === 'oils' && p.picks) OILS.forEach((id) => push(db.product(id)));
+  else if (p.cat === 'oils') { best((x) => x.cat === 'oils' && !x.picks && x.sub === p.sub).slice(0, 4).forEach((x) => out.length < 1 && push(x)); push(db.product('kit-14')); push(db.product('say-100')); OILS.forEach((id) => push(db.product(id))); }
+  else if (p.cat === 'glass' || p.cat === 'custom') { push(db.product('glass-hangers'), true); best((x) => x.cat === 'glass' && x.sub === p.sub).forEach((x) => push(x)); best((x) => x.cat === 'glass').forEach((x) => push(x)); }
+  else if (p.cat === 'home') best((x) => x.cat === 'home' && x.sub === p.sub).forEach((x) => push(x));
+  else complements(p, 6).forEach((x) => push(x));
+  return out.slice(0, 3);
+}
+const POP = { 'oil-king-david': 9, 'oil-hilton': 8, 'oil-white-tea': 8, 'oil-luxury-hotel': 7, 'oil-queen-of-sheba': 6, 'kit-14': 9, 'say-100': 8, 'say-150': 9 };
+const UP_T = {
+  hair: [['שדרגו את חוויית הטיפוח וחסכו יותר', 'Upgrade your routine and save more'], ['אולי תרצו להשלים את הטיפוח?', 'Complete the routine?']],
+  diffusers: [['השלימו את חוויית הריח וחסכו יותר', 'Complete the scent experience and save'], ['ומה יריח אצלכם?', 'And what will it smell like?']],
+  bundles: [['השלימו את חוויית הריח', 'Complete the scent experience'], ['עוד ריח לבית?', 'Another scent?']],
+  oils: [['יותר ריח, פחות לכל מ"ל', 'More scent, less per ml'], ['אולי תרצו להשלים את חוויית הריח?', 'Complete the scent experience?']],
+  glass: [['השלימו את המראה על הקיר', 'Complete the look on your wall'], ['אולי תרצו להשלים את הקיר?', 'Complete the wall?']],
+  custom: [['השלימו את המראה על הקיר', 'Complete the look on your wall'], ['אולי תרצו להשלים את הקיר?', 'Complete the wall?']],
+  home: [['השלימו את הניקיון בבית', 'Complete the clean'], ['אולי תרצו להשלים את הניקיון?', 'Complete the clean?']],
+};
+const cartSvg = () => raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 001.5 1.2h8.6a1.5 1.5 0 001.5-1.1L21 8H6.1"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>');
+export function addedModal(p, size = p.sizes[0]?.label, opt = '') {
+  const deal = dealFor(p, size); const cards = upCards(p, deal);
+  const tt = UP_T[p.cat] || UP_T.diffusers; const noOil = p.cat === 'diffusers' && needsOil();
+  const from = (x) => `data-from="${p.id}" data-fsize="${size}" data-fopt="${opt}"`;
   const s100 = (x) => (x.cat === 'oils' && !x.picks ? x.sizes.find((z) => ml(z.label) === 100 && z.price > 0) : null);
-  const row = (x) => { const z = s100(x); return html`<div class="on-it"><span class="on-img">${media(x)}</span><span class="on-t"><b>${L(x.cat === 'hair' ? x.name : x.short || x.name)}</b><small>${z ? html`${z.label} · ${m(z.price)}` : m(minPrice(x))}</small></span>${z || isDirect(x) ? html`<button class="on-add" data-action="added-add" data-id="${x.id}" data-size="${z ? z.label : ''}">${T('הוספה', 'Add')} +</button>` : html`<a class="on-add" href="#/product/${x.id}" data-action="modal-close">${T('לבחירה', 'Choose')}</a>`}</div>`; };
-  return html`<div class="modal-bg on-bg"><div class="oln adm" role="dialog" aria-modal="true" aria-labelledby="adm-t">
-    <button class="on-x" data-action="modal-close" aria-label="${t('close')}">×</button>
-    <p class="c3-k">${T('✓ נוסף לסל', '✓ Added to your bag')}</p><h2 id="adm-t">${L(p.cat === 'hair' ? p.name : p.short || p.name)}</h2>
-    ${set ? html`<a class="adm-set" href="#/product/${set.id}" data-action="modal-close"><span class="on-img">${media(set)}</span><span><em>${T('עסקה משתלמת', 'Better value')}</em><b>${L(set.short || set.name)}</b><small>${set.was ? html`<s>${m(set.was)}</s> ` : ''}${m(minPrice(set))} · ${T('כל הסדרה במארז אחד', 'the whole line in one set')}</small></span><i aria-hidden="true">${arrow()}</i></a>` : ''}
-    ${recs.length ? html`<p class="on-sub">${p.cat === 'hair' ? T('משלים את הטיפול מאותה סדרה:', 'Completes the routine, same line:') : p.cat === 'diffusers' || p.cat === 'bundles' ? T('ומה יריח אצלכם? לקוחות הוסיפו גם:', 'And the scent? Customers also added:') : T('לקוחות הוסיפו גם:', 'Customers also added:')}</p><div class="on-list">${recs.map(row)}</div>` : ''}
-    <div class="adm-cta"><button class="btn block" type="button" data-action="added-cart">${T('לסל ולתשלום', 'View bag & checkout')}</button><button class="on-skip" type="button" data-action="modal-close">${T('המשך קנייה', 'Keep shopping')}</button></div>
+  const card = (x, i) => {
+    const z = s100(x); const swap = p.cat === 'hair' && x.setItems?.includes(p.id) && isDirect(x);
+    const price = z ? pr(x, z.label) : minPrice(x, wsUser()); const many = !z && priced(x).length > 1;
+    const btn = swap ? html`<button class="up-b gold" type="button" data-action="up-swap" ${raw(from())} data-to="${x.id}" data-size="${x.sizes[0].label}">${T('שדרוג', 'Upgrade')} <span aria-hidden="true">${arrow()}</span></button>`
+      : z || isDirect(x) || x.id === 'glass-hangers' ? html`<button class="up-b ${i ? '' : 'gold'}" type="button" data-action="added-add" data-id="${x.id}" data-size="${z ? z.label : ''}">+ ${T('הוספה', 'Add')}</button>`
+      : html`<a class="up-b ${i ? '' : 'gold'}" href="#/product/${x.id}" data-action="modal-close">${T('לבחירה', 'Choose')} <span aria-hidden="true">${arrow()}</span></a>`;
+    return html`<div class="up-c ${i ? '' : 'rec'}">${i ? '' : html`<i class="up-rib">${T('מומלץ', 'Top pick')}</i>`}<span class="up-ci">${media(x)}</span><b class="up-cn">${shortN(x)}</b>${z ? html`<small class="up-cs">${z.label}</small>` : x.cat === 'home' && L(x.name).includes(' — ') ? html`<small class="up-cs">${L(x.name).split(' — ')[1]}</small>` : x.id === 'glass-hangers' ? html`<small class="up-cs">${T('בצבע שחור', 'In black')}</small>` : ''}<span class="up-cp">${many ? T('מ־', 'from ') : ''}${m(price)}</span>${btn}</div>`;
+  };
+  const dimg = deal ? (deal.img ? html`<img src="${small(deal.img)}" alt="" loading="lazy">` : media(deal.x)) : '';
+  return html`<div class="modal-bg on-bg"><div class="oln up up-${p.cat}" role="dialog" aria-modal="true" aria-labelledby="up-t" aria-describedby="up-ok">
+    <div class="up-top"><p class="up-ok" id="up-ok"><span aria-hidden="true">✓</span> ${T('המוצר נוסף לסל בהצלחה', 'Added to your bag')}</p><button class="up-x" data-action="modal-close" aria-label="${t('close')}">×</button></div>
+    <img class="up-logo" src="assets/img/logo-wide.webp" alt="SAY Boutique" width="923" height="350">
+    <h2 class="up-t" id="up-t"><span>${T('רגע לפני שממשיכים...', 'One moment before you go...')}</span></h2>
+    <p class="up-st">${noOil ? T('המפיץ מגיע בלי תמצית — שדרגו למארז וחסכו, או בחרו ריח', 'The diffuser ships without oil — upgrade and save, or pick a scent') : T(...tt[0])}</p>
+    ${deal ? html`<div class="up-deal">
+      <span class="up-di">${dimg}</span>
+      <div class="up-dt"><em class="up-badge"><span aria-hidden="true">★</span> ${T('הבחירה המשתלמת ביותר', 'The best value')}</em>
+        <b class="up-dh">${deal.title}</b><small class="up-ds">${deal.sub}</small>
+        <div class="up-dp">${deal.now > 0 ? html`<span class="up-now">${m(deal.now)}</span>` : html`<span class="up-now up-ask">${T('מחיר מיוחד במארז', 'Special bundle price')}</span>`}<span class="up-dw">${deal.was ? html`<s>${m(deal.was)}</s>` : ''}${deal.save > 0 ? html`<i class="up-save">${T('חיסכון', 'Save')} ${m(deal.save)}</i>` : deal.extra > 0 ? html`<i class="up-save">${T('רק', 'only')} +${m(deal.extra)}</i>` : ''}</span></div></div>
+      ${deal.add ? html`<button class="up-go" type="button" data-action="added-add" data-id="${deal.x.id}" data-size="${deal.size}">${deal.cta} <span aria-hidden="true">${arrow()}</span></button>`
+        : deal.nav ? html`<a class="up-go" href="#/product/${deal.x.id}" data-action="modal-close">${deal.cta} <span aria-hidden="true">${arrow()}</span></a>`
+        : deal.go ? html`<button class="up-go" type="button" data-action="up-go" ${raw(from())} data-to="${deal.x.id}">${deal.cta} <span aria-hidden="true">${arrow()}</span></button>`
+        : html`<button class="up-go" type="button" data-action="up-swap" ${raw(from())} data-to="${deal.x.id}" data-size="${deal.size}" data-opt="${deal.x.id === p.id ? opt : ''}">${deal.cta} <span aria-hidden="true">${arrow()}</span></button>`}
+    </div>` : ''}
+    ${cards.length ? html`<p class="up-h"><span>${T(...tt[1])}</span></p><div class="up-cards n${cards.length}">${cards.map(card)}</div>` : ''}
+    <button class="up-cart" type="button" data-action="added-cart">${cartSvg()}<span>${T('מעבר לסל ולתשלום', 'Go to bag & checkout')}</span></button>
+    <button class="up-skip" type="button" data-action="modal-close">${T('המשך קנייה', 'Keep shopping')}</button>
   </div></div>`;
 }
 
