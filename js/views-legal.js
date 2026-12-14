@@ -1,10 +1,10 @@
-import { html } from './util.js?v=261213114605';
-import { getLang } from './i18n.js?v=261213114605';
-import { PHONE_DISPLAY } from './util.js?v=261213114605';
+import { html } from './util.js?v=261214154856';
+import { getLang } from './i18n.js?v=261214154856';
+import { PHONE_DISPLAY } from './util.js?v=261214154856';
 
 const BIZ = 'SAY Boutique';
 const EMAIL = 'info@say-boutique.co.il';
-const UPDATED = '28.10.2026';
+const UPDATED = '14.12.2026';
 
 const page = (title, body) => html`<div class="wrap legal"><p class="eyebrow">${BIZ}</p><h1>${title}</h1><p class="updated">${getLang() === 'he' ? 'עודכן לאחרונה' : 'Last updated'}: ${UPDATED}</p>${body}</div>`;
 const enNote = html`<p><em>This is a summary. The Hebrew version is the binding version.</em></p>`;
@@ -18,9 +18,10 @@ export function terms() {
     <h2>5. Returns</h2><p>See the Returns & Cancellation policy.</p>
     <h2>6. Members club & wholesale</h2><p>Joining is free. The 15% welcome discount applies once, to the first order. Wholesale accounts require approval.</p>
     <h2>7. Product safety</h2><p>Fragrance oils are concentrated: keep away from children and pets, avoid contact with eyes, do not ingest. Never leave a lit candle unattended.</p>
-    <h2>8. Intellectual property</h2><p>All content belongs to ${BIZ} and may not be copied without written permission.</p>
-    <h2>9. Jurisdiction</h2><p>Israeli law applies; exclusive jurisdiction to the competent courts in Tel Aviv.</p>
-    <h2>10. Contact</h2><p>${PHONE_DISPLAY} · ${EMAIL}</p>`);
+    <h2>8. Product photos</h2><p>Product photos, including visualisations (a device with a skin, bottle sizes, mood photos), are for illustration only. Slight differences in shade, finish, packaging and the look of an applied skin may occur, partly due to lighting and screens. The written description (volume, size, contents, specifications) is what counts. This does not limit our duty to supply a product that matches its description, or your rights under law.</p>
+    <h2>9. Intellectual property</h2><p>All content belongs to ${BIZ} and may not be copied without written permission.</p>
+    <h2>10. Jurisdiction</h2><p>Israeli law applies; exclusive jurisdiction to the competent courts in Tel Aviv.</p>
+    <h2>11. Contact</h2><p>${PHONE_DISPLAY} · ${EMAIL}</p>`);
   return page('תקנון האתר', html`
     <h2>1. כללי</h2><p>אתר זה מופעל על ידי ${BIZ} (להלן: "החברה"). השימוש באתר וביצוע הזמנה מהווים הסכמה לתנאי תקנון זה. התקנון נכתב בלשון זכר מטעמי נוחות בלבד ומתייחס לכל המגדרים. במקרה של סתירה בין התקנון לבין פרסום אחר — יגבר האמור בתקנון.</p>
     <h2>2. הכשרות לביצוע רכישה</h2><p>רשאי לרכוש באתר כל אדם מעל גיל 18, בעל כרטיס אשראי בתוקף שהונפק בישראל וכתובת למשלוח בישראל. החברה רשאית לסרב לבצע הזמנה מכל סיבה סבירה, לרבות חשד להונאה.</p>
@@ -29,11 +30,12 @@ export function terms() {
     <h2>5. ביטול עסקה והחזרות</h2><p>ביטול עסקה והחזרת מוצרים יתבצעו בהתאם לחוק הגנת הצרכן, התשמ"א-1981 ולתקנות הגנת הצרכן (ביטול עסקה), התשע"א-2010, כמפורט ב<a href="#/returns">מדיניות ההחזרות והביטולים</a>.</p>
     <h2>6. מועדון לקוחות וסיטונאים</h2><ul><li>ההצטרפות למועדון הלקוחות ללא עלות. הנחת 15% למצטרפים חדשים תינתן פעם אחת, בהזמנה הראשונה, ואינה כפולה במבצעים אחרים.</li><li>חשבון סיטונאי כפוף לאישור החברה, ומחירי הסיטונאי מיועדים לבתי עסק בלבד.</li><li>החברה רשאית לשנות את הטבות המועדון בהודעה מראש.</li></ul>
     <h2>7. בטיחות מוצרים</h2><p>תמציות שמן הן מוצר מרוכז: יש להרחיק מהישג ידם של ילדים ובעלי חיים, להימנע ממגע בעיניים ואין לבלוע. אין להשאיר נר דולק ללא השגחה. במקרה של רגישות — יש להפסיק את השימוש. תמונות המוצרים להמחשה בלבד.</p>
-    <h2>8. קניין רוחני</h2><p>כל הזכויות בתכני האתר, לרבות עיצוב, תמונות, לוגו וטקסטים, שמורות לחברה. אין להעתיק, להפיץ או לעשות בהם שימוש מסחרי ללא אישור בכתב.</p>
-    <h2>9. אחריות</h2><p>החברה לא תהיה אחראית לנזק עקיף שייגרם כתוצאה משימוש שלא בהתאם להוראות היצרן. אחריות החברה מוגבלת לגובה התמורה ששולמה בפועל עבור המוצר, והכל בכפוף לדין.</p>
-    <h2>10. פרטיות</h2><p>השימוש במידע אישי כפוף ל<a href="#/privacy">מדיניות הפרטיות</a>.</p>
-    <h2>11. סמכות שיפוט</h2><p>על תקנון זה יחולו דיני מדינת ישראל. סמכות השיפוט הבלעדית נתונה לבתי המשפט המוסמכים במחוז תל אביב-יפו.</p>
-    <h2>12. יצירת קשר</h2><p>טלפון ו-WhatsApp: ${PHONE_DISPLAY} · דוא"ל: ${EMAIL}</p>`);
+    <h2>8. תמונות ותיאור המוצרים</h2><p>תמונות המוצרים באתר, לרבות הדמיות (כגון מכשיר עם טפט, בקבוקים בגדלים שונים ותמונות אווירה), הן להמחשה בלבד. ייתכנו הבדלים קלים בין התמונה לבין המוצר בפועל, לרבות בגוון, בגימור, בעיצוב האריזה ובמראה הטפט המודבק, בין היתר בשל הבדלי תאורה ומסכים. התיאור המילולי של המוצר (נפח, מידות, תכולה ומפרט) הוא הקובע. אין באמור כדי לגרוע מחובתנו לספק מוצר התואם לתיאורו או מזכויותיכם לפי דין.</p>
+    <h2>9. קניין רוחני</h2><p>כל הזכויות בתכני האתר, לרבות עיצוב, תמונות, לוגו וטקסטים, שמורות לחברה. אין להעתיק, להפיץ או לעשות בהם שימוש מסחרי ללא אישור בכתב.</p>
+    <h2>10. אחריות</h2><p>החברה לא תהיה אחראית לנזק עקיף שייגרם כתוצאה משימוש שלא בהתאם להוראות היצרן. אחריות החברה מוגבלת לגובה התמורה ששולמה בפועל עבור המוצר, והכל בכפוף לדין.</p>
+    <h2>11. פרטיות</h2><p>השימוש במידע אישי כפוף ל<a href="#/privacy">מדיניות הפרטיות</a>.</p>
+    <h2>12. סמכות שיפוט</h2><p>על תקנון זה יחולו דיני מדינת ישראל. סמכות השיפוט הבלעדית נתונה לבתי המשפט המוסמכים במחוז תל אביב-יפו.</p>
+    <h2>13. יצירת קשר</h2><p>טלפון ו-WhatsApp: ${PHONE_DISPLAY} · דוא"ל: ${EMAIL}</p>`);
 }
 
 export function returns() {

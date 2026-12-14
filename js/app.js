@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261213114605';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261213114605';
-import { CATEGORIES } from './data.js?v=261213114605';
-import * as db from './db.js?v=261213114605';
-import * as S from './views-shop.js?v=261213114605';
-import * as Lg from './views-legal.js?v=261213114605';
-import * as A from './views-admin.js?v=261213114605';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261214154856';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261214154856';
+import { CATEGORIES } from './data.js?v=261214154856';
+import * as db from './db.js?v=261214154856';
+import * as S from './views-shop.js?v=261214154856';
+import * as Lg from './views-legal.js?v=261214154856';
+import * as A from './views-admin.js?v=261214154856';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -199,11 +199,11 @@ function showPick(src, name) {
   let f = $('.gx-pick', sw);
   if (!f) {
     f = document.createElement('figure'); f.className = 'gx-slide gx-pick';
-    const im = document.createElement('img'); im.setAttribute('data-action', 'zoom'); im.tabIndex = 0; im.width = 1000; im.height = 1250; im.decoding = 'async';
+    const im = document.createElement('img'); im.setAttribute('data-action', 'zoom'); im.tabIndex = 0; im.width = 1200; im.height = 1200; im.decoding = 'async';
     const cap = document.createElement('figcaption'); f.append(im, cap); sw.prepend(f);
   }
   const im = $('img', f); im.src = src; im.alt = name;
-  $('figcaption', f).textContent = (getLang() === 'he' ? 'העיצוב שבחרתם · ' : 'Your pick · ') + name;
+  $('figcaption', f).textContent = (getLang() === 'he' ? 'כך זה ייראה אצלכם · ' : 'How it will look · ') + name;
   choiceMove = Date.now(); goSlide(f, true);
 }
 
@@ -224,29 +224,58 @@ function showSlide(i) {
   const cap = $('#slide-cap'); const sl = S.HERO_SLIDES?.[slideIdx];
   if (cap && sl) { cap.textContent = sl[getLang()]; cap.href = '#/product/' + sl.pid; }
 }
-// Lightbox zoom: pinch (two fingers), double-tap / double-click, mouse wheel; drag to pan while zoomed.
-function pinchZoom(box) {
-  const img = $('img', box); let k = 1, x = 0, y = 0, start = null, lastTap = 0;
+// Photo viewer: all the product's photos in a swipe slider. Each one zooms with a pinch, a double tap / double click
+// or the mouse wheel, and pans by dragging while zoomed (the slider holds still until the photo is zoomed out again).
+function pinchZoom(box, viewer) {
+  const img = $('img', box); let k = 1, x = 0, y = 0, start = null, lastTap = 0, lastTouch = 0;
   const clamp = () => { k = Math.min(4, Math.max(1, k)); const r = img.getBoundingClientRect(); const bw = (r.width / (k || 1)) * (k - 1) / 2, bh = (r.height / (k || 1)) * (k - 1) / 2; x = Math.max(-bw, Math.min(bw, x)); y = Math.max(-bh, Math.min(bh, y)); if (k === 1) { x = 0; y = 0; } };
-  const apply = (anim) => { img.style.transition = anim ? 'transform .25s ease' : 'none'; img.style.transform = `translate(${x}px,${y}px) scale(${k})`; box.classList.toggle('zoomed', k > 1); };
+  const apply = (anim) => { img.style.transition = anim ? 'transform .25s ease' : 'none'; img.style.transform = `translate(${x}px,${y}px) scale(${k})`; viewer.classList.toggle('zoomed', k > 1); };
+  box._reset = () => { if (k === 1) return; k = 1; x = 0; y = 0; apply(false); };
   const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
   box.addEventListener('touchstart', (e) => {
+    lastTouch = Date.now();
     if (e.touches.length === 2) start = { d: dist(e.touches), k, x, y };
     else if (e.touches.length === 1) { const now = Date.now(); if (now - lastTap < 280) { k = k > 1 ? 1 : 2.5; x = 0; y = 0; apply(true); lastTap = 0; start = null; return; } lastTap = now; start = { px: e.touches[0].clientX, py: e.touches[0].clientY, x, y }; }
   }, { passive: true });
   box.addEventListener('touchmove', (e) => {
-    if (!start) return; e.preventDefault();
-    if (e.touches.length === 2 && start.d) { k = start.k * dist(e.touches) / start.d; clamp(); apply(false); }
-    else if (e.touches.length === 1 && start.px !== undefined && k > 1) { x = start.x + e.touches[0].clientX - start.px; y = start.y + e.touches[0].clientY - start.py; clamp(); apply(false); }
+    if (!start) return;
+    if (e.touches.length === 2 && start.d) { e.preventDefault(); k = start.k * dist(e.touches) / start.d; clamp(); apply(false); }
+    else if (e.touches.length === 1 && start.px !== undefined && k > 1) { e.preventDefault(); x = start.x + e.touches[0].clientX - start.px; y = start.y + e.touches[0].clientY - start.py; clamp(); apply(false); }
   }, { passive: false });
-  box.addEventListener('touchend', () => { start = null; clamp(); apply(true); }, { passive: true });
-  box.addEventListener('dblclick', (e) => { if (e.target.closest('.lbx-x')) return; k = k > 1 ? 1 : 2.5; x = 0; y = 0; apply(true); });
+  box.addEventListener('touchend', (e) => { if (e.touches.length) return; start = null; clamp(); apply(true); }, { passive: true });
+  box.addEventListener('dblclick', () => { if (Date.now() - lastTouch < 800) return; k = k > 1 ? 1 : 2.5; x = 0; y = 0; apply(true); });
   box.addEventListener('wheel', (e) => { e.preventDefault(); k *= e.deltaY < 0 ? 1.15 : 0.87; clamp(); apply(false); }, { passive: false });
   let drag = null;
   box.addEventListener('mousedown', (e) => { if (k > 1 && e.target === img) { drag = { px: e.clientX, py: e.clientY, x, y }; e.preventDefault(); } });
-  window.addEventListener('mousemove', (e) => { if (!drag) return; x = drag.x + e.clientX - drag.px; y = drag.y + e.clientY - drag.py; clamp(); apply(false); });
-  window.addEventListener('mouseup', () => { drag = null; });
+  viewer.addEventListener('mousemove', (e) => { if (!drag) return; x = drag.x + e.clientX - drag.px; y = drag.y + e.clientY - drag.py; clamp(); apply(false); });
+  viewer.addEventListener('mouseup', () => { drag = null; });
 }
+function openViewer(el) {
+  const he = getLang() === 'he'; const track = el.closest('.gx-track');
+  const imgs = track ? $$('.gx-slide img[data-action="zoom"]', track) : [el];
+  const at = Math.max(0, imgs.indexOf(el)); const n = imgs.length;
+  const full = (i) => i.dataset.full || (i.getAttribute('src') || '').replace(/-sm\.webp$/, '.webp');
+  const arr = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const w = document.createElement('div'); w.className = 'lbx'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', el.alt || 'image');
+  render(w, html`<button class="lbx-x" data-action="lbx-close" aria-label="${t('close')}">×</button>
+    <div class="lbx-track">${imgs.map((im, i) => html`<div class="lbx-in" data-i="${i}"><img src="${full(im)}" alt="${im.alt}" draggable="false" decoding="async" ${raw(Math.abs(i - at) <= 1 ? '' : 'loading="lazy"')}></div>`)}</div>
+    ${n > 1 ? html`<button class="lbx-arr prev" type="button" data-action="lbx-step" data-d="-1" aria-label="${he ? 'התמונה הקודמת' : 'Previous photo'}">${raw(arr('M9 6l6 6-6 6'))}</button><button class="lbx-arr next" type="button" data-action="lbx-step" data-d="1" aria-label="${he ? 'התמונה הבאה' : 'Next photo'}">${raw(arr('M15 6l-6 6 6 6'))}</button><p class="lbx-n"><span dir="ltr"><b>${at + 1}</b> / ${n}</span></p>` : ''}
+    <p class="lbx-hint">${n > 1 ? (he ? 'החליקו לתמונה הבאה · צביטה או הקשה כפולה להגדלה' : 'Swipe for the next photo · pinch or double-tap to zoom') : (he ? 'צביטה עם שתי אצבעות או הקשה כפולה להגדלה' : 'Pinch or double-tap to zoom')}</p>`);
+  document.body.append(w); document.body.classList.add('no-scroll');
+  const tr = $('.lbx-track', w); const slides = $$('.lbx-in', w);
+  slides.forEach((sl) => pinchZoom(sl, w));
+  const idx = () => Math.round(Math.abs(tr.scrollLeft) / (tr.clientWidth || 1));
+  const goTo = (i, behavior = 'smooth') => { const sl = slides[Math.max(0, Math.min(n - 1, i))]; if (sl) tr.scrollBy({ left: sl.getBoundingClientRect().left - tr.getBoundingClientRect().left, behavior }); };
+  const near = (i) => [i - 1, i, i + 1].forEach((j) => { const im = slides[j] && $('img', slides[j]); if (im && im.loading === 'lazy') im.loading = 'eager'; });
+  w._step = (d) => goTo(idx() + d);
+  goTo(at, 'auto');
+  let last = at; tr.addEventListener('scroll', () => { const i = idx(); if (i === last) return; slides[last]?._reset?.(); last = i; near(i); const b = $('.lbx-n b', w); if (b) b.textContent = i + 1; }, { passive: true });
+  w.addEventListener('keydown', (e) => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault(); w._step((e.key === 'ArrowLeft') === (document.dir === 'rtl') ? 1 : -1); });
+  w._rel = trapFocus(w, () => $('.lbx-x', w)?.click());
+}
+// The page itself stays at its size (no pinch or double-tap zoom that shifts the layout): text grows from the
+// accessibility menu, and photos zoom in the photo viewer.
+['gesturestart', 'gesturechange'].forEach((ev) => document.addEventListener(ev, (e) => e.preventDefault(), { passive: false }));
 // Swipe on the hero image (touch + mouse drag).
 let mx = null;
 document.addEventListener('mousedown', (e) => { if (e.target.closest('.h-slides')) { mx = e.clientX; e.preventDefault(); } });
@@ -260,11 +289,16 @@ document.addEventListener('touchend', (e) => {
   if (e.target.closest('.h-offer, .hh-c')) { const a = e.target.closest('.h-offer, .hh-c'); a.dataset.swiped = '1'; setTimeout(() => delete a.dataset.swiped, 400); }
 }, { passive: true });
 document.addEventListener('click', (e) => { const a = e.target.closest('.h-offer[data-swiped], .hh-c[data-swiped]'); if (a) e.preventDefault(); }, true);
-// Logo / home links while already on the home page: close the menu and glide back to the top.
+// A link to the page already on screen (the logo on the home page, a category in the menu while on it…):
+// close what is open over the page and glide back to its top, instead of doing nothing.
 document.addEventListener('click', (e) => {
-  const a = e.target.closest('a[href="#/"]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
-  if (location.hash && location.hash !== '#/' && location.hash !== '#') return;
-  e.preventDefault(); if ($('#nav')?.classList.contains('open')) closeMenu();
+  const a = e.target.closest('a[href^="#/"], a[href="#"]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
+  const href = a.getAttribute('href'); const cur = location.hash || '#/'; const home = (h) => h === '#/' || h === '#';
+  if (href !== cur && !(home(href) && home(cur))) return;
+  e.preventDefault();
+  if ($('#nav')?.classList.contains('open')) { menuY = 0; closeMenu(); }
+  if (document.body.classList.contains('cart-open')) closeCart();
+  if ($('#modal')) closeModal();
   window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 });
 // Category circles row: gentle auto-scroll on phones, pauses when touched.
@@ -652,8 +686,8 @@ document.addEventListener('click', async (e) => {
       pool[need - 1].dispatchEvent(new Event('change', { bubbles: true })); toast(getLang() === 'he' ? 'השלמנו לכם את הערכה — אפשר להחליף כל ריח' : 'Kit completed — swap any scent'); break; }
     case 'vipf-x': try { sessionStorage.setItem('say_vipf', '1'); } catch {} document.querySelector('.vipf')?.remove(); break;
     case 'ad-def': case 'ad-del': { const cur = (db.profileOf().full.addresses || []).slice(); const i = +el.dataset.i; if (action === 'ad-del') cur.splice(i, 1); else cur.forEach((x, k) => (x.def = k === i)); if (cur.length && !cur.some((x) => x.def)) cur[0].def = true; db.updateMe({ addresses: cur }); rerender(); break; }
-    case 'zoom': { const src = el.dataset.full || el.getAttribute('src').replace(/-sm\.webp$/, '.webp'); const w = document.createElement('div'); w.className = 'lbx'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', el.alt || 'image');
-      render(w, html`<button class="lbx-x" data-action="lbx-close" aria-label="${t('close')}">×</button><div class="lbx-in"><img src="${src}" alt="${el.alt}" draggable="false"></div><p class="lbx-hint">${getLang() === 'he' ? 'צביטה עם שתי אצבעות או הקשה כפולה להגדלה' : 'Pinch or double-tap to zoom'}</p>`); document.body.append(w); pinchZoom(w); document.body.classList.add('no-scroll'); const rel = trapFocus(w, () => $('.lbx-x')?.click()); w._rel = rel; break; }
+    case 'zoom': openViewer(el); break;
+    case 'lbx-step': $('.lbx')?._step?.(+el.dataset.d || 1); break;
     case 'lbx-close': { const w = $('.lbx'); w?._rel?.(); w?.remove(); document.body.classList.remove('no-scroll'); break; }
     case 'top': window.scrollTo({ top: 0, behavior: 'smooth' }); break;
     case 'club-start': { const sh = sheetStep(S.clubSheet()); sh?.focus({ preventScroll: true }); break; }
@@ -727,8 +761,10 @@ document.addEventListener('click', async (e) => {
       modal(S.addedModal(p)); break;
       if (!document.body.classList.contains('cart-open')) openCart(); break; }
     case 'oil-later': closeModal(); openCart(); break;
-    case 'added-add': { const x = db.product(id); if (!x) break; db.addToCart(id, x.sizes[0].label, 1, x.options?.[0]?.values?.[0]?.he || ''); refreshCart?.(); toast(`${t('added')}: ${x.name[getLang()]}`); el.textContent = '✓'; el.disabled = true; break; }
+    case 'added-add': { const x = db.product(id); if (!x) break; db.addToCart(id, el.dataset.size || x.sizes[0].label, 1, el.dataset.size ? '' : x.options?.[0]?.values?.[0]?.he || ''); refreshCart?.(); toast(`${t('added')}: ${x.name[getLang()]}`); el.textContent = '✓'; el.disabled = true; break; }
     case 'added-cart': closeModal(); openCart(); break;
+    case 'skin-ask-pick': { const f = $('form[data-form="add"]'); const c = f && $$('[data-input="skin"]', f).find((x) => x.value === el.dataset.v); closeModal(); if (c) { c.checked = true; c.dispatchEvent(new Event('change', { bubbles: true })); } f?.requestSubmit(); break; }
+    case 'skin-ask-skip': { const f = $('form[data-form="add"]'); closeModal(); if (f) { f.dataset.skinOk = '1'; f.requestSubmit(); } break; }
     case 'cart-edit': { const d = $('#drawer'); const on = !d.classList.contains('editing'); d.classList.toggle('editing', on); el.setAttribute('aria-pressed', String(on)); el.textContent = on ? (getLang() === 'he' ? 'סיום' : 'Done') : (getLang() === 'he' ? 'עריכה' : 'Edit'); if (!on) $$('[data-input="cart-sel"], [data-input="cart-all"]').forEach((c) => (c.checked = false)); cartSelCount(); break; }
     case 'cart-rmsel': { const idx = $$('[data-input="cart-sel"]:checked').map((c) => +c.value); if (!idx.length) break; const c = db.cart().filter((_, i) => !idx.includes(i)); db.saveCart(c); toast(getLang() === 'he' ? `${idx.length} פריטים הוסרו מהסל` : `${idx.length} removed`); if (!c.length) $('#drawer')?.classList.remove('editing'); else { $('#drawer')?.classList.add('editing'); const b2 = $('[data-action="cart-edit"]'); if (b2) { b2.textContent = getLang() === 'he' ? 'סיום' : 'Done'; b2.setAttribute('aria-pressed', 'true'); } } break; }
     case 'pk-open': { const g = el.dataset.g; const panel = $(`#pkp-${g}`); if (!panel) break; const open = panel.hidden; $$('.pk-panel').forEach((x) => (x.hidden = true)); $$('.pk-cat').forEach((x) => x.setAttribute('aria-expanded', 'false')); if (open) { panel.hidden = false; $(`.pk-cat[data-g="${g}"]`)?.setAttribute('aria-expanded', 'true'); panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } break; }
@@ -874,9 +910,8 @@ document.addEventListener('change', (e) => {
     if (now) now.textContent = fmt(+el.dataset.price);
     if (was) { was.hidden = !w; $('s', was).textContent = w ? fmt(w) : ''; }
     const sl = $('.pp-sale'); if (sl) { sl.hidden = !el.dataset.sale || !+el.dataset.save; sl.textContent = +el.dataset.save ? (getLang() === 'he' ? `${el.dataset.save}% הנחה` : `${el.dataset.save}% off`) : ''; }
-    // Oils: the bottle of the chosen size floats over the scent's scene (shown in place), and the size is named next to the price.
+    // Oils: the size is named next to the price (and its bottle photo is shown, below).
     $$('.szs-l').forEach((x) => (x.textContent = el.value));
-    const fl = $('.gx-float'); if (fl) { fl.hidden = !el.dataset.float; if (el.dataset.float) { fl.src = el.dataset.float; fl.alt = `${getLang() === 'he' ? 'הבקבוק' : 'The bottle'} · ${el.value}`; if (!galleryPick) { choiceMove = Date.now(); goSlide(fl.closest('.gx-slide')); } if (!matchMedia('(prefers-reduced-motion: reduce)').matches) fl.animate([{ opacity: 0, transform: 'translateY(14px) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' }); } }
     if (note) note.hidden = !w || !!el.dataset.sale;
     const k = $('.ml10'); if (k) k.hidden = !/^10\s*מ"ל$|^10\s*ml$/i.test(el.value.trim());
     // A version without a price is offered on request: no basket, a WhatsApp quote for exactly that version.
@@ -888,6 +923,7 @@ document.addEventListener('change', (e) => {
     quoteLink();
     const shot = $('.sz-shot'); if (shot) { const b = el.dataset.bottle; shot.hidden = !b; if (b) { $('img', shot).src = b; $('.szs-l', shot).textContent = el.value; } }
     if (el.dataset.img) jumpToImg(colourImg(el) || el.dataset.img);
+    else if (el.dataset.bottle) jumpToImg(el.dataset.bottle);
     barPrice();
     const pbox = $('.pick-groups'); if (pbox) setPicks(el.dataset.q ? 0 : el.dataset.picks ? +el.dataset.picks : +pbox.dataset.base);
   }
@@ -897,8 +933,10 @@ document.addEventListener('change', (e) => {
     $$('.sk', box).forEach((l) => l.removeAttribute('data-tag'));
     on.forEach((c, i) => c.closest('.sk').setAttribute('data-tag', i < free ? (he ? 'מתנה' : 'Free') : `+${money(each, getLang())}`));
     const n = $('#sk-n'); if (n) n.textContent = extra ? `${on.length} ${he ? 'עיצובים' : 'designs'} · +${money(extra * each, getLang())}` : on.length ? (he ? `${on.length === 1 ? 'עיצוב 1' : on.length + ' עיצובים'} · מתנה` : `${on.length} · free`) : (he ? 'מתנה' : 'Free');
-    if (el.checked) showPick($('img', el.closest('.sk')).getAttribute('src'), el.dataset.name || el.value);
-    else if (!on.length) $('.pg-pick')?.remove();
+    if (el.checked) showPick(el.dataset.on || $('img', el.closest('.sk')).getAttribute('src'), el.dataset.name || el.value);
+    else if (!on.length) $('.gx-pick')?.remove();
+    // The gift banner names what was picked.
+    const g = $('.sk-gift'); if (g) { g.classList.toggle('done', on.length > 0); const sm = $('.skg-t small', g); if (sm) sm.textContent = on.length ? `${he ? 'נבחר' : 'Picked'}: ${on.map((c) => c.dataset.name || c.value).join(', ')}` : he ? 'בחרו עיצוב שילביש את המכשיר' : 'Pick a design to dress your device'; const bt = $('.skg-btn', g); if (bt) bt.textContent = on.length ? (he ? 'החלפת עיצוב' : 'Change design') : he ? 'בחירת עיצוב' : 'Choose design'; }
   }
   if (k === 'cart-all') { $$('[data-input="cart-sel"]').forEach((c) => (c.checked = el.checked)); cartSelCount(); }
   if (k === 'cart-sel') cartSelCount();
@@ -959,6 +997,8 @@ document.addEventListener('submit', async (e) => {
       else if (picks.length !== need) { $('#add-err').textContent = getLang() === 'he' ? `יש לבחור ${need} ניחוחות (נבחרו ${picks.length})` : `Please choose ${need} scents (${picks.length} chosen)`; $('.picker').scrollIntoView({ block: 'center' }); return; }
       else opt = (opt ? opt + ' · ' : '') + picks.join(', ');
     }
+    // A device that comes with a free skin: if none was picked, ask once (pick one, or carry on and we send the favourite).
+    if (p.skins?.length && !d.getAll('skin').length && !f.dataset.skinOk) { modal(S.skinAsk(p)); return; }
     const skins = d.getAll('skin').map((x) => clean(x, 40)).slice(0, 20); const freeSk = (p.skinsFree ?? 1) * qty; const extraSk = skins.slice(freeSk);
     if (p.skins?.length) opt = (opt ? opt + ' · ' : '') + (getLang() === 'he' ? (skins.length > 1 ? 'טפטים: ' : 'טפט: ') : 'Skins: ') + (skins.length ? skins.join(', ') : (getLang() === 'he' ? 'האהוב ביותר' : 'most loved'));
     if (p.glass?.upload) { const cap = clean($('#gl-cap2')?.value || '', 80); const fl = $('#gl-f2')?.files?.[0]; if (!fl) { $('#add-err').textContent = getLang() === 'he' ? 'נא לצרף את התמונה שתרצו להדפיס' : 'Please attach your photo'; $('.gl-upwrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } state.glFile = fl; opt = (opt ? opt + ' · ' : '') + (getLang() === 'he' ? 'קובץ: ' : 'File: ') + clean(fl.name, 60) + (cap ? ` · ${getLang() === 'he' ? 'כיתוב' : 'Text'}: ${cap}` : ''); }
@@ -1127,7 +1167,8 @@ window.addEventListener('hashchange', go);
 (async () => {
   await db.loadCatalog();
   go();
-  await db.seedDemo();
-  if (/^#\/(admin|orders|courier|account)/.test(location.hash)) rerender();
+  const staff = /^#\/(admin|orders|courier|account)/.test(location.hash);
+  const seed = async () => { await db.seedDemo(); if (/^#\/(admin|orders|courier|account)/.test(location.hash)) rerender(); };
+  if (staff) await seed(); else ('requestIdleCallback' in window ? requestIdleCallback(seed, { timeout: 4000 }) : setTimeout(seed, 1500));
   maybeConsent(); maybePromo();
 })();

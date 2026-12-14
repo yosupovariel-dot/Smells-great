@@ -5051,14 +5051,6 @@ html.a11y-stop .hh .hh-s img,html.a11y-stop .ch .ch-media picture img{animation:
 [dir="rtl"] .pdp .pg-stage .pg-count{right:12px!important;left:auto!important}
 [dir="ltr"] .pdp .pg-stage .pg-count{left:12px!important;right:auto!important}
 .pdp .pg-stage .swipe-dots{display:none!important}
-/* the floating bottle */
-.pdp .pg-slide.has-float{position:relative}
-.pdp .pg-slide img.pg-float{position:absolute!important;z-index:2;inset:auto auto 7% 9%!important;width:auto!important;height:64%!important;max-width:none!important;object-fit:contain!important;opacity:1!important;border-radius:0!important;box-shadow:none!important;padding:0!important;-webkit-mask-image:none!important;mask-image:none!important;filter:drop-shadow(0 22px 18px rgba(20,14,8,.42)) drop-shadow(0 4px 4px rgba(20,14,8,.25));pointer-events:none;animation:bottleFloat 5s ease-in-out infinite}
-[dir="ltr"] .pdp .pg-slide img.pg-float{inset:auto 9% 7% auto!important}
-.pdp .pg-slide img.pg-float[hidden]{display:none!important}
-@keyframes bottleFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
-@media (prefers-reduced-motion:reduce){.pdp .pg-slide img.pg-float{animation:none}}
-html.a11y-stop .pdp .pg-slide img.pg-float{animation:none}
 /* lead, price row, buy row, heart */
 .pdp-lead{margin:.1rem 0 .6rem;font-size:.98rem;line-height:1.55;color:#3a332b;text-wrap:balance}
 .pdp .pp-row{display:flex;align-items:flex-end;justify-content:space-between;gap:.8rem;margin:1rem 0 .7rem}
@@ -5083,12 +5075,6 @@ html.a11y-stop .pdp .pg-slide img.pg-float{animation:none}
 .pdp .sizes .size-opt em{font-style:normal;font-size:.68rem;font-weight:700;color:#3F6B3A;background:none!important;padding:0!important}
 .pdp .sizes .size-opt input:checked+span em{color:#CFE7C6}
 /* skin gift banner */
-.sk-gift{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t im" "b im";align-items:center;gap:.5rem .8rem;margin:.9rem 0 .2rem;padding:.85rem 1rem;border-radius:16px;background:linear-gradient(135deg,#FBF4E6,#F1E3C8);border:1px solid rgba(201,167,102,.55)}
-.skg-t{grid-area:t;display:flex;flex-direction:column;gap:.1rem}.skg-t b{font-size:1rem;font-weight:800;color:#16130F}.skg-t small{font-size:.78rem;color:#5a5047}
-.skg-im{grid-area:im;display:flex}
-.skg-im img{width:38px;height:58px;object-fit:cover;border-radius:7px;border:2px solid #fff;box-shadow:0 6px 12px -8px rgba(40,28,14,.6)}
-.skg-im img+img{margin-inline-start:-12px}
-.skg-btn{grid-area:b;justify-self:start;padding:.5rem 1.1rem;border:0;border-radius:999px;background:#16130F;color:#FAF5EC;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer}
 .sk-wrap{margin-top:.6rem}
 /* the device's bundles, kept apart from the single product */
 .pdp-bnd{margin:.4rem 0 1rem;padding:1rem;border-radius:16px;background:#fff;border:1px solid rgba(201,167,102,.4)}
@@ -5169,10 +5155,6 @@ html body .pdp3 h1{font-size:clamp(1.55rem,3vw,2.5rem)!important;line-height:1.1
 .gx-slide.gx-pick{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#FBF6EC,#EFE4D1)}
 .gx .gx-slide.gx-pick>img{width:auto!important;height:78%!important;object-fit:contain!important;border-radius:10px;box-shadow:0 14px 24px -14px rgba(40,28,14,.55)}
 .gx-slide.gx-pick figcaption{margin:.5rem 0 0;font-size:.78rem;font-weight:700;color:#4a3f33;text-align:center;padding:0 .5rem}
-.gx-float{position:absolute;z-index:2;bottom:6%;inset-inline-end:8%;width:auto;height:62%;object-fit:contain;filter:drop-shadow(0 18px 16px rgba(20,14,8,.42)) drop-shadow(0 3px 4px rgba(20,14,8,.25));pointer-events:none;animation:bottleFloat 5.5s ease-in-out infinite}
-.gx-float[hidden]{display:none}
-@media (prefers-reduced-motion:reduce){.gx-float{animation:none}}
-html.a11y-stop .gx-float{animation:none}
 .gx-arr,.gx-fav{position:absolute;z-index:3;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(255,253,249,.92);color:#16130F;box-shadow:0 6px 16px -8px rgba(40,28,14,.55);cursor:pointer;transition:background .25s,color .25s,opacity .25s}
 .gx-arr{top:50%;transform:translateY(-50%);width:36px;height:36px}
 .gx-arr.prev{inset-inline-start:10px}.gx-arr.next{inset-inline-end:10px}
@@ -5313,7 +5295,6 @@ html body .pdp3 .buy-row .buy-go:disabled{filter:grayscale(.7);opacity:.7}
   .pdp3.split .gx-count{top:8px;inset-inline-start:8px;font-size:.66rem;padding:.24rem .5rem}
   .pdp3.split .gx-thumbs{gap:6px;padding-top:7px}
   .pdp3.split .gx-thumbs button{width:44px;height:44px;border-radius:9px}
-  .pdp3.split .gx-float{height:60%;inset-inline-end:6%}
   .pdp3.solo .gx-thumbs button{width:56px;height:56px}
   .pdp3 .pp-row .pp-now{font-size:1.6rem!important}
   .pdp3 .pdp-why,.pdp3 .pdp-more,.pdp3 .pdp-bnd{margin-inline:0}
@@ -5336,6 +5317,78 @@ html body .pdp3 .buy-row .buy-go:disabled{filter:grayscale(.7);opacity:.7}
 .trust.pdp-trust svg{width:24px!important;height:24px!important;fill:none!important;stroke:#A9874F;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .trust.pdp-trust span{display:flex;flex-direction:column}.trust.pdp-trust b{font-size:.8rem;color:#16130F;font-weight:700}
 .q-row[hidden]{display:none!important}
-.gx .gx-float{background:none!important;border-radius:0!important;box-shadow:none!important}
 .pdp3 .gl-sizes[hidden],.pdp3 .gl-custom[hidden],.pdp3 .gl-hcol[hidden],.pdp3 .gl-upwrap[hidden],.pdp3 .gl-hang[hidden]{display:none!important}
 .trust.pdp-trust{border-inline:0!important}
+
+/* ===== Steadier, faster; the gift skin; the photo viewer ===== */
+/* The page holds its size: no pinch or double-tap zoom shifting the layout (text grows from the accessibility menu,
+   photos zoom in the photo viewer). */
+html{touch-action:pan-x pan-y}
+/* Header: nothing inside the sticky bar is shifted with a transform (iPhone Safari then drew page content over the bar
+   and missed taps on the logo); the bar keeps its own layer. */
+html body.scrolled .hdr .wrap{transform:none!important}
+.hdr{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+/* The "loading" shimmer stops once the photo is in (it kept every card repainting while scrolling), and after a few rounds anyway. */
+.card-media,.lbl-arch,.hh,.sp-cat-img,.ws-img,.of-img,.h-lib-view{animation-iteration-count:4}
+.card-media:has(img.ld),.lbl-arch:has(img.ld),.hh:has(img.ld),.sp-cat-img:has(img.ld),.ws-img:has(img.ld),.of-img:has(img.ld),.h-lib-view:has(img.ld){animation:none}
+/* The pinned price bar: solid, no live blur of the page scrolling behind it */
+.buy-bar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* Product photos and the viewer show at once (no fade that waits for a "loaded" signal) */
+.gx img,.gx-thumbs img,.lbx img{opacity:1!important}
+/* Photos are for illustration */
+.gx-note{margin:.5rem .2rem 0;font-size:.7rem;line-height:1.35;color:#8a7d6c;text-align:center}
+.pdp3.split .gx-note{font-size:.6rem;margin-top:.4rem}
+
+/* Photo viewer: a swipe slider */
+.lbx .lbx-track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.lbx .lbx-track::-webkit-scrollbar{display:none}
+.lbx .lbx-track>.lbx-in{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;touch-action:pan-x!important;overflow:hidden!important}
+.lbx.zoomed .lbx-track{overflow:hidden}
+.lbx.zoomed .lbx-track>.lbx-in{touch-action:none!important}
+.lbx-arr{position:fixed;top:50%;z-index:3;width:46px;height:46px;margin-top:-23px;padding:0;border-radius:50%;border:0;background:rgba(251,248,243,.92);color:#16130F;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px -8px rgba(0,0,0,.5);transition:opacity .2s}
+.lbx-arr svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lbx-arr.prev{inset-inline-start:12px}.lbx-arr.next{inset-inline-end:12px}
+.lbx.zoomed .lbx-arr,.lbx.zoomed .lbx-n{opacity:0;pointer-events:none}
+.lbx-n{position:fixed;top:max(24px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:3;margin:0;padding:.3rem .85rem;border-radius:999px;background:rgba(251,248,243,.14);color:#E9DFCD;font-size:.85rem;letter-spacing:.04em;transition:opacity .2s}
+.lbx-n b{color:#fff;font-weight:700}
+@media (max-width:640px){.lbx-arr{width:38px;height:38px;margin-top:-19px;background:rgba(251,248,243,.78)}.lbx-arr svg{width:19px;height:19px}}
+
+/* Gift skin banner: warm and lively, the designs fanned out on a glow */
+.pdp .sk-gift{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;grid-template-areas:"t im";align-items:center;gap:.5rem;margin:.9rem 0 .2rem;padding:1rem .7rem 1rem 1rem;border-radius:20px;background:linear-gradient(115deg,#FFF8EE 0%,#FDEEE9 50%,#F7E3C4 100%);border:1px solid rgba(214,170,120,.65);box-shadow:0 16px 30px -24px rgba(150,90,40,.6)}
+.sk-gift .skg-t{grid-area:t;position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;min-width:0}
+.sk-gift .skg-t b{font-size:1.06rem;font-weight:800;color:#16130F;line-height:1.25}
+.sk-gift .skg-t small{font-size:.8rem;color:#6b5a4a;line-height:1.35}
+.sk-gift .skg-btn{margin-top:.6rem;padding:.56rem 1.2rem;border:0;border-radius:999px;background:#16130F;color:#F3E3BF;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;box-shadow:0 8px 16px -10px rgba(22,19,15,.8)}
+.sk-gift .skg-im{grid-area:im;position:relative;display:flex;align-items:center;justify-content:center;width:130px;height:100px}
+.sk-gift .skg-glow{position:absolute;inset:-30px -34px;background:radial-gradient(closest-side,rgba(240,148,166,.5),rgba(236,196,128,.4) 55%,rgba(236,196,128,0) 78%);pointer-events:none}
+.sk-gift .skg-im img{position:relative;width:46px;height:70px;object-fit:cover;border-radius:8px;border:2.5px solid #fff;box-shadow:0 10px 16px -8px rgba(60,35,15,.55)}
+.sk-gift .skg-im img+img{margin-inline-start:-14px}
+.sk-gift .skg-im img:nth-of-type(1){transform:rotate(-12deg) translateY(6px)}
+.sk-gift .skg-im img:nth-of-type(2){z-index:2;width:52px;height:80px;transform:translateY(-4px)}
+.sk-gift .skg-im img:nth-of-type(3){transform:rotate(12deg) translateY(6px)}
+html[dir=ltr] .sk-gift .skg-im img:nth-of-type(1){transform:rotate(12deg) translateY(6px)}
+html[dir=ltr] .sk-gift .skg-im img:nth-of-type(3){transform:rotate(-12deg) translateY(6px)}
+.skg-sp{position:absolute;z-index:3;font-style:normal;line-height:1;color:#C9A24F;font-size:.85rem;pointer-events:none;animation:skgTw 2.8s ease-in-out infinite}
+.skg-sp.s1{top:4px;inset-inline-end:10px}
+.skg-sp.s2{bottom:2px;inset-inline-start:6px;font-size:.62rem;animation-delay:.9s}
+.skg-sp.s3{top:38%;inset-inline-end:-4px;font-size:.7rem;color:#E58A9E;animation-delay:1.7s}
+@keyframes skgTw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.skg-sp{animation:none}}
+html.a11y-stop .skg-sp{animation:none}
+.skg-tag{position:absolute;top:0;inset-inline-start:0;z-index:2;padding:.2rem .85rem .24rem;border-end-end-radius:12px;background:linear-gradient(135deg,#EED9A6,#C9A24F);color:#2a1d0c;font-size:.66rem;font-weight:800;letter-spacing:.06em}
+.pdp .sk-gift .skg-t{padding-top:.55rem}
+.sk-gift.done{border-color:#C9A24F;background:linear-gradient(115deg,#FFFAF1 0%,#FBEFE6 50%,#F3E2C3 100%)}
+.sk-gift.done .skg-t small{color:#6b4e1c;font-weight:700}
+
+/* "You have not picked your free skin" sheet */
+.ska-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem .5rem;max-height:46vh;overflow-y:auto;margin:.7rem 0 .5rem;padding:.25rem;overscroll-behavior:contain}
+.ska-it{display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:0;border:0;background:none;font:inherit;color:#16130F;cursor:pointer}
+.ska-it img{width:100%;aspect-ratio:338/520;height:auto;object-fit:cover;border-radius:9px;border:2px solid #fff;box-shadow:0 8px 14px -10px rgba(40,28,14,.6);transition:transform .2s,border-color .2s;opacity:1!important}
+.ska-it:hover img,.ska-it:focus-visible img{transform:translateY(-2px);border-color:#C9A24F}
+.ska-it b{font-size:.66rem;font-weight:600;line-height:1.2;text-align:center}
+@media (max-width:380px){.ska-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* The dressed device in the bag and in orders */
+.line-media .ln-skin{position:absolute;bottom:3px;inset-inline-start:3px;width:46%!important;height:46%!important;object-fit:cover!important;border-radius:7px;border:2px solid #fff;box-shadow:0 4px 10px -4px rgba(0,0,0,.45);opacity:1!important}
+.od-sk{display:inline-block;width:34px;height:34px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-inline-end:.4rem;border:1px solid #eadfcc;opacity:1!important}
+html[dir=ltr] .lbx-arr svg{transform:scaleX(-1)}

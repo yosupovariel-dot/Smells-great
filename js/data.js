@@ -14,9 +14,9 @@ export const SEED_PRODUCTS = [];
 
 // Complementary product mapping by category (cross-sell).
 export const COMPLEMENTS = {
-  diffusers: ['kit-14', 'kit-4', 'oil-luxury-hotel', 'oil-white-tea'],
+  diffusers: ['kit-14', 'oil-luxury-hotel', 'oil-white-tea', 'oil-king-david', 'oil-hilton'],
   oils: ['say-150', 'say-car', 'kit-14', 'say-room-office'],
-  bundles: ['kit-14', 'say-150', 'oil-king-david', 'oil-white-tea'],
+  bundles: ['oil-king-david', 'oil-white-tea', 'oil-luxury-hotel', 'kit-14'],
   hair: ['hair-ce-shampoo', 'hair-ce-mask', 'hair-ce-serum', 'hair-ce-leavein'],
   home: ['nikita-c100', 'nikita-c80', 'nikita-onyx', 'nikita-n-gel'],
   glass: ['say-150', 'kit-14', 'oil-king-david', 'say-room-office'],

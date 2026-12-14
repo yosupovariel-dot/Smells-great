@@ -1,13 +1,17 @@
 // Data layer. Currently backed by browser storage (demo / preview mode).
 // Every function here maps 1:1 to a future server API endpoint — swap the bodies for fetch() calls
 // when hosting is connected. Never trust the client for prices/roles in production: the server must re-validate.
-import { SEED_PRODUCTS } from './data.js?v=261213114605';
-import * as api from './api.js?v=261213114605';
-import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261213114605';
+import { SEED_PRODUCTS } from './data.js?v=261214154856';
+import * as api from './api.js?v=261214154856';
+import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261214154856';
 
 const K = (k) => 'say9_' + k;
 const read = (k, d) => { try { const v = localStorage.getItem(K(k)); return v ? JSON.parse(v) : d; } catch { return d; } };
-const write = (k, v) => { try { localStorage.setItem(K(k), JSON.stringify(v)); } catch {} };
+// The catalog is read on almost every line of every page: it is kept in memory (and re-read only when another tab changes it),
+// instead of parsing ~600 KB from storage dozens of times per page.
+let catalogMem = null;
+const write = (k, v) => { if (k === 'products') catalogMem = v; try { localStorage.setItem(K(k), JSON.stringify(v)); } catch {} };
+addEventListener('storage', (e) => { if (!e.key || e.key === K('products')) catalogMem = null; });
 
 // ---------- Crypto (PBKDF2-SHA256, 210k iterations, per-user salt) ----------
 const enc = new TextEncoder();
@@ -23,18 +27,22 @@ const safeEq = (a, b) => { if (a.length !== b.length) return false; let r = 0; f
 // ---------- Products ----------
 export let SITE = { site: {}, subs: {}, guide: '' };
 export async function loadCatalog() {
-  try { const r = await fetch('data/site.json', { cache: 'no-cache' }); if (r.ok) SITE = await r.json(); } catch {}
-  let fresh = null;
-  try { const r = await fetch('data/products.json', { cache: 'no-cache' }); if (r.ok) { const j = await r.json(); if (Array.isArray(j) && j.length) fresh = j; } } catch {}
-  const stored = read('products', null);
+  // Both files at once (they used to load one after the other).
+  const get = (u) => fetch(u, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const [site, list] = await Promise.all([get('data/site.json'), get('data/products.json')]);
+  if (site) SITE = site;
+  const fresh = Array.isArray(list) && list.length ? list : null;
+  let raw0 = null; try { raw0 = localStorage.getItem(K('products')); } catch {}
+  let stored = null; try { stored = raw0 ? JSON.parse(raw0) : null; } catch {}
   if (!stored) { write('products', fresh || SEED_PRODUCTS); applyDemoPrices(); return; }
+  catalogMem = stored;
   if (!fresh) return;
   // Keep admin edits (prices, stock, visibility…) but always take image paths from the server,
   // so a browser holding an older copy never shows missing pictures. New catalog items are added.
   const byId = Object.fromEntries(fresh.map((p) => [p.id, p]));
   // A product whose catalog revision ("rev") is newer than the browser's copy is taken from the server whole (stock and visibility stay local).
   // Products taken off the catalog (their pictures are gone too), dropped from browsers that still hold them.
-  const RETIRED = ['finel-range', 'hair-ce-moist', 'hair-ce-dandruff', 'hair-acai-shampoo', 'hair-acai-mask', 'hair-hw-shampoo', 'hair-st-mineral-wax', 'hair-st-spray', 'hair-st-mousse', 'hair-set-acai', 'hair-set-hw', 'bundle-car-kit'];
+  const RETIRED = ['kit-4', 'finel-range', 'hair-ce-moist', 'hair-ce-dandruff', 'hair-acai-shampoo', 'hair-acai-mask', 'hair-hw-shampoo', 'hair-st-mineral-wax', 'hair-st-spray', 'hair-st-mousse', 'hair-set-acai', 'hair-set-hw', 'bundle-car-kit'];
   const merged = stored.filter((p) => !RETIRED.includes(p.id)).map((p) => { const f = byId[p.id]; if (!f) return p;
     if ((f.rev || 0) > (p.rev || 0)) return { ...f, stock: p.stock ?? f.stock, active: p.active ?? f.active };
     // Per-size pictures and scent counts also come from the server (matched by label; local prices stay).
@@ -43,7 +51,9 @@ export async function loadCatalog() {
   for (const p of fresh) if (!stored.some((x) => x.id === p.id)) merged.push(p);
   // The catalog's own order (small to large, bundles after devices); items only this browser has go last.
   const pos = Object.fromEntries(fresh.map((p, i) => [p.id, i])); merged.sort((a, b) => (pos[a.id] ?? 1e6) - (pos[b.id] ?? 1e6));
-  write('products', merged);
+  // Stored again only when something changed (rewriting ~600 KB on every visit slowed the first screen).
+  const out = JSON.stringify(merged); catalogMem = merged;
+  if (out !== raw0) { try { localStorage.setItem(K('products'), out); } catch {} }
   applyDemoPrices();
 }
 // Placeholder prices + "before" prices until the owner sets real ones (applied once per browser; back-office edits win afterwards).
@@ -53,7 +63,7 @@ function applyDemoPrices() {
   const l = products().map((p) => { const d = DEMO_PRICES[p.id]; if (!d) return p; const sizes = p.sizes.map((s, i) => (i ? s : { ...s, price: d[0], wholesale: s.wholesale || Math.round(d[0] * 0.75) })); return { ...p, sizes, was: d[1], quote: false }; });
   write('products', l); write('pricesV1', true);
 }
-export const products = () => read('products', SEED_PRODUCTS);
+export const products = () => catalogMem || (catalogMem = read('products', SEED_PRODUCTS));
 export const product = (id) => products().find((p) => p.id === id);
 export const saveProduct = (p) => { const l = products(); const i = l.findIndex((x) => x.id === p.id); i >= 0 ? (l[i] = p) : l.unshift(p); write('products', l); };
 export const deleteProduct = (id) => write('products', products().filter((p) => p.id !== id));

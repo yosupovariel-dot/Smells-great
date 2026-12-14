@@ -17,8 +17,9 @@ export const PHONE_DISPLAY = '052-323-3310';
 export const FREE_SHIP = 299;
 export const SHIP_COST = 29;
 
-export const money = (n, lang = 'he') =>
-  new Intl.NumberFormat(lang === 'he' ? 'he-IL' : 'en-IL', { style: 'currency', currency: 'ILS', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
+// One formatter per language (creating one for every price on a page was a noticeable cost).
+const NF = {};
+export const money = (n, lang = 'he') => { const k = lang + (n % 1 ? 2 : 0); return (NF[k] || (NF[k] = new Intl.NumberFormat(lang === 'he' ? 'he-IL' : 'en-IL', { style: 'currency', currency: 'ILS', maximumFractionDigits: n % 1 ? 2 : 0 }))).format(n); };
 
 export const uid = (p = '') => p + crypto.getRandomValues(new Uint32Array(2)).reduce((a, n) => a + n.toString(36), '');
 
