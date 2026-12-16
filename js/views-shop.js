@@ -1,7 +1,7 @@
-import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261214225303';
-import { t, L, getLang } from './i18n.js?v=261214225303';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261214225303';
-import * as db from './db.js?v=261214225303';
+import { html, raw, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261216151752';
+import { t, L, getLang } from './i18n.js?v=261216151752';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261216151752';
+import * as db from './db.js?v=261216151752';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -791,7 +791,7 @@ export function productPage(id) {
       ${p.videoPortrait || p.videoSilent ? '' : html`<button class="pf-snd" type="button" data-action="film-sound" aria-pressed="false" aria-label="${T('הפעלת צליל', 'Turn sound on')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="snd-off" d="M17 9l4 6M21 9l-4 6"/><path class="snd-on" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>`}</figure>
   </div></div></section>`; })() : ''}
   <div class="wrap">
-  <section class="block pdp-comp" aria-labelledby="comp-t"><h2 id="comp-t">${t('complements')}</h2><span class="rule"></span><div class="grid">${complements(p).map(card)}</div></section>
+  ${(() => { const cs = pageComps(p); return cs.length ? html`<section class="block pdp-comp pc3" aria-labelledby="comp-t"><h2 id="comp-t">${t('complements')}</h2><span class="rule"></span><div class="up-cards n${cs.length}">${cs.map((x, i) => upCard(x, i))}</div></section>` : ''; })()}
   <ul class="trust tr2 pdp-trust" aria-label="${T('ההבטחה שלנו', 'Our promise')}"><li>${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>')}<span><b>${T('14 יום', '14 days')}</b>${T('להחזרה', 'to return')}</span></li><li>${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>')}<span><b>${T('משלוח עד הבית', 'Home delivery')}</b>${T('7-10 ימי עסקים', '7–10 business days')}</span></li>${p.cat === 'diffusers' || dev ? html`<li class="tr-war">${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>')}<span><b>${T('שנת אחריות', '1-year warranty')}</b>${T('יבואן רשמי', 'official importer')}</span></li>` : ''}<li class="tr-ssl">${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>')}<span><b>${T('תשלום מאובטח', 'Secure payment')}</b>SSL</span></li></ul>
   </div>`;
 }
@@ -1588,19 +1588,31 @@ const UP_T = {
   home: [['השלימו את הניקיון בבית', 'Complete the clean'], ['אולי תרצו להשלים את הניקיון?', 'Complete the clean?']],
 };
 const cartSvg = () => raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 001.5 1.2h8.6a1.5 1.5 0 001.5-1.1L21 8H6.1"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>');
+const s100 = (x) => (x.cat === 'oils' && !x.picks ? x.sizes.find((z) => ml(z.label) === 100 && z.price > 0) : null);
+// A compact product card (three in a row): in the added-to-cart sheet (ctx = what was just added) and on the product page (no ctx).
+function upCard(x, i, ctx = null) {
+  const z = s100(x); const p = ctx?.p; const swap = p && p.cat === 'hair' && x.setItems?.includes(p.id) && isDirect(x);
+  const ws = wsUser(); const price = z ? pr(x, z.label) : minPrice(x, ws); const many = !z && priced(x).length > 1;
+  const was = !ws && !z && !many && x.was > price ? x.was : 0;
+  const close = ctx ? raw('data-action="modal-close"') : '';
+  const btn = swap ? html`<button class="up-b gold" type="button" data-action="up-swap" data-from="${p.id}" data-fsize="${ctx.size}" data-fopt="${ctx.opt}" data-to="${x.id}" data-size="${x.sizes[0].label}">${T('שדרוג', 'Upgrade')} <span aria-hidden="true">${arrow()}</span></button>`
+    : z || isDirect(x) || x.id === 'glass-hangers' ? html`<button class="up-b ${i ? '' : 'gold'}" type="button" data-action="added-add" data-id="${x.id}" data-size="${z ? z.label : ''}">+ ${T('הוספה', 'Add')}</button>`
+    : html`<a class="up-b ${i ? '' : 'gold'}" href="#/product/${x.id}" ${close}>${T('לבחירה', 'Choose')} <span aria-hidden="true">${arrow()}</span></a>`;
+  const sub = z ? z.label : x.cat === 'home' && L(x.name).includes(' — ') ? L(x.name).split(' — ')[1] : x.id === 'glass-hangers' ? T('בצבע שחור', 'In black') : '';
+  const pic = ctx ? html`<span class="up-ci">${media(x)}</span>` : html`<a class="up-ci" href="#/product/${x.id}" aria-label="${L(x.name)}">${media(x)}</a>`;
+  return html`<div class="up-c ${i ? '' : 'rec'}">${i ? '' : html`<i class="up-rib">${T('מומלץ', 'Top pick')}</i>`}${pic}<b class="up-cn">${shortN(x)}</b><small class="up-cs">${sub}</small><span class="up-cp">${many ? T('מ־', 'from ') : ''}${m(price)}${was ? html` <s class="up-cw">${m(was)}</s>` : ''}</span>${btn}</div>`;
+}
+// The product page's "goes well with": the same three picks as the sheet, no sideways scrolling.
+function pageComps(p) {
+  const out = upCards(p, null);
+  if (out.length < 3) complements(p, 10).forEach((x) => { if (out.length < 3 && x.id !== p.id && !out.some((y) => y.id === x.id) && buyable(x)) out.push(x); });
+  return out.slice(0, 3);
+}
 export function addedModal(p, size = p.sizes[0]?.label, opt = '') {
   const deal = dealFor(p, size); const cards = upCards(p, deal);
   const tt = UP_T[p.cat] || UP_T.diffusers; const noOil = p.cat === 'diffusers' && needsOil();
   const from = (x) => `data-from="${p.id}" data-fsize="${size}" data-fopt="${opt}"`;
-  const s100 = (x) => (x.cat === 'oils' && !x.picks ? x.sizes.find((z) => ml(z.label) === 100 && z.price > 0) : null);
-  const card = (x, i) => {
-    const z = s100(x); const swap = p.cat === 'hair' && x.setItems?.includes(p.id) && isDirect(x);
-    const price = z ? pr(x, z.label) : minPrice(x, wsUser()); const many = !z && priced(x).length > 1;
-    const btn = swap ? html`<button class="up-b gold" type="button" data-action="up-swap" ${raw(from())} data-to="${x.id}" data-size="${x.sizes[0].label}">${T('שדרוג', 'Upgrade')} <span aria-hidden="true">${arrow()}</span></button>`
-      : z || isDirect(x) || x.id === 'glass-hangers' ? html`<button class="up-b ${i ? '' : 'gold'}" type="button" data-action="added-add" data-id="${x.id}" data-size="${z ? z.label : ''}">+ ${T('הוספה', 'Add')}</button>`
-      : html`<a class="up-b ${i ? '' : 'gold'}" href="#/product/${x.id}" data-action="modal-close">${T('לבחירה', 'Choose')} <span aria-hidden="true">${arrow()}</span></a>`;
-    return html`<div class="up-c ${i ? '' : 'rec'}">${i ? '' : html`<i class="up-rib">${T('מומלץ', 'Top pick')}</i>`}<span class="up-ci">${media(x)}</span><b class="up-cn">${shortN(x)}</b>${z ? html`<small class="up-cs">${z.label}</small>` : x.cat === 'home' && L(x.name).includes(' — ') ? html`<small class="up-cs">${L(x.name).split(' — ')[1]}</small>` : x.id === 'glass-hangers' ? html`<small class="up-cs">${T('בצבע שחור', 'In black')}</small>` : ''}<span class="up-cp">${many ? T('מ־', 'from ') : ''}${m(price)}</span>${btn}</div>`;
-  };
+  const card = (x, i) => upCard(x, i, { p, size, opt });
   const dimg = deal ? (deal.img ? html`<img src="${small(deal.img)}" alt="" loading="lazy">` : media(deal.x)) : '';
   return html`<div class="modal-bg on-bg"><div class="oln up up-${p.cat}" role="dialog" aria-modal="true" aria-labelledby="up-t" aria-describedby="up-ok">
     <div class="up-top"><p class="up-ok" id="up-ok"><span aria-hidden="true">✓</span> ${T('המוצר נוסף לסל בהצלחה', 'Added to your bag')}</p><button class="up-x" data-action="modal-close" aria-label="${t('close')}">×</button></div>

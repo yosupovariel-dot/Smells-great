@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261214225303';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261214225303';
-import { CATEGORIES } from './data.js?v=261214225303';
-import * as db from './db.js?v=261214225303';
-import * as S from './views-shop.js?v=261214225303';
-import * as Lg from './views-legal.js?v=261214225303';
-import * as A from './views-admin.js?v=261214225303';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261216151752';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261216151752';
+import { CATEGORIES } from './data.js?v=261216151752';
+import * as db from './db.js?v=261216151752';
+import * as S from './views-shop.js?v=261216151752';
+import * as Lg from './views-legal.js?v=261216151752';
+import * as A from './views-admin.js?v=261216151752';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -112,7 +112,8 @@ function footer() {
   return html`<footer class="ftr"><div class="wrap">
     <div class="ftr-grid">
       <div><a class="brand logo" href="#/" aria-label="SAY Boutique"><img src="assets/img/logo-wide-light.webp" alt="SAY Boutique — Luxury Home Fragrances" width="923" height="350" loading="lazy"></a><p class="muted">${t('tick2')}</p>
-        <p class="ftr-contact"><a class="fc-cta" href="#/contact">${getLang() === 'he' ? 'צור קשר' : 'Contact us'}</a><a class="fc-tel" href="tel:+${PHONE_INTL}" dir="ltr">${PHONE_DISPLAY}</a></p></div>
+        <p class="ftr-contact fc2"><a class="fc-cta" href="https://wa.me/${PHONE_INTL}?text=${encodeURIComponent(getLang() === 'he' ? 'שלום, אשמח לעזרה משירות הלקוחות של SAY BOUTIQUE' : 'Hi, I would like help from SAY BOUTIQUE customer service')}" target="_blank" rel="noopener noreferrer">${raw(ICONS.wa)}<span>${getLang() === 'he' ? 'שירות לקוחות' : 'Customer service'}</span></a><a class="fc-cta fc-ws" href="https://wa.me/${PHONE_INTL}?text=${encodeURIComponent(getLang() === 'he' ? 'שלום, אשמח לקבל הצעת מחיר סיטונאית' : 'Hi, I would like a wholesale price quote')}" target="_blank" rel="noopener noreferrer">${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></svg>')}<span>${getLang() === 'he' ? 'הצעת מחיר סיטונאים' : 'Wholesale quote'}</span></a></p>
+        <p class="fc-phone">${getLang() === 'he' ? 'או בטלפון' : 'Or call'} <a href="tel:+${PHONE_INTL}" dir="ltr">${PHONE_DISPLAY}</a></p></div>
       ${footNav()}
     </div>
     <div class="ftr-bottom"><span>© ${y} SAY Boutique · ${t('rights')}</span>
