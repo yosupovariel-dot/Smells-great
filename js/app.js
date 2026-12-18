@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261216151752';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261216151752';
-import { CATEGORIES } from './data.js?v=261216151752';
-import * as db from './db.js?v=261216151752';
-import * as S from './views-shop.js?v=261216151752';
-import * as Lg from './views-legal.js?v=261216151752';
-import * as A from './views-admin.js?v=261216151752';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261218070255';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261218070255';
+import { CATEGORIES } from './data.js?v=261218070255';
+import * as db from './db.js?v=261218070255';
+import * as S from './views-shop.js?v=261218070255';
+import * as Lg from './views-legal.js?v=261218070255';
+import * as A from './views-admin.js?v=261218070255';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -399,11 +399,11 @@ function route() {
     if (!db.can(STAFF[a])) { state.authTab = 'login'; location.hash = '#/account'; return; }
     let v;
     if (a === 'admin' && db.me().role === 'products' && b !== 'products') { location.hash = '#/admin/products'; return; }
-    if (a === 'admin') v = b === 'products' ? A.productsAdmin(state.pcat, state.pq, state.pv) : b === 'reports' ? A.reports(state.range) : b === 'users' ? A.usersAdmin(state.uq, state.ur) : b === 'team' ? A.teamAdmin() : b === 'reviews' ? A.reviewsAdmin() : A.dashboard(state.metric);
+    if (a === 'admin') v = b === 'products' ? A.productsAdmin(state.pcat, state.pq, state.pv, state.plim) : b === 'reports' ? A.reports(state.range, state.rall) : b === 'users' ? A.usersAdmin(state.uq, state.ur, state.ulim) : b === 'team' ? A.teamAdmin() : b === 'reviews' ? A.reviewsAdmin() : A.dashboard(state.metric);
     if (a === 'orders') v = A.ordersBoard({ view: state.ov, month: state.om, q: state.oq, status: state.os, sel: state.sel });
     if (a === 'courier') v = A.courierView(state.ctab);
     $('.consent')?.remove(); closePromo();
-    render(app, v); applyStyleAttrs(); document.title = 'SAY · Back Office'; return;
+    render(app, v); applyStyleAttrs(); boEnhance(); document.title = 'SAY · Back Office'; return;
   }
   let v, title = 'SAY Boutique';
   switch (a || '') {
@@ -485,6 +485,19 @@ document.fonts?.ready.then(fitPrices);
 function centerTabs() {
   $$('.cat-pills[data-center]').forEach((row) => { const a = row.querySelector('[aria-current="true"]'); if (!a) return;
     const r = row.getBoundingClientRect(), b = a.getBoundingClientRect(); row.scrollLeft += (b.left + b.width / 2) - (r.left + r.width / 2); });
+}
+// Back office: cards rise in as they scroll into view, numbers count up once per page visit.
+let boObs, boLast = '';
+function boEnhance() {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-stop');
+  const els = $$('.ax .ax-r'); const fresh = boLast !== location.hash; boLast = location.hash;
+  if (still || !fresh || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
+  const he2 = getLang() === 'he';
+  const count = (el) => { const to = +el.dataset.count; if (!to || el.dataset.done) return; el.dataset.done = '1'; const fmt = el.dataset.fmt === 'm' ? (v) => money(v, getLang()) : (v) => Math.round(v).toLocaleString(he2 ? 'he-IL' : 'en-GB'); const t0 = performance.now(); const dur = 900;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  boObs?.disconnect();
+  boObs = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; e.target.classList.add('in'); $$('.ax-num[data-count]', e.target).forEach(count); boObs.unobserve(e.target); }), { rootMargin: '0px 0px -6% 0px' });
+  els.forEach((e) => boObs.observe(e));
 }
 // Fade-in on scroll (skipped when reduced motion / a11y "stop animations" is on).
 let revealObs;
@@ -740,8 +753,11 @@ document.addEventListener('click', async (e) => {
     case 'fq-start': state.finder = { space: el.dataset.v }; location.hash = '#/finder'; break;
     case 'metric': state.metric = el.dataset.k; rerender(); break;
     case 'range': state.range = +el.dataset.n; rerender(); break;
-    case 'pcat': state.pcat = el.dataset.c; rerender(); break;
-    case 'utab': state.ur = el.dataset.t; rerender(); break;
+    case 'rall': state.rall = !state.rall; rerender(); break;
+    case 'ax-more': { const sh = $('#ax-more'); if (sh) { sh.hidden = !sh.hidden; $$('[data-action="ax-more"][aria-expanded]').forEach((b) => b.setAttribute('aria-expanded', String(!sh.hidden))); if (!sh.hidden) sh.querySelector('a,button:not(.ax-sheet-bg)')?.focus(); } break; }
+    case 'pcat': state.pcat = el.dataset.c; state.plim = 0; rerender(); break;
+    case 'utab': state.ur = el.dataset.t; state.ulim = 0; rerender(); break;
+    case 'more': { const k = el.dataset.k; if (k === 'plim' || k === 'ulim') { state[k] = +el.dataset.n || 0; rerender(); } break; }
     case 'cust-open': if (e.target.closest('[data-action="approve-ws"]')) break; modal(A.customerDrawer(id)); break;
     case 'staff-open': modal(A.staffDrawer(id, el.dataset.role)); break;
     case 'os-tab': state.os = el.dataset.s; rerender(); break;
@@ -825,7 +841,7 @@ document.addEventListener('click', (e) => {
   if (e.target.id === 'promo') closePromo();
   const p = $('#a11y-panel'); if (p?.classList.contains('open') && !e.target.closest('#a11y-panel,.fab-a11y')) { p.classList.remove('open'); $('.fab-a11y')?.setAttribute('aria-expanded', 'false'); }
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const p = $('#a11y-panel'); if (p?.classList.contains('open')) $('.fab-a11y').click(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const sh = $('#ax-more'); if (sh && !sh.hidden) { sh.hidden = true; return; } const p = $('#a11y-panel'); if (p?.classList.contains('open')) $('.fab-a11y').click(); } });
 
 document.addEventListener('sync-fail', (e) => toast(getLang() === 'he' ? (e.detail === 'expired' ? 'פג תוקף הכניסה — היכנסו שוב כדי לשמור.' : 'השינוי לא נשמר בשרת. בדקו את החיבור ונסו שוב.') : 'Not saved on the server. Please try again.'));
 const searchDeb = debounce(() => rerender(), 250);
@@ -838,8 +854,8 @@ document.addEventListener('input', (e) => {
   if (k === 'sq') runSearch(v);
   if (k === 'cat-q') { let n = 0; $$('.shop-grid > .card').forEach((c) => { const p = db.product(c.dataset.pid); const ok = !v || (p && S.matchProduct(p, v)); c.hidden = !ok; if (ok) n++; }); const cnt = $('.toolbar2 .count b'); if (cnt) cnt.textContent = n; const none = $('.cat-none'); if (none) none.hidden = !!n; }
   if (k === 'oz-q') { let n = 0; $$('.ox-grid > .card').forEach((c) => { const p = db.product(c.dataset.pid); const ok = !v || (p && S.matchProduct(p, v)); c.hidden = !ok; if (ok) n++; }); const cnt = $('#oz-all .count b'); if (cnt) cnt.textContent = n; }
-  if (k === 'pq') { state.pq = v; searchDeb(); keepFocus('#pq'); }
-  if (k === 'uq') { state.uq = v; searchDeb(); keepFocus('#uq'); }
+  if (k === 'pq') { state.pq = v; state.plim = 0; searchDeb(); keepFocus('#pq'); }
+  if (k === 'uq') { state.uq = v; state.ulim = 0; searchDeb(); keepFocus('#uq'); }
   if (k === 'oq') { state.oq = v; searchDeb(); keepFocus('#oq'); }
   if (k === 'bo-q') boSearchDeb(v);
   if (k === 'ck-q') { const l = $('#ck-list'); if (l) { render(l, A.palette(v)); markActive(0); } }

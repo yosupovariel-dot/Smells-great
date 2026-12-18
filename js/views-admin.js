@@ -1,8 +1,8 @@
-import { html, raw, money, monthKey, pct, PHONE_INTL } from './util.js?v=261216151752';
-import { L, getLang } from './i18n.js?v=261216151752';
-import { CATEGORIES, scentOf, STRENGTHS, NOTES } from './data.js?v=261216151752';
-import * as db from './db.js?v=261216151752';
-import { media, statusLabel, small, subName, lineMedia } from './views-shop.js?v=261216151752';
+import { html, raw, money, monthKey, pct, PHONE_INTL } from './util.js?v=261218070255';
+import { L, getLang } from './i18n.js?v=261218070255';
+import { CATEGORIES, scentOf, STRENGTHS, NOTES } from './data.js?v=261218070255';
+import * as db from './db.js?v=261218070255';
+import { media, statusLabel, small, subName, lineMedia } from './views-shop.js?v=261218070255';
 
 const he = () => getLang() === 'he';
 const T = (h, e) => (he() ? h : e);
@@ -46,40 +46,143 @@ const ago = (ts) => { const mn = Math.max(1, Math.round((Date.now() - ts) / 6e4)
 const statusPill = (s) => html`<span class="pill st-${s}"><i></i>${statusLabel(s)}</span>`;
 const greeting = () => { const h = new Date().getHours(); return h < 12 ? T('בוקר טוב', 'Good morning') : h < 17 ? T('צהריים טובים', 'Good afternoon') : h < 21 ? T('ערב טוב', 'Good evening') : T('לילה טוב', 'Good night'); };
 
+const SPARK = raw('<svg class="ax-spark" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z"/><path d="M19 15.5c.25 1.9 1.1 2.75 3 3-1.9.25-2.75 1.1-3 3-.25-1.9-1.1-2.75-3-3 1.9-.25 2.75-1.1 3-3z" opacity=".7"/></svg>');
+const ICON3 = {
+  more: svg('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'),
+  coin: svg('<ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>'),
+  trend: svg('<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'),
+  bag: svg('<path d="M6 7h12l1.2 13H4.8L6 7z"/><path d="M9 7a3 3 0 016 0"/>'),
+  basket: svg('<path d="M3 10h18l-1.6 9.2a1 1 0 01-1 .8H5.6a1 1 0 01-1-.8L3 10z"/><path d="M8 10l3-6M16 10l-3-6"/>'),
+  star: svg('<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>'),
+  rocket: svg('<path d="M13.5 4.5c3-1.4 5.4-1.2 6-1 .2.6.4 3-1 6l-5.7 5.7-4-4z"/><path d="M8.8 11.2L5 10.6l2.6-2.6 4 .2M12.8 15.2l.6 3.8 2.6-2.6-.2-4"/><path d="M6.5 17.5c-1 0-2 1-2 3 2 0 3-1 3-2"/>'),
+  cal: svg('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
+  pin: svg('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>'),
+  heart: svg('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.4a4.3 4.3 0 017.5 2.4C19.5 15.4 12 20 12 20z"/>'),
+  clock: svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+  trophy: svg('<path d="M7 4h10v4a5 5 0 01-10 0V4z"/><path d="M7 6H4.5a2.5 2.5 0 002.8 3.5M17 6h2.5a2.5 2.5 0 01-2.8 3.5M12 13v4M8.5 20h7M9.5 17h5"/>'),
+  crown: svg('<path d="M3.5 8l4.2 3.6L12 5l4.3 6.6L20.5 8 19 18H5L3.5 8z"/><path d="M5 21h14"/>'),
+  map: svg('<path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4z"/><path d="M9 4v14M15 6v14"/>'),
+  msg: svg('<path d="M4 5h16v11H9l-5 4V5z"/>'),
+  new: svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/>'),
+  lang: svg('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5S9.6 5.9 12 3.5z"/>'),
+};
+const firstName = (n) => String(n || '').trim().split(/\s+/)[0] || '';
+const DAYS_HE = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+const DAYS_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const dayName = (d) => (he() ? DAYS_HE : DAYS_EN)[d];
+const dayShort = (d) => (he() ? ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'])[d];
+const num = (n) => Math.round(n).toLocaleString(he() ? 'he-IL' : 'en-GB');
+// A number that counts up when it first appears (the final value is already in the markup).
+const cnt = (v, money = false, cls = '') => html`<b class="ax-num ${cls}" data-count="${Math.round(v)}" data-fmt="${money ? 'm' : 'n'}">${money ? m(Math.round(v)) : num(v)}</b>`;
+
 function shell(active, title, body, tools = '', sub = '') {
   const u = db.me(); const role = u.role;
   const links = [
     [T('ראשי', 'Main'), [
-      ['admin', '#/admin', 'dash', T('לוח בקרה', 'Dashboard'), ['admin']],
-      ['orders', '#/orders', 'orders', T('הזמנות', 'Orders'), ['admin', 'orders']],
-      ['courier', '#/courier', 'truck', T('משלוחים', 'Deliveries'), ['admin', 'orders', 'courier']],
+      ['admin', '#/admin', 'dash', T('בית', 'Home'), ['admin'], 'g'],
+      ['orders', '#/orders', 'orders', T('הזמנות', 'Orders'), ['admin', 'orders'], 'o'],
+      ['courier', '#/courier', 'truck', T('משלוחים', 'Deliveries'), ['admin', 'orders', 'courier'], 't'],
     ]],
     [T('קטלוג ולקוחות', 'Catalog & people'), [
-      ['admin/products', '#/admin/products', 'prod', T('מוצרים', 'Products'), ['admin', 'products']],
-      ['admin/users', '#/admin/users', 'users', T('לקוחות', 'Customers'), ['admin']],
-      ['admin/reviews', '#/admin/reviews', 'users', T('ביקורות', 'Reviews'), ['admin']],
-      ['admin/team', '#/admin/team', 'team', T('צוות והרשאות', 'Team & roles'), ['admin']],
-      ['admin/reports', '#/admin/reports', 'rep', T('דוחות', 'Reports'), ['admin']],
+      ['admin/products', '#/admin/products', 'prod', T('מוצרים', 'Products'), ['admin', 'products'], 'p'],
+      ['admin/users', '#/admin/users', 'users', T('לקוחות', 'Customers'), ['admin'], 'c'],
+      ['admin/reviews', '#/admin/reviews', 'star', T('ביקורות', 'Reviews'), ['admin'], 'r'],
+    ]],
+    [T('ניהול', 'Manage'), [
+      ['admin/reports', '#/admin/reports', 'rep', T('דוחות', 'Reports'), ['admin'], 'v'],
+      ['admin/team', '#/admin/team', 'team', T('צוות והרשאות', 'Team & roles'), ['admin'], 'm'],
     ]],
   ].map(([g, l]) => [g, l.filter((x) => x[4].includes(role))]).filter(([, l]) => l.length);
+  const flat = links.flatMap(([, l]) => l);
   const unread = db.notifications().filter((n) => !n.read).length;
+  const openOrders = db.orders().filter((o) => o.status === 'new').length;
   const today = new Date().toLocaleDateString(he() ? 'he-IL' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-  return html`<div class="bo">
-    <nav class="bo-side" aria-label="${T('ניווט ניהול', 'Admin navigation')}">
-      <a class="bo-brand" href="#/admin"><img src="assets/img/logo-wide.webp" alt="SAY Boutique" width="923" height="350"><small>Back office</small></a>
-      ${links.map(([g, l]) => html`<p class="bo-group">${g}</p>${l.map(([k, href, ic, label]) => html`<a href="${href}" aria-current="${active === k ? 'page' : 'false'}">${ICON[ic]}<span>${label}</span>${k === 'orders' && unread ? html`<em class="bo-count" aria-label="${unread} ${T('חדשות', 'new')}">${unread}</em>` : ''}</a>`)}`)}
-      <span class="spacer"></span>
-      <div class="bo-me">${avatar(u.name)}<span><b>${u.name}</b><small>${roleName(u.role)}</small></span><button data-action="logout" aria-label="${T('יציאה', 'Sign out')}" title="${T('יציאה', 'Sign out')}">${ICON.out}</button></div>
-    </nav>
-    <main class="bo-main" id="main" tabindex="-1">
-      <header class="bo-bar">
-        <button class="cmdk-btn" data-action="cmdk-open" aria-haspopup="dialog">${ICON2.search}<span>${T('חיפוש או פקודה…', 'Search or run a command…')}</span><kbd>Ctrl K</kbd></button>
-        <div class="bo-bar-r"><a class="bo-bell" href="#/orders" aria-label="${unread} ${T('הזמנות חדשות', 'new orders')}">${ICON.bell}${unread ? html`<em>${unread}</em>` : ''}</a><a class="btn sm ghost" href="#/">${ICON.store}<span>${T('לאתר', 'Store')}</span></a></div>
+  const ic = (k) => ICON[k] || ICON3[k];
+  const badge = (k) => (k === 'orders' && openOrders ? html`<em class="ax-badge" aria-label="${openOrders} ${T('חדשות', 'new')}">${openOrders}</em>` : '');
+  const tabs = flat.slice(0, 4);
+  const rest = flat.slice(4);
+  return html`<div class="bo ax">
+    <aside class="ax-side" aria-label="${T('ניווט ניהול', 'Admin navigation')}">
+      <a class="ax-brand" href="#/admin"><img src="assets/img/logo-wide-light.webp" alt="SAY Boutique" width="923" height="350"><span>BACK OFFICE</span></a>
+      <nav class="ax-nav">${links.map(([g, l]) => html`<p class="ax-g">${g}</p>${l.map(([k, href, i, label, , tone]) => html`<a class="ax-l t-${tone}" href="${href}" aria-current="${active === k ? 'page' : 'false'}"><i class="ax-ic">${ic(i)}</i><span>${label}</span>${badge(k)}</a>`)}`)}</nav>
+      <div class="ax-tip">${SPARK}<span><b>${T('טיפ מהיר', 'Quick tip')}</b>${T('Ctrl+K פותח חיפוש של הזמנות, לקוחות ומוצרים מכל מקום', 'Ctrl+K searches orders, customers and products from anywhere')}</span></div>
+      <div class="ax-me">${avatar(u.name)}<span><b>${u.name}</b><small>${roleName(u.role)}</small></span><button data-action="logout" aria-label="${T('יציאה', 'Sign out')}" title="${T('יציאה', 'Sign out')}">${ICON.out}</button></div>
+    </aside>
+    <main class="bo-main ax-main" id="main" tabindex="-1">
+      <header class="ax-bar">
+        <a class="ax-mark" href="#/admin" aria-label="SAY Back Office"><img src="assets/img/mark.webp" alt="" width="64" height="64"></a>
+        <button class="ax-search" data-action="cmdk-open" aria-haspopup="dialog">${ICON2.search}<span>${T('חיפוש הזמנה, לקוח או מוצר…', 'Search orders, customers, products…')}</span><kbd>Ctrl K</kbd></button>
+        <div class="ax-bar-r"><a class="ax-ib" href="#/orders" aria-label="${unread} ${T('התראות', 'notifications')}">${ICON.bell}${unread ? html`<em>${unread > 99 ? '99+' : unread}</em>` : ''}</a><a class="ax-ib ax-store" href="#/" aria-label="${T('לאתר', 'Store')}">${ICON.store}<span>${T('לאתר', 'Store')}</span></a></div>
       </header>
       ${u.mustChange ? html`<div class="bo-alert" role="alert">${ICON2.alert}<span>${T('מומלץ להחליף את סיסמת ברירת המחדל.', 'Please change the default password.')}</span><button class="link-btn" data-action="chg-pass">${T('החלפת סיסמה', 'Change password')}</button></div>` : ''}
-      <div class="bo-top"><div><p class="bo-date">${sub || today}</p><h1>${title}</h1></div><div class="bo-filters">${tools}</div></div>
-      ${body}
-    </main></div>`;
+      ${title ? html`<div class="bo-top ax-head"><div><p class="ax-kicker">${sub || today}</p><h1>${title}</h1></div><div class="bo-filters">${tools}</div></div>` : ''}
+      <div class="ax-body">${body}</div>
+    </main>
+    <nav class="ax-tabs" aria-label="${T('תפריט ניהול', 'Admin menu')}">
+      ${tabs.map(([k, href, i, label, , tone]) => html`<a class="t-${tone}" href="${href}" aria-current="${active === k ? 'page' : 'false'}"><i>${ic(i)}${badge(k)}</i><span>${label}</span></a>`)}
+      <button type="button" data-action="ax-more" aria-expanded="false" aria-controls="ax-more" class="${rest.some((x) => x[0] === active) ? 'on' : ''}"><i>${ICON3.more}</i><span>${T('עוד', 'More')}</span></button>
+    </nav>
+    <div class="ax-sheet" id="ax-more" hidden><button class="ax-sheet-bg" type="button" data-action="ax-more" aria-label="${T('סגירה', 'Close')}"></button>
+      <div class="ax-sheet-p" role="dialog" aria-modal="true" aria-label="${T('עוד', 'More')}"><i class="ax-grab" aria-hidden="true"></i>
+        <div class="ax-me sm">${avatar(u.name)}<span><b>${u.name}</b><small>${roleName(u.role)}</small></span><button type="button" class="ax-out" data-action="logout">${ICON.out}<span>${T('יציאה', 'Sign out')}</span></button></div>
+        <div class="ax-grid">${rest.map(([k, href, i, label, , tone]) => html`<a class="t-${tone}" href="${href}" aria-current="${active === k ? 'page' : 'false'}"><i class="ax-ic">${ic(i)}</i><span>${label}</span></a>`)}
+          <a class="t-s" href="#/"><i class="ax-ic">${ICON.store}</i><span>${T('לאתר', 'Store')}</span></a>
+          <button type="button" class="t-l" data-action="lang"><i class="ax-ic">${ICON3.lang}</i><span>${he() ? 'English' : 'עברית'}</span></button></div></div></div>
+  </div>`;
+}
+
+// ---------- the numbers behind the home screen (all computed from the store's own data) ----------
+const DAY = 864e5;
+function homeData() {
+  const all = db.orders(); const live = all.filter((o) => o.status !== 'cancelled');
+  const now = new Date(); const t0 = new Date(now); t0.setHours(0, 0, 0, 0);
+  const mStart = new Date(now.getFullYear(), now.getMonth(), 1); const pStart = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  const sum = (l) => l.reduce((a, o) => a + o.total, 0);
+  const today = live.filter((o) => o.date >= +t0);
+  const mtd = live.filter((o) => o.date >= +mStart);
+  const lastMonth = live.filter((o) => o.date >= +pStart && o.date < +mStart);
+  const since = (d) => live.filter((o) => o.date >= Date.now() - d * DAY);
+  const byPid = (l) => { const r = {}; for (const o of l) for (const i of o.items) { const x = (r[i.pid] ||= { pid: i.pid, name: i.name, q: 0, r: 0 }); x.q += i.qty; x.r += i.price * i.qty; } return r; };
+  return { all, live, today, mtd, lastMonth, since, byPid, sum, now, mStart };
+}
+function insights(d) {
+  const out = [];
+  const star = Object.values(d.byPid(d.mtd.length >= 5 ? d.mtd : d.since(30))).sort((a, b) => b.r - a.r)[0];
+  if (star) { const p = db.product(star.pid); out.push({ k: 'star', icon: ICON3.star, img: p ? media(p) : '', h: T('המוצר הכוכב', 'Star product'), t: html`<b>${L(star.name)}</b> ${T(`מוביל ${d.mtd.length >= 5 ? 'החודש' : 'ב־30 הימים האחרונים'} עם ${num(star.q)} יחידות ו־${m(star.r)}`, `leads ${d.mtd.length >= 5 ? 'this month' : 'the last 30 days'} with ${num(star.q)} units and ${m(star.r)}`)}`, href: p ? '#/admin/products' : '' }); }
+  const cur = d.byPid(d.since(30)); const prev = d.byPid(d.live.filter((o) => o.date < Date.now() - 30 * DAY && o.date >= Date.now() - 60 * DAY));
+  const rise = Object.values(cur).filter((x) => (prev[x.pid]?.q || 0) >= 2 && x.q >= 4).map((x) => ({ ...x, g: Math.round(((x.q - prev[x.pid].q) / prev[x.pid].q) * 100) })).filter((x) => x.g >= 20).sort((a, b) => b.g - a.g)[0];
+  if (rise) out.push({ k: 'rise', icon: ICON3.rocket, h: T('בעלייה', 'Trending up'), t: html`<b>${L(rise.name)}</b> ${T(`נמכר ב־${rise.g}% יותר מאשר בחודש שלפני`, `sold ${rise.g}% more than the month before`)}` });
+  const q90 = d.since(90);
+  if (q90.length >= 10) {
+    const wd = [0, 0, 0, 0, 0, 0, 0]; const hr = Array(8).fill(0); const city = {};
+    for (const o of q90) { const t = new Date(o.date); wd[t.getDay()]++; hr[Math.floor(t.getHours() / 3)]++; const c = o.customer?.city; if (c) city[c] = (city[c] || 0) + 1; }
+    const bd = wd.indexOf(Math.max(...wd)); const bh = hr.indexOf(Math.max(...hr));
+    out.push({ k: 'day', icon: ICON3.cal, h: T('היום החזק שלכם', 'Your strongest day'), t: html`${T('יום', '')} <b>${dayName(bd)}</b> ${T(`— ${Math.round((wd[bd] / q90.length) * 100)}% מההזמנות נכנסות בו, בעיקר בין ${String(bh * 3).padStart(2, '0')}:00 ל־${String(bh * 3 + 3).padStart(2, '0')}:00`, `— ${Math.round((wd[bd] / q90.length) * 100)}% of orders, mostly ${bh * 3}:00–${bh * 3 + 3}:00`)}` });
+    const tc = Object.entries(city).sort((a, b) => b[1] - a[1])[0];
+    if (tc) out.push({ k: 'city', icon: ICON3.pin, h: T('העיר המובילה', 'Top city'), t: html`<b>${tc[0]}</b> ${T(`עם ${tc[1]} הזמנות ב־90 הימים האחרונים`, `with ${tc[1]} orders in the last 90 days`)}` });
+  }
+  const byCust = {}; for (const o of d.since(365)) { const id = o.userId || o.customer?.phone; if (id) byCust[id] = (byCust[id] || 0) + 1; }
+  const cs = Object.values(byCust); if (cs.length >= 10) out.push({ k: 'loyal', icon: ICON3.heart, h: T('לקוחות חוזרים', 'Returning customers'), t: html`<b>${Math.round((cs.filter((n) => n > 1).length / cs.length) * 100)}%</b> ${T('מהלקוחות של השנה האחרונה הזמינו יותר מפעם אחת', 'of last year\'s customers ordered more than once')}` });
+  return out.slice(0, 4);
+}
+function summary(d) {
+  const tn = d.today.length; const tr = d.sum(d.today);
+  const open = d.all.filter((o) => ['new', 'processing'].includes(o.status)).length;
+  const low = db.products().filter((p) => !p.quote && p.active !== false && p.stock <= 12).length;
+  const prev = mtdPrev(); const cur = d.sum(d.mtd); const p = prev.rev ? Math.round(((cur - prev.rev) / prev.rev) * 100) : 0;
+  const a = tn ? T(tn === 1 ? `היום נכנסה הזמנה אחת בסך ${m(tr)}.` : `היום נכנסו ${tn} הזמנות בסך ${m(tr)}.`, `${tn} order${tn > 1 ? 's' : ''} today, ${m(tr)}.`) : T('עוד לא נכנסו הזמנות היום.', 'No orders yet today.');
+  const b = open ? T(` ${open} הזמנות מחכות לטיפול${low ? ` ו־${low} מוצרים במלאי נמוך` : ''}.`, ` ${open} orders waiting${low ? `, ${low} products low on stock` : ''}.`) : T(' אין הזמנות שמחכות לטיפול.', ' Nothing waiting.');
+  const c = prev.rev ? T(` החודש אתם ${p >= 0 ? `${p}% מעל ` : `${-p}% מתחת ל`}אותה נקודה בחודש שעבר.`, ` This month is ${Math.abs(p)}% ${p >= 0 ? 'ahead of' : 'behind'} the same point last month.`) : '';
+  return a + b + c;
+}
+function ring(pctv, size = 132) {
+  const r = 52, C = +(2 * Math.PI * r).toFixed(1); const p = Math.max(0, Math.min(1, pctv));
+  return raw(`<svg class="ax-ring" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="axrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DFA6"/><stop offset=".55" stop-color="#C9A24F"/><stop offset="1" stop-color="#9C7BE8"/></linearGradient></defs><circle cx="${size / 2}" cy="${size / 2}" r="${r}" class="rb"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" class="rv" stroke="url(#axrg)" stroke-dasharray="${C}" stroke-dashoffset="${(C * (1 - p)).toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/></svg>`);
+}
+function donut(parts) {
+  const r = 40, C = 2 * Math.PI * r; let off = 0;
+  const segs = parts.map(([, v], i) => { const len = v * C; const s = `<circle cx="50" cy="50" r="${r}" class="s s${i % 7}" stroke-dasharray="${Math.max(0, len - 1.2).toFixed(2)} ${(C - Math.max(0, len - 1.2)).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 50 50)"/>`; off += len; return s; }).join('');
+  return raw(`<svg class="ax-donut" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${r}" class="b"/>${segs}</svg>`);
 }
 
 export function palette(q = '') {
@@ -170,57 +273,122 @@ function areaChart(months, by, key) {
 }
 
 export function dashboard(metric = 'rev') {
+  const u = db.me(); const d = homeData();
   const months = lastMonths(12); const { by, prod, cats } = stats(months);
   const cur = by[months.at(-1)]; const prev = mtdPrev();
   const aov = (b) => (b.n ? b.rev / b.n : 0);
   const series = (k) => months.map((x) => (k === 'aov' ? aov(by[x]) : by[x][k]));
-  const top = Object.entries(prod).map(([id, p]) => ({ id, ...p, q: p.months[months.at(-1)].q, pq: p.months[months.at(-2)].q, r: months.slice(-3).reduce((a, k) => a + p.months[k].r, 0) })).sort((a, b) => b.r - a.r).slice(0, 6);
+  const top = Object.entries(prod).map(([id, p]) => ({ id, ...p, q: p.months[months.at(-1)].q, r: months.slice(-3).reduce((a, k) => a + p.months[k].r, 0), q3: months.slice(-3).reduce((a, k) => a + p.months[k].q, 0) })).sort((a, b) => b.r - a.r).slice(0, 5);
   const topMax = Math.max(1, ...top.map((x) => x.r));
-  const orders = db.orders();
+  const orders = d.all;
+  const low = db.products().filter((p) => !p.quote && p.active !== false && p.stock <= 12);
   const todo = [
-    [orders.filter((o) => o.status === 'new').length, T('הזמנות חדשות לטיפול', 'New orders to handle'), '#/orders', 'new'],
-    [orders.filter((o) => o.status === 'processing').length, T('בהכנה', 'Being prepared'), '#/orders', 'processing'],
-    [orders.filter((o) => o.status === 'ready').length, T('מוכנות לאיסוף שליח', 'Ready for courier'), '#/courier', 'ready'],
-    [db.products().filter((p) => !p.quote && p.stock <= 12).length, T('מוצרים במלאי נמוך', 'Low-stock products'), '#/admin/products', 'low'],
+    [orders.filter((o) => o.status === 'new').length, T('חדשות לטיפול', 'New to handle'), '#/orders', 'new', ICON3.new],
+    [orders.filter((o) => o.status === 'processing').length, T('בהכנה', 'Being prepared'), '#/orders', 'processing', ICON.box],
+    [orders.filter((o) => o.status === 'ready').length, T('מוכנות לשליח', 'Ready for courier'), '#/courier', 'ready', ICON.truck],
+    [low.length, T('במלאי נמוך', 'Low stock'), '#/admin/products', 'low', ICON2.alert],
   ];
   const catTotal = Object.values(cats).reduce((a, b) => a + b, 0) || 1;
-  const metrics = [['rev', T('הכנסות', 'Revenue')], ['profit', T('רווח גולמי', 'Gross profit')], ['n', T('הזמנות', 'Orders')]];
-  const recent = orders.slice(0, 7);
-  return shell('admin', T('לוח בקרה', 'Dashboard'), html`
-    ${orders.some((o) => o.demo) ? html`<div class="bo-alert soft">${ICON2.eye}<span>${T('מצב תצוגה — הנתונים מדמים שנת פעילות.', 'Preview mode — data simulates a year of trading.')}</span><button class="link-btn" data-action="clear-demo">${T('ניקוי נתוני דמו', 'Clear demo data')}</button></div>` : ''}
-    <section class="kpis" aria-label="${T('מדדים', 'Metrics')}">
-      ${[[T('הכנסות החודש', 'Revenue (MTD)'), m(cur.rev), delta(cur.rev, prev.rev), series('rev')],
-         [T('רווח גולמי', 'Gross profit'), m(cur.profit), delta(cur.profit, prev.profit), series('profit')],
-         [T('הזמנות', 'Orders'), cur.n, delta(cur.n, prev.n), series('n')],
-         [T('סל ממוצע', 'Avg. order'), m(Math.round(aov(cur))), delta(aov(cur), prev.n ? prev.rev / prev.n : 0), series('aov')]].map(([l, v, d, s]) => html`
-        <div class="kpi"><div class="kpi-h"><small>${l}</small>${d}</div><b>${v}</b>${spark(s)}</div>`)}
+  const catParts = Object.entries(cats).sort((a, b) => b[1] - a[1]).map(([c, v]) => [c, v / catTotal]);
+  const metrics = [['rev', T('הכנסות', 'Revenue')], ['profit', T('רווח', 'Profit')], ['n', T('הזמנות', 'Orders')]];
+  const lmRev = d.sum(d.lastMonth); const mtdRev = d.sum(d.mtd);
+  const dim = new Date(d.now.getFullYear(), d.now.getMonth() + 1, 0).getDate(); const left = dim - d.now.getDate();
+  const ins = insights(d);
+  // live activity: orders, deliveries, new customers and reviews — newest first
+  const ev = [];
+  for (const o of orders.slice(0, 40)) {
+    ev.push({ at: o.date, k: 'o', t: html`<b>${T('הזמנה חדשה', 'New order')} #${o.num}</b><span>${o.customer.name} · ${o.customer.city}</span>`, v: m(o.total), id: o.id });
+    for (const h of o.history || []) if (h.s === 'delivered' || h.s === 'shipped') ev.push({ at: h.at, k: h.s === 'delivered' ? 'd' : 's', t: html`<b>#${o.num} ${h.s === 'delivered' ? T('נמסרה ללקוח', 'delivered') : T('יצאה למשלוח', 'shipped')}</b><span>${o.customer.name}</span>`, id: o.id });
+  }
+  for (const c of db.users().filter((x) => ['customer', 'wholesale'].includes(x.role) && Date.now() - x.createdAt < 30 * DAY)) ev.push({ at: c.createdAt, k: 'c', t: html`<b>${T('לקוח חדש הצטרף', 'New customer')}</b><span>${c.name}</span>` });
+  for (const r of db.reviews().filter((x) => x.status === 'pending')) ev.push({ at: r.at, k: 'r', t: html`<b>${T('ביקורת חדשה ממתינה', 'New review pending')}</b><span>${r.name} · ${'★'.repeat(r.rating)}</span>`, href: '#/admin/reviews' });
+  const feed = ev.filter((e) => e.at <= Date.now()).sort((a, b) => b.at - a.at).slice(0, 8);
+  const evIcon = { o: ICON3.bag, d: ICON.check, s: ICON.truck, c: ICON2.user, r: ICON3.star };
+  // when do people buy: 7 days × 8 three-hour blocks (last 180 days)
+  const hm = Array.from({ length: 7 }, () => Array(8).fill(0));
+  for (const o of d.since(180)) { const t = new Date(o.date); hm[t.getDay()][Math.floor(t.getHours() / 3)]++; }
+  const hmMax = Math.max(1, ...hm.flat());
+  // achievements — progress toward real milestones
+  const custTot = {}; for (const o of d.live) { const id = o.userId || o.customer?.phone; if (id) custTot[id] = (custTot[id] || 0) + o.total; }
+  const bestPrev = Math.max(0, ...months.slice(0, -1).map((k) => by[k].rev));
+  const cities = new Set(d.live.map((o) => o.customer?.city).filter(Boolean)).size;
+  const revs = db.reviews().filter((r) => r.status === 'approved').length;
+  const ach = [
+    [ICON3.bag, T('100 הזמנות', '100 orders'), d.live.length, 100],
+    [ICON3.crown, T('לקוח VIP ראשון', 'First VIP customer'), Math.max(0, ...Object.values(custTot)), 1000, true],
+    [ICON3.trophy, T('חודש שיא', 'Record month'), mtdRev, Math.max(1, bestPrev), true],
+    [ICON3.map, T('משלוחים ל־25 ערים', 'Delivered to 25 cities'), cities, 25],
+    [ICON3.msg, T('10 ביקורות באתר', '10 reviews live'), revs, 10],
+  ];
+  const dz = (n) => String(n).padStart(2, '0');
+  return shell('admin', '', html`
+    <section class="ax-hero ax-r" aria-labelledby="ax-hi">
+      <div class="ax-aur" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="ax-date">${new Date().toLocaleDateString(he() ? 'he-IL' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+      <h1 id="ax-hi">${greeting()}, ${firstName(u.name)}</h1>
+      <p class="ax-ai">${SPARK}<span>${summary(d)}</span></p>
+      <div class="ax-chips">
+        <span><small>${T('היום', 'Today')}</small>${cnt(d.sum(d.today), true)}</span>
+        <span><small>${T('החודש', 'This month')}</small>${cnt(mtdRev, true)}</span>
+        <span><small>${T('פתוחות', 'Open')}</small>${cnt(orders.filter((o) => ['new', 'processing', 'ready'].includes(o.status)).length)}</span>
+      </div>
+      <div class="ax-qa">
+        <a href="#/orders">${ICON.orders}<span>${T('הזמנות לטיפול', 'Orders to handle')}</span></a>
+        <button type="button" data-action="edit-product" data-id="">${ICON2.plus}<span>${T('מוצר חדש', 'New product')}</span></button>
+        <a href="#/admin/reports">${ICON.rep}<span>${T('דוחות', 'Reports')}</span></a>
+        <button type="button" data-action="cmdk-open">${ICON2.search}<span>${T('חיפוש', 'Search')}</span></button>
+      </div>
     </section>
-    <p class="kpi-note">${T('השינוי מחושב מול אותם ימים בחודש הקודם', 'Change vs. the same days last month')}</p>
-    <div class="dash-grid">
-      <section class="panel chart-p" aria-labelledby="ch-t">
-        <div class="panel-head"><h2 id="ch-t">${T('ביצועים — 12 חודשים', 'Performance — 12 months')}</h2>
-          <div class="seg sm" role="group">${metrics.map(([k, l]) => html`<button aria-pressed="${metric === k}" data-action="metric" data-k="${k}">${l}</button>`)}</div></div>
-        <div class="chart">${areaChart(months, by, metric)}</div>
-      </section>
-      <section class="panel todo-p" aria-labelledby="td-t"><div class="panel-head"><h2 id="td-t">${T('לטיפול עכשיו', 'To do now')}</h2></div>
-        <ul class="todo">${todo.map(([n, l, href, k]) => html`<li><a href="${href}" class="${n ? '' : 'zero'}"><b class="t-${k}">${n}</b><span>${l}</span>${ICON2.arrow}</a></li>`)}</ul>
-      </section>
+    ${orders.some((o) => o.demo) ? html`<div class="ax-demo">${ICON2.eye}<span>${T('מצב תצוגה — הנתונים מדמים שנת פעילות', 'Preview — the data simulates a year of trading')}</span><button class="link-btn" data-action="clear-demo">${T('ניקוי נתוני דמו', 'Clear demo data')}</button></div>` : ''}
+
+    <section class="ax-sec ax-r" aria-labelledby="ax-todo"><header class="ax-sh"><h2 id="ax-todo">${T('לטיפול עכשיו', 'To do now')}</h2></header>
+      <div class="ax-todo">${todo.map(([n, l, href, k, i]) => html`<a href="${href}" class="tt-${k} ${n ? '' : 'zero'}"><i>${i}</i>${cnt(n)}<span>${l}</span></a>`)}</div></section>
+
+    ${ins.length ? html`<section class="ax-sec ax-r" aria-labelledby="ax-ins"><header class="ax-sh"><h2 id="ax-ins">${SPARK}${T('תובנות חכמות', 'Smart insights')}</h2><small>${T('מחושב מהנתונים של החנות', 'Computed from your store data')}</small></header>
+      <div class="ax-ins">${ins.map((x, i) => html`<article class="ax-in in-${x.k} ax-r" style-d="${i}"><i class="ax-in-ic">${x.img || x.icon}</i><div><small>${x.h}</small><p>${x.t}</p></div></article>`)}</div></section>` : ''}
+
+    <section class="ax-kpis ax-r" aria-label="${T('מדדים', 'Metrics')}">
+      ${[[T('הכנסות החודש', 'Revenue (MTD)'), cur.rev, true, delta(cur.rev, prev.rev), series('rev'), 'k1', ICON3.coin],
+         [T('רווח גולמי', 'Gross profit'), cur.profit, true, delta(cur.profit, prev.profit), series('profit'), 'k2', ICON3.trend],
+         [T('הזמנות', 'Orders'), cur.n, false, delta(cur.n, prev.n), series('n'), 'k3', ICON3.bag],
+         [T('סל ממוצע', 'Avg. order'), aov(cur), true, delta(aov(cur), prev.n ? prev.rev / prev.n : 0), series('aov'), 'k4', ICON3.basket]].map(([l, v, mo, dl, s, k, i]) => html`
+        <div class="ax-kpi ${k}"><div class="ax-kh"><i>${i}</i><small>${l}</small></div>${cnt(v, mo)}<div class="ax-kf">${dl}<small>${T('מול החודש שעבר', 'vs last month')}</small></div>${spark(s)}</div>`)}
+    </section>
+
+    <div class="ax-two">
+      ${lmRev ? html`<section class="ax-card ax-goal ax-r" aria-labelledby="ax-goal"><header class="ax-sh"><h2 id="ax-goal">${T('המרוץ של החודש', 'This month\'s race')}</h2></header>
+        <div class="ax-goal-b"><div class="ax-ring-w">${ring(mtdRev / lmRev)}<span><b>${Math.round((mtdRev / lmRev) * 100)}%</b><small>${T('מהחודש שעבר', 'of last month')}</small></span></div>
+          <div class="ax-goal-t"><p>${mtdRev >= lmRev ? html`<b>${T('עקפתם את החודש שעבר!', 'You beat last month!')}</b>` : html`${T('עוד', '')} <b>${m(lmRev - mtdRev)}</b> ${T('כדי לעקוף את כל החודש שעבר', 'to beat all of last month')}`}</p>
+            <small>${left ? T(`נשארו ${left} ימים בחודש`, `${left} days left`) : T('היום האחרון בחודש', 'Last day of the month')}</small><small>${T('כל החודש שעבר', 'All of last month')}: ${m(lmRev)}</small></div></div>
+        <div class="ax-pace"><span><small>${T('הקצב שלכם', 'Your pace')}</small><b>${m(Math.round(mtdRev / d.now.getDate()))}</b><small>${T('ליום', 'a day')}</small></span>${mtdRev < lmRev ? html`<span class="need"><small>${T('כדי לעקוף צריך', 'To beat it')}</small><b>${m(Math.ceil((lmRev - mtdRev) / Math.max(1, left)))}</b><small>${left ? T('ליום', 'a day') : T('היום', 'today')}</small></span>` : html`<span class="need"><small>${T('מעל החודש שעבר', 'Above last month')}</small><b>${m(Math.max(0, mtdRev - lmRev))}</b><small>${T('עד עכשיו', 'so far')}</small></span>`}</div></section>` : ''}
+      <section class="ax-card ax-chart ax-r" aria-labelledby="ch-t">
+        <header class="ax-sh"><h2 id="ch-t">${T('12 החודשים האחרונים', 'Last 12 months')}</h2>
+          <div class="seg sm" role="group">${metrics.map(([k, l]) => html`<button aria-pressed="${metric === k}" data-action="metric" data-k="${k}">${l}</button>`)}</div></header>
+        <div class="chart">${areaChart(months, by, metric)}</div></section>
     </div>
-    <div class="dash-grid three">
-      <section class="panel" aria-labelledby="tp-t"><div class="panel-head"><h2 id="tp-t">${T('מוצרים מובילים', 'Top products')}</h2><small class="muted">${T('3 חודשים', '3 months')}</small></div>
-        <ol class="bars">${top.map((p) => html`<li><div class="bars-t"><span>${L(p.name)}</span><b>${m(p.r)}</b></div><div class="bar"><i style-w="${Math.round((p.r / topMax) * 100)}"></i></div><small>${p.q} ${T('יח׳ החודש', 'units this month')} ${delta(p.q, p.pq)}</small></li>`)}</ol>
-      </section>
-      <section class="panel" aria-labelledby="ct-t"><div class="panel-head"><h2 id="ct-t">${T('מכירות לפי קטגוריה', 'Sales by category')}</h2></div>
-        <ul class="cat-split">${Object.entries(cats).sort((a, b) => b[1] - a[1]).map(([c, v], i) => html`<li><span class="dot c${i}"></span><span>${L(CATEGORIES.find((x) => x.id === c)) || c}</span><b>${Math.round((v / catTotal) * 100)}%</b></li>`)}</ul>
-        <div class="stack">${Object.entries(cats).sort((a, b) => b[1] - a[1]).map(([, v], i) => html`<i class="c${i}" style-w="${((v / catTotal) * 100).toFixed(1)}"></i>`)}</div>
-      </section>
-      <section class="panel" aria-labelledby="ro-t"><div class="panel-head"><h2 id="ro-t">${T('הזמנות אחרונות', 'Latest orders')}</h2><a class="link-btn" href="#/orders">${T('לכל ההזמנות', 'All orders')}</a></div>
-        <ul class="feed">${recent.map((o) => html`<li><button data-action="order-view" data-id="${o.id}">${avatar(o.customer.name)}<span><b>${o.customer.name}</b><small>#${o.num} · ${dt(o.date)}</small></span><span class="feed-r"><b>${m(o.total)}</b>${statusPill(o.status)}</span></button></li>`)}</ul>
-      </section>
-    </div>`);
+
+    <div class="ax-two">
+      <section class="ax-card ax-r" aria-labelledby="ax-live"><header class="ax-sh"><h2 id="ax-live"><i class="ax-live-dot" aria-hidden="true"></i>${T('מה קורה בחנות', 'Live activity')}</h2><a class="ax-more-l" href="#/orders">${T('לכל ההזמנות', 'All orders')}</a></header>
+        <ol class="ax-feed">${feed.map((e) => html`<li class="ev-${e.k}">${e.id ? html`<button type="button" data-action="order-view" data-id="${e.id}"><i>${evIcon[e.k]}</i><span>${e.t}</span><small>${e.v ? html`<b>${e.v}</b>` : ''}${ago(e.at)}</small></button>` : html`<a href="${e.href || '#/admin/users'}"><i>${evIcon[e.k]}</i><span>${e.t}</span><small>${ago(e.at)}</small></a>`}</li>`)}</ol></section>
+      <section class="ax-card ax-r" aria-labelledby="tp-t"><header class="ax-sh"><h2 id="tp-t">${T('המוצרים המובילים', 'Top products')}</h2><small>${T('3 חודשים', '3 months')}</small></header>
+        <ol class="ax-top">${top.map((x, i) => { const p = db.product(x.id); return html`<li><span class="ax-rank r${i}">${i + 1}</span><span class="ax-tp-img">${p ? media(p) : ''}</span><span class="ax-tp-t"><b>${L(x.name)}</b><span class="ax-pb"><i style-w="${Math.round((x.r / topMax) * 100)}"></i></span><small>${num(x.q3)} ${T('יח׳', 'pcs')}</small></span><b class="ax-tp-v">${m(x.r)}</b></li>`; })}</ol></section>
+    </div>
+
+    <div class="ax-two">
+      <section class="ax-card ax-r" aria-labelledby="ax-hm"><header class="ax-sh"><h2 id="ax-hm">${T('מתי קונים אצלכם', 'When people buy')}</h2><small>${T('חצי שנה אחרונה', 'Last 6 months')}</small></header>
+        <div class="ax-hm" role="img" aria-label="${T('מפת חום של הזמנות לפי יום ושעה', 'Orders heatmap by day and hour')}"><span></span>${[0, 3, 6, 9, 12, 15, 18, 21].map((h) => html`<small class="ax-hx">${dz(h)}</small>`)}
+          ${hm.map((row, di) => html`<small class="ax-hy">${dayShort(di)}</small>${row.map((v, hi) => html`<i style-a="${(v / hmMax).toFixed(2)}" title="${dayName(di)} ${dz(hi * 3)}:00–${dz(hi * 3 + 3)}:00 · ${v}"></i>`)}`)}</div>
+        <p class="ax-hm-k"><small>${T('פחות', 'Less')}</small><i></i><i></i><i></i><i></i><small>${T('יותר', 'More')}</small></p></section>
+      <section class="ax-card ax-r" aria-labelledby="ct-t"><header class="ax-sh"><h2 id="ct-t">${T('מכירות לפי קטגוריה', 'Sales by category')}</h2></header>
+        <div class="ax-cats">${donut(catParts)}<ul>${catParts.map(([c, v], i) => html`<li><i class="s${i % 7}"></i><span>${L(CATEGORIES.find((x) => x.id === c)) || c}</span><b>${Math.round(v * 100)}%</b></li>`)}</ul></div></section>
+    </div>
+
+    <section class="ax-sec ax-r" aria-labelledby="ax-ach"><header class="ax-sh"><h2 id="ax-ach">${T('הישגים', 'Milestones')}</h2><small>${T('מתעדכן לבד עם כל הזמנה', 'Updates with every order')}</small></header>
+      <div class="ax-ach">${ach.map(([i, l, v, goal, money]) => { const p = Math.min(1, v / goal); return html`<div class="${p >= 1 ? 'won' : ''}"><i>${i}</i><b>${l}</b><span class="ax-pb"><i style-w="${Math.round(p * 100)}"></i></span><small>${p >= 1 ? T('הושג ✓', 'Unlocked ✓') : money ? `${m(v)} / ${m(goal)}` : `${num(v)} / ${num(goal)}`}</small></div>`; })}</div></section>
+  `);
 }
 
-export function reports(range = 6) {
+export function reports(range = 6, showAll = false) {
   const months = lastMonths(range); const { by, prod } = stats(months);
   const rows = Object.entries(prod).map(([id, p]) => ({ id, ...p, total: months.reduce((a, k) => a + p.months[k].q, 0), rev: months.reduce((a, k) => a + p.months[k].r, 0) })).sort((a, b) => b.rev - a.rev);
   const sum = months.reduce((a, k) => ({ rev: a.rev + by[k].rev, profit: a.profit + by[k].profit, n: a.n + by[k].n }), { rev: 0, profit: 0, n: 0 });
@@ -238,7 +406,7 @@ export function reports(range = 6) {
       <tbody>${months.slice().reverse().map((k, i, arr) => html`<tr><td><b>${monthName(k)}</b></td><td>${by[k].n}</td><td>${by[k].units}</td><td>${m(by[k].rev)}</td><td>${m(by[k].profit)}</td><td>${by[k].rev ? Math.round((by[k].profit / by[k].rev) * 100) : 0}%</td><td>${arr[i + 1] ? delta(by[k].rev, by[arr[i + 1]].rev) : '—'}</td></tr>`)}</tbody></table></div></section>
     <section class="panel"><div class="panel-head"><h2>${T('רכישות לפי מוצר וחודש', 'Purchases by product & month')}</h2><small class="muted">${T('יחידות · צבע כהה = יותר מכירות', 'Units · darker = more sales')}</small></div>
       <div class="tbl-wrap"><table class="tbl heat"><thead><tr><th>${T('מוצר', 'Product')}</th>${months.map((k) => html`<th>${monthName(k)}</th>`)}<th>${T('סה״כ', 'Total')}</th><th>${T('הכנסות', 'Revenue')}</th></tr></thead>
-      <tbody>${rows.map((r) => html`<tr><td><b>${L(r.name)}</b></td>${months.map((k, i) => html`<td><span class="hc" style-a="${heat(r.months[k].q, mx).toFixed(2)}">${r.months[k].q}</span>${i ? html`<small>${delta(r.months[k].q, r.months[months[i - 1]].q)}</small>` : ''}</td>`)}<td><b>${r.total}</b></td><td>${m(r.rev)}</td></tr>`)}</tbody></table></div></section>`,
+      <tbody>${rows.slice(0, showAll ? rows.length : 12).map((r) => html`<tr><td><b>${L(r.name)}</b></td>${months.map((k, i) => html`<td><span class="hc" style-a="${heat(r.months[k].q, mx).toFixed(2)}">${r.months[k].q}</span>${i ? html`<small>${delta(r.months[k].q, r.months[months[i - 1]].q)}</small>` : ''}</td>`)}<td><b>${r.total}</b></td><td>${m(r.rev)}</td></tr>`)}</tbody></table></div>${rows.length > 12 ? html`<button class="ax-showall" type="button" data-action="rall">${showAll ? T('הצגת 12 המובילים בלבד', 'Show the top 12 only') : T(`הצגת כל ${rows.length} המוצרים`, `Show all ${rows.length} products`)}</button>` : ''}</section>`,
     html`<div class="seg" role="group" aria-label="${T('טווח', 'Range')}">${[3, 6, 12].map((n) => html`<button aria-pressed="${n === range}" data-action="range" data-n="${n}">${n} ${T('חודשים', 'months')}</button>`)}</div>
     <button class="btn sm ghost" data-action="export-csv" data-range="${range}">${T('ייצוא לאקסל', 'Export CSV')}</button><button class="btn sm ghost" data-action="print">${ICON2.print}<span>${T('הדפסה', 'Print')}</span></button>`, T('ניתוח מכירות ורווחיות', 'Sales & profitability'));
 }
@@ -252,14 +420,17 @@ export function reportCSV(range) {
 }
 
 // ---------- Products ----------
-export function productsAdmin(cat = '', q = '', pv = 'grid') {
+export function productsAdmin(cat = '', q = '', pv = 'grid', lim = 0) {
   const all = db.products();
   let list = all;
   if (cat) list = list.filter((p) => p.cat === cat);
   if (q) list = list.filter((p) => (p.name.he + p.name.en + p.id).toLowerCase().includes(q.toLowerCase()));
+  const per = 24; const shownN = Math.max(per, lim || 0); const full = list; list = list.slice(0, shownN);
   const stockCls = (p) => (p.quote ? '' : p.stock === 0 ? 'out' : p.stock <= 12 ? 'low' : 'ok');
   const range = (p) => { const ps = p.sizes.map((s) => s.price).filter(Boolean); return !ps.length ? T('הצעת מחיר', 'Quote') : Math.min(...ps) === Math.max(...ps) ? m(ps[0]) : `${m(Math.min(...ps))} – ${m(Math.max(...ps))}`; };
+  const live = all.filter((p) => p.active !== false); const lowN = all.filter((p) => !p.quote && p.active !== false && p.stock > 0 && p.stock <= 12).length; const outN = all.filter((p) => !p.quote && p.active !== false && p.stock === 0).length;
   return shell('admin/products', T('מוצרים', 'Products'), html`
+    <div class="ax-strip"><span class="s-all"><b>${all.length}</b>${T('מוצרים', 'products')}</span><span class="s-live"><b>${live.length}</b>${T('מוצגים באתר', 'live')}</span><span class="s-low"><b>${lowN}</b>${T('במלאי נמוך', 'low stock')}</span><span class="s-out"><b>${outN}</b>${T('אזלו', 'out')}</span><span class="s-off"><b>${all.length - live.length}</b>${T('מוסתרים', 'hidden')}</span></div>
     <nav class="bo-tabs" aria-label="${T('קטגוריות', 'Categories')}"><button aria-pressed="${!cat}" data-action="pcat" data-c="">${T('הכל', 'All')} <em>${all.length}</em></button>
       ${CATEGORIES.filter((c) => all.some((p) => p.cat === c.id)).map((c) => html`<button aria-pressed="${cat === c.id}" data-action="pcat" data-c="${c.id}">${L(c)} <em>${all.filter((p) => p.cat === c.id).length}</em></button>`)}</nav>
     ${pv === 'table' ? html`<section class="panel flush"><div class="tbl-wrap"><table class="tbl ptbl">
@@ -277,10 +448,11 @@ export function productsAdmin(cat = '', q = '', pv = 'grid') {
         <div class="pcard-m"><span>${range(p)}</span>${p.quote ? '' : html`<span class="stock ${stockCls(p)}">${p.stock === 0 ? T('אזל', 'Out') : `${p.stock} ${T('במלאי', 'in stock')}`}</span>`}</div></div>
       <div class="pcard-f"><label class="switch"><input type="checkbox" data-input="p-active" data-id="${p.id}" ${raw(p.active !== false ? 'checked' : '')}><span></span>${p.active !== false ? T('מוצג', 'Live') : T('מוסתר', 'Hidden')}</label>
         <button class="link-btn" data-action="edit-product" data-id="${p.id}">${T('עריכה', 'Edit')}</button></div>
-    </article>`)}</div>`}`,
+    </article>`)}</div>`}
+    ${full.length > list.length ? html`<button class="ax-showall" type="button" data-action="more" data-k="plim" data-n="${shownN + per}">${T(`הצגת עוד ${Math.min(per, full.length - list.length)} מוצרים`, `Show ${Math.min(per, full.length - list.length)} more`)} <small>${T(`(${list.length} מתוך ${full.length})`, `(${list.length} of ${full.length})`)}</small></button>` : ''}`,
     html`<div class="seg" role="group" aria-label="${T('תצוגה', 'View')}"><button aria-pressed="${pv === 'grid'}" data-action="pv" data-v="grid">${T('כרטיסים', 'Cards')}</button><button aria-pressed="${pv === 'table'}" data-action="pv" data-v="table">${T('טבלה לעריכה מהירה', 'Quick-edit table')}</button></div>
     <label class="bo-field">${ICON2.search}<span class="sr-only">${T('חיפוש', 'Search')}</span><input id="pq" type="search" value="${q}" placeholder="${T('חיפוש מוצר', 'Search products')}" data-input="pq"></label>
-    <button class="btn sm" data-action="edit-product" data-id="">${ICON2.plus}<span>${T('מוצר חדש', 'New product')}</span></button>`, `${list.length} ${T('מוצרים', 'products')}`);
+    <button class="btn sm" data-action="edit-product" data-id="">${ICON2.plus}<span>${T('מוצר חדש', 'New product')}</span></button>`, `${full.length} ${T('מוצרים', 'products')}`);
 }
 
 export function productForm(p) {
@@ -324,33 +496,39 @@ export function productForm(p) {
 
 // ---------- Customers (retail / wholesale) ----------
 const custStats = () => { const st = {}; for (const o of db.orders()) if (o.userId && o.status !== 'cancelled') { const x = (st[o.userId] ||= { n: 0, t: 0, last: 0 }); x.n++; x.t += o.total; x.last = Math.max(x.last, o.date); } return st; };
-export function usersAdmin(q = '', tab = '') {
+export function usersAdmin(q = '', tab = '', lim = 0) {
   const all = db.users().map(db.publicUser).filter((u) => ['customer', 'wholesale'].includes(u.role));
-  tab = '';
-  const groups = [['', T('לקוחות', 'Customers'), () => true]];
-  const g = groups.find((x) => x[0] === tab) || groups[0];
+  const st = custStats(); const now = Date.now(); const tot = (u) => st[u.id]?.t || 0;
+  const segs = [
+    ['', T('כולם', 'All'), () => true],
+    ['vip', 'VIP', (u) => tot(u) >= 1000],
+    ['loyal', T('חוזרים', 'Returning'), (u) => (st[u.id]?.n || 0) >= 2],
+    ['new', T('חדשים', 'New'), (u) => now - u.createdAt < 30 * DAY],
+    ['sleep', T('לא קנו 4 חודשים', 'Dormant'), (u) => st[u.id] && now - st[u.id].last > 120 * DAY],
+    ['none', T('עוד לא קנו', 'No orders yet'), (u) => !st[u.id]],
+  ];
+  const g = segs.find((x) => x[0] === tab) || segs[0];
   let list = all.filter(g[2]);
   if (q) list = list.filter((u) => (u.name + u.email + (u.phone || '') + (u.biz || '')).toLowerCase().includes(q.toLowerCase()));
-  const st = custStats(); list.sort((a, b) => (st[b.id]?.t || 0) - (st[a.id]?.t || 0));
-  const shown = list.slice(0, 120);
-  const isWs = tab === 'wholesale';
-  const sum = (fn) => all.filter(fn).reduce((a, u) => a + (st[u.id]?.t || 0), 0);
+  list.sort((a, b) => tot(b) - tot(a));
+  const per = 30; const shown = list.slice(0, Math.max(per, lim || 0));
+  const buyers = all.filter((u) => st[u.id]); const back = buyers.filter((u) => st[u.id].n >= 2).length;
+  const tier = (u) => (tot(u) >= 1000 ? html`<em class="tier vip">${ICON3.crown}VIP</em>` : (st[u.id]?.n || 0) >= 2 ? html`<em class="tier loyal">${T('חוזר', 'Returning')}</em>` : now - u.createdAt < 30 * DAY ? html`<em class="tier new">${T('חדש', 'New')}</em>` : '');
   return shell('admin/users', T('לקוחות', 'Customers'), html`
-    <section class="kpis">
-      <div class="kpi"><div class="kpi-h"><small>${T('לקוחות פרטיים', 'Retail customers')}</small></div><b>${all.filter((u) => u.role === 'customer').length}</b><small>${m(sum((u) => u.role === 'customer'))} ${T('רכישות', 'spent')}</small></div>
-      <div class="kpi"><div class="kpi-h"><small>${T('נרשמים לדיוור', 'Newsletter')}</small></div><b>${all.filter((u) => u.newsletter).length + db.clubList().length}</b><small>&nbsp;</small></div>
+    <section class="ax-kpis sm">
+      <div class="ax-kpi k3"><div class="ax-kh"><i>${ICON.users}</i><small>${T('לקוחות רשומים', 'Customers')}</small></div>${cnt(all.length)}</div>
+      <div class="ax-kpi k1"><div class="ax-kh"><i>${ICON3.crown}</i><small>${T('לקוחות VIP', 'VIP customers')}</small></div>${cnt(all.filter(segs[1][2]).length)}</div>
+      <div class="ax-kpi k2"><div class="ax-kh"><i>${ICON3.heart}</i><small>${T('חוזרים לקנות', 'Come back')}</small></div><b class="ax-num">${buyers.length ? Math.round((back / buyers.length) * 100) : 0}%</b></div>
+      <div class="ax-kpi k4"><div class="ax-kh"><i>${ICON3.msg}</i><small>${T('נרשמים לדיוור', 'Newsletter')}</small></div>${cnt(all.filter((u) => u.newsletter).length + db.clubList().length)}</div>
     </section>
-    <section class="panel flush"><div class="tbl-wrap"><table class="tbl users">
-      <thead><tr><th>${T('לקוח', 'Customer')}</th><th>${T('טלפון', 'Phone')}</th><th>${T('הזמנות', 'Orders')}</th><th>${T('סה״כ רכישות', 'Total spent')}</th><th>${T('רכישה אחרונה', 'Last order')}</th><th></th></tr></thead>
-      <tbody>${shown.map((u) => html`<tr class="clickable ${u.blocked ? 'blocked' : ''}" data-action="cust-open" data-id="${u.id}">
-        <td><div class="who">${avatar(u.name)}<span><b>${u.name}</b><small>${u.email}</small></span></div></td>
-        <td><small>${u.phone || '—'}</small></td><td>${st[u.id]?.n || 0}</td><td><b>${m(st[u.id]?.t || 0)}</b></td>
-        <td><small>${st[u.id] ? new Date(st[u.id].last).toLocaleDateString(getLang()) : '—'}</small></td>
-        <td class="row-acts"><span class="link-btn">${T('לכרטיס הלקוח', 'Open')}</span>${u.blocked ? html`<span class="tag red">${T('חסום', 'Blocked')}</span>` : ''}</td></tr>`)}</tbody></table></div>
-      ${!shown.length ? html`<p class="muted pad">${T('אין לקוחות ברשימה זו', 'No customers here')}</p>` : ''}
-      ${list.length > shown.length ? html`<p class="muted pad">${T('מוצגים', 'Showing')} ${shown.length} ${T('מתוך', 'of')} ${list.length} — ${T('השתמשו בחיפוש לצמצום', 'use search')}</p>` : ''}</section>`,
+    <nav class="ax-segs" aria-label="${T('קבוצות לקוחות', 'Customer groups')}">${segs.map(([k, l, f]) => html`<button type="button" aria-pressed="${g[0] === k}" data-action="utab" data-t="${k}">${l}<em>${all.filter(f).length}</em></button>`)}</nav>
+    <ol class="ax-cust">${shown.map((u, i) => html`<li><button type="button" class="${u.blocked ? 'blocked' : ''}" data-action="cust-open" data-id="${u.id}">
+      ${avatar(u.name)}<span class="cu-t"><b><span class="cu-nm">${u.name}</span>${tier(u)}</b><small>${u.phone || u.email}${u.city ? ` · ${u.city}` : ''}</small></span>
+      <span class="cu-n"><b>${m(tot(u))}</b><small>${st[u.id] ? `${st[u.id].n} ${T('הזמנות', 'orders')} · ${ago(st[u.id].last)}` : T('עוד לא הזמין', 'No orders yet')}</small></span></button></li>`)}</ol>
+    ${!shown.length ? html`<p class="ax-empty">${T('אין לקוחות בקבוצה הזאת', 'No customers in this group')}</p>` : ''}
+    ${list.length > shown.length ? html`<button class="ax-showall" type="button" data-action="more" data-k="ulim" data-n="${shown.length + per}">${T(`הצגת עוד ${Math.min(per, list.length - shown.length)} לקוחות`, `Show ${Math.min(per, list.length - shown.length)} more`)} <small>${T(`(${shown.length} מתוך ${list.length})`, `(${shown.length} of ${list.length})`)}</small></button>` : ''}`,
     html`<label class="bo-field">${ICON2.search}<span class="sr-only">${T('חיפוש', 'Search')}</span><input id="uq" type="search" value="${q}" placeholder="${T('שם, אימייל, טלפון או עסק', 'Name, email, phone or business')}" data-input="uq"></label>`,
-    T('לחיצה על לקוח פותחת את הכרטיס שלו', 'Click a customer to open their card'));
+    T('לחיצה על לקוח פותחת את הכרטיס שלו', 'Tap a customer to open their card'));
 }
 
 export function customerDrawer(id) {
@@ -543,7 +721,7 @@ export function reviewsAdmin() {
   const order = { pending: 0, draft: 1, approved: 2, hidden: 3 };
   const l = db.reviews().sort((a, b) => order[a.status] - order[b.status] || b.at - a.at);
   const lab = { pending: T('ממתינה לאישור', 'Pending'), approved: T('מפורסמת באתר', 'Published'), hidden: T('מוסתרת', 'Hidden'), draft: T('טיוטה — לעריכה', 'Draft — edit me') };
-  return shell('admin/reviews', html`<header class="bo-top"><h1>${T('ביקורות', 'Reviews')}</h1></header>
+  return shell('admin/reviews', T('ביקורות', 'Reviews'), html`
     <p class="rv-intro">${T('טיוטות הן תבניות כתיבה: החליפו בשם ובמילים של לקוח אמיתי (באישורו), שמרו ואשרו. ביקורות מהאתר מגיעות לכאן לאישור.', 'Drafts are writing templates: replace with a real customer\'s name and words (with consent), save and approve.')}</p>
     <div class="rv-admin">${l.map((r) => html`<form class="panel rv-edit ${r.status}" data-form="rv-edit" data-id="${r.id}">
       <div class="rv-edit-h"><span class="pill">${lab[r.status]}</span>${'★'.repeat(r.rating)}</div>
