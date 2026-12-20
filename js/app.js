@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261218070255';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261218070255';
-import { CATEGORIES } from './data.js?v=261218070255';
-import * as db from './db.js?v=261218070255';
-import * as S from './views-shop.js?v=261218070255';
-import * as Lg from './views-legal.js?v=261218070255';
-import * as A from './views-admin.js?v=261218070255';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261220233812';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261220233812';
+import { CATEGORIES } from './data.js?v=261220233812';
+import * as db from './db.js?v=261220233812';
+import * as S from './views-shop.js?v=261220233812';
+import * as Lg from './views-legal.js?v=261220233812';
+import * as A from './views-admin.js?v=261220233812';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -100,20 +100,30 @@ function footNav() {
   const col = (title, links) => html`<div class="fn-col"><h2>${title}</h2><ul>${links.map(([h, l]) => html`<li><a href="${h}"><span>${l}</span></a></li>`)}</ul></div>`;
   return html`<nav class="fn" aria-label="${T2('ניווט תחתון', 'Footer')}">
     <div class="fn-col fn-shop"><h2>${t('shop')}</h2>
-      <ul class="fn-cats">${shown.map((c) => html`<li><a href="#/shop/${c.id}">${c.img ? html`<img src="${c.img.replace(/\.webp$/, '-sm.webp')}" alt="" width="40" height="40" loading="lazy">` : ''}<span>${c[getLang()]}${live.includes(c) ? '' : html`<em class="fn-new">${T2('בקרוב', 'Soon')}</em>`}</span></a></li>`)}<li><a href="#/wholesale"><img src="assets/products/set-stand-sm.webp" alt="" width="40" height="40" loading="lazy"><span>${T2('סיטונאים וחנויות', 'Wholesale & stores')}</span></a></li></ul>
+      <ul class="fn-cats">${shown.map((c) => html`<li><a href="#/shop/${c.id}">${c.img ? html`<img src="${c.img.replace(/\.webp$/, '-sm.webp')}" alt="" width="40" height="40" loading="lazy">` : ''}<span>${c[getLang()]}${live.includes(c) ? '' : html`<em class="fn-new">${T2('בקרוב', 'Soon')}</em>`}</span></a></li>`)}<li><a href="#/wholesale"><img src="assets/products/set-stand-sm.webp" alt="" width="40" height="40" loading="lazy"><span>${T2('סיטונאות', 'Wholesale')}</span></a></li><li><a href="#/business"><img src="assets/products/circ-biz-sm.webp" alt="" width="40" height="40" loading="lazy"><span>${T2('לחנויות ובתי עסק', 'For shops & businesses')}</span></a></li></ul>
       ${soon.length ? html`<p class="fn-soon"><b>${T2('בקרוב', 'Coming soon')}</b>${soon.map((c) => c[getLang()]).join(' · ')}</p>` : ''}</div>
     ${col(t('service'), [['#/contact', t('contact')], ['#/account', T2('האזור האישי שלי', 'My account')], ['#/favorites', T2('המועדפים שלי', 'My favourites')], ['#/club', 'SAY CLUB'], ['#/business', 'SAY BUSINESS'], ['#/wholesale', t('wholesale')], ['#/rental', T2('השכרה', 'Rental')], ['#/finder', T2('מציאת הריח שלי', 'Scent finder')]])}
     ${col(t('info'), [['#/about', t('about')], ['#/returns', t('returns')], ['#/terms', t('terms')], ['#/privacy', t('privacy')], ['#/accessibility', t('accessibility')]])}
   </nav>`;
 }
 
+// Instagram, Facebook and TikTok (links live in data/site.json → site.social; one without a link waits, greyed).
+const SOCIAL = [['instagram', 'Instagram', '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/>'],
+  ['facebook', 'Facebook', '<path d="M14 8.5h2.5V5H14a3.5 3.5 0 00-3.5 3.5V11H8v3.5h2.5V21H14v-6.5h2.5L17 11h-3V9a.5.5 0 01.5-.5z"/>'],
+  ['tiktok', 'TikTok', '<path d="M14 3.5v11.2a3.3 3.3 0 11-3.3-3.3M14 3.5c.4 2.6 2.2 4.4 5 4.7"/>']];
+function socialRow() {
+  const links = db.SITE.site?.social || {}; const he = getLang() === 'he';
+  return html`<div class="fc-soc"><span class="fcs-l">${he ? 'עקבו אחרינו' : 'Follow us'}</span><ul>${SOCIAL.map(([k, name, path]) => { const u = /^https:\/\//.test(links[k] || '') ? links[k] : '';
+    const ic = raw(`<svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`);
+    return html`<li>${u ? html`<a class="fcs" href="${u}" target="_blank" rel="noopener noreferrer" aria-label="${name}">${ic}</a>` : html`<span class="fcs off" role="img" aria-label="${name} — ${he ? 'בקרוב' : 'soon'}" title="${he ? 'בקרוב' : 'Soon'}">${ic}</span>`}</li>`; })}</ul></div>`;
+}
 function footer() {
   const y = new Date().getFullYear();
   return html`<footer class="ftr"><div class="wrap">
     <div class="ftr-grid">
       <div><a class="brand logo" href="#/" aria-label="SAY Boutique"><img src="assets/img/logo-wide-light.webp" alt="SAY Boutique — Luxury Home Fragrances" width="923" height="350" loading="lazy"></a><p class="muted">${t('tick2')}</p>
         <p class="ftr-contact fc2"><a class="fc-cta" href="https://wa.me/${PHONE_INTL}?text=${encodeURIComponent(getLang() === 'he' ? 'שלום, אשמח לעזרה משירות הלקוחות של SAY BOUTIQUE' : 'Hi, I would like help from SAY BOUTIQUE customer service')}" target="_blank" rel="noopener noreferrer">${raw(ICONS.wa)}<span>${getLang() === 'he' ? 'שירות לקוחות' : 'Customer service'}</span></a><a class="fc-cta fc-ws" href="https://wa.me/${PHONE_INTL}?text=${encodeURIComponent(getLang() === 'he' ? 'שלום, אשמח לקבל הצעת מחיר סיטונאית' : 'Hi, I would like a wholesale price quote')}" target="_blank" rel="noopener noreferrer">${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></svg>')}<span>${getLang() === 'he' ? 'הצעת מחיר סיטונאים' : 'Wholesale quote'}</span></a></p>
-        <p class="fc-phone">${getLang() === 'he' ? 'או בטלפון' : 'Or call'} <a href="tel:+${PHONE_INTL}" dir="ltr">${PHONE_DISPLAY}</a></p></div>
+        ${socialRow()}</div>
       ${footNav()}
     </div>
     <div class="ftr-bottom"><span>© ${y} SAY Boutique · ${t('rights')}</span>
@@ -409,7 +419,7 @@ function route() {
   switch (a || '') {
     case '': v = S.home(); title = 'SAY Boutique | Luxury Home Fragrances'; break;
     case 'shop': v = S.shop(b, state.q, state.sort, parts[2] || '', state.f); title = `${t('shop')} | SAY Boutique`; break;
-    case 'product': v = S.productPage(b); if (v) title = `${(db.product(b).name[getLang()])} | SAY Boutique`; break;
+    case 'product': v = S.productPage(b, parts[2]); if (v) title = `${(db.product(b).name[getLang()])} | SAY Boutique`; break;
     case 'checkout': v = S.checkout(); break;
     case 'done': v = state.lastOrder ? S.orderDone(state.lastOrder) : S.home(); break;
     case 'reset': state.emToken = b || ''; v = S.resetPage(true); title = (getLang() === 'he' ? 'סיסמה חדשה' : 'New password') + ' | SAY Boutique'; db.emailResetValid(b).then((ok) => { if (!ok && location.hash.startsWith('#/reset/')) render($('.auth-page')?.parentElement || app, S.resetPage(false)); }); break;
@@ -432,6 +442,7 @@ function route() {
   }
   if (!v) v = html`<div class="wrap legal"><h1>404</h1><p>${t('notFound')}</p><a class="btn" href="#/">${t('backHome')}</a></div>`;
   render(app, html`${header()}<main id="main" tabindex="-1">${v}</main>${footer()}`);
+  document.body.classList.toggle('qt-on', !!$('#qt-bar:not([hidden])'));
   document.title = title;
   if (matchMedia('(max-width:800px)').matches) $$('.ftr-col').forEach((d) => d.removeAttribute('open'));
   const sw = $('.gx-track'); if (sw) {
@@ -775,6 +786,27 @@ document.addEventListener('click', async (e) => {
     // Gallery arrows step through the photos in place; the expand button opens the photo in view full screen.
     case 'pg-step': { const n = $$('.gx-slide[data-i]').length; const cur = +($('#pg-n')?.textContent || 1) - 1; goSlide($(`.gx-slide[data-i="${(cur + +el.dataset.d + n) % n}"]`)); break; }
     case 'pg-zoom': { const i = +($('#pg-n')?.textContent || 1) - 1; $(`.gx-slide[data-i="${i}"] img[data-action="zoom"]`)?.click(); break; }
+    // Business quote: open a device, step quantities, add, review and send.
+    case 'qt-open': { modal(S.quoteModal(el.dataset.pid, qk())); break; }
+    case 'qm-step': { const o = $('#qm-n'); if (!o) break; const n = Math.max(1, Math.min(99, (+o.dataset.n || 1) + +el.dataset.d)); o.dataset.n = n; o.textContent = n; break; }
+    case 'qt-add': { const k = qk(); const box = el.closest('.qm'); const n = +$('#qm-n')?.dataset.n || 1; const opt = $('input[name="qm-c"]:checked', box)?.value || '';
+      S.qtAdd(k, { k: 'dev', pid: el.dataset.pid, opt, qty: n }); closeModal(); qtRefresh(true); toast(getLang() === 'he' ? `נוסף להצעת המחיר · ${db.product(el.dataset.pid)?.name.he} × ${n}` : 'Added to your quote'); break; }
+    case 'qo-step': { const row = el.closest('.qo'); if (!row) break; const n = Math.max(1, Math.min(40, (+row.dataset.n || 1) + +el.dataset.d)); row.dataset.n = n;
+      $('output', row).textContent = `${n * 5} ${getLang() === 'he' ? 'ליטר' : 'L'}`; if (row.classList.contains('in')) { S.qtAdd('ws', { k: 'oil', pid: row.dataset.pid, qty: n }, true); qtRefresh(); } break; }
+    case 'qo-all': { qoAll(); break; }
+    case 'qo-add': { const row = el.closest('.qo'); if (!row) break; const n = +row.dataset.n || 1; S.qtAdd('ws', { k: 'oil', pid: row.dataset.pid, qty: n }, true);
+      row.classList.add('in'); el.textContent = getLang() === 'he' ? '✓ בהצעה' : '✓ Added'; qtRefresh(true); break; }
+    case 'qt-sheet': { const k = qk(); if (!S.qtGet(k).length) break; modal(S.quoteSheet(k)); break; }
+    case 'ql-step': case 'ql-rm': { const k = qk(); const l = S.qtGet(k); const i = +el.dataset.i; if (!l[i]) break;
+      if (action === 'ql-rm') l.splice(i, 1); else l[i].qty = Math.max(1, Math.min(l[i].k === 'oil' ? 40 : 99, l[i].qty + +el.dataset.d));
+      S.qtSet(k, l); qtRefresh(); if (!l.length) { closeModal(); break; } const ul = $('#ql'); if (ul) render(ul, S.quoteLines(k)); break; }
+    // Every scent in a window of its own: over the sheet it was opened from (back returns to it), or on its own.
+    case 'all-oils': { const w = document.createElement('div'); w.className = 'ao-bg'; render(w, S.allOils()); const host = $('#modal .modal-bg');
+      if (!host) modal(html`<div class="modal-bg ao-solo"></div>`); const sh = $('#modal .oln'); if (sh) sh.inert = true; $('#modal .modal-bg').append(w);
+      requestAnimationFrame(() => w.classList.add('on')); setTimeout(() => $('.ao-back', w)?.focus(), 40); break; }
+    case 'ao-close': { if ($('#modal .ao-solo')) { closeModal(); break; } el.closest('.ao-bg')?.remove(); const sh = $('#modal .oln'); if (sh) sh.inert = false; $('#modal [data-action="all-oils"]')?.focus(); break; }
+    case 'ao-sub': { $$('.ao-c').forEach((c) => { const on = c === el; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); }); aoFilter(); break; }
+    case 'sk-show': { const w = $('#sk-wrap'); if (!w) break; w.hidden = false; $('.skg-btn')?.setAttribute('aria-expanded', 'true'); w.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); break; }
     case 'sk-open': { const w = $('#sk-wrap'); if (!w) break; w.hidden = !w.hidden; el.setAttribute('aria-expanded', String(!w.hidden)); if (!w.hidden) w.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); break; }
     case 'fav': { const on = db.toggleFav(el.dataset.id); el.setAttribute('aria-pressed', String(on)); toast(getLang() === 'he' ? (on ? 'נשמר במועדפים' : 'הוסר מהמועדפים') : (on ? 'Saved to favourites' : 'Removed from favourites')); break; }
     case 'go-cart': closeModal(); openCart(); break;
@@ -853,7 +885,9 @@ document.addEventListener('input', (e) => {
   if (k === 'search') { state.q = v; searchDeb(); keepFocus('#q'); }
   if (k === 'sq') runSearch(v);
   if (k === 'cat-q') { let n = 0; $$('.shop-grid > .card').forEach((c) => { const p = db.product(c.dataset.pid); const ok = !v || (p && S.matchProduct(p, v)); c.hidden = !ok; if (ok) n++; }); const cnt = $('.toolbar2 .count b'); if (cnt) cnt.textContent = n; const none = $('.cat-none'); if (none) none.hidden = !!n; }
-  if (k === 'oz-q') { let n = 0; $$('.ox-grid > .card').forEach((c) => { const p = db.product(c.dataset.pid); const ok = !v || (p && S.matchProduct(p, v)); c.hidden = !ok; if (ok) n++; }); const cnt = $('#oz-all .count b'); if (cnt) cnt.textContent = n; }
+  if (k === 'ao-q') aoFilter();
+  if (k === 'qo-q') { let n = 0; if (v) qoAll(); $$('.qo[data-pid]').forEach((r) => { const p = db.product(r.dataset.pid); const ok = !v || (p && S.matchProduct(p, v)); r.hidden = !ok; if (ok) n++; }); const nn = $('.qo-none'); if (nn) nn.hidden = n > 0; const mi = $('#mx-n-qo'); if (mi && !n && v) mi.value = v; }
+  if (k === 'oz-q') { let n = 0; $$('.ox-grid > .card').forEach((c) => { const p = db.product(c.dataset.pid); const ok = !v || (p && S.matchProduct(p, v)); c.hidden = !ok; if (ok) n++; }); const cnt = $('#oz-all .count b'); if (cnt) cnt.textContent = n; const mi = $('#mx-n-oz'); if (mi && !n && v) mi.value = v; }
   if (k === 'pq') { state.pq = v; state.plim = 0; searchDeb(); keepFocus('#pq'); }
   if (k === 'uq') { state.uq = v; state.ulim = 0; searchDeb(); keepFocus('#uq'); }
   if (k === 'oq') { state.oq = v; searchDeb(); keepFocus('#oq'); }
@@ -893,8 +927,26 @@ function jumpToImg(src) {
   if (!f && slides[0]) { const im = $('img[data-action="zoom"]', slides[0]); im.src = src; im.removeAttribute('data-full'); const t = $('.gx-thumbs button[data-i="0"] img'); if (t) t.src = /-sm\.webp$/.test(t.getAttribute('src') || '') ? src.replace(/\.webp$/, '-sm.webp') : src; f = slides[0]; }
   choiceMove = Date.now(); goSlide(f);
 }
+// Business quote: which page (rental / wholesale), and keep the bar, the tile counts and the scent rows in step with it.
+function qoAll() { $('.qo-list.clip')?.classList.remove('clip'); const b = $('.qo-more'); if (b) b.hidden = true; }
+const qk = () => $('[data-qt]')?.dataset.qt || 'ws';
+function qtRefresh(pop) {
+  const k = qk(); const l = S.qtGet(k); const bar = $('#qt-bar');
+  if (bar) { render(bar, S.quoteBarIn(k)); bar.hidden = !l.length; if (pop && l.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) bar.animate([{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(-4px) scale(1.03)' }, { transform: 'none' }], { duration: 420, easing: 'ease-out' }); }
+  document.body.classList.toggle('qt-on', !!l.length && !!bar);
+  $$('.qd[data-pid]').forEach((t) => { const n = l.filter((i) => i.k === 'dev' && i.pid === t.dataset.pid).reduce((a, i) => a + i.qty, 0); const b = $('.qd-n', t); if (b) { b.hidden = !n; b.textContent = `×${n}`; } });
+  $$('.qo[data-pid]').forEach((r) => { const it = l.find((i) => i.k === 'oil' && i.pid === r.dataset.pid); r.classList.toggle('in', !!it); if (it) { r.dataset.n = it.qty; $('output', r).textContent = `${it.qty * 5} ${getLang() === 'he' ? 'ליטר' : 'L'}`; } const b = $('.qo-add', r); if (b) b.textContent = it ? (getLang() === 'he' ? '✓ בהצעה' : '✓ Added') : (getLang() === 'he' ? '+ הוספה' : '+ Add'); });
+}
+// The all-scents window: search and world chips together; nothing found -> the "find my match" box takes the words.
+function aoFilter() {
+  const box = $('.ao'); if (!box) return; const q = clean($('.ao-q', box)?.value || '', 60); const s = $('.ao-c.on', box)?.dataset.s || ''; let n = 0;
+  $$('.ao-it', box).forEach((it) => { const p = db.product(it.dataset.pid); const ok = (!s || it.dataset.s === s) && (!q || (p && S.matchProduct(p, q))); it.hidden = !ok; if (ok) n++; });
+  const none = $('.ao-none', box); if (none) none.hidden = n > 0; const mi = $('.mx input', box); if (mi && !n && q) mi.value = q;
+}
 // Bundle photos exist in every diffuser colour (data-cimg: colour -> photo).
 const curColour = () => $('input[name="opt"]:checked')?.value || '';
+// A skin's preview on the device in the picked colour (white / grey).
+const skinSrc = (c) => (/אפור|gr[ae]y/i.test(curColour()) && c.dataset.onG) || c.dataset.on || $('img', c.closest('.sk'))?.getAttribute('src') || '';
 const colourImg = (el) => { try { return JSON.parse(el.dataset.cimg || '{}')[curColour()] || ''; } catch { return ''; } };
 // Repaint every gallery picture (and its thumbnail) in the picked colour; true when the gallery has colour photos.
 function recolour() {
@@ -934,19 +986,18 @@ document.addEventListener('change', (e) => {
   if (map[k]) { state[map[k]] = k === 'range' ? +el.value : el.value; rerender(); }
   if (k === 'size') {
     const fmt = (n) => new Intl.NumberFormat(getLang() === 'he' ? 'he-IL' : 'en-IL', { style: 'currency', currency: 'ILS', maximumFractionDigits: 0 }).format(n);
-    const now = $('.pp-now'), was = $('.pp-was'), note = $('.pp-note'), w = +el.dataset.was || 0;
+    const now = $('.pp-now'), was = $('.pp-was'), w = +el.dataset.was || 0;
     if (now) now.textContent = fmt(+el.dataset.price);
     if (was) { was.hidden = !w; $('s', was).textContent = w ? fmt(w) : ''; }
     const sl = $('.pp-sale'); if (sl) { sl.hidden = !el.dataset.sale || !+el.dataset.save; sl.textContent = +el.dataset.save ? (getLang() === 'he' ? `${el.dataset.save}% הנחה` : `${el.dataset.save}% off`) : ''; }
     // Oils: the size is named next to the price (and its bottle photo is shown, below).
     $$('.szs-l').forEach((x) => (x.textContent = el.value));
-    if (note) note.hidden = !w || !!el.dataset.sale;
     const k = $('.ml10'); if (k) k.hidden = !/^10\s*מ"ל$|^10\s*ml$/i.test(el.value.trim());
     // A version without a price is offered on request: no basket, a WhatsApp quote for exactly that version.
     const qs = $('.q-size');
     if (qs) {
       const q = !!el.dataset.q; qs.hidden = !q; const br = $('.pdp .buy-row'); if (br) br.hidden = q; const qy = $('.pdp .pp-row .qty'); if (qy) qy.hidden = q;
-      if (q) { if (now) now.textContent = getLang() === 'he' ? 'מחיר בהצעה אישית' : 'Price on request'; if (was) was.hidden = true; if (sl) sl.hidden = true; if (note) note.hidden = true; }
+      if (q) { if (now) now.textContent = getLang() === 'he' ? 'מחיר בהצעה אישית' : 'Price on request'; if (was) was.hidden = true; if (sl) sl.hidden = true; }
     }
     quoteLink();
     const shot = $('.sz-shot'); if (shot) { const b = el.dataset.bottle; shot.hidden = !b; if (b) { $('img', shot).src = b; $('.szs-l', shot).textContent = el.value; } }
@@ -961,7 +1012,7 @@ document.addEventListener('change', (e) => {
     $$('.sk', box).forEach((l) => l.removeAttribute('data-tag'));
     on.forEach((c, i) => c.closest('.sk').setAttribute('data-tag', i < free ? (he ? 'מתנה' : 'Free') : `+${money(each, getLang())}`));
     const n = $('#sk-n'); if (n) n.textContent = extra ? `${on.length} ${he ? 'עיצובים' : 'designs'} · +${money(extra * each, getLang())}` : on.length ? (he ? `${on.length === 1 ? 'עיצוב 1' : on.length + ' עיצובים'} · מתנה` : `${on.length} · free`) : (he ? 'מתנה' : 'Free');
-    if (el.checked) showPick(el.dataset.on || $('img', el.closest('.sk')).getAttribute('src'), el.dataset.name || el.value);
+    if (el.checked) showPick(skinSrc(el), el.dataset.name || el.value);
     else if (!on.length) $('.gx-pick')?.remove();
     // The gift banner names what was picked.
     const g = $('.sk-gift'); if (g) { g.classList.toggle('done', on.length > 0); const sm = $('.skg-t small', g); if (sm) sm.textContent = on.length ? `${he ? 'נבחר' : 'Picked'}: ${on.map((c) => c.dataset.name || c.value).join(', ')}` : he ? 'בחרו עיצוב שילביש את המכשיר' : 'Pick a design to dress your device'; const bt = $('.skg-btn', g); if (bt) bt.textContent = on.length ? (he ? 'החלפת עיצוב' : 'Change design') : he ? 'בחירת עיצוב' : 'Choose design'; }
@@ -987,6 +1038,8 @@ document.addEventListener('change', (e) => {
     const sz = recolour() && $('input[name="size"]:checked');
     const img = sz ? colourImg(sz) || sz.dataset.img : el.dataset.img;
     if (img) jumpToImg(img); optCard(el); quoteLink();
+    // A skin already picked: dress the device in the new colour.
+    const sk = $$('[data-input="skin"]:checked').pop(); if (sk && $('.gx-pick')) showPick(skinSrc(sk), sk.dataset.name || sk.value);
   }
   if (k === 'use-points') { db.setUsePoints(el.checked); rerender(); return; }
   if (k === 'pick' || k === 'surprise') {
@@ -1140,6 +1193,21 @@ document.addEventListener('submit', async (e) => {
     if (!clean(d.city) || !clean(d.street)) { err.textContent = t('required'); return; }
     const cur = db.profileOf().full.addresses || []; const a2 = { label: clean(d.label, 30), city: clean(d.city, 60), street: clean(d.street, 120), apt: clean(d.apt, 40), notes: clean(d.notes, 120), def: !cur.length };
     db.updateMe({ addresses: [...cur, a2].slice(0, 8) }); toast(getLang() === 'he' ? 'הכתובת נשמרה' : 'Saved'); rerender(); return;
+  }
+  // Business quote: everything picked, in one WhatsApp message.
+  if (kind === 'quote') {
+    const k = f.dataset.kind === 'rent' ? 'rent' : 'ws'; if (!S.qtGet(k).length) { closeModal(); return; }
+    const d = { biz: clean(f.biz?.value || '', 80), city: clean(f.city?.value || '', 60), note: clean(f.note?.value || '', 300) };
+    window.open(`https://wa.me/${PHONE_INTL}?text=${encodeURIComponent(S.quoteText(k, d))}`, '_blank', 'noopener');
+    toast(getLang() === 'he' ? 'ההזמנה מוכנה בוואטסאפ — רק לשלוח' : 'Your list is ready in WhatsApp'); return;
+  }
+  // "Know a scent from somewhere else?": the name goes to WhatsApp and we look for the closest match.
+  if (kind === 'match') {
+    const he = getLang() === 'he'; const v = clean(f.scent?.value || '', 80); const err = $('.mx-err', f);
+    if (v.length < 2) { if (err) err.textContent = he ? 'כתבו את שם הריח או המקום' : 'Write the scent or place name'; f.scent?.focus(); return; }
+    if (err) err.textContent = '';
+    const txt = he ? `שלום, אני מחפש/ת ריח שאני מכיר/ה ממקום אחר: "${v}"\nאשמח שתבדקו אם יש לכם תמצית תואמת. תודה!` : `Hi, I am looking for a scent I know from elsewhere: "${v}"\nCould you check whether you have a matching oil? Thanks!`;
+    window.open(`https://wa.me/${PHONE_INTL}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener'); toast(he ? 'ההודעה מוכנה בוואטסאפ — נחזור אליכם עם ההתאמה' : 'Message ready in WhatsApp'); return;
   }
   if (kind === 'biz') {
     const d = Object.fromEntries(new FormData(f)); const err = $('#bz-err'); const he = getLang() === 'he';
