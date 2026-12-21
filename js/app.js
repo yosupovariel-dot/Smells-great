@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261220233812';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261220233812';
-import { CATEGORIES } from './data.js?v=261220233812';
-import * as db from './db.js?v=261220233812';
-import * as S from './views-shop.js?v=261220233812';
-import * as Lg from './views-legal.js?v=261220233812';
-import * as A from './views-admin.js?v=261220233812';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261221182353';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261221182353';
+import { CATEGORIES } from './data.js?v=261221182353';
+import * as db from './db.js?v=261221182353';
+import * as S from './views-shop.js?v=261221182353';
+import * as Lg from './views-legal.js?v=261221182353';
+import * as A from './views-admin.js?v=261221182353';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -692,7 +692,9 @@ window.addEventListener('hashchange', () => { if ($('#nav')?.classList.contains(
 
 // ---------- Modal ----------
 let releaseModal;
-function modal(tpl) { closeModal(); const w = document.createElement('div'); w.id = 'modal'; render(w, tpl); document.body.append(w); releaseModal = trapFocus(w.firstElementChild, closeModal); }
+function modal(tpl) { closeModal(); const w = document.createElement('div'); w.id = 'modal'; render(w, tpl); document.body.append(w); releaseModal = trapFocus(w.firstElementChild, escModal); }
+// Escape closes the top layer first (a scent's quick view, the all-scents window), then the sheet.
+function escModal() { const top = $$('#modal .ao-bg, #modal .qv-bg').pop(); if (top) closeLayer(top); else closeModal(); }
 function closeModal() { $('#modal')?.remove(); releaseModal?.(); releaseModal = null; }
 
 // ---------- Events (delegated; no inline handlers → strict CSP) ----------
@@ -801,10 +803,13 @@ document.addEventListener('click', async (e) => {
       if (action === 'ql-rm') l.splice(i, 1); else l[i].qty = Math.max(1, Math.min(l[i].k === 'oil' ? 40 : 99, l[i].qty + +el.dataset.d));
       S.qtSet(k, l); qtRefresh(); if (!l.length) { closeModal(); break; } const ul = $('#ql'); if (ul) render(ul, S.quoteLines(k)); break; }
     // Every scent in a window of its own: over the sheet it was opened from (back returns to it), or on its own.
-    case 'all-oils': { const w = document.createElement('div'); w.className = 'ao-bg'; render(w, S.allOils()); const host = $('#modal .modal-bg');
-      if (!host) modal(html`<div class="modal-bg ao-solo"></div>`); const sh = $('#modal .oln'); if (sh) sh.inert = true; $('#modal .modal-bg').append(w);
-      requestAnimationFrame(() => w.classList.add('on')); setTimeout(() => $('.ao-back', w)?.focus(), 40); break; }
-    case 'ao-close': { if ($('#modal .ao-solo')) { closeModal(); break; } el.closest('.ao-bg')?.remove(); const sh = $('#modal .oln'); if (sh) sh.inert = false; $('#modal [data-action="all-oils"]')?.focus(); break; }
+    case 'all-oils': openLayer('ao-bg', S.allOils(), '.ao-back', el); break;
+    case 'ao-close': closeLayer(el); break;
+    case 'qv-open': { const v = S.oilQuick(id); if (v) openLayer('qv-bg', v, '.qv-x', el); break; }
+    case 'qv-close': closeLayer(el); break;
+    case 'qv-go': qvGo(el.dataset.to); break;
+    case 'qv-add': { const x = db.product(id); if (!x) break; db.addToCart(id, el.dataset.size, 1, ''); refreshCart?.();
+      toast(`${t('added')}: ${x.name[getLang()]} · ${el.dataset.size}`); el.classList.add('done'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('done'), 1800); break; }
     case 'ao-sub': { $$('.ao-c').forEach((c) => { const on = c === el; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); }); aoFilter(); break; }
     case 'sk-show': { const w = $('#sk-wrap'); if (!w) break; w.hidden = false; $('.skg-btn')?.setAttribute('aria-expanded', 'true'); w.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); break; }
     case 'sk-open': { const w = $('#sk-wrap'); if (!w) break; w.hidden = !w.hidden; el.setAttribute('aria-expanded', String(!w.hidden)); if (!w.hidden) w.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); break; }
@@ -938,6 +943,45 @@ function qtRefresh(pop) {
   $$('.qo[data-pid]').forEach((r) => { const it = l.find((i) => i.k === 'oil' && i.pid === r.dataset.pid); r.classList.toggle('in', !!it); if (it) { r.dataset.n = it.qty; $('output', r).textContent = `${it.qty * 5} ${getLang() === 'he' ? 'ליטר' : 'L'}`; } const b = $('.qo-add', r); if (b) b.textContent = it ? (getLang() === 'he' ? '✓ בהצעה' : '✓ Added') : (getLang() === 'he' ? '+ הוספה' : '+ Add'); });
 }
 // The all-scents window: search and world chips together; nothing found -> the "find my match" box takes the words.
+// Layers over the open sheet (all scents, then a scent's quick view): whatever is beneath goes inert until the top one closes.
+function openLayer(cls, tpl, focus, from) {
+  const w = document.createElement('div'); w.className = cls; render(w, tpl); w._from = from || null;
+  if (!$('#modal .modal-bg')) modal(html`<div class="modal-bg ao-solo"></div>`);
+  const host = $('#modal .modal-bg'); [...host.children].forEach((c) => { c.inert = true; });
+  host.append(w); requestAnimationFrame(() => w.classList.add('on')); setTimeout(() => $(focus, w)?.focus(), 40);
+  if (cls === 'qv-bg') qvStrip(false);
+}
+function closeLayer(el) {
+  const w = el.closest('.ao-bg, .qv-bg'); const host = $('#modal .modal-bg');
+  if (!w || !host) { closeModal(); return; }
+  const from = w._from; w.remove(); const rest = [...host.children];
+  if (!rest.length) { closeModal(); return; }
+  rest[rest.length - 1].inert = false; if (from?.isConnected) from.focus();
+}
+// The quick view moves to another scent, keeping the size when that scent has it.
+function qvGo(to) {
+  const w = $('.qv-bg'); if (!w || !to) return;
+  const size = $('input[name="qv-size"]:checked', w)?.value || ''; const v = S.oilQuick(to, size); if (!v) return;
+  const from = w._from; render(w, v); w._from = from; qvStrip(true);
+  $('.qv-im', w)?.classList.add('in'); $('.qv-x', w)?.focus({ preventScroll: true });
+}
+function qvStrip(smooth) {
+  const th = $('.qv-th.on'); const st = th?.parentElement; if (!th || !st) return;
+  const left = th.offsetLeft - (st.clientWidth - th.offsetWidth) / 2;
+  st.scrollTo({ left, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+}
+// Swipe the scent photo (or use the arrow keys) to move between scents.
+let qvX = null;
+document.addEventListener('touchstart', (e) => { const f = e.target.closest?.('.qv-im'); qvX = f ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+document.addEventListener('touchend', (e) => {
+  if (!qvX) return; const t0 = e.changedTouches[0]; const dx = t0.clientX - qvX[0]; const dy = t0.clientY - qvX[1]; qvX = null;
+  if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+  const fwd = getLang() === 'he' ? dx > 0 : dx < 0; $(`.qv-nav.${fwd ? 'next' : 'prev'}`)?.click();
+}, { passive: true });
+document.addEventListener('keydown', (e) => {
+  if (!$('.qv-bg') || !['ArrowLeft', 'ArrowRight'].includes(e.key) || e.target.closest?.('input[type="radio"]')) return;
+  const fwd = (e.key === 'ArrowLeft') === (getLang() === 'he'); $(`.qv-nav.${fwd ? 'next' : 'prev'}`)?.click(); e.preventDefault();
+});
 function aoFilter() {
   const box = $('.ao'); if (!box) return; const q = clean($('.ao-q', box)?.value || '', 60); const s = $('.ao-c.on', box)?.dataset.s || ''; let n = 0;
   $$('.ao-it', box).forEach((it) => { const p = db.product(it.dataset.pid); const ok = (!s || it.dataset.s === s) && (!q || (p && S.matchProduct(p, q))); it.hidden = !ok; if (ok) n++; });
@@ -947,6 +991,69 @@ function aoFilter() {
 const curColour = () => $('input[name="opt"]:checked')?.value || '';
 // A skin's preview on the device in the picked colour (white / grey).
 const skinSrc = (c) => (/אפור|gr[ae]y/i.test(curColour()) && c.dataset.onG) || c.dataset.on || $('img', c.closest('.sk'))?.getAttribute('src') || '';
+// The skin(s) picked, shown on the device as the first gallery slide: the SAY 100 photo already dressed,
+// or — on a bundle — the version and colour on screen, its device(s) dressed right here in the browser.
+let dressTok = 0;
+function showSkins(just) {
+  const on = $$('[data-input="skin"]:checked'); const tok = ++dressTok;
+  if (!on.length) { $('.gx-pick')?.remove(); return; }
+  const last = just?.checked ? just : on[on.length - 1]; const nm = (c) => c.dataset.name || c.value;
+  const sz = $('input[name="size"]:checked'); const base = sz ? colourImg(sz) || sz.dataset.img || '' : '';
+  const faces = base ? S.facesOf(base).length : 0;
+  if (!faces) { showPick(skinSrc(last), nm(last)); return; }
+  const list = faces > 1 ? on : [last];
+  dressShot(base, list.map((c) => c.dataset.art)).then((u) => { if (tok === dressTok) showPick(u, list.map(nm).join(' · ')); })
+    .catch(() => { if (tok === dressTok) showPick(skinSrc(last), nm(last)); });
+}
+// Lay skin artwork on the SAY 100 face(s) of a photo: cut to the face, lit by the face's own light (the photo's face shrunk
+// to a few pixels and stretched back — a soft blur any browser can do), a fine inner shadow along the bezel and a faint gloss.
+const dressCache = new Map();
+const loadImg = (src) => new Promise((ok, no) => { const i = new Image(); i.decoding = 'async'; i.onload = () => ok(i); i.onerror = no; i.src = src; });
+function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function dressShot(base, arts) {
+  const key = base + '|' + arts.join(',');
+  if (!dressCache.has(key)) dressCache.set(key, (async () => {
+    const faces = S.facesOf(base); if (!faces.length || !arts.length) throw new Error('nothing to dress');
+    const [im, ...sk] = await Promise.all([loadImg(base), ...arts.map(loadImg)]);
+    const W = im.naturalWidth; const H = im.naturalHeight; const k = W / 1254;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'); c.drawImage(im, 0, 0);
+    faces.forEach((f, n) => {
+      const [x0, y0, x1, y1] = f.map((v) => Math.round(v * k)); const fw = x1 - x0; const fh = y1 - y0; const r = Math.round(fw * 0.058);
+      const art = sk[n % sk.length]; const id = (arts[n % arts.length].match(/skin-(\d+)/) || [])[1];
+      let [px0, py0, px1, py1] = S.SKIN_PANEL[id] || [0, 0, art.naturalWidth, art.naturalHeight];
+      const pw = px1 - px0; const ph = py1 - py0; const want = fw / fh;
+      if (pw / ph > want) { const w2 = ph * want; px0 += (pw - w2) / 2; px1 = px0 + w2; } else { const h2 = pw / want; py0 += (ph - h2) / 2; py1 = py0 + h2; }
+      const sw = 6; const sh = Math.max(6, Math.round(6 * fh / fw));
+      const lc = document.createElement('canvas'); lc.width = sw; lc.height = sh; const lx = lc.getContext('2d');
+      lx.drawImage(cv, x0, y0, fw, fh, 0, 0, sw, sh);
+      const d = lx.getImageData(0, 0, sw, sh); const lum = [];
+      for (let q = 0; q < d.data.length; q += 4) lum.push(0.299 * d.data[q] + 0.587 * d.data[q + 1] + 0.114 * d.data[q + 2]);
+      const med = [...lum].sort((a, b) => a - b)[lum.length >> 1];
+      lum.forEach((v, q) => { const g = Math.max(0, Math.min(255, 128 + (v - med) * 1.6)); d.data[q * 4] = d.data[q * 4 + 1] = d.data[q * 4 + 2] = g; d.data[q * 4 + 3] = 255; });
+      lx.putImageData(d, 0, 0);
+      const fc = document.createElement('canvas'); fc.width = fw; fc.height = fh; const fx = fc.getContext('2d'); fx.imageSmoothingQuality = 'high';
+      fx.drawImage(art, px0, py0, px1 - px0, py1 - py0, 0, 0, fw, fh);
+      fx.globalCompositeOperation = 'overlay'; fx.globalAlpha = 0.55; fx.drawImage(lc, 0, 0, fw, fh);
+      fx.globalCompositeOperation = 'source-over'; fx.globalAlpha = 1;
+      fx.save(); rrect(fx, 0, 0, fw, fh, r); fx.clip(); fx.shadowColor = 'rgba(0,0,0,.22)'; fx.shadowBlur = 12 * k; fx.lineWidth = 20 * k; fx.strokeStyle = '#000';
+      rrect(fx, -10 * k, -10 * k, fw + 20 * k, fh + 20 * k, r + 10 * k); fx.stroke(); fx.restore();
+      const lam = 0.9 / (1 / fw ** 2 + 1 / fh ** 2); const gl = fx.createLinearGradient(0, 0, lam / fw, lam / fh);
+      gl.addColorStop(0, 'rgba(255,255,255,.12)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); fx.fillStyle = gl; fx.fillRect(0, 0, fw, fh);
+      c.save(); rrect(c, x0, y0, fw, fh, r); c.clip(); c.drawImage(fc, x0, y0); c.restore();
+    });
+    const blob = await new Promise((ok) => { try { cv.toBlob(ok, 'image/jpeg', 0.9); } catch { ok(null); } });
+    return blob ? URL.createObjectURL(blob) : cv.toDataURL('image/jpeg', 0.9);
+  })().catch((e) => { dressCache.delete(key); throw e; }));
+  return dressCache.get(key);
+}
+// Bag and order lines of a bundle with skins: dress their photo once it is on the page.
+function dressImgs() {
+  $$('img[data-dress]:not([data-dressed])').forEach((im) => {
+    im.dataset.dressed = '1';
+    dressShot(im.dataset.dress, (im.dataset.skins || '').split('|').filter(Boolean)).then((u) => { im.src = u; }).catch(() => {});
+  });
+}
+new MutationObserver(() => { if (document.querySelector('img[data-dress]:not([data-dressed])')) requestAnimationFrame(dressImgs); }).observe(document.body, { childList: true, subtree: true });
 const colourImg = (el) => { try { return JSON.parse(el.dataset.cimg || '{}')[curColour()] || ''; } catch { return ''; } };
 // Repaint every gallery picture (and its thumbnail) in the picked colour; true when the gallery has colour photos.
 function recolour() {
@@ -1005,6 +1112,12 @@ document.addEventListener('change', (e) => {
     else if (el.dataset.bottle) jumpToImg(el.dataset.bottle);
     barPrice();
     const pbox = $('.pick-groups'); if (pbox) setPicks(el.dataset.q ? 0 : el.dataset.picks ? +el.dataset.picks : +pbox.dataset.base);
+    if ($('.gx-pick')) showSkins();
+  }
+  if (k === 'qv-size') {
+    const w = el.closest('.qv'); const b = $('.qv-add', w); if (b) { b.dataset.size = el.value; b.classList.remove('done'); }
+    const pr = $('.qv-pr', w); if (pr) pr.textContent = money(+el.dataset.price, getLang());
+    const bt = $('.qv-bt', w); if (bt) { bt.hidden = !el.dataset.bottle; if (el.dataset.bottle) bt.src = el.dataset.bottle; }
   }
   if (k === 'skin') {
     const he = getLang() === 'he'; const box = el.closest('.sk-grid'); const free = +box.dataset.free || 0; const each = +box.dataset.each || 0;
@@ -1012,8 +1125,7 @@ document.addEventListener('change', (e) => {
     $$('.sk', box).forEach((l) => l.removeAttribute('data-tag'));
     on.forEach((c, i) => c.closest('.sk').setAttribute('data-tag', i < free ? (he ? 'מתנה' : 'Free') : `+${money(each, getLang())}`));
     const n = $('#sk-n'); if (n) n.textContent = extra ? `${on.length} ${he ? 'עיצובים' : 'designs'} · +${money(extra * each, getLang())}` : on.length ? (he ? `${on.length === 1 ? 'עיצוב 1' : on.length + ' עיצובים'} · מתנה` : `${on.length} · free`) : (he ? 'מתנה' : 'Free');
-    if (el.checked) showPick(skinSrc(el), el.dataset.name || el.value);
-    else if (!on.length) $('.gx-pick')?.remove();
+    showSkins(el);
     // The gift banner names what was picked.
     const g = $('.sk-gift'); if (g) { g.classList.toggle('done', on.length > 0); const sm = $('.skg-t small', g); if (sm) sm.textContent = on.length ? `${he ? 'נבחר' : 'Picked'}: ${on.map((c) => c.dataset.name || c.value).join(', ')}` : he ? 'בחרו עיצוב שילביש את המכשיר' : 'Pick a design to dress your device'; const bt = $('.skg-btn', g); if (bt) bt.textContent = on.length ? (he ? 'החלפת עיצוב' : 'Change design') : he ? 'בחירת עיצוב' : 'Choose design'; }
   }
@@ -1039,7 +1151,7 @@ document.addEventListener('change', (e) => {
     const img = sz ? colourImg(sz) || sz.dataset.img : el.dataset.img;
     if (img) jumpToImg(img); optCard(el); quoteLink();
     // A skin already picked: dress the device in the new colour.
-    const sk = $$('[data-input="skin"]:checked').pop(); if (sk && $('.gx-pick')) showPick(skinSrc(sk), sk.dataset.name || sk.value);
+    if ($('.gx-pick')) showSkins();
   }
   if (k === 'use-points') { db.setUsePoints(el.checked); rerender(); return; }
   if (k === 'pick' || k === 'surprise') {

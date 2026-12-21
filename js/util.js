@@ -52,7 +52,7 @@ export function trapFocus(el, onEsc) {
   const key = (e) => {
     if (e.key === 'Escape') { onEsc?.(); return; }
     if (e.key !== 'Tab') return;
-    const f = $$(sel, el).filter((x) => x.offsetParent !== null);
+    const f = $$(sel, el).filter((x) => x.offsetParent !== null && !x.closest('[inert]'));
     if (!f.length) return;
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); }
     else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
