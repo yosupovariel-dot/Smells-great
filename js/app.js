@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261221182353';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261221182353';
-import { CATEGORIES } from './data.js?v=261221182353';
-import * as db from './db.js?v=261221182353';
-import * as S from './views-shop.js?v=261221182353';
-import * as Lg from './views-legal.js?v=261221182353';
-import * as A from './views-admin.js?v=261221182353';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261222001730';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261222001730';
+import { CATEGORIES } from './data.js?v=261222001730';
+import * as db from './db.js?v=261222001730';
+import * as S from './views-shop.js?v=261222001730';
+import * as Lg from './views-legal.js?v=261222001730';
+import * as A from './views-admin.js?v=261222001730';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -186,11 +186,24 @@ let slideTimer, slideIdx = 0;
 // page: also scroll the page up to the photo when it is out of view.
 let choiceMove = 0; // when a choice moved the gallery (so the gallery does not pick a choice back)
 let galleryPick = false; // a choice being picked by the photo on screen
+// While the skins row is open, keep the product photo and the row on screen together, above the pinned buy bar.
+function fitPhotoRail(behavior) {
+  const rail = $('.sk-box.open .sk-wrap'); const sw = $('.gx-track'); if (!rail || !sw) return false;
+  const hb = Math.max(0, $('.hdr')?.getBoundingClientRect().bottom || 0) + 8; const bar = $('.buy-bar'); const bt = bar && getComputedStyle(bar).visibility !== 'hidden' ? bar.getBoundingClientRect().top : innerHeight;
+  const low = Math.min(innerHeight, bt) - 6; const r = sw.getBoundingClientRect(); const q = rail.getBoundingClientRect();
+  if (r.top >= hb && q.bottom <= low) return true;
+  const d = Math.min(r.top - hb, Math.max(0, q.bottom - low)); if (Math.abs(d) > 2) window.scrollTo({ top: scrollY + d, behavior });
+  return true;
+}
 function goSlide(f, page = false) {
   const sw = $('.gx-track'); if (!f || !sw) return;
   const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   sw.scrollTo({ left: f.offsetLeft - sw.offsetLeft, behavior });
-  if (page) { const hb = Math.max(0, $('.hdr')?.getBoundingClientRect().bottom || 0) + 10; const r = sw.getBoundingClientRect(); if (r.top < hb || r.bottom > innerHeight) window.scrollTo({ top: r.top + scrollY - hb, behavior }); }
+  if (page) {
+    const hb = Math.max(0, $('.hdr')?.getBoundingClientRect().bottom || 0) + 10; const r = sw.getBoundingClientRect();
+    if (fitPhotoRail(behavior)) return;
+    if (r.top < hb || r.bottom > innerHeight) window.scrollTo({ top: r.top + scrollY - hb, behavior });
+  }
 }
 // A photo that shows one of the choices (a bundle version, a bottle size, a colour, a scent) picks that choice,
 // so the details always match the photo on screen.
@@ -457,6 +470,7 @@ function route() {
     sw.addEventListener('scroll', () => {
       const f = $$('.gx-slide', sw)[Math.round(Math.abs(sw.scrollLeft) / sw.clientWidth)];
       if (f?.dataset.i && +f.dataset.i !== last) { last = +f.dataset.i; mark(last); }
+      sw.closest('.gx')?.classList.toggle('on-pick', !!f?.classList.contains('gx-pick')); // its own caption takes the counter's place
       clearTimeout(tm); tm = setTimeout(() => { if (Date.now() - choiceMove > 1200) pickFromSlide(f); }, 160);
     }, { passive: true });
   }
@@ -548,6 +562,17 @@ function observeBuy() {
   const phone = matchMedia('(max-width:860px)');
   buyObs = new IntersectionObserver(([e]) => bar.classList.toggle('on', !e.isIntersecting && (e.boundingClientRect.top < 0 || phone.matches)));
   buyObs.observe(btn);
+}
+// The skins open as one swipeable row in place of the gift banner, so the photo above stays in view while choosing.
+function skinRail(open) {
+  const w = $('#sk-wrap'); const box = w?.closest('.sk-box'); if (!w) return; const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  w.hidden = !open; box?.classList.toggle('open', open); $('.skg-btn')?.setAttribute('aria-expanded', String(open));
+  if (open) {
+    const g = $('.sk-grid', w); const on = $('[data-input="skin"]:checked', w)?.closest('.sk');
+    if (g && on) { const a = on.getBoundingClientRect(); const c = g.getBoundingClientRect(); g.scrollBy({ left: a.left + a.width / 2 - (c.left + c.width / 2), behavior: 'auto' }); }
+    requestAnimationFrame(() => fitPhotoRail(calm ? 'auto' : 'smooth'));
+    $('[data-input="skin"]', on || w)?.focus({ preventScroll: true });
+  } else $('.skg-btn')?.focus({ preventScroll: true });
 }
 // The pinned bar repeats the price (and the struck price) of the version on screen; it steps aside for a version priced on request.
 function barPrice() {
@@ -710,11 +735,15 @@ document.addEventListener('click', async (e) => {
     case 'search-open': if ($('#nav').classList.contains('open')) { $('#nav').classList.remove('open'); $('[data-action="menu"]').setAttribute('aria-expanded', 'false'); } openSearch(); break;
     case 'filter-open': modal(S.filterSheet(state.f, location.hash.split('/')[2] || '')); break;
     case 'filter-clear': state.f = {}; rerender(); break;
-    case 'pk-fill': { const box = $('.pk-groups'); const max = +box.dataset.max; const all = $$('[data-input="pick"]'); let need = max - all.filter((c) => c.checked).length; if (need <= 0) break;
+    case 'pk-fill': { const box = $('.pk-groups'); const max = +box.dataset.max; const all = $$('[data-input="pick"]'); let need = max - all.filter((c) => c.checked && !c.dataset.x).length; if (need <= 0) break;
       const rank = (c) => (/מלון|hotel/i.test(c.closest('.pk-g')?.textContent || '') ? 0 : 1); const pool = all.filter((c) => !c.checked && !c.disabled).sort((a, b) => rank(a) - rank(b));
       if (pool.length < need) { toast(getLang() === 'he' ? 'לא הצלחנו להשלים את הערכה כרגע. בחרו ניחוח אחר או נסו שוב.' : 'Could not complete the kit.'); break; }
       pool.slice(0, need).forEach((c) => { c.checked = true; c.closest('.pk-chip')?.classList.add('auto');  });
       pool[need - 1].dispatchEvent(new Event('change', { bubbles: true })); toast(getLang() === 'he' ? 'השלמנו לכם את הערכה — אפשר להחליף כל ריח' : 'Kit completed — swap any scent'); break; }
+    case 'pk-swap': { const a = pkIn(el.dataset.from), b = pkIn(el.dataset.to); $('.pk-pop')?.remove(); if (a) { a.checked = false; a.closest('.pk-chip')?.classList.remove('auto'); } if (b) { b.checked = true; b.dispatchEvent(new Event('change', { bubbles: true })); b.nextElementSibling?.focus?.(); } toast(getLang() === 'he' ? 'הניחוח הוחלף' : 'Scent swapped'); break; }
+    case 'pk-xtra': { const b = pkIn(el.dataset.v); $('.pk-pop')?.remove(); if (!b) break; b.checked = true; b.dataset.x = '1'; b.closest('.pk-chip')?.classList.add('xtra'); b.dispatchEvent(new Event('change', { bubbles: true })); toast(getLang() === 'he' ? 'נוספה תמצית נוספת למארז' : 'Extra scent added'); break; }
+    case 'pk-xrm': { const b = pkIn(el.dataset.v); if (b) { b.checked = false; b.dispatchEvent(new Event('change', { bubbles: true })); } break; }
+    case 'pk-pop-x': $('.pk-pop')?.remove(); break;
     case 'vipf-x': try { sessionStorage.setItem('say_vipf', '1'); } catch {} document.querySelector('.vipf')?.remove(); break;
     case 'ad-def': case 'ad-del': { const cur = (db.profileOf().full.addresses || []).slice(); const i = +el.dataset.i; if (action === 'ad-del') cur.splice(i, 1); else cur.forEach((x, k) => (x.def = k === i)); if (cur.length && !cur.some((x) => x.def)) cur[0].def = true; db.updateMe({ addresses: cur }); rerender(); break; }
     case 'zoom': openViewer(el); break;
@@ -811,8 +840,8 @@ document.addEventListener('click', async (e) => {
     case 'qv-add': { const x = db.product(id); if (!x) break; db.addToCart(id, el.dataset.size, 1, ''); refreshCart?.();
       toast(`${t('added')}: ${x.name[getLang()]} · ${el.dataset.size}`); el.classList.add('done'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('done'), 1800); break; }
     case 'ao-sub': { $$('.ao-c').forEach((c) => { const on = c === el; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); }); aoFilter(); break; }
-    case 'sk-show': { const w = $('#sk-wrap'); if (!w) break; w.hidden = false; $('.skg-btn')?.setAttribute('aria-expanded', 'true'); w.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); break; }
-    case 'sk-open': { const w = $('#sk-wrap'); if (!w) break; w.hidden = !w.hidden; el.setAttribute('aria-expanded', String(!w.hidden)); if (!w.hidden) w.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); break; }
+    case 'sk-show': case 'sk-open': { const w = $('#sk-wrap'); if (!w) break; const open = action === 'sk-show' ? true : w.hidden; skinRail(open); break; }
+    case 'sk-scroll': { const g = el.parentElement.querySelector('.sk-grid'); if (g) g.scrollBy({ left: (+el.dataset.d) * (document.dir === 'rtl' ? -1 : 1) * g.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); break; }
     case 'fav': { const on = db.toggleFav(el.dataset.id); el.setAttribute('aria-pressed', String(on)); toast(getLang() === 'he' ? (on ? 'נשמר במועדפים' : 'הוסר מהמועדפים') : (on ? 'Saved to favourites' : 'Removed from favourites')); break; }
     case 'go-cart': closeModal(); openCart(); break;
     case 'qa-step': { const n = el.closest('.qa')?.querySelector('.qa-n'); if (n) n.textContent = Math.max(1, Math.min(20, (+n.textContent || 1) + +el.dataset.d)); break; }
@@ -1010,27 +1039,60 @@ function showSkins(just) {
 const dressCache = new Map();
 const loadImg = (src) => new Promise((ok, no) => { const i = new Image(); i.decoding = 'async'; i.onload = () => ok(i); i.onerror = no; i.src = src; });
 function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+// The unit square onto a four-corner face (a projective map), so a skin follows the device's angle.
+function sqToQuad(q) {
+  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q;
+  const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3;
+  let g = 0, h = 0; if (Math.abs(sx) > 1e-9 || Math.abs(sy) > 1e-9) { const den = dx1 * dy2 - dx2 * dy1; g = (sx * dy2 - dx2 * sy) / den; h = (dx1 * sy - sx * dy1) / den; }
+  const a = x1 - x0 + g * x1, b = x3 - x0 + h * x3, d = y1 - y0 + g * y1, e = y3 - y0 + h * y3;
+  return (u, v) => { const w = g * u + h * v + 1; return [(a * u + b * v + x0) / w, (d * u + e * v + y0) / w]; };
+}
+const det3 = (m) => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+const solve3 = (S, r) => { const D = det3(S); return [0, 1, 2].map((k) => det3(S.map((row, i) => row.map((v, j) => (j === k ? r[i] : v)))) / D); };
+// One triangle of the texture onto one triangle of the photo (a hair larger, so the seams close).
+function texTri(c, img, s, d) {
+  const cx = (d[0][0] + d[1][0] + d[2][0]) / 3, cy = (d[0][1] + d[1][1] + d[2][1]) / 3;
+  const ex = (p) => { const dx = p[0] - cx, dy = p[1] - cy, l = Math.hypot(dx, dy) || 1; return [p[0] + (dx / l) * 0.9, p[1] + (dy / l) * 0.9]; };
+  const S = s.map(([x, y]) => [x, y, 1]); const [A, C, E] = solve3(S, d.map((p) => p[0])); const [B, D, F] = solve3(S, d.map((p) => p[1]));
+  if (![A, B, C, D, E, F].every(Number.isFinite)) return;
+  const e = d.map(ex); c.save(); c.beginPath(); c.moveTo(e[0][0], e[0][1]); c.lineTo(e[1][0], e[1][1]); c.lineTo(e[2][0], e[2][1]); c.closePath(); c.clip();
+  c.setTransform(A, B, C, D, E, F); c.drawImage(img, 0, 0); c.restore();
+}
+// A rounded rectangle drawn in the face's own (flat) space and carried onto the photo, padded by `pad` flat pixels.
+function quadPath(c, H, fw, fh, r, pad = 0) {
+  const u = (x) => (x + 0) / fw, pts = [];
+  const arc = (cx, cy, a0) => { for (let i = 0; i <= 6; i++) { const t = a0 + (i / 6) * (Math.PI / 2); pts.push([cx + Math.cos(t) * (r + pad), cy + Math.sin(t) * (r + pad)]); } };
+  arc(fw - r, r, -Math.PI / 2); arc(fw - r, fh - r, 0); arc(r, fh - r, Math.PI / 2); arc(r, r, Math.PI);
+  c.beginPath(); pts.forEach(([x, y], i) => { const [X, Y] = H(u(x), y / fh); i ? c.lineTo(X, Y) : c.moveTo(X, Y); }); c.closePath();
+}
 function dressShot(base, arts) {
   const key = base + '|' + arts.join(',');
   if (!dressCache.has(key)) dressCache.set(key, (async () => {
     const faces = S.facesOf(base); if (!faces.length || !arts.length) throw new Error('nothing to dress');
     const [im, ...sk] = await Promise.all([loadImg(base), ...arts.map(loadImg)]);
-    const W = im.naturalWidth; const H = im.naturalHeight; const k = W / 1254;
-    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'); c.drawImage(im, 0, 0);
+    const W = im.naturalWidth; const H0 = im.naturalHeight; const k = W / 1254;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H0; const c = cv.getContext('2d'); c.drawImage(im, 0, 0);
+    const photo = c.getImageData(0, 0, W, H0).data;
     faces.forEach((f, n) => {
-      const [x0, y0, x1, y1] = f.map((v) => Math.round(v * k)); const fw = x1 - x0; const fh = y1 - y0; const r = Math.round(fw * 0.058);
+      const Q = f.map(([x, y]) => [x * k, y * k]); const H = sqToQuad(Q);
+      const len = (p, q2) => Math.hypot(p[0] - q2[0], p[1] - q2[1]);
+      const fw = Math.round((len(Q[0], Q[1]) + len(Q[3], Q[2])) / 2); const fh = Math.round((len(Q[0], Q[3]) + len(Q[1], Q[2])) / 2); const r = Math.round(fw * 0.058);
       const art = sk[n % sk.length]; const id = (arts[n % arts.length].match(/skin-(\d+)/) || [])[1];
       let [px0, py0, px1, py1] = S.SKIN_PANEL[id] || [0, 0, art.naturalWidth, art.naturalHeight];
       const pw = px1 - px0; const ph = py1 - py0; const want = fw / fh;
       if (pw / ph > want) { const w2 = ph * want; px0 += (pw - w2) / 2; px1 = px0 + w2; } else { const h2 = pw / want; py0 += (ph - h2) / 2; py1 = py0 + h2; }
-      const sw = 6; const sh = Math.max(6, Math.round(6 * fh / fw));
-      const lc = document.createElement('canvas'); lc.width = sw; lc.height = sh; const lx = lc.getContext('2d');
-      lx.drawImage(cv, x0, y0, fw, fh, 0, 0, sw, sh);
-      const d = lx.getImageData(0, 0, sw, sh); const lum = [];
-      for (let q = 0; q < d.data.length; q += 4) lum.push(0.299 * d.data[q] + 0.587 * d.data[q + 1] + 0.114 * d.data[q + 2]);
+      // The face's own light, read from the photo through the same corners (a 6-wide grid, contrast lifted around its median).
+      const sw = 6; const sh = Math.max(6, Math.round(6 * fh / fw)); const rw = Math.max(2, Math.round(fw / 14));
+      const lc = document.createElement('canvas'); lc.width = sw; lc.height = sh; const lx = lc.getContext('2d'); const d = lx.createImageData(sw, sh); const lum = [];
+      for (let j = 0; j < sh; j++) for (let i = 0; i < sw; i++) {
+        const [X, Y] = H((i + 0.5) / sw, (j + 0.5) / sh); let t = 0, m = 0;
+        for (let yy = Math.max(0, Math.round(Y - rw)); yy <= Math.min(H0 - 1, Math.round(Y + rw)); yy += 2) for (let xx = Math.max(0, Math.round(X - rw)); xx <= Math.min(W - 1, Math.round(X + rw)); xx += 2) { const o = (yy * W + xx) * 4; t += 0.299 * photo[o] + 0.587 * photo[o + 1] + 0.114 * photo[o + 2]; m++; }
+        lum.push(m ? t / m : 128);
+      }
       const med = [...lum].sort((a, b) => a - b)[lum.length >> 1];
-      lum.forEach((v, q) => { const g = Math.max(0, Math.min(255, 128 + (v - med) * 1.6)); d.data[q * 4] = d.data[q * 4 + 1] = d.data[q * 4 + 2] = g; d.data[q * 4 + 3] = 255; });
+      lum.forEach((v, q2) => { const g = Math.max(0, Math.min(255, 128 + (v - med) * 1.6)); d.data[q2 * 4] = d.data[q2 * 4 + 1] = d.data[q2 * 4 + 2] = g; d.data[q2 * 4 + 3] = 255; });
       lx.putImageData(d, 0, 0);
+      // The skin, flat: cut to the face's shape, lit, a fine inner shadow along the bezel and a faint gloss.
       const fc = document.createElement('canvas'); fc.width = fw; fc.height = fh; const fx = fc.getContext('2d'); fx.imageSmoothingQuality = 'high';
       fx.drawImage(art, px0, py0, px1 - px0, py1 - py0, 0, 0, fw, fh);
       fx.globalCompositeOperation = 'overlay'; fx.globalAlpha = 0.55; fx.drawImage(lc, 0, 0, fw, fh);
@@ -1039,7 +1101,16 @@ function dressShot(base, arts) {
       rrect(fx, -10 * k, -10 * k, fw + 20 * k, fh + 20 * k, r + 10 * k); fx.stroke(); fx.restore();
       const lam = 0.9 / (1 / fw ** 2 + 1 / fh ** 2); const gl = fx.createLinearGradient(0, 0, lam / fw, lam / fh);
       gl.addColorStop(0, 'rgba(255,255,255,.12)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); fx.fillStyle = gl; fx.fillRect(0, 0, fw, fh);
-      c.save(); rrect(c, x0, y0, fw, fh, r); c.clip(); c.drawImage(fc, x0, y0); c.restore();
+      // Then onto the photo through the four corners, in small triangles, inside the face's rounded outline.
+      const NX = 10, NY = Math.max(10, Math.round(10 * fh / fw)); const grid = [];
+      for (let j = 0; j <= NY; j++) { grid.push([]); for (let i = 0; i <= NX; i++) grid[j].push([H(i / NX, j / NY), [(i / NX) * fw, (j / NY) * fh]]); }
+      c.save(); quadPath(c, H, fw, fh, r); c.clip();
+      for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+        const p00 = grid[j][i], p10 = grid[j][i + 1], p01 = grid[j + 1][i], p11 = grid[j + 1][i + 1];
+        texTri(c, fc, [p00[1], p10[1], p11[1]], [p00[0], p10[0], p11[0]]);
+        texTri(c, fc, [p00[1], p11[1], p01[1]], [p00[0], p11[0], p01[0]]);
+      }
+      c.restore();
     });
     const blob = await new Promise((ok) => { try { cv.toBlob(ok, 'image/jpeg', 0.9); } catch { ok(null); } });
     return blob ? URL.createObjectURL(blob) : cv.toDataURL('image/jpeg', 0.9);
@@ -1077,15 +1148,57 @@ function optCard(el) {
 function quoteLink() {
   const a = $('.q-size a.q-wa'); const f = a?.closest('form'); if (!f) return;
   const size = $$('input[name="size"][type="radio"]', f).length ? f.querySelector('input[name="size"]:checked')?.value : '';
-  a.href = a.dataset.base + encodeURIComponent(a.dataset.msg + S.quoteBits(size, f.querySelector('input[name="opt"]:checked')?.value));
+  const he = getLang() === 'he'; const sur = f.querySelector('[data-input="surprise"]')?.checked;
+  const picks = $$('[data-input="pick"]:checked:not([data-x])', f).map((c) => c.value); const xs = $$('[data-input="pick"][data-x]:checked', f).map((c) => c.value);
+  const more = (sur ? `\n${he ? 'ניחוחות: הפתיעו אותי' : 'Scents: surprise me'}` : picks.length ? `\n${he ? 'ניחוחות' : 'Scents'}: ${picks.join(', ')}` : '') + (xs.length ? `\n${he ? 'תמציות נוספות' : 'Extra scents'}: ${xs.join(', ')}` : '');
+  a.href = a.dataset.base + encodeURIComponent(a.dataset.msg + S.quoteBits(size, f.querySelector('input[name="opt"]:checked')?.value) + more);
+}
+// ---- Bundle scents: the included ones, a swap when they are all picked, and extra scents priced by the version's bottle size ----
+const pkForm = () => $('.pdp form[data-form="add"]');
+const pkSize = () => { const f = pkForm(); return f && (f.querySelector('input[name="size"]:checked') || f.querySelector('input[name="size"][type="hidden"]')); };
+const pkIn = (v) => $$('[data-input="pick"]').find((c) => c.value === v);
+function unX(c) { delete c.dataset.x; c.closest('.pk-chip')?.classList.remove('xtra'); c.nextElementSibling?.removeAttribute('data-tag'); }
+function pkExtras() {
+  const box = $('.pk-xl'); if (!box) return; const he = getLang() === 'he'; const sz = pkSize(); const unit = +(sz?.dataset.unit || 0);
+  const xs = $$('[data-input="pick"][data-x]:checked').map((c) => ({ c, o: S.oilAt(c.dataset.id, unit) }));
+  xs.filter((x) => !x.o).forEach(({ c }) => { unX(c); c.checked = false; });
+  const ok = xs.filter((x) => x.o); const sum = ok.reduce((a, x) => a + x.o.price, 0);
+  ok.forEach(({ c, o }) => c.nextElementSibling?.setAttribute('data-tag', '+' + money(o.price, getLang())));
+  box.hidden = !ok.length;
+  render(box, html`<p class="pk-xh">${he ? 'תמציות נוספות' : 'Extra scents'}</p>${ok.map(({ c, o }) => html`<div class="pk-xr"><span><b>${c.dataset.name || c.value}</b><small>${o.label}</small></span><em>+${money(o.price, getLang())}</em><button type="button" class="pk-xrm" data-action="pk-xrm" data-v="${c.value}" aria-label="${he ? 'הסרת' : 'Remove'} ${c.dataset.name || c.value}">×</button></div>`)}`);
+  const pc = $('#pick-count'); if (pc) pc.dataset.x = ok.length ? `+${ok.length}` : '';
+  const now = $('.pp-now'); const q = !!sz?.dataset.q;
+  if (now && !q && sz?.dataset.price) now.textContent = money(+sz.dataset.price + sum, getLang());
+  let note = $('.pp-xt'); if (!note && sum) { note = document.createElement('span'); note.className = 'pp-xt'; $('#pdp-price')?.append(note); }
+  if (note) { note.hidden = !sum || q; note.textContent = sum ? (he ? `כולל ${ok.length === 1 ? 'תמצית נוספת' : ok.length + ' תמציות נוספות'} · +${money(sum, 'he')}` : `incl. ${ok.length} extra · +${money(sum, 'en')}`) : ''; }
+  barPrice(); quoteLink();
+}
+// All the included scents are picked and another is tapped: offer to swap, or to add it as an extra bottle at its real price.
+function pkPop(el, max) {
+  $('.pk-pop')?.remove(); const he = getLang() === 'he'; const panel = el.closest('.pk-g'); if (!panel) return;
+  const o = S.oilAt(el.dataset.id, +(pkSize()?.dataset.unit || 0)); const nm = el.dataset.name || el.value;
+  const base = $$('[data-input="pick"]:checked:not([data-x])');
+  const pop = document.createElement('div'); pop.className = 'pk-pop'; pop.setAttribute('role', 'group'); pop.setAttribute('aria-label', he ? 'החלפה או תוספת' : 'Swap or add');
+  render(pop, html`<p class="pk-pop-t">${he ? (max === 1 ? 'כבר בחרתם את הניחוח שכלול במארז' : `כבר בחרתם את ${max} הניחוחות שכלולים במארז`) : (max === 1 ? 'You already picked the included scent' : `You already picked the ${max} included scents`)}</p>
+    <p class="pk-pop-s">${he ? `מה נעשה עם ${nm}?` : `What shall we do with ${nm}?`}</p>
+    <div class="pk-pop-sw"><span>${he ? (max === 1 ? 'החלפה' : 'להחליף במקום') : 'Swap'}</span>${base.map((c) => html`<button type="button" data-action="pk-swap" data-from="${c.value}" data-to="${el.value}"><s>${c.dataset.name || c.value}</s><i aria-hidden="true">${he ? '←' : '→'}</i><b>${nm}</b></button>`)}</div>
+    ${o ? html`<button type="button" class="pk-pop-add" data-action="pk-xtra" data-v="${el.value}"><i aria-hidden="true">+</i><span><b>${he ? 'להוסיף כתמצית נוספת' : 'Add as an extra scent'}</b><small>${nm} · ${o.label}</small></span><em>+${money(o.price, getLang())}</em></button>` : ''}
+    <button type="button" class="pk-pop-x" data-action="pk-pop-x">${he ? 'ביטול' : 'Cancel'}</button>`);
+  const ph = panel.querySelector('.pk-ph'); if (ph) ph.after(pop); else panel.prepend(pop);
+  requestAnimationFrame(() => { pop.classList.add('on'); pop.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); pop.querySelector('button')?.focus({ preventScroll: true }); });
 }
 // Bundle versions hold different numbers of scents: re-size the scent picker (0 = no oils in this version).
 function setPicks(n) {
-  const box = $('.pick-groups'); if (!box) return; const fs = box.closest('.pk'); if (fs) fs.hidden = !n;
-  if (!n || +box.dataset.max === n) return;
-  box.dataset.max = n; $$('[data-input="pick"]:checked').slice(n).forEach((c) => { c.checked = false; c.closest('.pk-chip')?.classList.remove('auto'); });
+  const box = $('.pick-groups'); if (!box) return; const fs = box.closest('.pk'); if (fs) fs.hidden = !n; $('.pk-pop')?.remove();
+  if (!n) { $$('[data-input="pick"][data-x]').forEach((c) => { unX(c); c.checked = false; }); pkExtras(); return; }
+  if (+box.dataset.max === n) { pkExtras(); return; }
+  box.dataset.max = n; const base = $$('[data-input="pick"]:checked:not([data-x])');
+  base.slice(n).forEach((c) => { c.checked = false; c.closest('.pk-chip')?.classList.remove('auto'); });
+  // A bigger version: extra scents become included ones first.
+  let room = n - Math.min(base.length, n); $$('[data-input="pick"][data-x]:checked').forEach((c) => { if (room > 0) { unX(c); room--; } });
   const pt = S.pickTexts(n, true); const h = $('.pk-ht'); if (h) h.textContent = pt.head; const hi = $('.pk-hint'); if (hi) hi.textContent = pt.hint; const st = $('.pk-st'); if (st) st.textContent = pt.sur;
   $('[data-input="surprise"]')?.dispatchEvent(new Event('change', { bubbles: true }));
+  pkExtras();
 }
 document.addEventListener('change', (e) => {
   const el = e.target; const k = el.dataset.input; if (!k) return;
@@ -1111,7 +1224,7 @@ document.addEventListener('change', (e) => {
     if (el.dataset.img) jumpToImg(colourImg(el) || el.dataset.img);
     else if (el.dataset.bottle) jumpToImg(el.dataset.bottle);
     barPrice();
-    const pbox = $('.pick-groups'); if (pbox) setPicks(el.dataset.q ? 0 : el.dataset.picks ? +el.dataset.picks : +pbox.dataset.base);
+    const pbox = $('.pick-groups'); if (pbox) setPicks(el.dataset.picks ? +el.dataset.picks : +pbox.dataset.base);
     if ($('.gx-pick')) showSkins();
   }
   if (k === 'qv-size') {
@@ -1124,7 +1237,7 @@ document.addEventListener('change', (e) => {
     const on = $$('[data-input="skin"]:checked', box); const extra = Math.max(0, on.length - free);
     $$('.sk', box).forEach((l) => l.removeAttribute('data-tag'));
     on.forEach((c, i) => c.closest('.sk').setAttribute('data-tag', i < free ? (he ? 'מתנה' : 'Free') : `+${money(each, getLang())}`));
-    const n = $('#sk-n'); if (n) n.textContent = extra ? `${on.length} ${he ? 'עיצובים' : 'designs'} · +${money(extra * each, getLang())}` : on.length ? (he ? `${on.length === 1 ? 'עיצוב 1' : on.length + ' עיצובים'} · מתנה` : `${on.length} · free`) : (he ? 'מתנה' : 'Free');
+    const n = $('#sk-n'); if (n) n.textContent = extra ? `${on.length} ${he ? 'עיצובים' : 'designs'} · +${money(extra * each, getLang())}` : on.length ? (he ? `${on.length === 1 ? 'עיצוב 1' : on.length + ' עיצובים'} · מתנה` : `${on.length} · free`) : '';
     showSkins(el);
     // The gift banner names what was picked.
     const g = $('.sk-gift'); if (g) { g.classList.toggle('done', on.length > 0); const sm = $('.skg-t small', g); if (sm) sm.textContent = on.length ? `${he ? 'נבחר' : 'Picked'}: ${on.map((c) => c.dataset.name || c.value).join(', ')}` : he ? 'בחרו עיצוב שילביש את המכשיר' : 'Pick a design to dress your device'; const bt = $('.skg-btn', g); if (bt) bt.textContent = on.length ? (he ? 'החלפת עיצוב' : 'Change design') : he ? 'בחירת עיצוב' : 'Choose design'; }
@@ -1156,14 +1269,16 @@ document.addEventListener('change', (e) => {
   if (k === 'use-points') { db.setUsePoints(el.checked); rerender(); return; }
   if (k === 'pick' || k === 'surprise') {
     const box = $('.pick-groups'); const max = +box.dataset.max; const sur = $('[data-input="surprise"]').checked;
-    const picked = $$('[data-input="pick"]:checked');
-    if (picked.length > max) { el.checked = false; toast(getLang() === 'he' ? `אפשר לבחור עד ${max} ניחוחות` : `Up to ${max} scents`); }
-    $$('[data-input="pick"]').forEach((c) => (c.disabled = sur));
-    $('#pick-count').textContent = sur ? (getLang() === 'he' ? 'נבחר' : 'Set') : `${$$('[data-input="pick"]:checked').length}/${max}`;
-    const n = $$('[data-input="pick"]:checked').length; const fill = $('#pk-fill'); const fb = $('.pk-fill'); if (fb) { fb.hidden = sur || n === 0 || n >= max; const ft = $('#pk-fill-t'); if (ft) ft.textContent = getLang() === 'he' ? `בחרתם ${n} — נשלים לכם עוד ${max - n} מהניחוחות הכי אהובים` : `You picked ${n} — we'll add ${max - n} of our most-loved scents`; }
+    if (k === 'pick' && el.dataset.x && !el.checked) unX(el);
+    if (k === 'pick') $('.pk-pop')?.remove();
+    if (k === 'pick' && el.checked && !el.dataset.x && $$('[data-input="pick"]:checked:not([data-x])').length > max) { el.checked = false; pkPop(el, max); }
+    $$('[data-input="pick"]').forEach((c) => (c.disabled = sur && !c.dataset.x));
+    const n = $$('[data-input="pick"]:checked:not([data-x])').length;
+    $('#pick-count').textContent = sur ? (getLang() === 'he' ? 'נבחר' : 'Set') : `${n}/${max}`; const fill = $('#pk-fill'); const fb = $('.pk-fill'); if (fb) { fb.hidden = sur || n === 0 || n >= max; const ft = $('#pk-fill-t'); if (ft) ft.textContent = getLang() === 'he' ? `בחרתם ${n} — נשלים לכם עוד ${max - n} מהניחוחות הכי אהובים` : `You picked ${n} — we'll add ${max - n} of our most-loved scents`; }
     const sb = $('.pk-sur'); if (sb) sb.hidden = !sur && n > 0; if (fill) fill.style.width = (sur ? 100 : Math.round((n / max) * 100)) + '%';
     $('.pk')?.classList.toggle('done', sur || n === max); $('.pk-groups')?.classList.toggle('off', sur);
     $$('.pk-g-n').forEach((b) => { const c = $$(`[data-input="pick"][data-g="${b.dataset.g}"]:checked`).length; b.textContent = c ? c : ''; });
+    pkExtras();
   }
   if (k === 'ws-toggle') $('#biz-f').hidden = !el.checked;
   if (k === 'sel') { el.checked ? state.sel.add(el.dataset.id) : state.sel.delete(el.dataset.id); rerender(); }
@@ -1188,7 +1303,7 @@ document.addEventListener('submit', async (e) => {
     const sz = p.sizes.find((x) => x.label === d.get('size')); if (!p.glass && sz && !(sz.price > 0)) return;
     const need = S.sizePicks(p, sz);
     if (need) {
-      const picks = d.getAll('pick').map((x) => clean(x, 40));
+      const picks = $$('[data-input="pick"]:checked:not([data-x])', f).map((x) => clean(x.value, 40));
       if (d.get('surprise')) opt = (opt ? opt + ' · ' : '') + (getLang() === 'he' ? 'הפתיעו אותי' : 'Surprise me');
       else if (picks.length !== need) { $('#add-err').textContent = getLang() === 'he' ? `יש לבחור ${need} ניחוחות (נבחרו ${picks.length})` : `Please choose ${need} scents (${picks.length} chosen)`; $('.picker').scrollIntoView({ block: 'center' }); return; }
       else opt = (opt ? opt + ' · ' : '') + picks.join(', ');
@@ -1199,7 +1314,10 @@ document.addEventListener('submit', async (e) => {
     if (p.skins?.length) opt = (opt ? opt + ' · ' : '') + (getLang() === 'he' ? (skins.length > 1 ? 'טפטים: ' : 'טפט: ') : 'Skins: ') + (skins.length ? skins.join(', ') : (getLang() === 'he' ? 'האהוב ביותר' : 'most loved'));
     if (p.glass?.upload) { const cap = clean($('#gl-cap2')?.value || '', 80); const fl = $('#gl-f2')?.files?.[0]; if (!fl) { $('#add-err').textContent = getLang() === 'he' ? 'נא לצרף את התמונה שתרצו להדפיס' : 'Please attach your photo'; $('.gl-upwrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } state.glFile = fl; opt = (opt ? opt + ' · ' : '') + (getLang() === 'he' ? 'קובץ: ' : 'File: ') + clean(fl.name, 60) + (cap ? ` · ${getLang() === 'he' ? 'כיתוב' : 'Text'}: ${cap}` : ''); }
     $('#add-err').textContent = '';
-    db.addToCart(f.dataset.id, d.get('size'), qty, opt); toast(t('added'));
+    const xtra = need ? $$('[data-input="pick"][data-x]:checked', f).map((c) => S.oilAt(c.dataset.id, +(pkSize()?.dataset.unit || 0))).filter(Boolean) : [];
+    db.addToCart(f.dataset.id, d.get('size'), qty, opt);
+    xtra.forEach((o) => db.addToCart(o.id, o.label, qty, ''));
+    toast(xtra.length ? (getLang() === 'he' ? `נוסף לסל · כולל ${xtra.length === 1 ? 'תמצית נוספת' : xtra.length + ' תמציות נוספות'}` : `Added · with ${xtra.length} extra`) : t('added'));
     if (swapPending && swapPending.to === f.dataset.id) { dropLine(swapPending); swapPending = null; toast(getLang() === 'he' ? 'שודרג למארז — המכשיר הבודד הוסר מהסל' : 'Upgraded — the single device left the bag'); } else swapPending = null;
     if (p.glass && d.get('hang')) db.addToCart('glass-hangers', 'יחידה', qty, clean(d.get('hangc') || 'שחור', 20));
     if (extraSk.length && db.product('say-skin-extra')) db.addToCart('say-skin-extra', 'יחידה', extraSk.length, clean(extraSk.join(', '), 200));
