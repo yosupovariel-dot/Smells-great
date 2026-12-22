@@ -6463,3 +6463,59 @@ html[dir=ltr] .sk-nav svg{transform:scaleX(-1)}
   .cat-top .cat-pills{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding-inline:0!important}
 }
 /* ==== /R18 ==== */
+/* ==== R19: round 19 ==== */
+/* One font everywhere the shopper reads: the serif titles and typewriter counters go back to Rubik
+   (the skin reminder sheet keeps its own fonts on purpose, the club card art too) */
+.qv-t,.mx-t b,.ao-h,.pk-pop-t,.sk-box .skins legend b,.cde-h,.oln h2:not(.ska-t):not(.lx-t){font-family:var(--f-body)!important;letter-spacing:0}
+.qv-t{font-weight:700!important;font-size:1.55rem!important;line-height:1.15!important}
+.mx-t b{font-weight:700;font-size:1.05rem}
+.ao-h,.cde-h{font-weight:700!important}
+.pk-pop-t{font-weight:700}
+.sk-box .skins legend b{font-weight:700}
+.pk-count,.sk-n,.sk[data-tag]::before{font-family:var(--f-body)!important;font-variant-numeric:tabular-nums;letter-spacing:0}
+.sk-n{font-weight:600;font-size:.82rem}
+
+/* An oil says what it is: a small gold line above its name */
+.cd-k,.up-ck,.ao-k,.qv-ik{display:block;font-family:var(--f-body);font-weight:600;color:#A07D45;letter-spacing:.01em;line-height:1.25}
+.cd-k{font-size:.72rem;margin-bottom:.1rem}
+.oln.up .up-ck,.pc3 .up-ck,.up-ck{margin-top:.35rem;font-size:.6rem;min-height:1.25em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.oln.up .up-ck+.up-cn,.pc3 .up-ck+.up-cn{margin-top:0;min-height:1.25em;-webkit-line-clamp:1}
+.ao-k{margin-top:.3rem;font-size:.6rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ao-k+.ao-n{margin-top:0;min-height:1.25em;-webkit-line-clamp:1}
+.qv-ik{font-size:.82rem;margin-bottom:.15rem}
+
+/* The bag: a side panel that slides in from the bag's side (left in Hebrew), the page still peeking behind it */
+.drawer{width:min(420px,88vw)!important;box-shadow:0 0 60px -18px rgba(22,19,15,.55)}
+[dir="rtl"] .drawer{border-radius:0 22px 22px 0;overflow:hidden}
+[dir="ltr"] .drawer{border-radius:22px 0 0 22px;overflow:hidden}
+.drawer.dragging{transition:none!important}
+.drawer-bg{background:rgba(22,19,15,.45)!important;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.drawer-bg.dragging{transition:none!important}
+
+/* Added to the bag: the photo shrinks and flies into the bag, the bag gives a little shake */
+.fly{position:fixed;z-index:400;pointer-events:none;will-change:transform}
+.fly img{display:block;width:100%;height:100%;object-fit:cover;background:#fff;border-radius:18px;box-shadow:0 18px 34px -14px rgba(22,19,15,.55),0 0 0 2px rgba(255,255,255,.9);will-change:transform}
+@keyframes cartShake{0%{transform:rotate(0)}14%{transform:rotate(-16deg) scale(1.12)}28%{transform:rotate(12deg) scale(1.12)}42%{transform:rotate(-9deg) scale(1.06)}56%{transform:rotate(6deg)}70%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
+@keyframes cartPop{0%{transform:scale(1)}35%{transform:scale(1.5)}65%{transform:scale(.9)}100%{transform:scale(1)}}
+.cart-hit svg{animation:cartShake .75s cubic-bezier(.36,.07,.19,.97);transform-origin:50% 15%}
+.cart-hit .badge,.cart-hit .qv-cn{animation:cartPop .55s ease .1s}
+@media (prefers-reduced-motion:reduce){.cart-hit svg{animation:none}.cart-hit .badge,.cart-hit .qv-cn{animation:cartPop .3s ease}}
+
+/* The quick view carries its own bag (count, tap to open the bag) */
+.qv-tr{display:flex;align-items:center;gap:.6rem}
+.qv-cart{position:relative;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#16130F;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px -6px rgba(0,0,0,.35)}
+.qv-cart svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.qv-cn{position:absolute;top:-3px;inset-inline-end:-3px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;display:grid;place-items:center;background:#16130F;color:#E2C88F;font:700 .62rem/1 var(--f-body);font-style:normal}
+
+/* Skin reminder with several free skins: pick up to that many, then add */
+.oln.up.ska .ska-it[aria-pressed="true"] .ska-im{border-color:#16130F;box-shadow:0 0 0 2px #16130F,0 14px 22px -14px rgba(60,40,20,.6)}
+.oln.up.ska .ska-it[aria-pressed="true"] .ska-im{position:relative}
+.oln.up.ska .ska-it[aria-pressed="true"] .ska-im::after{content:"✓";position:absolute;top:6px;inset-inline-end:6px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#16130F;color:#E2C88F;font:700 .7rem/1 var(--f-body)}
+.oln.up.ska .ska-go{width:100%;min-height:52px;margin:.3rem 0 .2rem;display:flex;align-items:center;justify-content:center;gap:.6rem;border:0;border-radius:16px;background:#16130F;color:#fff;font:600 1rem var(--f-body);cursor:pointer}
+.oln.up.ska .ska-go:disabled{opacity:.45;cursor:default}
+.oln.up.ska .ska-go .ska-c{font-style:normal;font-size:.85rem;color:#E2C88F;font-variant-numeric:tabular-nums}
+
+/* Phone header while scrolling: no line across the page under the header. The fade behind the header repeated into its
+   1px bottom border (a cream hairline), and the blur behind it ended in a sharp edge. */
+body.scrolled .hdr.hdr{border-bottom-color:transparent!important;background-repeat:no-repeat!important;background-origin:border-box!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* ==== /R19 ==== */

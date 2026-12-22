@@ -1,8 +1,8 @@
-import { html, raw, money, monthKey, pct, PHONE_INTL } from './util.js?v=261222085644';
-import { L, getLang } from './i18n.js?v=261222085644';
-import { CATEGORIES, scentOf, STRENGTHS, NOTES } from './data.js?v=261222085644';
-import * as db from './db.js?v=261222085644';
-import { media, statusLabel, small, subName, lineMedia } from './views-shop.js?v=261222085644';
+import { html, raw, money, monthKey, pct, PHONE_INTL } from './util.js?v=261222230420';
+import { L, getLang } from './i18n.js?v=261222230420';
+import { CATEGORIES, scentOf, STRENGTHS, NOTES } from './data.js?v=261222230420';
+import * as db from './db.js?v=261222230420';
+import { media, statusLabel, small, subName, lineMedia, itemName } from './views-shop.js?v=261222230420';
 
 const he = () => getLang() === 'he';
 const T = (h, e) => (he() ? h : e);
@@ -672,7 +672,7 @@ export function orderModal(id) {
         ${o.customer.notes ? html`<p class="cnote">${T('הערה:', 'Note:')} ${o.customer.notes}</p>` : ''}
         <div class="qa"><a class="btn sm ghost" href="tel:${o.customer.phone}">${ICON.phone}<span>${o.customer.phone}</span></a><a class="btn sm ghost" href="${waCust}" target="_blank" rel="noopener noreferrer">${ICON2.wa}<span>WhatsApp</span></a></div></section>
       <section class="dr-sec"><h3>${T('פריטים', 'Items')}</h3>
-        <ul class="o-items">${o.items.map((i) => { const p = db.product(i.pid); return html`<li><span class="thumb">${p ? lineMedia(p, i.pid, i.opt, i.size) : ''}</span><span><b>${L(i.name)}</b><small>${[i.size !== 'יחידה' && i.size !== 'מארז' ? i.size : '', i.opt].filter(Boolean).join(' · ')}</small></span><span class="q">×${i.qty}</span><b>${m(i.price * i.qty)}</b></li>`; })}</ul>
+        <ul class="o-items">${o.items.map((i) => { const p = db.product(i.pid); return html`<li><span class="thumb">${p ? lineMedia(p, i.pid, i.opt, i.size) : ''}</span><span><b>${itemName(p, i.name)}</b><small>${[i.size !== 'יחידה' && i.size !== 'מארז' ? i.size : '', i.opt].filter(Boolean).join(' · ')}</small></span><span class="q">×${i.qty}</span><b>${m(i.price * i.qty)}</b></li>`; })}</ul>
         <dl class="o-tot"><div><dt>${T('סכום ביניים', 'Subtotal')}</dt><dd>${m(o.subtotal)}</dd></div>${o.discount ? html`<div><dt>${T('הנחת מועדון', 'Club discount')}</dt><dd>−${m(o.discount)}</dd></div>` : ''}<div><dt>${T('משלוח', 'Shipping')}</dt><dd>${o.shipping ? m(o.shipping) : T('חינם', 'Free')}</dd></div><div class="g"><dt>${T('סה״כ', 'Total')}</dt><dd>${m(o.total)}</dd></div></dl></section>
       <section class="dr-sec"><h3>${T('ניהול', 'Manage')}</h3><div class="row2">
         <div class="field"><label for="m-st">${T('סטטוס', 'Status')}</label><select class="input" id="m-st" data-input="m-status" data-id="${o.id}">${db.STATUSES.map((s) => html`<option value="${s}" ${raw(o.status === s ? 'selected' : '')}>${statusLabel(s)}</option>`)}</select></div>
@@ -713,7 +713,7 @@ export function packingSlips(ids) {
   const os = db.orders().filter((o) => ids.includes(o.id));
   return html`${os.map((o) => html`<section class="slip"><header><img src="assets/img/logo-wide.webp" alt="" width="180" height="68"><div><h2>${T('תעודת משלוח', 'Packing slip')} #${o.num}</h2><p>${dt(o.date)}</p></div></header>
     <p><b>${o.customer.name}</b> · ${o.customer.phone}<br>${o.customer.street}${o.customer.apt ? ', ' + o.customer.apt : ''}, ${o.customer.city}${o.customer.notes ? html`<br>${T('הערה:', 'Note:')} ${o.customer.notes}` : ''}</p>
-    <table><thead><tr><th>${T('פריט', 'Item')}</th><th>${T('גודל / פרטים', 'Size / details')}</th><th>${T('כמות', 'Qty')}</th></tr></thead><tbody>${o.items.map((i) => html`<tr><td>${L(i.name)}</td><td>${[i.size, i.opt].filter(Boolean).join(' · ')}</td><td>${i.qty}</td></tr>`)}</tbody></table></section>`)}`;
+    <table><thead><tr><th>${T('פריט', 'Item')}</th><th>${T('גודל / פרטים', 'Size / details')}</th><th>${T('כמות', 'Qty')}</th></tr></thead><tbody>${o.items.map((i) => html`<tr><td>${itemName(db.product(i.pid), i.name)}</td><td>${[i.size, i.opt].filter(Boolean).join(' · ')}</td><td>${i.qty}</td></tr>`)}</tbody></table></section>`)}`;
 }
 
 export function reviewsAdmin() {

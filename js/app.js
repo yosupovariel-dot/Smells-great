@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261222085644';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261222085644';
-import { CATEGORIES } from './data.js?v=261222085644';
-import * as db from './db.js?v=261222085644';
-import * as S from './views-shop.js?v=261222085644';
-import * as Lg from './views-legal.js?v=261222085644';
-import * as A from './views-admin.js?v=261222085644';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261222230420';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261222230420';
+import { CATEGORIES } from './data.js?v=261222230420';
+import * as db from './db.js?v=261222230420';
+import * as S from './views-shop.js?v=261222230420';
+import * as Lg from './views-legal.js?v=261222230420';
+import * as A from './views-admin.js?v=261222230420';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -551,7 +551,8 @@ addEventListener('scroll', () => {
 let buyObs;
 let swapPending = null; // an upgrade picked in the bag sheet that still needs a choice on the product page
 // Takes one of the line that an upgrade replaces out of the bag.
-function dropLine({ from, fsize, fopt }) { const c = db.cart(); const i = c.findIndex((l) => l.pid === from && l.size === fsize && (l.opt || '') === (fopt || '')); if (i < 0) return; if (c[i].qty > 1) c[i].qty -= 1; else c.splice(i, 1); db.saveCart(c); }
+// Takes the replaced item out of the bag: one unit, or the whole line (an upgrade to the bigger bottle swaps every unit). Returns how many left.
+function dropLine({ from, fsize, fopt }, all = false) { const c = db.cart(); const i = c.findIndex((l) => l.pid === from && l.size === fsize && (l.opt || '') === (fopt || '')); if (i < 0) return 0; const n = all ? c[i].qty : 1; if (c[i].qty > n) c[i].qty -= n; else c.splice(i, 1); db.saveCart(c); return n; }
 function observeBuy() {
   buyObs?.disconnect(); $('.buy-bar')?.remove();
   const btn = $('form[data-form="add"] [type="submit"]'); const p = location.hash.startsWith('#/product/') && db.product(location.hash.split('/')[2]);
@@ -612,6 +613,45 @@ function openCart() {
 function closeCart() { document.body.classList.remove('cart-open'); releaseDrawer?.(); releaseDrawer = null; unlockPage(); }
 const refreshCart = () => { const d = $('#drawer'); if (d && document.body.classList.contains('cart-open')) { render(d, S.cartDrawer()); bars(); } const n = db.cart().reduce((a, l) => a + l.qty, 0); const btn = $('[data-action="cart-open"]'); if (btn) { btn.setAttribute('aria-label', `${t('cart')} (${n})`); $('.badge', btn)?.remove(); if (n) btn.insertAdjacentHTML('beforeend', `<span class="badge" aria-hidden="true">${n}</span>`); } };
 document.addEventListener('cart', refreshCart);
+document.addEventListener('cart', () => { const n = db.cart().reduce((a, l) => a + l.qty, 0); $$('.qv-cn').forEach((e) => { e.textContent = n || ''; e.hidden = !n; }); });
+
+// ---------- Added to the bag: no jump to the bag — the photo shrinks and flies into the bag icon, which gives a little shake ----------
+const FLY_CALM = matchMedia('(prefers-reduced-motion: reduce)');
+const onScreen = (r) => r && r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+// Where the photo lands: the bag in the open quick view, the sheet's own bag button, else the header bag.
+function cartTarget() {
+  const vis = (e) => e && onScreen(e.getBoundingClientRect());
+  if ($('.qv-bg')) { const q = $$('.qv-bg .qv-cart').pop(); return vis(q) ? q : null; }
+  if ($('#modal')) { const u = $('#modal .up-cart'); return vis(u) ? u : null; }
+  if (document.body.classList.contains('cart-open')) return null;
+  const h = $$('[data-action="cart-open"]').find(vis); return h || null;
+}
+function shakeCart(t) { if (!t) return; t.classList.remove('cart-hit'); void t.offsetWidth; t.classList.add('cart-hit'); clearTimeout(t._hit); t._hit = setTimeout(() => t.classList.remove('cart-hit'), 900); }
+// src: the product photo (or what holds it); from: where to start when that photo is off screen (the button just tapped).
+function flyToCart(src, from) {
+  const im = src ? (src.matches?.('img, video') ? src : src.querySelector?.('img, video')) : null;
+  const url = im ? (im.tagName === 'VIDEO' ? im.poster : im.currentSrc || im.src) : '';
+  let box = (im || src)?.getBoundingClientRect?.(); if (!onScreen(box) && from) box = from.getBoundingClientRect();
+  requestAnimationFrame(() => {
+    const to = cartTarget(); if (!to) return;
+    if (FLY_CALM.matches || !onScreen(box) || !url) { shakeCart(to); return; }
+    const r = to.getBoundingClientRect(); const sz = Math.round(Math.min(170, Math.max(64, Math.min(box.width, box.height))));
+    const x0 = box.left + box.width / 2 - sz / 2, y0 = box.top + box.height / 2 - sz / 2;
+    const dx = r.left + r.width / 2 - (x0 + sz / 2), dy = r.top + r.height / 2 - (y0 + sz / 2);
+    const g = document.createElement('div'); g.className = 'fly'; g.setAttribute('aria-hidden', 'true');
+    const i = new Image(); i.alt = ''; i.decoding = 'async'; i.src = url; g.append(i);
+    Object.assign(g.style, { left: `${x0}px`, top: `${y0}px`, width: `${sz}px`, height: `${sz}px` });
+    document.body.append(g);
+    const k = 24 / sz; const T0 = 760;
+    const ax = g.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(0)', offset: 0.18 }, { transform: `translateX(${dx}px)` }], { duration: T0, easing: 'cubic-bezier(.5,0,.25,1)', fill: 'forwards' });
+    i.animate([{ transform: 'translateY(0) scale(1)', opacity: 1, borderRadius: '18px' }, { transform: 'translateY(0) scale(.62)', opacity: 1, borderRadius: '22px', offset: 0.18 }, { transform: `translateY(${dy}px) scale(${k})`, opacity: 0.9, borderRadius: '50%' }], { duration: T0, easing: 'cubic-bezier(.6,0,.75,.55)', fill: 'forwards' });
+    ax.finished.then(() => { g.remove(); shakeCart(to); }).catch(() => g.remove());
+  });
+  return FLY_CALM.matches ? 0 : 780;
+}
+// The photo on screen in the product gallery.
+const galleryShot = () => { const g = $('.pdp .gx-stage'); if (!g) return null; const gr = g.getBoundingClientRect(); let best = null, bs = 0;
+  $$('img', g).forEach((i) => { const r = i.getBoundingClientRect(); const w = Math.min(r.right, gr.right) - Math.max(r.left, gr.left), h = Math.min(r.bottom, gr.bottom) - Math.max(r.top, gr.top); const a = w > 0 && h > 0 ? w * h : 0; if (a > bs) { bs = a; best = i; } }); return best; };
 
 // Bar widths / heat levels are passed as data attributes and applied through CSSOM (strict CSP: no inline style attributes).
 function applyStyleAttrs(root = document) {
@@ -694,24 +734,27 @@ function closeMenu() {
 // Drag-to-close: the drawer follows the finger from anywhere on screen; release past 30% (or a quick flick) closes it.
 let drag = null;
 document.addEventListener('touchstart', (e) => {
-  const nav = $('#nav'); if (!nav?.classList.contains('open') || e.touches.length !== 1) return;
-  drag = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), dx: 0, axis: null, w: nav.offsetWidth };
+  if (e.touches.length !== 1) return;
+  const m = $('#nav')?.classList.contains('open'); const c = !m && document.body.classList.contains('cart-open') && !$('#modal');
+  if (!m && !c) return; const nav = m ? $('#nav') : $('#drawer');
+  if (c && e.target.closest('.cd-recs, .rail, input, .qty')) return;
+  drag = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), dx: 0, axis: null, w: nav.offsetWidth, cart: c, el: nav, bg: m ? $('.nav-bg') : $('.drawer-bg') };
 }, { passive: true });
 document.addEventListener('touchmove', (e) => {
-  if (!drag) return; const nav = $('#nav'); const bg = $('.nav-bg');
+  if (!drag) return; const nav = drag.el; const bg = drag.bg;
   const dx = e.touches[0].clientX - drag.x, dy = e.touches[0].clientY - drag.y;
   if (!drag.axis) { if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; if (drag.axis === 'x') { nav.classList.add('dragging'); bg?.classList.add('dragging'); } }
-  if (drag.axis !== 'x') { if (!e.target.closest('#nav')) e.preventDefault(); return; }
+  if (drag.axis !== 'x') { if (!drag.cart && !e.target.closest('#nav')) e.preventDefault(); return; }
   e.preventDefault();
-  const dir = document.dir === 'rtl' ? 1 : -1; const off = Math.max(0, dx * dir); drag.dx = off;
+  const dir = (document.dir === 'rtl' ? 1 : -1) * (drag.cart ? -1 : 1); const off = Math.max(0, dx * dir); drag.dx = off;
   nav.style.setProperty('transform', `translateX(${off * dir}px)`, 'important'); if (bg) bg.style.setProperty('opacity', String(Math.max(0, 1 - off / drag.w)), 'important');
 }, { passive: false });
 document.addEventListener('touchend', () => {
-  if (!drag) return; const nav = $('#nav'); const bg = $('.nav-bg'); const d = drag; drag = null;
+  if (!drag) return; const d = drag; const nav = d.el; const bg = d.bg; drag = null;
   if (d.axis !== 'x') return;
   nav.classList.remove('dragging'); bg?.classList.remove('dragging'); nav.style.removeProperty('transform'); bg?.style.removeProperty('opacity');
   const fast = d.dx / Math.max(1, Date.now() - d.t) > 0.5;
-  if (d.dx > d.w * 0.3 || (fast && d.dx > 40)) closeMenu();
+  if (d.dx > d.w * 0.3 || (fast && d.dx > 40)) (d.cart ? closeCart : closeMenu)();
 }, { passive: true });
 window.addEventListener('hashchange', () => { if ($('#nav')?.classList.contains('open')) { menuY = 0; closeMenu(); } });
 
@@ -754,7 +797,7 @@ document.addEventListener('click', async (e) => {
     case 'pw-eye': { const i = el.closest('.cs-in, .field')?.querySelector('input'); if (!i) break; const show = i.type === 'password'; i.type = show ? 'text' : 'password'; el.setAttribute('aria-pressed', String(show)); el.setAttribute('aria-label', getLang() === 'he' ? (show ? 'הסתרת הסיסמה' : 'הצגת הסיסמה') : (show ? 'Hide password' : 'Show password')); break; }
     case 'join-club': e.preventDefault(); if (document.body.classList.contains('cart-open')) $('[data-action="cart-close"]')?.click(); if ($('#nav')?.classList.contains('open')) $('[data-action="menu-close"]')?.click(); if (db.me()) { location.hash = '#/club'; break; } maybePromo(0, true); break;
     case 'gd-jump': e.preventDefault(); document.getElementById(el.dataset.t)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); break;
-    case 'oil-add': { db.addToCart(id, el.dataset.size, 1); closeModal(); rerender(); if (!location.hash.startsWith('#/checkout')) openCart(); toast(getLang() === 'he' ? 'התמצית נוספה להזמנה' : 'Oil added'); break; }
+    case 'oil-add': { db.addToCart(id, el.dataset.size, 1); flyToCart(el.closest('.on-it')?.querySelector('img') || el, el); closeModal(); if (location.hash.startsWith('#/checkout')) rerender(); toast(getLang() === 'he' ? 'התמצית נוספה להזמנה' : 'Oil added'); break; }
     case 'oil-skip': { closeModal(); const f = $('form[data-form="checkout"]'); f?.requestSubmit(); break; }
     case 'cat-jump': { const t = document.querySelector(el.dataset.to); if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); break; }
     case 'gl-quote': {
@@ -837,27 +880,31 @@ document.addEventListener('click', async (e) => {
     case 'qv-open': { const v = S.oilQuick(id); if (v) openLayer('qv-bg', v, '.qv-x', el); break; }
     case 'qv-close': closeLayer(el); break;
     case 'qv-go': qvGo(el.dataset.to); break;
-    case 'qv-add': { const x = db.product(id); if (!x) break; db.addToCart(id, el.dataset.size, 1, ''); refreshCart?.();
-      toast(`${t('added')}: ${x.name[getLang()]} · ${el.dataset.size}`); el.classList.add('done'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('done'), 1800); break; }
+    case 'qv-add': { const x = db.product(id); if (!x) break; db.addToCart(id, el.dataset.size, 1, ''); refreshCart?.(); const w0 = el.closest('.qv'); flyToCart($('.qv-bt:not([hidden])', w0) || $('.qv-im img', w0), el);
+      toast(`${t('added')}: ${S.itemName(x)} · ${el.dataset.size}`); el.classList.add('done'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('done'), 1800); break; }
     case 'ao-sub': { $$('.ao-c').forEach((c) => { const on = c === el; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); }); aoFilter(); break; }
     case 'sk-show': case 'sk-open': { const w = $('#sk-wrap'); if (!w) break; const open = action === 'sk-show' ? true : w.hidden; skinRail(open); break; }
     case 'sk-scroll': { const g = el.parentElement.querySelector('.sk-grid'); if (g) g.scrollBy({ left: (+el.dataset.d) * (document.dir === 'rtl' ? -1 : 1) * g.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); break; }
     case 'fav': { const on = db.toggleFav(el.dataset.id); el.setAttribute('aria-pressed', String(on)); toast(getLang() === 'he' ? (on ? 'נשמר במועדפים' : 'הוסר מהמועדפים') : (on ? 'Saved to favourites' : 'Removed from favourites')); break; }
     case 'go-cart': closeModal(); openCart(); break;
     case 'qa-step': { const n = el.closest('.qa')?.querySelector('.qa-n'); if (n) n.textContent = Math.max(1, Math.min(20, (+n.textContent || 1) + +el.dataset.d)); break; }
-    case 'quick-add': { const p = db.product(id); const n = Math.max(1, Math.min(20, +(el.closest('.qa')?.querySelector('.qa-n')?.textContent) || 1)); db.addToCart(id, p.sizes[0].label, n, p.options?.[0]?.values?.[0]?.he || ''); refreshCart?.(); toast(`${t('added')}: ${p.name[getLang()]}${n > 1 ? ` × ${n}` : ''}`); const q = el.closest('.qa')?.querySelector('.qa-n'); if (q) q.textContent = '1';
-      modal(S.addedModal(p, p.sizes[0].label, p.options?.[0]?.values?.[0]?.he || '')); break;
+    case 'quick-add': { const p = db.product(id); const n = Math.max(1, Math.min(20, +(el.closest('.qa')?.querySelector('.qa-n')?.textContent) || 1)); db.addToCart(id, p.sizes[0].label, n, p.options?.[0]?.values?.[0]?.he || ''); refreshCart?.(); toast(`${t('added')}: ${S.itemName(p)}${n > 1 ? ` × ${n}` : ''}`); const q = el.closest('.qa')?.querySelector('.qa-n'); if (q) q.textContent = '1';
+      const wait = flyToCart(el.closest('.card, .pc, article, li')?.querySelector('img') || el, el); el.disabled = true;
+      setTimeout(() => { el.disabled = false; modal(S.addedModal(p, p.sizes[0].label, p.options?.[0]?.values?.[0]?.he || '')); }, wait); break;
       if (!document.body.classList.contains('cart-open')) openCart(); break; }
-    case 'oil-later': closeModal(); openCart(); break;
-    case 'added-add': { const x = db.product(id); if (!x) break; db.addToCart(id, el.dataset.size || x.sizes[0].label, 1, el.dataset.size ? '' : x.options?.[0]?.values?.[0]?.he || ''); refreshCart?.(); toast(`${t('added')}: ${x.name[getLang()]}`); el.textContent = el.classList.contains('up-go') ? (getLang() === 'he' ? '✓ נוסף לסל' : '✓ Added') : '✓'; el.disabled = true; break; }
+    case 'oil-later': closeModal(); break;
+    case 'added-add': { const x = db.product(id); if (!x) break; db.addToCart(id, el.dataset.size || x.sizes[0].label, 1, el.dataset.size ? '' : x.options?.[0]?.values?.[0]?.he || ''); refreshCart?.(); flyToCart(el.closest('.up-c, .up-deal')?.querySelector('img, video') || el, el); toast(`${t('added')}: ${S.itemName(x)}`); el.textContent = el.classList.contains('up-go') ? (getLang() === 'he' ? '✓ נוסף לסל' : '✓ Added') : '✓'; el.disabled = true; break; }
     case 'added-cart': closeModal(); openCart(); break;
     // Upgrade in place: the line just added gives way to the set, the bigger bottle or the bigger print.
-    case 'up-swap': { const to = db.product(el.dataset.to); if (!to) break; dropLine({ from: el.dataset.from, fsize: el.dataset.fsize, fopt: el.dataset.fopt || '' });
-      db.addToCart(to.id, el.dataset.size || to.sizes[0].label, 1, el.dataset.opt || ''); refreshCart?.(); closeModal(); openCart();
-      toast(getLang() === 'he' ? `שודרג: ${to.name.he}${el.dataset.size && to.sizes.length > 1 ? ` · ${el.dataset.size}` : ''}` : `Upgraded: ${to.name.en}`); break; }
+    case 'up-swap': { const to = db.product(el.dataset.to); if (!to) break; const n = dropLine({ from: el.dataset.from, fsize: el.dataset.fsize, fopt: el.dataset.fopt || '' }, true) || 1;
+      db.addToCart(to.id, el.dataset.size || to.sizes[0].label, n, el.dataset.opt || ''); refreshCart?.(); flyToCart(el.closest('.oln')?.querySelector('.up-di img, .up-di video') || el, el); closeModal();
+      toast(getLang() === 'he' ? `שודרג: ${S.itemName(to)}${el.dataset.size && to.sizes.length > 1 ? ` · ${el.dataset.size}` : ''}` : `Upgraded: ${to.name.en}`); break; }
     // Upgrade that needs a choice first (a bundle's oil): open it, and swap once it is added.
     case 'up-go': { swapPending = { from: el.dataset.from, fsize: el.dataset.fsize, fopt: el.dataset.fopt || '', to: el.dataset.to }; closeModal(); location.hash = '#/product/' + el.dataset.to; break; }
     case 'skin-ask-pick': { const f = $('form[data-form="add"]'); const c = f && $$('[data-input="skin"]', f).find((x) => x.value === el.dataset.v); closeModal(); if (c) { c.checked = true; c.dispatchEvent(new Event('change', { bubbles: true })); } f?.requestSubmit(); break; }
+    // Several free skins (one per device): pick up to that many in the reminder, then add them all at once.
+    case 'skin-ask-tog': { const w = el.closest('.ska'); const n = +w.dataset.n || 1; const on = el.getAttribute('aria-pressed') !== 'true'; if (on && $$('.ska-it[aria-pressed="true"]', w).length >= n) { toast(getLang() === 'he' ? `אפשר לבחור עד ${n} עיצובים מתנה · עוד עיצובים אפשר להוסיף בדף המוצר` : `Up to ${n} free designs`); break; } el.setAttribute('aria-pressed', String(on)); const k = $$('.ska-it[aria-pressed="true"]', w).length; const c = $('.ska-c', w); if (c) c.textContent = `${k}/${n}`; const g = $('.ska-go', w); if (g) g.disabled = !k; break; }
+    case 'skin-ask-done': { const w = el.closest('.ska'); const vs = $$('.ska-it[aria-pressed="true"]', w).map((b) => b.dataset.v); const f = $('form[data-form="add"]'); closeModal(); if (!f) break; $$('[data-input="skin"]', f).forEach((c) => { if (vs.includes(c.value) && !c.checked) { c.checked = true; c.dispatchEvent(new Event('change', { bubbles: true })); } }); f.requestSubmit(); break; }
     case 'skin-ask-skip': { const f = $('form[data-form="add"]'); closeModal(); if (f) { f.dataset.skinOk = '1'; f.requestSubmit(); } break; }
     case 'cart-edit': { const d = $('#drawer'); const on = !d.classList.contains('editing'); d.classList.toggle('editing', on); el.setAttribute('aria-pressed', String(on)); el.textContent = on ? (getLang() === 'he' ? 'סיום' : 'Done') : (getLang() === 'he' ? 'עריכה' : 'Edit'); if (!on) $$('[data-input="cart-sel"], [data-input="cart-all"]').forEach((c) => (c.checked = false)); cartSelCount(); break; }
     case 'cart-rmsel': { const idx = $$('[data-input="cart-sel"]:checked').map((c) => +c.value); if (!idx.length) break; const c = db.cart().filter((_, i) => !idx.includes(i)); db.saveCart(c); toast(getLang() === 'he' ? `${idx.length} פריטים הוסרו מהסל` : `${idx.length} removed`); if (!c.length) $('#drawer')?.classList.remove('editing'); else { $('#drawer')?.classList.add('editing'); const b2 = $('[data-action="cart-edit"]'); if (b2) { b2.textContent = getLang() === 'he' ? 'סיום' : 'Done'; b2.setAttribute('aria-pressed', 'true'); } } break; }
@@ -1145,12 +1192,23 @@ function optCard(el) {
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) im.animate([{ opacity: 0.2, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'ease-out' });
 }
 // The WhatsApp quote link names exactly what is chosen: version and scent / colour.
+// The free skins follow the version picked: one per device (three on the three-device bundle).
+function skinFreeSync(size) {
+  const f = pkForm(); const g = $('.sk-grid'); const p = f && db.product(f.dataset.id); if (!g || !p?.skins?.length) return;
+  size = size || f.querySelector('input[name="size"]:checked')?.value || f.querySelector('input[name="size"]')?.value; const n = S.skinFree(p, size);
+  if (+g.dataset.free === n) return; g.dataset.free = n;
+  const t1 = $('#sk-free'); if (t1) t1.textContent = S.skinFreeTxt(n);
+  const gb = $('.sk-gift .skg-t b'); if (gb) gb.textContent = S.skinGiftTxt(n);
+  const sm = $('.sk-gift:not(.done) .skg-t small'); if (sm) sm.textContent = S.skinGiftSub(n);
+  const c = $('[data-input="skin"]', g); if (c) c.dispatchEvent(new Event('change', { bubbles: true }));
+}
 function quoteLink() {
   const a = $('.q-size a.q-wa'); const f = a?.closest('form'); if (!f) return;
   const size = $$('input[name="size"][type="radio"]', f).length ? f.querySelector('input[name="size"]:checked')?.value : '';
   const he = getLang() === 'he'; const sur = f.querySelector('[data-input="surprise"]')?.checked;
   const picks = $$('[data-input="pick"]:checked:not([data-x])', f).map((c) => c.value); const xs = $$('[data-input="pick"][data-x]:checked', f).map((c) => c.value);
-  const more = (sur ? `\n${he ? 'ניחוחות: הפתיעו אותי' : 'Scents: surprise me'}` : picks.length ? `\n${he ? 'ניחוחות' : 'Scents'}: ${picks.join(', ')}` : '') + (xs.length ? `\n${he ? 'תמציות נוספות' : 'Extra scents'}: ${xs.join(', ')}` : '');
+  const sk = $$('[data-input="skin"]:checked', f).map((c) => c.value);
+  const more = (sur ? `\n${he ? 'ניחוחות: הפתיעו אותי' : 'Scents: surprise me'}` : picks.length ? `\n${he ? 'ניחוחות' : 'Scents'}: ${picks.join(', ')}` : '') + (xs.length ? `\n${he ? 'תמציות נוספות' : 'Extra scents'}: ${xs.join(', ')}` : '') + (sk.length ? `\n${he ? (sk.length > 1 ? 'טפטים' : 'טפט') : 'Skins'}: ${sk.join(', ')}` : '');
   a.href = a.dataset.base + encodeURIComponent(a.dataset.msg + S.quoteBits(size, f.querySelector('input[name="opt"]:checked')?.value) + more);
 }
 // ---- Bundle scents: the included ones, a swap when they are all picked, and extra scents priced by the version's bottle size ----
@@ -1226,6 +1284,7 @@ document.addEventListener('change', (e) => {
     barPrice();
     const pbox = $('.pick-groups'); if (pbox) setPicks(el.dataset.picks ? +el.dataset.picks : +pbox.dataset.base);
     if ($('.gx-pick')) showSkins();
+    skinFreeSync(el.value);
   }
   if (k === 'qv-size') {
     const w = el.closest('.qv'); const b = $('.qv-add', w); if (b) { b.dataset.size = el.value; b.classList.remove('done'); }
@@ -1233,14 +1292,15 @@ document.addEventListener('change', (e) => {
     const bt = $('.qv-bt', w); if (bt) { bt.hidden = !el.dataset.bottle; if (el.dataset.bottle) bt.src = el.dataset.bottle; }
   }
   if (k === 'skin') {
+    skinFreeSync();
     const he = getLang() === 'he'; const box = el.closest('.sk-grid'); const free = +box.dataset.free || 0; const each = +box.dataset.each || 0;
     const on = $$('[data-input="skin"]:checked', box); const extra = Math.max(0, on.length - free);
     $$('.sk', box).forEach((l) => l.removeAttribute('data-tag'));
     on.forEach((c, i) => c.closest('.sk').setAttribute('data-tag', i < free ? (he ? 'מתנה' : 'Free') : `+${money(each, getLang())}`));
     const n = $('#sk-n'); if (n) n.textContent = extra ? `${on.length} ${he ? 'עיצובים' : 'designs'} · +${money(extra * each, getLang())}` : on.length ? (he ? `${on.length === 1 ? 'עיצוב 1' : on.length + ' עיצובים'} · מתנה` : `${on.length} · free`) : '';
-    showSkins(el);
+    showSkins(el); quoteLink();
     // The gift banner names what was picked.
-    const g = $('.sk-gift'); if (g) { g.classList.toggle('done', on.length > 0); const sm = $('.skg-t small', g); if (sm) sm.textContent = on.length ? `${he ? 'נבחר' : 'Picked'}: ${on.map((c) => c.dataset.name || c.value).join(', ')}` : he ? 'בחרו עיצוב שילביש את המכשיר' : 'Pick a design to dress your device'; const bt = $('.skg-btn', g); if (bt) bt.textContent = on.length ? (he ? 'החלפת עיצוב' : 'Change design') : he ? 'בחירת עיצוב' : 'Choose design'; }
+    const g = $('.sk-gift'); if (g) { g.classList.toggle('done', on.length > 0); const sm = $('.skg-t small', g); if (sm) sm.textContent = on.length ? `${he ? 'נבחר' : 'Picked'}: ${on.map((c) => c.dataset.name || c.value).join(', ')}` : S.skinGiftSub(free); const bt = $('.skg-btn', g); if (bt) bt.textContent = on.length ? (he ? 'החלפת עיצוב' : 'Change design') : he ? 'בחירת עיצוב' : 'Choose design'; }
   }
   if (k === 'cart-all') { $$('[data-input="cart-sel"]').forEach((c) => (c.checked = el.checked)); cartSelCount(); }
   if (k === 'cart-sel') cartSelCount();
@@ -1309,8 +1369,8 @@ document.addEventListener('submit', async (e) => {
       else opt = (opt ? opt + ' · ' : '') + picks.join(', ');
     }
     // A device that comes with a free skin: if none was picked, ask once (pick one, or carry on and we send the favourite).
-    if (p.skins?.length && !d.getAll('skin').length && !f.dataset.skinOk) { modal(S.skinAsk(p)); return; }
-    const skins = d.getAll('skin').map((x) => clean(x, 40)).slice(0, 20); const freeSk = (p.skinsFree ?? 1) * qty; const extraSk = skins.slice(freeSk);
+    if (p.skins?.length && !d.getAll('skin').length && !f.dataset.skinOk) { modal(S.skinAsk(p, S.skinFree(p, d.get('size')))); return; }
+    const skins = d.getAll('skin').map((x) => clean(x, 40)).slice(0, 20); const freeSk = S.skinFree(p, d.get('size')) * qty; const extraSk = skins.slice(freeSk);
     if (p.skins?.length) opt = (opt ? opt + ' · ' : '') + (getLang() === 'he' ? (skins.length > 1 ? 'טפטים: ' : 'טפט: ') : 'Skins: ') + (skins.length ? skins.join(', ') : (getLang() === 'he' ? 'האהוב ביותר' : 'most loved'));
     if (p.glass?.upload) { const cap = clean($('#gl-cap2')?.value || '', 80); const fl = $('#gl-f2')?.files?.[0]; if (!fl) { $('#add-err').textContent = getLang() === 'he' ? 'נא לצרף את התמונה שתרצו להדפיס' : 'Please attach your photo'; $('.gl-upwrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } state.glFile = fl; opt = (opt ? opt + ' · ' : '') + (getLang() === 'he' ? 'קובץ: ' : 'File: ') + clean(fl.name, 60) + (cap ? ` · ${getLang() === 'he' ? 'כיתוב' : 'Text'}: ${cap}` : ''); }
     $('#add-err').textContent = '';
@@ -1322,7 +1382,8 @@ document.addEventListener('submit', async (e) => {
     if (p.glass && d.get('hang')) db.addToCart('glass-hangers', 'יחידה', qty, clean(d.get('hangc') || 'שחור', 20));
     if (extraSk.length && db.product('say-skin-extra')) db.addToCart('say-skin-extra', 'יחידה', extraSk.length, clean(extraSk.join(', '), 200));
     if (p.glass?.upload && state.glFile) { modal(S.glassFileNote()); return; }
-    modal(S.addedModal(p, d.get('size'), opt));
+    const wait = flyToCart(galleryShot() || $('.gx img'), e.submitter || $('.bb-go') || btn); if (btn) btn.disabled = true;
+    setTimeout(() => { if (btn) btn.disabled = false; if (location.hash.startsWith('#/product/' + p.id)) modal(S.addedModal(p, d.get('size'), opt)); }, wait);
   }
   if (kind === 'club') {
     const email = clean(f.email.value, 120);
