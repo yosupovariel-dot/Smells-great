@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261222230420';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261222230420';
-import { CATEGORIES } from './data.js?v=261222230420';
-import * as db from './db.js?v=261222230420';
-import * as S from './views-shop.js?v=261222230420';
-import * as Lg from './views-legal.js?v=261222230420';
-import * as A from './views-admin.js?v=261222230420';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261226202741';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261226202741';
+import { CATEGORIES } from './data.js?v=261226202741';
+import * as db from './db.js?v=261226202741';
+import * as S from './views-shop.js?v=261226202741';
+import * as Lg from './views-legal.js?v=261226202741';
+import * as A from './views-admin.js?v=261226202741';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -195,6 +195,15 @@ function fitPhotoRail(behavior) {
   const d = Math.min(r.top - hb, Math.max(0, q.bottom - low)); if (Math.abs(d) > 2) window.scrollTo({ top: scrollY + d, behavior });
   return true;
 }
+// Gallery slides on show: a colour pick hides the other colours' photos.
+const visSlides = (sw = $('.gx-track')) => (sw ? $$('.gx-slide', sw).filter((x) => !x.hidden) : []);
+function colourSlides(c) {
+  const sw = $('.gx-track'); if (!sw || !$('.gx-slide[data-col]:not([data-col=""])', sw)) return null;
+  const vis0 = visSlides(sw); const cur = vis0[Math.round(Math.abs(sw.scrollLeft) / (sw.clientWidth || 1))]; const ang = cur?.dataset.ang;
+  $$('.gx-slide[data-i]', sw).forEach((f) => { f.hidden = !!f.dataset.col && f.dataset.col !== c; const t = $(`.gx-thumbs button[data-i="${f.dataset.i}"]`); if (t) t.hidden = f.hidden; });
+  const vis = visSlides(sw).filter((x) => x.dataset.i); const n = $('#pg-t'); if (n) n.textContent = vis.length;
+  return (ang && vis.find((f) => f.dataset.col === c && f.dataset.ang === ang)) || vis.find((f) => f.dataset.col === c) || vis[0] || null;
+}
 function goSlide(f, page = false) {
   const sw = $('.gx-track'); if (!f || !sw) return;
   const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
@@ -277,7 +286,7 @@ function pinchZoom(box, viewer) {
 }
 function openViewer(el) {
   const he = getLang() === 'he'; const track = el.closest('.gx-track');
-  const imgs = track ? $$('.gx-slide img[data-action="zoom"]', track) : [el];
+  const imgs = track ? $$('.gx-slide:not([hidden]) img[data-action="zoom"]', track) : [el];
   const at = Math.max(0, imgs.indexOf(el)); const n = imgs.length;
   const full = (i) => i.dataset.full || (i.getAttribute('src') || '').replace(/-sm\.webp$/, '.webp');
   const arr = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -417,6 +426,7 @@ function route() {
   const parts = (location.hash.slice(2) || '').split('/').map(decodeURIComponent);
   const [a, b] = parts;
   const isBO = ['admin', 'orders', 'courier'].includes(a);
+  document.body.classList.toggle('is-home', !a); // the home header floats over the hero photo
   document.body.classList.remove('cart-open'); closeModal(); closeSearch();
   if (isBO) {
     if (!db.can(STAFF[a])) { state.authTab = 'login'; location.hash = '#/account'; return; }
@@ -462,13 +472,13 @@ function route() {
     // Counter and thumbnails follow the photo; when the swipe settles, the photo picks its choice.
     let last = 0, tm;
     const mark = (i) => {
-      const n = $('#pg-n'); if (n) n.textContent = i + 1;
+      const n = $('#pg-n'); if (n) n.textContent = Math.max(0, visSlides(sw).filter((x) => x.dataset.i).findIndex((x) => +x.dataset.i === i)) + 1;
       const rail = $('.gx-thumbs'); if (!rail) return;
-      const bs = $$('button', rail); bs.forEach((x, k) => x.setAttribute('aria-pressed', k === i));
-      const b = bs[i]; if (b && rail.scrollWidth > rail.clientWidth + 2) { const r = b.getBoundingClientRect(), rr = rail.getBoundingClientRect(); rail.scrollBy({ left: r.left + r.width / 2 - (rr.left + rr.width / 2), behavior: 'smooth' }); }
+      const bs = $$('button', rail); bs.forEach((x) => x.setAttribute('aria-pressed', +x.dataset.i === i));
+      const b = bs.find((x) => +x.dataset.i === i); if (b && rail.scrollWidth > rail.clientWidth + 2) { const r = b.getBoundingClientRect(), rr = rail.getBoundingClientRect(); rail.scrollBy({ left: r.left + r.width / 2 - (rr.left + rr.width / 2), behavior: 'smooth' }); }
     };
     sw.addEventListener('scroll', () => {
-      const f = $$('.gx-slide', sw)[Math.round(Math.abs(sw.scrollLeft) / sw.clientWidth)];
+      const f = visSlides(sw)[Math.round(Math.abs(sw.scrollLeft) / sw.clientWidth)];
       if (f?.dataset.i && +f.dataset.i !== last) { last = +f.dataset.i; mark(last); }
       sw.closest('.gx')?.classList.toggle('on-pick', !!f?.classList.contains('gx-pick')); // its own caption takes the counter's place
       clearTimeout(tm); tm = setTimeout(() => { if (Date.now() - choiceMove > 1200) pickFromSlide(f); }, 160);
@@ -760,10 +770,10 @@ window.addEventListener('hashchange', () => { if ($('#nav')?.classList.contains(
 
 // ---------- Modal ----------
 let releaseModal;
-function modal(tpl) { closeModal(); const w = document.createElement('div'); w.id = 'modal'; render(w, tpl); document.body.append(w); releaseModal = trapFocus(w.firstElementChild, escModal); }
+function modal(tpl) { closeModal(true); const w = document.createElement('div'); w.id = 'modal'; render(w, tpl); document.body.append(w); releaseModal = trapFocus(w.firstElementChild, escModal); lockPage(); }
 // Escape closes the top layer first (a scent's quick view, the all-scents window), then the sheet.
 function escModal() { const top = $$('#modal .ao-bg, #modal .qv-bg').pop(); if (top) closeLayer(top); else closeModal(); }
-function closeModal() { $('#modal')?.remove(); releaseModal?.(); releaseModal = null; }
+function closeModal(keep) { const had = !!$('#modal'); $('#modal')?.remove(); releaseModal?.(); releaseModal = null; if (had && !keep && !document.body.classList.contains('cart-open') && !$('#promo')) unlockPage(); }
 
 // ---------- Events (delegated; no inline handlers → strict CSP) ----------
 document.addEventListener('click', async (e) => {
@@ -858,11 +868,13 @@ document.addEventListener('click', async (e) => {
     case 'slide-step': showSlide(slideIdx + +el.dataset.d); clearInterval(slideTimer); break;
     case 'thumb': goSlide($(`.gx-slide[data-i="${+el.dataset.i}"]`)); break;
     // Gallery arrows step through the photos in place; the expand button opens the photo in view full screen.
-    case 'pg-step': { const n = $$('.gx-slide[data-i]').length; const cur = +($('#pg-n')?.textContent || 1) - 1; goSlide($(`.gx-slide[data-i="${(cur + +el.dataset.d + n) % n}"]`)); break; }
-    case 'pg-zoom': { const i = +($('#pg-n')?.textContent || 1) - 1; $(`.gx-slide[data-i="${i}"] img[data-action="zoom"]`)?.click(); break; }
+    case 'pg-step': { const v = visSlides().filter((x) => x.dataset.i); const n = v.length; if (!n) break; const cur = +($('#pg-n')?.textContent || 1) - 1; goSlide(v[(cur + +el.dataset.d + n) % n]); break; }
+    case 'pg-zoom': { const i = +($('#pg-n')?.textContent || 1) - 1; $('img[data-action="zoom"]', visSlides().filter((x) => x.dataset.i)[i] || document.createElement('i'))?.click(); break; }
     // Business quote: open a device, step quantities, add, review and send.
-    case 'qt-open': { modal(S.quoteModal(el.dataset.pid, qk())); break; }
-    case 'qm-step': { const o = $('#qm-n'); if (!o) break; const n = Math.max(1, Math.min(99, (+o.dataset.n || 1) + +el.dataset.d)); o.dataset.n = n; o.textContent = n; break; }
+    case 'qt-open': { modal(S.quoteModal(el.dataset.pid, qk())); qmWire(); break; }
+    case 'qm-step': { const g = $('.qm-gal'); const v = qmVis(); if (!g || !v.length) break; const i = qmAt(); qmGo(v[(i + +el.dataset.d + v.length) % v.length]); break; }
+    case 'qm-th': { const f = $(`.qm-s[data-i="${el.dataset.i}"]`); if (f) qmGo(f); break; }
+    case 'qm-step-n': { const o = $('#qm-n'); if (!o) break; const n = Math.max(1, Math.min(99, (+o.dataset.n || 1) + +el.dataset.d)); o.dataset.n = n; o.textContent = n; break; }
     case 'qt-add': { const k = qk(); const box = el.closest('.qm'); const n = +$('#qm-n')?.dataset.n || 1; const opt = $('input[name="qm-c"]:checked', box)?.value || '';
       S.qtAdd(k, { k: 'dev', pid: el.dataset.pid, opt, qty: n }); closeModal(); qtRefresh(true); toast(getLang() === 'he' ? `נוסף להצעת המחיר · ${db.product(el.dataset.pid)?.name.he} × ${n}` : 'Added to your quote'); break; }
     case 'qo-step': { const row = el.closest('.qo'); if (!row) break; const n = Math.max(1, Math.min(40, (+row.dataset.n || 1) + +el.dataset.d)); row.dataset.n = n;
@@ -1004,9 +1016,21 @@ function keepFocus(sel) { setTimeout(() => { const i = $(sel); if (i && document
 // Show the gallery picture of the chosen option / version (or put it in the first photo if the gallery lacks it).
 function jumpToImg(src) {
   if (galleryPick) return; // the customer is already looking at it
-  const want = bare(src); const slides = $$('.gx-slide[data-i]'); let f = slides.find((x) => bare($('img[data-action="zoom"]', x)?.getAttribute('src')) === want);
+  const want = bare(src); const slides = $$('.gx-slide[data-i]').filter((x) => !x.hidden); let f = slides.find((x) => bare($('img[data-action="zoom"]', x)?.getAttribute('src')) === want);
   if (!f && slides[0]) { const im = $('img[data-action="zoom"]', slides[0]); im.src = src; im.removeAttribute('data-full'); const t = $('.gx-thumbs button[data-i="0"] img'); if (t) t.src = /-sm\.webp$/.test(t.getAttribute('src') || '') ? src.replace(/\.webp$/, '-sm.webp') : src; f = slides[0]; }
   choiceMove = Date.now(); goSlide(f);
+}
+// Quote popup photos: one uncropped photo at a time, thumbnails below; a colour pick shows that colour's photos.
+const qmVis = () => $$('.qm-s').filter((f) => !f.hidden);
+const qmAt = () => { const g = $('.qm-gal'); const v = qmVis(); if (!g || !v.length) return 0; return Math.max(0, Math.min(v.length - 1, Math.round(Math.abs(g.scrollLeft) / (g.clientWidth || 1)))); };
+function qmMark() { const v = qmVis(); const f = v[qmAt()]; $$('.qm-ths button').forEach((b) => b.setAttribute('aria-pressed', String(!!f && b.dataset.i === f.dataset.i))); }
+function qmGo(f, instant) { const g = $('.qm-gal'); if (!g || !f) return; g.scrollTo({ left: f.offsetLeft - g.offsetLeft, behavior: instant || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); setTimeout(qmMark, instant ? 0 : 380); }
+function qmWire() { const g = $('.qm-gal'); if (!g) return; let tm; g.addEventListener('scroll', () => { clearTimeout(tm); tm = setTimeout(qmMark, 90); }, { passive: true }); }
+function qmColour(c) {
+  const g = $('.qm-gal'); if (!g || !$('.qm-s[data-col]:not([data-col=""])', g)) return;
+  const cur = qmVis()[qmAt()]; const ang = cur?.dataset.ang;
+  $$('.qm-s', g).forEach((f) => { f.hidden = !!f.dataset.col && f.dataset.col !== c; const b = $(`.qm-ths button[data-i="${f.dataset.i}"]`); if (b) b.hidden = f.hidden; });
+  const v = qmVis(); qmGo((ang && v.find((f) => f.dataset.col === c && f.dataset.ang === ang)) || v.find((f) => f.dataset.col === c) || v[0], true);
 }
 // Business quote: which page (rental / wholesale), and keep the bar, the tile counts and the scent rows in step with it.
 function qoAll() { $('.qo-list.clip')?.classList.remove('clip'); const b = $('.qo-more'); if (b) b.hidden = true; }
@@ -1267,7 +1291,8 @@ document.addEventListener('change', (e) => {
     const now = $('.pp-now'), was = $('.pp-was'), w = +el.dataset.was || 0;
     if (now) now.textContent = fmt(+el.dataset.price);
     if (was) { was.hidden = !w; $('s', was).textContent = w ? fmt(w) : ''; }
-    const sl = $('.pp-sale'); if (sl) { sl.hidden = !el.dataset.sale || !+el.dataset.save; sl.textContent = +el.dataset.save ? (getLang() === 'he' ? `${el.dataset.save}% הנחה` : `${el.dataset.save}% off`) : ''; }
+    const sl = $('.pp-sale'); if (sl) { sl.hidden = !el.dataset.sale || !+el.dataset.save; const st = $('.pp-st', sl); if (st) st.textContent = +el.dataset.save ? (getLang() === 'he' ? `מחיר מועדון · ${el.dataset.save}%-` : `Club price · ${el.dataset.save}% off`) : ''; }
+    const pc = $('.pp-club'); if (pc) { pc.hidden = !el.dataset.club; const v = $('.pp-cv', pc); if (v) v.textContent = el.dataset.club || ''; }
     // Oils: the size is named next to the price (and its bottle photo is shown, below).
     $$('.szs-l').forEach((x) => (x.textContent = el.value));
     const k = $('.ml10'); if (k) k.hidden = !/^10\s*מ"ל$|^10\s*ml$/i.test(el.value.trim());
@@ -1319,10 +1344,13 @@ document.addEventListener('change', (e) => {
     if (!custom) { const r = $(`.gl-sizes[data-shape="${el.value}"] input[name="size"]`); if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } }
     barPrice();
   }
+  if (k === 'qm-c') { qmColour(el.value); return; }
   if (k === 'opt') {
     const sz = recolour() && $('input[name="size"]:checked');
     const img = sz ? colourImg(sz) || sz.dataset.img : el.dataset.img;
-    if (img) jumpToImg(img); optCard(el); quoteLink();
+    const cf = colourSlides(el.value);
+    if (cf && !galleryPick) { choiceMove = Date.now(); goSlide(cf); } else if (img) jumpToImg(img);
+    optCard(el); quoteLink();
     // A skin already picked: dress the device in the new colour.
     if ($('.gx-pick')) showSkins();
   }
@@ -1393,7 +1421,7 @@ document.addEventListener('submit', async (e) => {
   if (kind === 'club-join') {
     const he = getLang() === 'he'; const err = $('.cc-err', f); const v = (n) => clean(f.elements[n].value, 160);
     const d = { name: v('name'), phone: normPhone(v('phone')), email: v('email'), password: f.elements.password.value };
-    const chk = [['name', valid.name(d.name), he ? 'נא למלא שם מלא' : 'Please enter your name'], ['phone', valid.phone(d.phone), he ? 'מספר טלפון נייד לא תקין' : 'Invalid mobile number'], ['email', valid.email(d.email), he ? 'כתובת אימייל לא תקינה' : 'Invalid email'], ['password', valid.password(d.password), he ? 'הסיסמה צריכה לפחות 6 תווים' : 'Password: at least 6 characters']];
+    const chk = [['name', valid.name(d.name), he ? 'נא למלא שם מלא' : 'Please enter your name'], ['phone', valid.phone(d.phone), he ? 'מספר טלפון נייד לא תקין' : 'Invalid mobile number'], ['email', valid.email(d.email), he ? 'כתובת אימייל לא תקינה' : 'Invalid email'], ['password', valid.password(d.password), he ? 'הסיסמה צריכה לפחות 6 תווים' : 'Password: at least 6 characters'], ['password2', !f.elements.password2 || f.elements.password2.value === d.password, he ? 'הסיסמאות לא תואמות — הקלידו את אותה סיסמה בשני השדות' : 'The passwords don’t match']];
     chk.forEach(([n, ok]) => f.elements[n].toggleAttribute('aria-invalid', !ok));
     const bad = chk.find(([, ok]) => !ok);
     if (bad) { err.textContent = bad[2]; f.elements[bad[0]].focus(); return; }

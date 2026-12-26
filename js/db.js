@@ -1,9 +1,9 @@
 // Data layer. Currently backed by browser storage (demo / preview mode).
 // Every function here maps 1:1 to a future server API endpoint — swap the bodies for fetch() calls
 // when hosting is connected. Never trust the client for prices/roles in production: the server must re-validate.
-import { SEED_PRODUCTS } from './data.js?v=261222230420';
-import * as api from './api.js?v=261222230420';
-import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261222230420';
+import { SEED_PRODUCTS } from './data.js?v=261226202741';
+import * as api from './api.js?v=261226202741';
+import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261226202741';
 
 const K = (k) => 'say9_' + k;
 const read = (k, d) => { try { const v = localStorage.getItem(K(k)); return v ? JSON.parse(v) : d; } catch { return d; } };
@@ -288,9 +288,18 @@ export function addToCart(pid, size, qty = 1, opt = '') {
   l ? (l.qty = Math.min(99, l.qty + qty)) : c.push({ pid, size, qty, opt });
   saveCart(c);
 }
+// Discounts belong to the club: a size with a before-sale ("was") price costs that regular price to guests
+// and the sale price to signed-in members. Wholesale accounts keep their own prices.
+export const isMember = (u = me()) => !!u && u.role !== 'wholesale';
+export const clubPrice = (p, s = p?.sizes?.[0]) => (p && s && s.label === p.sizes[0]?.label && s.price > 0 && p.was > s.price ? s.price : 0);
+export function sizePrice(p, s, user = me()) {
+  if (!s) return 0;
+  if (user?.role === 'wholesale' && s.wholesale) return s.wholesale;
+  return clubPrice(p, s) && !isMember(user) ? p.was : s.price;
+}
 export function priceOf(p, sizeLabel, user = me()) {
   const s = p.sizes.find((x) => x.label === sizeLabel) || p.sizes[0];
-  return user?.role === 'wholesale' && s.wholesale ? s.wholesale : s.price;
+  return sizePrice(p, s, user);
 }
 // Club points: earn 1 point per ₪1 paid; every 100 points = ₪10 off (max 50% of the order).
 export const POINT_VALUE = 0.1;
@@ -301,6 +310,8 @@ export const usingPoints = () => usePts;
 export function cartTotals(user = me()) {
   const lines = cart().map((l) => { const p = product(l.pid); return p ? { ...l, p, price: priceOf(p, l.size, user) } : null; }).filter(Boolean);
   const subtotal = lines.reduce((a, l) => a + l.price * l.qty, 0);
+  // What a guest would save on this bag by joining the club (club prices on sale items).
+  const clubSave = isMember(user) || user?.role === 'wholesale' ? 0 : lines.reduce((a, l) => { const s = l.p.sizes.find((x) => x.label === l.size); const c = clubPrice(l.p, s); return a + (c ? (l.price - c) * l.qty : 0); }, 0);
   const discount = user && user.firstOrderDiscount && user.role !== 'wholesale' ? Math.round(subtotal * 0.15) : 0;
   const avail = user && user.role !== 'wholesale' ? pointsOf(user) : 0;
   const maxRedeem = Math.floor(((subtotal - discount) * 0.5) / (POINT_VALUE * 100)) * 100;
@@ -308,7 +319,7 @@ export function cartTotals(user = me()) {
   const pointsOff = Math.round(pointsUsed * POINT_VALUE);
   const net = subtotal - discount - pointsOff;
   const shipping = !lines.length || net >= FREE_SHIP ? 0 : SHIP_COST;
-  return { lines, subtotal, discount, pointsAvail: avail, pointsUsed, pointsOff, shipping, total: net + shipping };
+  return { lines, subtotal, clubSave, discount, pointsAvail: avail, pointsUsed, pointsOff, shipping, total: net + shipping };
 }
 
 // ---------- Orders ----------
