@@ -1,8 +1,8 @@
-import { html, raw, money, monthKey, pct, PHONE_INTL } from './util.js?v=261226202741';
-import { L, getLang } from './i18n.js?v=261226202741';
-import { CATEGORIES, scentOf, STRENGTHS, NOTES } from './data.js?v=261226202741';
-import * as db from './db.js?v=261226202741';
-import { media, statusLabel, small, subName, lineMedia, itemName } from './views-shop.js?v=261226202741';
+import { html, raw, money, monthKey, pct, PHONE_INTL } from './util.js?v=261226205858';
+import { L, getLang } from './i18n.js?v=261226205858';
+import { CATEGORIES, scentOf, STRENGTHS, NOTES } from './data.js?v=261226205858';
+import * as db from './db.js?v=261226205858';
+import { media, statusLabel, small, subName, lineMedia, itemName, smartHit, snorm, matchProduct } from './views-shop.js?v=261226205858';
 
 const he = () => getLang() === 'he';
 const T = (h, e) => (he() ? h : e);
@@ -215,9 +215,10 @@ export function palette(q = '') {
 
 export function boSearch(q) {
   q = String(q || '').trim().toLowerCase(); if (q.length < 2) return '';
-  const os = db.orders().filter((o) => (String(o.num) + ' ' + o.customer.name + ' ' + o.customer.phone).toLowerCase().includes(q)).slice(0, 5);
-  const ps = can('admin') ? db.products().filter((p) => (p.name.he + ' ' + p.name.en).toLowerCase().includes(q)).slice(0, 4) : [];
-  const us = can('admin') ? db.users().filter((u) => (u.name + ' ' + u.email + ' ' + (u.phone || '')).toLowerCase().includes(q)).slice(0, 4) : [];
+  const sq = snorm(q); const hit = (txt) => smartHit(snorm(txt), sq) > 0;
+  const os = db.orders().filter((o) => hit(String(o.num) + ' ' + o.customer.name + ' ' + o.customer.phone)).slice(0, 5);
+  const ps = can('admin') ? db.products().filter((p) => matchProduct(p, q)).slice(0, 4) : [];
+  const us = can('admin') ? db.users().filter((u) => hit(u.name + ' ' + u.email + ' ' + (u.phone || ''))).slice(0, 4) : [];
   if (!os.length && !ps.length && !us.length) return html`<p class="bo-r-empty">${T('לא נמצאו תוצאות', 'No results')}</p>`;
   return html`${os.length ? html`<p class="bo-r-h">${T('הזמנות', 'Orders')}</p>${os.map((o) => html`<button data-action="order-view" data-id="${o.id}">#${o.num} · ${o.customer.name}<small>${m(o.total)} · ${statusLabel(o.status)}</small></button>`)}` : ''}
     ${ps.length ? html`<p class="bo-r-h">${T('מוצרים', 'Products')}</p>${ps.map((p) => html`<button data-action="edit-product" data-id="${p.id}">${L(p.name)}<small>${L(CATEGORIES.find((c) => c.id === p.cat))}</small></button>`)}` : ''}
@@ -424,7 +425,7 @@ export function productsAdmin(cat = '', q = '', pv = 'grid', lim = 0) {
   const all = db.products();
   let list = all;
   if (cat) list = list.filter((p) => p.cat === cat);
-  if (q) list = list.filter((p) => (p.name.he + p.name.en + p.id).toLowerCase().includes(q.toLowerCase()));
+  if (q) list = list.filter((p) => matchProduct(p, q) || p.id.includes(q.toLowerCase()));
   const per = 24; const shownN = Math.max(per, lim || 0); const full = list; list = list.slice(0, shownN);
   const stockCls = (p) => (p.quote ? '' : p.stock === 0 ? 'out' : p.stock <= 12 ? 'low' : 'ok');
   const range = (p) => { const ps = p.sizes.map((s) => s.price).filter(Boolean); return !ps.length ? T('הצעת מחיר', 'Quote') : Math.min(...ps) === Math.max(...ps) ? m(ps[0]) : `${m(Math.min(...ps))} – ${m(Math.max(...ps))}`; };
@@ -509,7 +510,7 @@ export function usersAdmin(q = '', tab = '', lim = 0) {
   ];
   const g = segs.find((x) => x[0] === tab) || segs[0];
   let list = all.filter(g[2]);
-  if (q) list = list.filter((u) => (u.name + u.email + (u.phone || '') + (u.biz || '')).toLowerCase().includes(q.toLowerCase()));
+  if (q) list = list.filter((u) => smartHit(snorm(u.name + ' ' + u.email + ' ' + (u.phone || '') + ' ' + (u.biz || '')), snorm(q)) > 0);
   list.sort((a, b) => tot(b) - tot(a));
   const per = 30; const shown = list.slice(0, Math.max(per, lim || 0));
   const buyers = all.filter((u) => st[u.id]); const back = buyers.filter((u) => st[u.id].n >= 2).length;
@@ -596,7 +597,7 @@ export function ordersBoard(state) {
   let list = db.orders();
   const months = [...new Set(list.map((o) => monthKey(o.date)))];
   if (month !== 'all') list = list.filter((o) => monthKey(o.date) === month);
-  if (q) list = list.filter((o) => (o.num + ' ' + o.customer.name + ' ' + o.customer.phone + ' ' + o.customer.city).toLowerCase().includes(q.toLowerCase()));
+  if (q) list = list.filter((o) => smartHit(snorm(o.num + ' ' + o.customer.name + ' ' + o.customer.phone + ' ' + o.customer.city), snorm(q)) > 0);
   const counts = Object.fromEntries(db.STATUSES.map((s) => [s, list.filter((o) => o.status === s).length]));
   const shownAll = status ? list.filter((o) => o.status === status) : list;
   const shown = shownAll.slice(0, 150);

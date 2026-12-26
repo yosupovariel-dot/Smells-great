@@ -1,9 +1,9 @@
 // Data layer. Currently backed by browser storage (demo / preview mode).
 // Every function here maps 1:1 to a future server API endpoint — swap the bodies for fetch() calls
 // when hosting is connected. Never trust the client for prices/roles in production: the server must re-validate.
-import { SEED_PRODUCTS } from './data.js?v=261226202741';
-import * as api from './api.js?v=261226202741';
-import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261226202741';
+import { SEED_PRODUCTS } from './data.js?v=261226205858';
+import * as api from './api.js?v=261226205858';
+import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261226205858';
 
 const K = (k) => 'say9_' + k;
 const read = (k, d) => { try { const v = localStorage.getItem(K(k)); return v ? JSON.parse(v) : d; } catch { return d; } };
@@ -283,7 +283,10 @@ export const clubList = () => read('club', []);
 // ---------- Cart ----------
 export const cart = () => read('cart', []);
 export const saveCart = (c) => { write('cart', c); document.dispatchEvent(new CustomEvent('cart')); };
+// 5 litre oils belong to wholesale accounts: a regular shopper sees the size but is sent to open a wholesale account.
+export const wsOnly = (p, s) => !!p && p.cat === 'oils' && !p.picks && /^5\s*ליטר/.test(typeof s === 'string' ? s : s?.label || '');
 export function addToCart(pid, size, qty = 1, opt = '') {
+  if (wsOnly(product(pid), size) && me()?.role !== 'wholesale') return false;
   const c = cart(); const l = c.find((x) => x.pid === pid && x.size === size && (x.opt || '') === opt);
   l ? (l.qty = Math.min(99, l.qty + qty)) : c.push({ pid, size, qty, opt });
   saveCart(c);

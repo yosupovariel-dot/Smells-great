@@ -1,7 +1,7 @@
-import { html, raw, esc, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261226202741';
-import { t, L, getLang } from './i18n.js?v=261226202741';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261226202741';
-import * as db from './db.js?v=261226202741';
+import { html, raw, esc, money, valid, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261226205858';
+import { t, L, getLang } from './i18n.js?v=261226205858';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261226205858';
+import * as db from './db.js?v=261226205858';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -28,6 +28,10 @@ const active = () => db.products().filter((p) => p.active !== false && !p.addon)
 const priced = (p) => p.sizes.filter((s) => s.price > 0);
 // The price this shopper pays: members get the club price; a wholesale account's retail reference is the regular price.
 const shopPrice = (p, s) => db.sizePrice(p, s, db.me()?.role === 'wholesale' ? null : db.me());
+// 5 litre oils: shown to everyone, bought by wholesale accounts — a regular shopper is sent to open one.
+export const wsGate = (p, s) => db.wsOnly(p, s) && db.me()?.role !== 'wholesale';
+const wsCta = () => (db.me()?.wsRequest ? T('בקשת הסיטונאות שלכם בבדיקה — נעדכן כשהחשבון יאושר.', 'Your wholesale request is being reviewed — we will let you know.') : T('5 ליטר זמין לבעלי חשבון סיטונאי, במחיר סיטונאי.', '5 L is for wholesale accounts, at wholesale prices.'));
+const wsBtn = () => (db.me()?.wsRequest ? '' : html`<a class="ws-go" href="#/account/ws" data-action="modal-close">${T('הרשמה כסיטונאי', 'Open a wholesale account')} <span aria-hidden="true">←</span></a>`);
 const minPrice = (p, ws) => { const l = priced(p); return l.length ? Math.min(...l.map((s) => (ws && s.wholesale ? s.wholesale : shopPrice(p, s)))) : 0; };
 // Club price mark: a crown on every discounted item. Guests see what members pay; members see that they're getting it.
 const CR = '<svg class="cr" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 8.2l4.6 3.9L12 5l4.2 7.1 4.6-3.9-1.9 10.3H5.1z"/><path d="M5.2 20.6h13.6"/></svg>';
@@ -129,19 +133,21 @@ const ICON = {
   dot: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg>',
 };
 const ic = (k) => raw(ICON[k]);
+const quick = (p, pill, icon) => html`<div class="qa qa-alt"><button type="button" class="qa-pill" data-action="qb-open" data-id="${p.id}" tabindex="-1" aria-hidden="true">${ic(icon)}<span>${pill}</span></button><button type="button" class="qa-add" data-action="qb-open" data-id="${p.id}" aria-haspopup="dialog">${ic('cart')}<span>${T('הוספה לסל', 'Add to bag')}</span></button></div>`;
 const choose = (p, pill, icon, cta) => html`<div class="qa qa-alt"><a class="qa-pill" href="#/product/${p.id}" tabindex="-1" aria-hidden="true">${ic(icon)}<span>${pill}</span></a><a class="qa-add" href="#/product/${p.id}">${ic('cart')}<span>${cta}</span></a></div>`;
 function buyRow(p) {
   if (p.quote || !priced(p).length) return choose(p, T('הצעה בוואטסאפ', 'Quote on WhatsApp'), 'chat', T('לפרטים ומחיר', 'Details & price'));
   if (p.glass) return choose(p, T('4 צורות לבחירה', '4 shapes'), 'frame', T('לבחירת מידה', 'Choose a size'));
   if (p.picks && picksVary(p)) return choose(p, T(`${p.sizes.length} הרכבים לבחירה`, `${p.sizes.length} versions`), 'layers', T('לבחירת המארז', 'Choose your bundle'));
   if (p.picks) return choose(p, p.picks === 1 ? T('ניחוח לבחירה', 'Pick a scent') : T(`${p.picks} ריחות לבחירה`, `${p.picks} scents to pick`), 'bottle', p.cat === 'bundles' ? T('לבחירת המארז', 'Choose your bundle') : T('לבחירת הריחות', 'Choose scents'));
-  if (p.sizes.length > 1) return choose(p, T(`${p.sizes.length} גדלים לבחירה`, `${p.sizes.length} sizes`), 'bottle', T('לבחירת גודל', 'Choose a size'));
+  if (p.sizes.length > 1) return quick(p, T(`${p.sizes.length} גדלים לבחירה`, `${p.sizes.length} sizes`), 'bottle');
   const o = p.options?.[0];
   if (o && o.values.length > 1) {
     const scent = o.name?.he === 'ניחוח';
-    return choose(p, scent ? T(`${o.values.length} ניחוחות לבחירה`, `${o.values.length} scents`) : T(`${o.values.length} צבעים לבחירה`, `${o.values.length} colours`), scent ? 'bottle' : 'dot', scent ? T('לבחירת ניחוח', 'Choose a scent') : T('לבחירת צבע', 'Choose a colour'));
+    const pill = scent ? T(`${o.values.length} ניחוחות לבחירה`, `${o.values.length} scents`) : T(`${o.values.length} צבעים לבחירה`, `${o.values.length} colours`);
+    return p.skins?.length ? choose(p, pill, 'dot', T('לבחירת צבע וטפט מתנה', 'Colour & free skin')) : quick(p, pill, scent ? 'bottle' : 'dot');
   }
-  return html`<div class="qa" data-id="${p.id}"><div class="qa-q" role="group" aria-label="${t('qty')}"><button type="button" data-action="qa-step" data-d="1" aria-label="${t('increase')}">+</button><output class="qa-n" aria-live="polite">1</output><button type="button" data-action="qa-step" data-d="-1" aria-label="${t('decrease')}">−</button></div>
+  return html`<div class="qa" data-id="${p.id}"><div class="qa-q" role="group" aria-label="${t('qty')}"><button type="button" data-action="qa-step" data-d="1" aria-label="${t('increase')}">+</button><input class="qa-n" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="1" data-input="qty-n" aria-label="${t('qty')}"><button type="button" data-action="qa-step" data-d="-1" aria-label="${t('decrease')}">−</button></div>
     <button type="button" class="qa-add" data-action="quick-add" data-id="${p.id}">${ic('cart')}<span>${T('הוספה לסל', 'Add to bag')}</span></button></div>`;
 }
 
@@ -384,7 +390,7 @@ export function shop(cat, q = '', sort = 'pop', sub = '', f = {}) {
   if (f.sub2 && cat && (db.SITE.subs?.[CATEGORIES.find((x) => x.id === cat)?.he] || []).includes(f.sub2)) list = list.filter((p) => p.sub === f.sub2);
   if (cat) list = list.filter((p) => p.cat === cat);
   if (sub) list = list.filter((p) => p.sub === sub);
-  if (q) list = list.filter((p) => matchProduct(p, q));
+  if (q) { const sc = list.map((p) => [p, matchProduct(p, q)]); const best = Math.max(0, ...sc.map((x) => x[1])); list = sc.filter(([, v]) => v && v === best).map(([p]) => p); }
   if (sort === 'low') list.sort((a, b) => minPrice(a) - minPrice(b));
   if (sort === 'high') list.sort((a, b) => minPrice(b) - minPrice(a));
   if (sort === 'name') list.sort((a, b) => L(a.name).localeCompare(L(b.name), getLang()));
@@ -442,6 +448,7 @@ export function shop(cat, q = '', sort = 'pop', sub = '', f = {}) {
       <section class="oz-worlds oz2" aria-labelledby="oz-w"><header class="oz2-h"><p class="oz2-k">${T('שלב שני · בחירה לפי קטגוריה', 'Step two · choose a world')}</p><h2 id="oz-w">${T('ריחות מוכרים, חוויות אהובות.', 'Familiar scents, favourite places.')}</h2><p>${T('גלו את הניחוחות בהשראת המלונות, הרשתות והבשמים שאתם אוהבים.', 'Discover scents inspired by the hotels, stores and perfumes you love.')}</p></header>
         <div class="ozw-grid">${worlds.map(({ s2, h, n }) => html`<a class="ozw" href="#/shop/oils/${encodeURIComponent(s2)}"><span class="ozw-img"><img src="${small(subImg('oils', s2))}" alt="" loading="lazy" width="500" height="500"></span><b>${T(h, subName(s2))}</b><small>${n} ${T('ריחות', 'scents')}</small></a>`)}</div>
       </section>
+      <div class="oz-mx oz-mx-top">${matchBox('ozt')}</div>
       <section id="oz-all" class="oz-all">${listHead(on.length ? T('הריחות שמתאימים לכם', 'Your matches') : T('כל תמציות הריח', 'All fragrance oils'))}
       <form class="oz-search" role="search" data-form="oil-search"><label for="oz-q"><b>${T('מכירים כבר את הריח?', 'Already know the scent?')}</b>${T('חפשו לפי שם — מלון, בושם או ניחוח', 'Search by name — hotel, perfume or note')}</label>
         <div class="oz-sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="oz-q" name="q" type="search" data-input="oz-q" maxlength="60" autocomplete="off" placeholder="${T('למשל: הילטון, וניל, טום פורד…', 'e.g. Hilton, vanilla, Tom Ford…')}"><button type="submit">${T('חיפוש', 'Search')}</button></div></form>
@@ -459,6 +466,7 @@ export function shop(cat, q = '', sort = 'pop', sub = '', f = {}) {
       ${heroImg ? html`<figure class="sp-arch"><img src="${heroImg}" alt="" width="900" height="1100" fetchpriority="high"></figure>` : html`<figure class="sp-arch empty"><img src="assets/img/mark.webp" alt="" width="180" height="156"></figure>`}
     </header>`}
     <div class="wrap" id="cat-start">
+      ${cat === 'oils' && !soon ? html`<div class="oz-mx oz-mx-top">${matchBox('ct')}</div>` : ''}
       ${subs.length > 1 ? html`<nav class="stories" aria-label="${T('תת־קטגוריות', 'Subcategories')}">
         <a href="#/shop/${cat}" aria-current="${!sub}"><span class="st-img all">${T('הכל', 'All')}</span><b>${T('הכל', 'All')}</b></a>
         ${cat === 'glass' && db.product('glass-custom')?.active ? html`<a class="st-mine" href="#/shop/custom"><span class="st-img"><img src="${small(db.product('glass-custom').thumb || db.product('glass-custom').img)}" alt="" width="160" height="160" loading="lazy"><i aria-hidden="true">${raw('<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>')}</i></span><b>${T('עיצוב אישי', 'Your design')}</b></a>` : ''}
@@ -470,6 +478,7 @@ export function shop(cat, q = '', sort = 'pop', sub = '', f = {}) {
       ${list.length || q ? listHead(sub ? subName(sub) : q ? T('תוצאות החיפוש', 'Search results') : T(...(LIST_T[cat] || ['כל המוצרים', 'All products']))) : ''}
       ${sortBar(q, sort, list.length, f, true)}
       ${list.length ? html`<div class="grid shop-grid">${list.map((p) => card(p))}</div><p class="cat-none" hidden>${T('לא מצאנו התאמה. נסו מילה אחרת — או ', 'No match. Try another word — or ')}<a href="${waLink()}" target="_blank" rel="noopener noreferrer">${T('שאלו אותנו בוואטסאפ', 'ask us on WhatsApp')}</a></p>` : html`<div class="empty"><p>${T('לא נמצאו מוצרים בסינון הנוכחי. אפשר לשנות או לאפס את המסננים.', 'No products match these filters.')}</p><button class="btn ghost" data-action="filter-clear">${T('איפוס המסננים', 'Reset filters')}</button></div>`}`}
+      ${cat === 'oils' && !soon && list.length ? html`<div class="oz-mx">${matchBox('cb')}</div>` : ''}
     </div></div><div class="block"></div>`;
 }
 
@@ -856,7 +865,7 @@ export function productPage(id, pre) {
       <form data-form="add" data-id="${p.id}" novalidate>
         <div class="pdp-ch">
         ${p.glass ? glassPicker(p, priceOf) : p.sizes.length > 1 ? html`<fieldset class="sizes ch-sz"><legend>${p.cat === 'oils' ? T('בחרו נפח:', 'Choose a size:') : p.cat === 'bundles' ? T('בחרו את הרכב המארז:', 'Choose your bundle:') : T('בחרו גודל:', 'Choose a size:')}</legend>
-          ${p.sizes.map((s, i) => { const v = perUnit(p, s, priceOf); return html`<label class="size-opt"><input type="radio" name="size" value="${s.label}" ${raw(i === d0 ? 'checked' : '')} data-input="size" data-img="${s.img || ''}" data-cimg="${s.cimg ? JSON.stringify(s.cimg) : ''}" data-bottle="${s.bottle ? small(s.bottle) : ''}" data-picks="${s.picks ?? ''}" data-unit="${p.picks ? unitMl(s.label) : ''}" data-q="${s.price > 0 ? '' : 1}" data-price="${priceOf(s)}" data-was="${cmpPrice(p, s, priceOf).was}" data-save="${cmpPrice(p, s, priceOf).save}" data-sale="${cmpPrice(p, s, priceOf).sale ? 1 : ''}" data-club="${cmpPrice(p, s, priceOf).guest ? m(cmpPrice(p, s, priceOf).club) : ''}"><span><i class="ck" aria-hidden="true"></i><b>${s.label}</b>${v.save ? html`<em>${T('חיסכון', 'Save')} ${v.save}%</em>` : ''}</span></label>`; })}
+          ${p.sizes.map((s, i) => { const v = perUnit(p, s, priceOf); return html`<label class="size-opt"><input type="radio" name="size" value="${s.label}" ${raw(i === d0 ? 'checked' : '')} data-input="size" data-img="${s.img || ''}" data-cimg="${s.cimg ? JSON.stringify(s.cimg) : ''}" data-bottle="${s.bottle ? small(s.bottle) : ''}" data-picks="${s.picks ?? ''}" data-unit="${p.picks ? unitMl(s.label) : ''}" data-q="${s.price > 0 ? '' : 1}" data-price="${priceOf(s)}" data-was="${cmpPrice(p, s, priceOf).was}" data-save="${cmpPrice(p, s, priceOf).save}" data-sale="${cmpPrice(p, s, priceOf).sale ? 1 : ''}" data-club="${cmpPrice(p, s, priceOf).guest ? m(cmpPrice(p, s, priceOf).club) : ''}" data-ws="${wsGate(p, s) ? 1 : ''}"><span><i class="ck" aria-hidden="true"></i><b>${s.label}</b>${wsGate(p, s) ? html`<em class="ws-t">${T('לסיטונאים', 'Wholesale')}</em>` : v.save ? html`<em>${T('חיסכון', 'Save')} ${v.save}%</em>` : ''}</span></label>`; })}
         </fieldset>` : html`<input type="hidden" name="size" value="${p.sizes[0].label}" data-unit="${p.picks ? unitMl(p.sizes[0].label) : ''}">`}
         ${opt ? html`<fieldset class="sizes ch-op ${opt.name?.he === 'ניחוח' ? 'scent' : 'colour'}"><legend>${opt.name?.he === 'צבע' && (p.cat === 'bundles' || p.cat === 'diffusers') ? T('צבע המכשיר:', 'Device colour:') : html`${L(opt.name)}:`}</legend>
           ${opt.values.map((v, i) => html`<label class="size-opt sw-opt"><input type="radio" name="opt" value="${v.he}" ${raw(i ? '' : 'checked')} data-input="opt" data-img="${v.imgs?.[0] || ''}" data-imgs="${optImgs[i].join('|')}" data-shot="${small(optPhoto(p, v))}"><span>${opt.name?.he === 'ניחוח' ? html`<i class="ck" aria-hidden="true"></i>` : html`<i class="sw ${swatch(v.he)}" aria-hidden="true"></i>`}<b>${L(v)}</b></span></label>`)}
@@ -876,6 +885,7 @@ export function productPage(id, pre) {
           <div class="qty" ${raw(q0 ? 'hidden' : '')}><button type="button" data-action="qty" data-d="-1" aria-label="${t('decrease')}">−</button><label class="sr-only" for="qty">${t('qty')}</label><input id="qty" name="qty" inputmode="numeric" value="1" maxlength="2"><button type="button" data-action="qty" data-d="1" aria-label="${t('increase')}">+</button></div></div>
         <div class="buy-row" ${raw(q0 ? 'hidden' : '')}><button class="btn buy-go" type="submit" ${raw(p.stock === 0 ? 'disabled' : '')}>${p.stock === 0 ? t('outStock') : html`${cart}<span>${t('addToCart')}</span>`}</button></div>
         ${p.sizes.some((s) => !(s.price > 0)) ? html`<div class="q-row q-size" ${raw(q0 ? '' : 'hidden')}><p class="q-size-t">${T('את ההרכב הזה נתמחר בשבילכם אישית — כתבו לנו ונחזור מיד.', 'This version is priced on request — message us and we will reply right away.')}</p><a class="q-wa" data-base="https://wa.me/${PHONE_INTL}?text=" data-msg="${T('שלום, אשמח להצעת מחיר עבור ', 'Hello, I would like a quote for ') + L(p.name)}" href="${waLink(T('שלום, אשמח להצעת מחיר עבור ', 'Hello, I would like a quote for ') + L(p.name) + quoteBits(p.sizes.length > 1 ? s0.label : '', opt?.values[0]?.he))}" target="_blank" rel="noopener noreferrer">${T('להצעת מחיר בוואטסאפ', 'Get a quote on WhatsApp')}</a></div>` : ''}
+        ${p.sizes.some((z) => wsGate(p, z)) ? html`<div class="ws-row" hidden><p>${wsCta()}</p>${wsBtn()}</div>` : ''}
         <p class="err" id="add-err" role="alert"></p>
       </form>`}
       ${p.cat === 'oils' && !p.picks && db.product('kit-14') ? (() => { const kit = db.product('kit-14'); return html`<a class="pdp-kit" href="#/product/${kit.id}"><span><b>${T('עדיין מתלבטים בין הריחות?', 'Still choosing between scents?')}</b>${T(`ערכת התנסות 14 ריחות ב־${m(minPrice(kit))}`, `A 14-scent discovery kit for ${m(minPrice(kit))}`)}</span><i aria-hidden="true">${he() ? '←' : '→'}</i></a>`; })() : ''}
@@ -961,23 +971,35 @@ export function searchPanel() {
 }
 // ---------- Smart search: typos, final letters, quotes/hyphens, synonyms, model numbers ----------
 const FINAL = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
-const SYN = [[/מפזר(י|ים)?/g, 'מפיצ'], [/מבשמ(ים)?/g, 'מפיצ'], [/דיפיוזר(ים)?/g, 'מפיצ'], [/diffusers?/g, 'מפיצ'], [/שמנ(י|ים)? ריח/g, 'תמצית'], [/\boils?\b/g, 'תמצית'], [/סייי|ספ /g, 'say '], [/(ל|ב)?(רכב|אוטו|מכונית)/g, 'car']];
-export const snorm = (x) => String(x || '').toLowerCase().normalize('NFKD').replace(/[֑-ׇ]/g, '').replace(/[ךםןףץ]/g, (c) => FINAL[c]).replace(/["'׳״`´’\-–_.,/()]/g, ' ').replace(/([a-z])(\d)/g, '$1 $2').replace(/(\d)([a-z])/g, '$1 $2').replace(/\s+/g, ' ').trim();
+const SYN = [[/מפזר(י|ים)?/g, 'מפיצ'], [/מבשמ(ים)?/g, 'מפיצ'], [/דיפיוזר(ים)?/g, 'מפיצ'], [/diffusers?/g, 'מפיצ'], [/שמנ(י|ים)? ריח/g, 'תמצית'], [/\boils?\b/g, 'תמצית'], [/(^| )(סי|ספ)( |$)/g, '$1say$3'], [/(ל|ב)?(רכב|אוטו|מכונית)/g, 'car']];
+export const snorm = (x) => String(x || '').toLowerCase().normalize('NFKD').replace(/[\u0591-\u05C7\u0300-\u036f]/g, '').replace(/[ךםןףץ]/g, (c) => FINAL[c]).replace(/["'׳״`´’‘“”\-–—_.,/()&+:;!?]/g, ' ').replace(/([a-z])(\d)/g, '$1 $2').replace(/(\d)([a-z])/g, '$1 $2').replace(/ו{2,}/g, 'ו').replace(/י{2,}/g, 'י').replace(/\s+/g, ' ').trim();
 const qnorm = (q) => { let n = snorm(q); for (const [r, w] of SYN) n = n.replace(r, w); return n.replace(/\s+/g, ' ').trim(); };
 const lev = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; const d = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { let prev = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t2 = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = t2; } } return d[b.length]; };
 const hayOf = (p) => snorm(`${p.name.he} ${p.name.en} ${p.sub || ''} ${catName(p.cat)} ${p.cat === 'diffusers' ? 'מפיצ מפיצי ריח' : p.cat === 'oils' ? 'תמצית תמציות שמנ' : p.cat === 'bundles' ? 'מארז מארזים חבילה' : p.cat === 'hair' ? 'אוליר oliere שיער טיפוח' : p.cat === 'home' ? 'ניקיטה ניקוי ניקיון' : p.cat === 'glass' ? 'תמונה תמונות זכוכית קיר' : ''} ${p.desc?.he ? String(p.desc.he).split('\n')[0].slice(0, 160) : ''} ${(p.options?.[0]?.values || []).map((v) => v.he).join(' ')}`);
-// score: 0 = no match, 2 = exact words, 1 = fuzzy
-export function matchProduct(p, q) {
-  const n = qnorm(q); if (!n) return 2; const hay = hayOf(p); const hw = hay.split(' ');
-  let fuzzy = false;
-  for (const w of n.split(' ')) {
-    if (hay.includes(w)) continue;
-    const tol = w.length >= 6 ? 2 : w.length >= 3 ? 1 : 0;
-    if (tol && hw.some((h) => lev(w, h.slice(0, w.length + 1)) <= tol || lev(w, h) <= tol)) { fuzzy = true; continue; }
-    return 0;
+// Smart matching, everywhere there is a search box: Hebrew prefix letters (ה/ו/ב/ל/מ/ש/כ) on either side,
+// plural endings, spaces typed or skipped, filler words, and small typos. Score: 0 = no match, 2 = exact words, 1 = fuzzy.
+const PFX = 'והבכלמש';
+const STOP = new Set(['של', 'עם', 'את', 'על', 'או', 'גם', 'the', 'of', 'and', 'with', 'for']);
+const forms = (w) => {
+  const out = [w];
+  if (w.length > 3 && PFX.includes(w[0])) { const a = w.slice(1); out.push(a); if (a.length > 3 && 'הבלכמ'.includes(a[0]) && 'ושכלמ'.includes(w[0])) out.push(a.slice(1)); }
+  const st = w.replace(/(יות|ים|ות|ה)$/, ''); if (st !== w && st.length >= 3) out.push(st);
+  return out;
+};
+export function smartHit(hay, n) {
+  if (!n) return 2;
+  const ns = n.replace(/ /g, ''); if (ns.length >= 5 && hay.replace(/ /g, '').includes(ns)) return 2;
+  let ws = n.split(' ').filter(Boolean); const core = ws.filter((w) => !STOP.has(w)); if (core.length) ws = core;
+  const hw = [...new Set(hay.split(' '))].map(forms); let fuzzy = false;
+  for (const w of ws) {
+    const fs = forms(w);
+    if (hay.includes(w) || fs.slice(1).some((f) => hay.includes(f))) continue;
+    const hit = fs.some((f) => { const tol = f.length >= 8 ? 2 : f.length >= 3 ? 1 : 0; return tol && hw.some((g) => g.some((h) => lev(f, h.slice(0, f.length + 1)) <= tol || lev(f, h) <= tol)); });
+    if (!hit) return 0; fuzzy = true;
   }
   return fuzzy ? 1 : 2;
 }
+export function matchProduct(p, q) { return smartHit(hayOf(p), qnorm(q)); }
 export function searchResults(q, popular = ['קינג דיוד', 'SAY 150', 'ערכת התנסות', 'וניל', 'בלו שאנל', 'SAY Car']) {
   const n = qnorm(q);
   const catImg = (c) => active().find((p) => p.cat === c.id && p.img && !p.addon)?.img || c.img;
@@ -1087,6 +1109,8 @@ export function guide() {
 
 const TRUST = () => html`<ul class="trust3"><li><b>${T('14 יום', '14 days')}</b>${T('להחזרה', 'to return')}</li><li><b>${T('7-10 ימים', '7–10 days')}</b>${T('עד הבית', 'delivery')}</li><li><b>${T('וואטסאפ', 'WhatsApp')}</b>${T('תמיכה אישית', 'support')}</li></ul>`;
 const isDirect = (p) => buyable(p) && !(p.picks || p.options?.length || p.sizes.length > 1);
+// Bought from a small window (size / colour / quantity) without opening the product page.
+export const quickable = (p) => buyable(p) && !p.picks && !p.glass && !p.skins?.length && (priced(p).length > 1 || (p.options?.[0]?.values?.length || 0) > 1);
 export function cartDrawer() {
   const tt = db.cartTotals(); const u = db.me();
   const net = tt.subtotal - tt.discount;
@@ -1106,12 +1130,12 @@ export function cartDrawer() {
       ${tt.lines.map((l, i) => html`<div class="line cd-line"><label class="cd-sel"><input type="checkbox" data-input="cart-sel" value="${i}" aria-label="${T('סימון', 'Select')} ${itemName(l.p)}"></label>
         <a class="line-media" href="#/product/${l.p.id}" data-action="cart-close" tabindex="-1">${lineMedia(l.p, l.pid, l.opt, l.size)}</a>
         <div class="cd-info"><h3>${isOil(l.p) ? html`<small class="cd-k">${oilKick(l.p)}</small> ` : ''}${L(l.p.name)}</h3><small class="muted">${l.size === 'יחידה' || l.size === 'מארז' ? '' : l.size}${l.opt ? html` · ${l.opt.length > 40 ? l.opt.slice(0, 40) + '…' : l.opt}` : ''}</small>
-          <div class="cd-row"><div class="qty"><button data-action="line-qty" data-i="${i}" data-d="-1" aria-label="${t('decrease')}">−</button><input aria-label="${t('qty')}" value="${l.qty}" readonly><button data-action="line-qty" data-i="${i}" data-d="1" aria-label="${t('increase')}">+</button></div><b>${m(l.price * l.qty)}</b></div>
+          <div class="cd-row"><div class="qty"><button data-action="line-qty" data-i="${i}" data-d="-1" aria-label="${t('decrease')}">−</button><input class="cd-qin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" aria-label="${t('qty')}" value="${l.qty}" data-input="cd-q" data-i="${i}"><button data-action="line-qty" data-i="${i}" data-d="1" aria-label="${t('increase')}">+</button></div><b>${m(l.price * l.qty)}</b></div>
           <button class="link-btn cd-rm" data-action="line-rm" data-i="${i}">${t('remove')}</button></div>
       </div>`)}
       ${up ? html`<div class="cd-up"><p class="cd-up-k">${has10 ? T('לוקחים 10 מ"ל? הרכיבו ערכה של 14 ריחות במחיר מוזל', 'Taking 10 ml? Build a 14-scent kit for less') : left && minPrice(up) >= left ? T('מוסיפים את זה — והמשלוח חינם', 'Add this and delivery is free') : T('לקוחות הוסיפו גם', 'Customers also added')}</p>
         <div class="cd-up-row"><span class="line-media">${media(up)}</span><span><b>${L(up.name)}</b><small>${m(minPrice(up))}</small></span>
-        ${isDirect(up) ? html`<button class="cd-add" data-action="quick-add" data-id="${up.id}">${T('הוספה', 'Add')} +</button>` : html`<a class="cd-add" href="#/product/${up.id}" data-action="cart-close">${T('לבחירה', 'Choose')}</a>`}</div></div>` : ''}
+        ${isDirect(up) ? html`<button class="cd-add" data-action="quick-add" data-id="${up.id}">${T('הוספה', 'Add')} +</button>` : quickable(up) ? html`<button class="cd-add" type="button" data-action="qb-open" data-id="${up.id}">${T('לבחירה', 'Choose')}</button>` : html`<a class="cd-add" href="#/product/${up.id}" data-action="cart-close">${T('לבחירה', 'Choose')}</a>`}</div></div>` : ''}
       ${!u && !tt.discount ? html`<a class="cd-club" href="#/account/register" data-action="join-club"><span aria-hidden="true">🎁</span><span><b>${T('מגיע לכם 15% הנחה על ההזמנה הזאת', 'You deserve 15% off this order')}</b>${T(`חוסכים ${m(Math.round(tt.subtotal * 0.15))} — הצטרפות חינם למועדון, 20 שניות`, `Save ${m(Math.round(tt.subtotal * 0.15))} — free to join, 20 seconds`)}</span></a>` : ''}
     ` : html`<div class="cd-empty cde"><span class="cde-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M11 16h26l-2 25a3 3 0 01-3 2.8H16a3 3 0 01-3-2.8z"/><path d="M18 20v-6a6 6 0 0112 0v6"/><path d="M21 31.5c1.6 1.4 4.4 1.4 6 0" class="cde-s"/></svg></span>
       <h3 class="cde-h">${T('העגלה עדיין ריקה', 'Your bag is empty')}</h3><p class="cde-p">${T('הריח הבא שלכם מחכה בחנות.', 'Your next scent is waiting in the shop.')}</p>
@@ -1200,15 +1224,16 @@ export function account(tab = 'login', aud = 'retail') {
   const u = db.me();
   if (u) return accountArea(u, tab);
   if (tab === 'forgot') return html`<div class="auth-page"><div class="auth glass"><div id="fg">${forgotStep(1)}</div></div></div>`;
-  const isLogin = tab === 'login';
+  const isLogin = tab === 'login'; const wsMode = aud === 'ws' && !isLogin;
   const why = (id, he2, en2) => html`<small id="${id}" class="muted fld-why">${T(he2, en2)}</small>`;
   return html`<div class="auth-page"><div class="auth glass">
-    <h1 class="auth-h">${T('כניסת לקוחות', 'Customer sign-in')}</h1>
-    <p class="auth-sub">${T('חברי מועדון: התחברו כדי לראות הזמנות והטבות. הצטרפות חינם עם 15% הנחה לקנייה הראשונה.', 'Club members: sign in for orders and perks. Free to join, 15% off your first order.')}</p>
+    <h1 class="auth-h">${wsMode ? T('פתיחת חשבון סיטונאי', 'Open a wholesale account') : T('כניסת לקוחות', 'Customer sign-in')}</h1>
+    <p class="auth-sub">${wsMode ? T('לבעלי עסקים: מחירי סיטונאי, תמציות ב־5 ליטר והזמנות גדולות. אחרי ההרשמה נבדוק את הפרטים ונאשר את החשבון.', 'For businesses: wholesale prices, 5 L oils and large orders. After you sign up we review and approve the account.') : T('חברי מועדון: התחברו כדי לראות הזמנות והטבות. הצטרפות חינם עם 15% הנחה לקנייה הראשונה.', 'Club members: sign in for orders and perks. Free to join, 15% off your first order.')}</p>
     <div class="tabs" role="tablist"><button role="tab" aria-selected="${isLogin}" data-action="auth-tab" data-tab="login">${t('login')}</button><button role="tab" aria-selected="${!isLogin}" data-action="auth-tab" data-tab="register">${t('register')}</button></div>
     <form data-form="${isLogin ? 'login' : 'register'}" novalidate>
       ${isLogin ? '' : html`<div class="field"><label for="r-name">${t('fullName')} *</label><input class="input" id="r-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="w-n">${why('w-n', 'כדי שנדע איך לפנות אליכם', 'So we know how to address you')}</div>
         <div class="field"><label for="r-phone">${t('phone')} *</label><input class="input" id="r-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" aria-describedby="w-p">${why('w-p', 'לעדכוני משלוח — ולשחזור החשבון בקוד SMS אם תשכחו סיסמה', 'For delivery updates and SMS account recovery')}</div>`}
+      ${wsMode ? html`<div class="field"><label for="r-biz">${T('שם העסק', 'Business name')} *</label><input class="input" id="r-biz" name="biz" autocomplete="organization" required maxlength="80"></div><input type="hidden" name="wholesale" value="1">` : ''}
       <div class="field"><label for="a-email">${isLogin ? T('שם משתמש', 'Username') : t('email')} *</label><input class="input" id="a-email" name="email" type="${isLogin ? 'text' : 'email'}" autocomplete="${isLogin ? 'username' : 'email'}" autocapitalize="none" spellcheck="false" required maxlength="120" ${raw(isLogin ? 'aria-describedby="w-u"' : 'aria-describedby="w-e"')}>${isLogin ? why('w-u', 'האימייל או מספר הטלפון שאיתם נרשמתם', 'The e-mail or phone number you registered with') : why('w-e', 'זה גם שם המשתמש שלכם. לשם נשלח אישור הזמנה וקבלה', 'This is also your username; receipts go here')}</div>
       <div class="field"><label for="a-pass">${t('password')} *</label><input class="input" id="a-pass" name="password" type="password" autocomplete="${isLogin ? 'current-password' : 'new-password'}" required minlength="${isLogin ? 1 : 8}" maxlength="128" aria-describedby="a-pass-h"><small id="a-pass-h" class="muted fld-why">${isLogin ? '' : t('badPass')}</small></div>
       ${isLogin ? '' : html`<div class="field"><label for="a-pass2">${T('אימות סיסמה', 'Confirm password')} *</label><input class="input" id="a-pass2" name="password2" type="password" autocomplete="new-password" required minlength="6" maxlength="128" aria-describedby="a-pass2-h"><small id="a-pass2-h" class="muted fld-why">${T('הקלידו שוב את אותה סיסמה', 'Type the same password again')}</small></div>`}
@@ -1456,7 +1481,7 @@ export const authErr = (c) => ({
   locked: T('יותר מדי ניסיונות. מטעמי אבטחה האימות ננעל ל־15 דקות.', 'Too many attempts. Locked for 15 minutes.'),
   expired: T('הקוד פג תוקף. בקשו קוד חדש.', 'The code expired. Request a new one.'),
   badCode: T('הקוד שגוי. בדקו ונסו שוב.', 'Wrong code. Please try again.'),
-  exists: t('exists'), phoneExists: t('phoneExists'), phone: t('badPhone'), email: t('badEmail'), pass: t('badPass'), pass2: T('הסיסמאות לא תואמות — הקלידו את אותה סיסמה בשני השדות', 'The passwords don’t match'),
+  exists: t('exists'), phoneExists: t('phoneExists'), phone: t('badPhone'), email: t('badEmail'), pass: t('badPass'), biz: T('כתבו את שם העסק', 'Please enter the business name'), pass2: T('הסיסמאות לא תואמות — הקלידו את אותה סיסמה בשני השדות', 'The passwords don’t match'),
 })[c] || t('required');
 export async function authSubmit(form, kind) {
   const d = Object.fromEntries(new FormData(form)); const err = form.querySelector('#auth-err');
@@ -1472,6 +1497,7 @@ export async function authSubmit(form, kind) {
       if (!valid.email(d.email)) throw new Error('email');
       if (!valid.password(d.password)) throw new Error('pass');
       if (d.password !== d.password2) throw new Error('pass2');
+      if (d.wholesale && !clean(d.biz || '', 80)) throw new Error('biz');
       if (!d.agree) throw new Error('agree');
       const reg = { name: clean(d.name, 80), phone: normPhone(d.phone), email: clean(d.email, 120), password: d.password, wholesale: !!d.wholesale, biz: clean(d.biz, 80), newsletter: !!d.newsletter, birthday: d.birthday, city: d.city, street: d.street, apt: d.apt };
       db.precheckSignup(reg.email, reg.phone);
@@ -1479,7 +1505,7 @@ export async function authSubmit(form, kind) {
     }
     return true;
   } catch (e) {
-    err.textContent = { 'not-ws': T('החשבון הזה הוא חשבון לקוח פרטי. אם ביקשתם חשבון סיטונאי — הוא ממתין לאישור.', 'This is a retail account. Wholesale requests await approval.'), 'use-staff': T('זהו חשבון צוות — היכנסו דרך "כניסת צוות".', 'This is a staff account — use Staff sign-in.'), 'use-customer': T('זהו חשבון לקוח — היכנסו דרך "כניסת לקוחות".', 'This is a customer account — use Customer sign-in.'), fail: t('loginFail'), locked: t('locked'), noPhone: T('לחשבון הזה לא שמור מספר טלפון לאימות. כתבו לנו ונעדכן אותו.', 'This account has no phone for verification. Contact us to add one.'), exists: t('exists'), name: t('fullName') + ': ' + t('required'), phone: t('badPhone'), email: t('badEmail'), pass: t('badPass'), pass2: T('הסיסמאות לא תואמות — הקלידו את אותה סיסמה בשני השדות', 'The passwords don’t match'), phoneExists: t('phoneExists'), tooMany: T('נשלחו כבר כמה קודים. נסו שוב בעוד כרבע שעה.', 'Several codes were sent. Try again in 15 minutes.'), locked2: t('locked'), biz: t('bizName') + ': ' + t('required'), agree: t('mustAgree') }[e.message] || (['network', 'server', 'smsFailed', 'dailyCap', 'captcha'].includes(e.message) ? authErr(e.message) : t('loginFail'));
+    err.textContent = { 'not-ws': T('החשבון הזה הוא חשבון לקוח פרטי. אם ביקשתם חשבון סיטונאי — הוא ממתין לאישור.', 'This is a retail account. Wholesale requests await approval.'), 'use-staff': T('זהו חשבון צוות — היכנסו דרך "כניסת צוות".', 'This is a staff account — use Staff sign-in.'), 'use-customer': T('זהו חשבון לקוח — היכנסו דרך "כניסת לקוחות".', 'This is a customer account — use Customer sign-in.'), fail: t('loginFail'), locked: t('locked'), noPhone: T('לחשבון הזה לא שמור מספר טלפון לאימות. כתבו לנו ונעדכן אותו.', 'This account has no phone for verification. Contact us to add one.'), exists: t('exists'), name: t('fullName') + ': ' + t('required'), phone: t('badPhone'), email: t('badEmail'), pass: t('badPass'), biz: T('כתבו את שם העסק', 'Please enter the business name'), pass2: T('הסיסמאות לא תואמות — הקלידו את אותה סיסמה בשני השדות', 'The passwords don’t match'), phoneExists: t('phoneExists'), tooMany: T('נשלחו כבר כמה קודים. נסו שוב בעוד כרבע שעה.', 'Several codes were sent. Try again in 15 minutes.'), locked2: t('locked'), biz: t('bizName') + ': ' + t('required'), agree: t('mustAgree') }[e.message] || (['network', 'server', 'smsFailed', 'dailyCap', 'captcha'].includes(e.message) ? authErr(e.message) : t('loginFail'));
     return false;
   }
 }
@@ -1682,7 +1708,7 @@ export function dealFor(p, size) {
   const up = (list, key) => { const k = list.findIndex((z) => z.label === size); return k >= 0 && k < list.length - 1 ? [list[k], list[k + 1]] : null; };
   if ((p.cat === 'oils' && !p.picks) || p.cat === 'glass' || p.cat === 'custom') {
     const cur0 = p.sizes.find((z) => z.label === size); if (!cur0) return realDeal(p);
-    const list = p.sizes.filter((z) => z.price > 0 && (p.cat === 'oils' || z.shape === cur0.shape));
+    const list = p.sizes.filter((z) => z.price > 0 && !wsGate(p, z) && (p.cat === 'oils' || z.shape === cur0.shape));
     const pair = up(list); if (!pair) return realDeal(p); const [a, b2] = pair; const pa = pr(p, a.label), pb = pr(p, b2.label);
     if (p.cat === 'oils') {
       const r = ml(b2.label) / ml(a.label); const per = Math.round((1 - (pb / ml(b2.label)) / (pa / ml(a.label))) * 100);
@@ -1748,10 +1774,11 @@ function upCard(x, i, ctx = null) {
   const ws = wsUser(); const price = z ? pr(x, z.label) : minPrice(x, ws); const many = !z && priced(x).length > 1;
   const club = !ws && !z && !many ? clubOf(x) : 0; const was = club && db.isMember() ? x.was : 0;
   const close = ctx ? raw('data-action="modal-close"') : '';
-  const btn = swap ? html`<button class="up-b gold" type="button" data-action="up-swap" data-from="${p.id}" data-fsize="${ctx.size}" data-fopt="${ctx.opt}" data-to="${x.id}" data-size="${x.sizes[0].label}">${T('שדרוג', 'Upgrade')} <span aria-hidden="true">${arrow()}</span></button>`
-    : z ? html`<button class="up-b ${i ? '' : 'gold'}" type="button" data-action="qv-open" data-id="${x.id}" aria-haspopup="dialog">${T('לבחירה', 'Choose')} <span aria-hidden="true">${arrow()}</span></button>`
-    : isDirect(x) || x.id === 'glass-hangers' ? html`<button class="up-b ${i ? '' : 'gold'}" type="button" data-action="added-add" data-id="${x.id}" data-size="">+ ${T('הוספה', 'Add')}</button>`
-    : html`<a class="up-b ${i ? '' : 'gold'}" href="#/product/${x.id}" ${close}>${T('לבחירה', 'Choose')} <span aria-hidden="true">${arrow()}</span></a>`;
+  const btn = swap ? html`<button class="up-b" type="button" data-action="up-swap" data-from="${p.id}" data-fsize="${ctx.size}" data-fopt="${ctx.opt}" data-to="${x.id}" data-size="${x.sizes[0].label}">${T('שדרוג', 'Upgrade')} <span aria-hidden="true">${arrow()}</span></button>`
+    : z ? html`<button class="up-b" type="button" data-action="qv-open" data-id="${x.id}" aria-haspopup="dialog">${T('לבחירה', 'Choose')} <span aria-hidden="true">${arrow()}</span></button>`
+    : isDirect(x) || x.id === 'glass-hangers' ? html`<button class="up-b" type="button" data-action="added-add" data-id="${x.id}" data-size="">+ ${T('הוספה', 'Add')}</button>`
+    : quickable(x) ? html`<button class="up-b" type="button" data-action="qb-open" data-id="${x.id}" aria-haspopup="dialog">${T('לבחירה', 'Choose')} <span aria-hidden="true">${arrow()}</span></button>`
+    : html`<a class="up-b" href="#/product/${x.id}" ${close}>${T('לבחירה', 'Choose')} <span aria-hidden="true">${arrow()}</span></a>`;
   const sub = z ? z.label : x.cat === 'home' && L(x.name).includes(' — ') ? L(x.name).split(' — ')[1] : x.id === 'glass-hangers' ? T('בצבע שחור', 'In black') : '';
   const pic = z ? html`<button type="button" class="up-ci" data-action="qv-open" data-id="${x.id}" aria-label="${L(x.name)}" aria-haspopup="dialog">${media(x)}</button>`
     : ctx ? html`<span class="up-ci">${media(x)}</span>` : html`<a class="up-ci" href="#/product/${x.id}" aria-label="${L(x.name)}">${media(x)}</a>`;
@@ -1819,7 +1846,7 @@ export function quoteOils() {
   return html`<div class="qo-box"><label class="ao-s qo-s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input class="ao-q" type="search" data-input="qo-q" placeholder="${T(`חיפוש בין ${all.length} הריחות…`, `Search ${all.length} scents…`)}" aria-label="${T('חיפוש תמצית', 'Search scents')}" autocomplete="off"></label>
     <ul class="qo-list${all.length > 12 ? ' clip' : ''}">${all.map((p) => { const it = l.find((i) => i.k === 'oil' && i.pid === p.id); const q = it ? it.qty : 1; return html`<li class="qo ${it ? 'in' : ''}" data-pid="${p.id}" data-n="${q}">
       <span class="qo-im"><img src="${small(p.img)}" alt="" loading="lazy" width="96" height="96"></span><span class="qo-t"><b>${shortN(p)}</b><small>${p.sub ? subName(p.sub) : ''}</small></span>
-      <span class="qo-step"><button type="button" data-action="qo-step" data-d="-1" aria-label="${T('פחות', 'Less')}">−</button><output>${q * 5} ${T('ליטר', 'L')}</output><button type="button" data-action="qo-step" data-d="1" aria-label="${T('עוד', 'More')}">+</button></span>
+      <span class="qo-step"><button type="button" data-action="qo-step" data-d="-1" aria-label="${T('פחות', 'Less')}">−</button><label class="qo-l"><input class="qo-in" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="${q * 5}" data-input="qo-n" aria-label="${T('ליטרים', 'Litres')} — ${shortN(p)}"><span>${T('ליטר', 'L')}</span></label><button type="button" data-action="qo-step" data-d="1" aria-label="${T('עוד', 'More')}">+</button></span>
       <button type="button" class="qo-add" data-action="qo-add" aria-label="${T('הוספה להצעה', 'Add to quote')} — ${shortN(p)}">${it ? T('✓ בהצעה', '✓ Added') : T('+ הוספה', '+ Add')}</button></li>`; })}</ul>
     ${all.length > 12 ? html`<button type="button" class="qo-more" data-action="qo-all">${T(`הצגת כל ${all.length} הריחות`, `Show all ${all.length} scents`)} <span aria-hidden="true">↓</span></button>` : ''}
     <div class="qo-none" hidden><p>${T('לא מצאנו ריח בשם הזה — כתבו לנו אותו ונמצא התאמה.', 'No scent by that name — write it to us and we will find a match.')}</p>${matchBox('qo')}</div></div>`;
@@ -1852,8 +1879,9 @@ export function quoteModal(pid, kind) {
         ${lead ? html`<p class="qm-lead">${lead.replace(/\.$/, '')}.</p>` : ''}
         ${p.specs?.length ? html`<table class="spec-tbl qm-spec"><tbody>${p.specs.slice(0, 5).map(([k, v]) => html`<tr><th scope="row">${k}</th><td>${v}</td></tr>`)}</tbody></table>` : ''}
         ${col ? html`<fieldset class="qm-col"><legend>${T('צבע', 'Colour')}</legend>${col.values.map((v, i) => html`<label><input type="radio" name="qm-c" value="${v.he}" data-input="qm-c" ${raw(i ? '' : 'checked')}><span><i class="sw ${swatch(v.he)}" aria-hidden="true"></i>${L(v)}</span></label>`)}</fieldset>` : ''}
-        <div class="qm-row"><span class="qm-l">${T('כמות', 'Quantity')}</span><span class="qo-step qm-step"><button type="button" data-action="qm-step-n" data-d="-1" aria-label="${T('פחות', 'Less')}">−</button><output id="qm-n" data-n="1">1</output><button type="button" data-action="qm-step-n" data-d="1" aria-label="${T('עוד', 'More')}">+</button></span></div>
+        <div class="qm-row"><span class="qm-l">${T('כמות', 'Quantity')}</span><span class="qo-step qm-step"><button type="button" data-action="qm-step-n" data-d="-1" aria-label="${T('פחות', 'Less')}">−</button><input id="qm-n" class="qm-in" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="1" data-n="1" data-input="qm-n" aria-label="${T('כמות', 'Quantity')}"><button type="button" data-action="qm-step-n" data-d="1" aria-label="${T('עוד', 'More')}">+</button></span></div>
         <button class="up-go qm-add" type="button" data-action="qt-add" data-pid="${p.id}">${T('הוספה להצעת מחיר', 'Add to quote')} <span aria-hidden="true">${arrow()}</span></button>
+        <p class="qm-done" role="status" hidden><b>✓ ${T('נוסף להצעת המחיר', 'Added to your quote')}</b><span><button type="button" data-action="modal-close">${T('המשך בחירה', 'Keep choosing')}</button><button type="button" data-action="qt-sheet">${T('לצפייה בהצעה', 'View the quote')}</button></span></p>
         <a class="up-skip" href="#/product/${p.id}" data-action="modal-close">${T('לעמוד המוצר המלא', 'Full product page')}</a>
       </div>
     </div>
@@ -1863,7 +1891,7 @@ export function quoteLines(kind) {
   const l = qtGet(kind);
   return html`${l.map((i, n) => { const p = db.product(i.pid); return html`<li class="ql"><span class="ql-im"><img src="${small(p.img)}" alt="" loading="lazy" width="96" height="96"></span>
     <span class="ql-t"><b>${i.k === 'oil' ? `${T('תמצית', 'Oil')} ${shortN(p)}` : L(p.name)}</b><small>${i.k === 'oil' ? T(`${i.qty} × 5 ליטר`, `${i.qty} × 5 L`) : i.opt || areaOf(p)}</small></span>
-    <span class="qo-step"><button type="button" data-action="ql-step" data-i="${n}" data-d="-1" aria-label="${T('פחות', 'Less')}">−</button><output>${i.k === 'oil' ? `${i.qty * 5} ${T('ל׳', 'L')}` : i.qty}</output><button type="button" data-action="ql-step" data-i="${n}" data-d="1" aria-label="${T('עוד', 'More')}">+</button></span>
+    <span class="qo-step"><button type="button" data-action="ql-step" data-i="${n}" data-d="-1" aria-label="${T('פחות', 'Less')}">−</button><label class="qo-l"><input class="ql-in" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="${i.k === 'oil' ? i.qty * 5 : i.qty}" data-input="ql-n" data-i="${n}" aria-label="${T('כמות', 'Quantity')} — ${L(p.name)}">${i.k === 'oil' ? html`<span>${T('ל׳', 'L')}</span>` : ''}</label><button type="button" data-action="ql-step" data-i="${n}" data-d="1" aria-label="${T('עוד', 'More')}">+</button></span>
     <button type="button" class="ql-x" data-action="ql-rm" data-i="${n}" aria-label="${T('הסרה', 'Remove')} — ${L(p.name)}">×</button></li>`; })}`;
 }
 export function quoteSheet(kind) {
@@ -1921,7 +1949,7 @@ const CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"
 const cartN = () => db.cart().reduce((a, l) => a + l.qty, 0);
 export function oilQuick(id, want = '') {
   const all = allScents(); const i = Math.max(0, all.findIndex((x) => x.id === id)); const p = all[i]; if (!p) return '';
-  const ws = wsUser(); const pv = (z) => (ws && z.wholesale ? z.wholesale : z.price);
+  const ws = wsUser(); const pv = (z) => (ws && z.wholesale ? z.wholesale : shopPrice(p, z));
   const sizes = p.sizes.filter((z) => pv(z) > 0); if (!sizes.length) return '';
   const cur = sizes.find((z) => z.label === want) || sizes.find((z) => ml(z.label) === 100) || sizes[0];
   const lead = ((he() || !p.desc?.en ? p.desc?.he : p.desc.en) || '').split('\n')[0].split('. ')[0].replace(/\.$/, '');
@@ -1937,12 +1965,39 @@ export function oilQuick(id, want = '') {
       ${p.sub && !isOil(p) ? html`<p class="qv-k">${subName(p.sub)}</p>` : ''}
       <h2 class="qv-t" id="qv-t">${isOil(p) ? html`<small class="qv-ik">${oilKick(p)}</small> ` : ''}${L(p.name)}</h2>
       ${lead ? html`<p class="qv-lead">${lead}.</p>` : ''}
-      <div class="qv-sz" role="radiogroup" aria-label="${T('גודל', 'Size')}">${sizes.map((z) => { const sv = perUnit(p, z, pv).save; return html`<label class="qv-s"><input type="radio" name="qv-size" value="${z.label}" data-input="qv-size" data-price="${pv(z)}" data-bottle="${z.bottle ? small(z.bottle) : ''}" ${raw(z === cur ? 'checked' : '')}><span><b>${z.label}</b><small>${m(pv(z))}</small>${sv ? html`<i>-${sv}%</i>` : ''}</span></label>`; })}</div>
-      <button type="button" class="qv-add" data-action="qv-add" data-id="${p.id}" data-size="${cur.label}" data-done="${T('✓ נוסף לסל — אפשר להמשיך לדפדף', '✓ Added — keep browsing')}">${cartSvg()}<span>${T('הוספה לסל', 'Add to bag')} · <b class="qv-pr">${m(pv(cur))}</b></span></button>
+      <div class="qv-sz" role="radiogroup" aria-label="${T('גודל', 'Size')}">${sizes.map((z) => { const sv = perUnit(p, z, pv).save; return html`<label class="qv-s"><input type="radio" name="qv-size" value="${z.label}" data-input="qv-size" data-ws="${wsGate(p, z) ? 1 : ''}" data-price="${pv(z)}" data-bottle="${z.bottle ? small(z.bottle) : ''}" ${raw(z === cur ? 'checked' : '')}><span><b>${z.label}</b><small>${wsGate(p, z) ? T('לסיטונאים', 'Wholesale') : m(pv(z))}</small>${sv && !wsGate(p, z) ? html`<i>-${sv}%</i>` : ''}</span></label>`; })}</div>
+      ${sizes.some((z) => wsGate(p, z)) ? html`<div class="qv-ws" hidden><p>${wsCta()}</p></div>` : ''}
+      ${qtyBox()}
+      <button type="button" class="qv-add" data-action="qv-add" data-id="${p.id}" data-size="${cur.label}" data-price="${pv(cur)}" data-done="${T('✓ נוסף לסל — אפשר להמשיך לדפדף', '✓ Added — keep browsing')}">${cartSvg()}<span class="qv-al">${T('הוספה לסל', 'Add to bag')} · <b class="qv-pr">${m(pv(cur))}</b></span><span class="qv-wl">${T('הרשמה כסיטונאי', 'Open a wholesale account')} ←</span></button>
     </div>
     <p class="qv-sh"><span>${T('דפדפו בין כל הריחות', 'Browse every scent')}</span></p>
     <div class="qv-strip">${all.map((x, k) => html`<button type="button" class="qv-th ${k === i ? 'on' : ''}" data-action="qv-go" data-to="${x.id}" aria-label="${L(x.name)}" ${raw(k === i ? 'aria-current="true"' : '')}><img src="${small(x.thumb || x.img)}" alt="" loading="lazy" width="96" height="96"></button>`)}</div>
   </div>`;
+}
+// Quantity with − / + and typing.
+const qtyBox = () => html`<div class="qb-q"><span class="qb-ql">${T('כמות', 'Quantity')}</span><span class="qo-step qb-step"><button type="button" data-action="qb-n" data-d="-1" aria-label="${t('decrease')}">−</button><input class="qb-n" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="1" data-input="qb-n" aria-label="${t('qty')}"><button type="button" data-action="qb-n" data-d="1" aria-label="${t('increase')}">+</button></span></div>`;
+// Quick buy from any card: size, colour and quantity in a small window — straight to the bag, no product page.
+export function quickBuy(id) {
+  const p = db.product(id); if (!p || !buyable(p)) return '';
+  const ws = wsUser(); const pv = (z) => (ws && z.wholesale ? z.wholesale : shopPrice(p, z));
+  const sizes = priced(p); const cur = sizes[0];
+  const o = p.options?.[0]; const vals = o?.values || []; const c0 = vals[0];
+  const pic = c0?.imgs?.[0] || cur.img || p.img;
+  const lead = ((he() || !p.desc?.en ? p.desc?.he : p.desc.en) || '').split('\n')[0].split('. ')[0].replace(/\.$/, '');
+  const club = !ws && sizes.length === 1 ? clubOf(p, cur) : 0;
+  return html`<div class="qv qb" role="dialog" aria-modal="true" aria-labelledby="qv-t" data-pid="${p.id}">
+    <div class="qv-top"><button type="button" class="qv-x" data-action="qv-close" aria-label="${t('close')}">×</button><span class="qv-tr"><a class="qv-full" href="#/product/${p.id}" data-action="modal-close">${T('לעמוד המלא', 'Full page')}</a><button type="button" class="qv-cart" data-action="go-cart" aria-label="${t('cart')}">${cartSvg()}<em class="qv-cn" ${raw(cartN() ? '' : 'hidden')}>${cartN() || ''}</em></button></span></div>
+    <div class="qb-grid"><figure class="qb-im"><img class="qb-img" src="${small(pic)}" alt="${L(p.name)}" width="800" height="800" decoding="async"></figure>
+    <div class="qv-body">
+      <p class="qv-k">${cardKicker(p)}</p>
+      <h2 class="qv-t" id="qv-t">${L(p.name)}</h2>
+      ${lead ? html`<p class="qv-lead">${lead}.</p>` : ''}
+      ${sizes.length > 1 ? html`<div class="qv-sz" role="radiogroup" aria-label="${T('גודל', 'Size')}">${sizes.map((z) => html`<label class="qv-s"><input type="radio" name="qb-size" value="${z.label}" data-input="qb-size" data-price="${pv(z)}" data-img="${z.img ? small(z.img) : ''}" ${raw(z === cur ? 'checked' : '')}><span><b>${z.label}</b><small>${m(pv(z))}</small></span></label>`)}</div>` : ''}
+      ${vals.length > 1 ? html`<div class="qb-cols" role="radiogroup" aria-label="${L(o.name)}">${vals.map((v) => html`<label class="qb-c"><input type="radio" name="qb-col" value="${v.he}" data-input="qb-col" data-img="${v.imgs?.[0] ? small(v.imgs[0]) : ''}" ${raw(v === c0 ? 'checked' : '')}><span><i class="qb-sw ${swatch(v.he)}" aria-hidden="true"></i>${L(v)}</span></label>`)}</div>` : ''}
+      ${club ? clubMark(p, cur, 'qb-cm') : ''}
+      ${qtyBox()}
+      <button type="button" class="qv-add qb-add" data-action="qb-add" data-done="${T('✓ נוסף לסל — אפשר להמשיך', '✓ Added — keep browsing')}" data-id="${p.id}" data-size="${cur.label}" data-opt="${c0?.he || ''}" data-price="${pv(cur)}">${cartSvg()}<span class="qv-al">${T('הוספה לסל', 'Add to bag')} · <b class="qv-pr">${m(pv(cur))}</b></span></button>
+    </div></div></div>`;
 }
 // "Know a scent from somewhere else?" — a hotel lobby, a shop, a perfume: send the name and we look for our closest match.
 export function matchBox(k = 'x', q = '') {
