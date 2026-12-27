@@ -1,20 +1,12 @@
 // Thin client for the Supabase backend: the sms-auth Edge Function, token refresh, sign-out and the own-profile row.
-// A customer who ticks "remember me" keeps the session in localStorage (signed in for 30 days on this device) and a
-// device token, so the next sign-in here needs only the password. Everyone else — and all staff — keeps the session in
-// sessionStorage: closing the tab signs out, and the next visit needs password + SMS code again.
-import { SUPABASE_URL, SUPABASE_KEY, TURNSTILE_SITE_KEY } from './config.js?v=261227164928';
+// Tokens live in sessionStorage, so closing the tab signs out; the next visit needs password + SMS code again.
+import { SUPABASE_URL, SUPABASE_KEY, TURNSTILE_SITE_KEY } from './config.js?v=261227170536';
 
 export const LIVE = !!(SUPABASE_URL && SUPABASE_KEY);
 const BASE = SUPABASE_URL.replace(/\/+$/, '');
 const KEY_H = () => (SUPABASE_KEY.startsWith('eyJ') ? { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } : { apikey: SUPABASE_KEY });
-const SK = 'say9_tok', PK = 'say9_mfa_tok', DK = 'say9_dev';
-const box = (st) => ({ get: (k) => { try { return JSON.parse(st().getItem(k) || 'null'); } catch { return null; } }, set: (k, v) => { try { v ? st().setItem(k, JSON.stringify(v)) : st().removeItem(k); } catch {} } });
-const ss = box(() => sessionStorage), ls = box(() => localStorage);
-const sess = () => ss.get(SK) || ls.get(SK);
-const saveSess = (v, keep) => { ss.set(SK, keep ? null : v); ls.set(SK, keep ? v : null); };
-// The random token of a remembered device (only its hash is on the server).
-export const deviceToken = () => ls.get(DK) || '';
-export const rememberDevice = (tok) => ls.set(DK, tok || null);
+const SK = 'say9_tok', PK = 'say9_mfa_tok';
+const ss = { get: (k) => { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch { return null; } }, set: (k, v) => { try { v ? sessionStorage.setItem(k, JSON.stringify(v)) : sessionStorage.removeItem(k); } catch {} } };
 
 async function req(url, opts) {
   let r;
@@ -33,17 +25,17 @@ export const fn = (action, body = {}, token) => req(`${BASE}/functions/v1/sms-au
 // A session that has passed the password but not yet the SMS code. It cannot read anything on the server.
 export const pend = (s) => ss.set(PK, s);
 export const pendingToken = () => ss.get(PK)?.access_token || '';
-// After the code: the pending session becomes the signed-in session (`keep` = stay signed in on this device).
-export function promote(s = ss.get(PK), keep = false) { saveSess(s, keep); ss.set(PK, null); }
-export const hasSession = () => !!sess();
+// After the code: the pending session becomes the signed-in session.
+export function promote(s = ss.get(PK)) { ss.set(SK, s); ss.set(PK, null); }
+export const hasSession = () => !!ss.get(SK);
 
 async function accessToken() {
-  const s = sess(); if (!s) throw new Error('expired'); const keep = !!ls.get(SK);
+  const s = ss.get(SK); if (!s) throw new Error('expired');
   if (s.expires_at - 60 > Date.now() / 1000) return s.access_token;
   const r = await req(`${BASE}/auth/v1/token?grant_type=refresh_token`, { method: 'POST', headers: { ...KEY_H(), 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: s.refresh_token }) })
-    .catch((e) => { if (e.message !== 'network') saveSess(null); throw e; });
+    .catch((e) => { if (e.message !== 'network') ss.set(SK, null); throw e; });
   const next = { access_token: r.access_token, refresh_token: r.refresh_token, expires_at: r.expires_at || Math.floor(Date.now() / 1000) + (r.expires_in || 3600) };
-  saveSess(next, keep); return next.access_token;
+  ss.set(SK, next); return next.access_token;
 }
 const sub = (tok) => { try { return JSON.parse(atob(tok.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub; } catch { return ''; } };
 
@@ -57,7 +49,7 @@ export async function saveProfile(patch) {
   });
 }
 export async function signOut() {
-  const s = sess() || ss.get(PK); saveSess(null); ss.set(PK, null);
+  const s = ss.get(SK) || ss.get(PK); ss.set(SK, null); ss.set(PK, null);
   if (s) fetch(`${BASE}/auth/v1/logout?scope=local`, { method: 'POST', headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${s.access_token}` } }).catch(() => {});
 }
 

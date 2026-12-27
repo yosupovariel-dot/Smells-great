@@ -1,9 +1,9 @@
 // Data layer. Currently backed by browser storage (demo / preview mode).
 // Every function here maps 1:1 to a future server API endpoint — swap the bodies for fetch() calls
 // when hosting is connected. Never trust the client for prices/roles in production: the server must re-validate.
-import { SEED_PRODUCTS } from './data.js?v=261227164928';
-import * as api from './api.js?v=261227164928';
-import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261227164928';
+import { SEED_PRODUCTS } from './data.js?v=261227170536';
+import * as api from './api.js?v=261227170536';
+import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261227170536';
 
 const K = (k) => 'say9_' + k;
 const read = (k, d) => { try { const v = localStorage.getItem(K(k)); return v ? JSON.parse(v) : d; } catch { return d; } };
@@ -73,42 +73,25 @@ export const ROLES = ['customer', 'wholesale', 'courier', 'orders', 'products', 
 export const STAFF_ROLES = ['admin', 'products', 'orders', 'courier'];
 export const users = () => read('users', []);
 const saveUsers = (l) => write('users', l);
-export const publicUser = (u) => u && (({ salt, hash, devices, ...rest }) => rest)(u);
+export const publicUser = (u) => u && (({ salt, hash, ...rest }) => rest)(u);
 
 // LIVE = connected to the server (js/config.js filled in). Accounts, passwords and SMS codes are then handled by the
 // server; the browser only keeps a copy of the signed-in customer's profile for this tab.
 export const LIVE = api.LIVE;
-function adopt(p, keep = false) {
+try { ['say9_sess', 'say9_tok', 'say9_dev'].forEach((k) => localStorage.removeItem(k)); } catch {}   // leftovers of a removed "remember me"
+function adopt(p) {
   const l = users(); let u = l.find((x) => x.id === p.id);
   if (!u) { u = { id: p.id, club: true, blocked: false, firstOrderDiscount: true, createdAt: Date.parse(p.created_at) || Date.now() }; l.push(u); }
   Object.assign(u, { name: p.name || '', email: p.email, phone: p.phone, role: p.role || 'customer', birthday: p.birthday || '', newsletter: !!p.newsletter,
     addresses: Array.isArray(p.addresses) ? p.addresses : [], server: true, phoneVerified: true });
-  saveUsers(l); setSession(u.id, keep); return publicUser(u);
-}
-// After an SMS step: a customer who ticked "remember me" stays signed in here and skips the code next time.
-const keepOf = (remember, role) => !!remember && !STAFF_ROLES.includes(role || 'customer');
-function liveDone(r, remember) {
-  if (r.device) api.rememberDevice(r.device);
-  const keep = keepOf(remember, r.profile?.role); api.promote(r.session || undefined, keep); return adopt(r.profile, keep);
-}
-// Demo twin of the server's remembered devices: a random token in this browser, only its hash on the customer.
-async function demoRemember(u, remember) {
-  const l = users(); const x = l.find((y) => y.id === u.id); if (!x) return;
-  if (!keepOf(remember, x.role)) { saveUsers(l); return; }
-  const tok = b64(crypto.getRandomValues(new Uint8Array(24)));
-  x.devices = [{ h: await sha(tok), exp: Date.now() + 90 * 864e5 }, ...(x.devices || []).filter((d) => d.exp > Date.now())].slice(0, 5);
-  saveUsers(l); api.rememberDevice(tok);
-}
-async function demoTrusted(u) {
-  const tok = api.deviceToken(); if (!tok || STAFF_ROLES.includes(u.role)) return false;
-  const h = await sha(tok); return (u.devices || []).some((d) => d.exp > Date.now() && safeEq(d.h, h));
+  saveUsers(l); setSession(u.id); return publicUser(u);
 }
 let liveSu = null;   // the sign-up code the customer typed, sent together with the details in one request
 export async function register(reg) {
   let { name, email, phone, password, wholesale, biz, newsletter, address } = reg;
   if (api.LIVE) {
-    const r = await api.fn('signup-verify', { name, email, phone, password, newsletter: !!newsletter, remember: !!reg.remember, code: liveSu?.code || '', birthday: reg.birthday || '', address: { city: reg.city || '', street: reg.street || '', apt: reg.apt || '' } });
-    liveSu = null; return liveDone(r, reg.remember);
+    const r = await api.fn('signup-verify', { name, email, phone, password, newsletter: !!newsletter, code: liveSu?.code || '', birthday: reg.birthday || '', address: { city: reg.city || '', street: reg.street || '', apt: reg.apt || '' } });
+    liveSu = null; api.promote(r.session); return adopt(r.profile);
   }
   const l = users(); email = email.toLowerCase().trim();
   if (l.some((u) => u.email === email)) throw new Error('exists');
@@ -118,7 +101,7 @@ export async function register(reg) {
   try { sessionStorage.removeItem(K('sv')); } catch {}
   const { salt, hash } = await hashPw(password);
   const u = { id: uid('u_'), name, email, phone, role: 'customer', wsRequest: !!wholesale, biz: biz || '', newsletter: !!newsletter, address: address || '', club: true, blocked: false, phoneVerified: true, firstOrderDiscount: true, createdAt: Date.now(), salt, hash };
-  l.push(u); saveUsers(l); await demoRemember(u, reg.remember); setSession(u.id, keepOf(reg.remember, u.role)); return publicUser(u);
+  l.push(u); saveUsers(l); setSession(u.id); return publicUser(u);
 }
 
 const phoneKey = (x) => String(x || '').replace(/\D/g, '').replace(/^972/, '0');
@@ -134,11 +117,7 @@ const findLogin = (id) => {
 };
 const maskPh = (ph) => { const d = phoneKey(ph); return d.length >= 7 ? `${d.slice(0, 3)}-•••-${d.slice(-4)}` : ''; };
 export async function login(id, password) {
-  if (api.LIVE) {
-    const r = await api.fn('login-start', { username: String(id || '').trim(), password, device: api.deviceToken() });
-    if (r.trusted) return { trusted: true, user: liveDone(r, true) };   // a remembered device: no SMS code
-    api.pend(r.session); return { phone: r.phone };
-  }
+  if (api.LIVE) { const r = await api.fn('login-start', { username: String(id || '').trim(), password }); api.pend(r.session); return { phone: r.phone }; }
   let key = String(id || '').toLowerCase().trim(); if (/^[\d\s+()-]+$/.test(key)) key = phoneKey(key);
   const lock = read('lock', {});
   const rec = lock[key] || { n: 0, until: 0 };
@@ -151,7 +130,6 @@ export async function login(id, password) {
     lock[key] = rec; write('lock', lock); throw new Error('fail');
   }
   delete lock[key]; write('lock', lock);
-  if (await demoTrusted(u)) { setSession(u.id, true); return { trusted: true, user: publicUser(u) }; }
   if (!/^0\d{8,9}$/.test(phoneKey(u.phone))) throw new Error('noPhone');
   const r = await sendOtp(u.phone, 'login');
   try { sessionStorage.setItem(K('mfa'), JSON.stringify({ id: u.id, exp: Date.now() + OTP_TTL })); } catch {}
@@ -169,12 +147,12 @@ export async function resendLoginCode() {
   try { sessionStorage.setItem(K('mfa'), JSON.stringify({ id: u.id, exp: Date.now() + OTP_TTL })); } catch {}
   return { phone: maskPh(u.phone), demoCode: r.demoCode };
 }
-export async function verifyLoginCode(code, remember = false) {
-  if (api.LIVE) return liveDone(await api.fn('login-verify', { code: String(code).replace(/\D/g, ''), remember: !!remember }, api.pendingToken()), remember);
+export async function verifyLoginCode(code) {
+  if (api.LIVE) { const r = await api.fn('login-verify', { code: String(code).replace(/\D/g, '') }, api.pendingToken()); api.promote(); return adopt(r.profile); }
   const u = pendingLogin();
   await checkOtp(u.phone, code, 'login');
   try { sessionStorage.removeItem(K('mfa')); } catch {}
-  await demoRemember(u, remember); setSession(u.id, keepOf(remember, u.role)); return publicUser(u);
+  setSession(u.id); return publicUser(u);
 }
 // ---------- Account recovery by phone (OTP) ----------
 // DEMO_OTP: no SMS provider is connected yet, so the code is shown on screen. When an SMS service is
@@ -236,15 +214,13 @@ async function takeReset(token) {
   if (!r || r.exp < Date.now() || !safeEq(await sha(token), r.t)) throw new Error('expired');
   return r;
 }
-export async function finishReset(token, newPw, remember = false) {
-  if (api.LIVE) return liveDone(await api.fn('reset-finish', { ticket: token, remember: !!remember, ...(newPw ? { password: newPw } : {}) }), remember);
+export async function finishReset(token, newPw) {
+  if (api.LIVE) { const r = await api.fn('reset-finish', { ticket: token, ...(newPw ? { password: newPw } : {}) }); api.promote(r.session); return adopt(r.profile); }
   const r = await takeReset(token); const l = users(); const u = l.find((x) => x.id === r.id); if (!u || u.blocked) throw new Error('expired');
-  if (newPw) Object.assign(u, await hashPw(newPw), { mustChange: false });
-  u.devices = []; saveUsers(l);   // recovering the account forgets every remembered device
-  await demoRemember(u, remember);
+  if (newPw) { Object.assign(u, await hashPw(newPw), { mustChange: false }); saveUsers(l); }
   const lock = read('lock', {}); delete lock[u.email]; delete lock[phoneKey(u.phone)]; write('lock', lock);
   try { sessionStorage.removeItem(K('rst')); } catch {}
-  setSession(u.id, keepOf(remember, u.role)); return publicUser(u);
+  setSession(u.id); return publicUser(u);
 }
 // ---------- Password reset by e-mail (link with a one-time token, valid 30 minutes) ----------
 // DEMO_OTP also covers e-mail: until a mail service is connected the link is shown on screen instead of being sent.
@@ -270,19 +246,13 @@ export async function changePassword(id, pw) {
   const l = users(); const u = l.find((x) => x.id === id); if (!u) return;
   Object.assign(u, await hashPw(pw), { mustChange: false }); saveUsers(l);
 }
-// Staff and customers who didn't tick "remember me": this tab only, 8 hours. Remembered customers: this device, 30 days.
-const SESSION_TTL = 8 * 3600 * 1000, KEEP_TTL = 30 * 864e5;
-function setSession(id, keep = false) {
-  try {
-    sessionStorage.removeItem(K('sess')); localStorage.removeItem(K('sess'));
-    (keep ? localStorage : sessionStorage).setItem(K('sess'), JSON.stringify({ id, exp: Date.now() + (keep ? KEEP_TTL : SESSION_TTL) }));
-  } catch {}
-}
-export function logout() { try { sessionStorage.removeItem(K('sess')); localStorage.removeItem(K('sess')); sessionStorage.removeItem(K('mfa')); } catch {} if (api.LIVE) api.signOut(); }
+const SESSION_TTL = 8 * 3600 * 1000;
+function setSession(id) { try { sessionStorage.setItem(K('sess'), JSON.stringify({ id, exp: Date.now() + SESSION_TTL })); } catch {} }
+export function logout() { try { sessionStorage.removeItem(K('sess')); sessionStorage.removeItem(K('mfa')); } catch {} if (api.LIVE) api.signOut(); }
 export function me() {
   if (api.LIVE && !api.hasSession()) return null;
   try {
-    const s = JSON.parse(sessionStorage.getItem(K('sess')) || localStorage.getItem(K('sess')) || 'null');
+    const s = JSON.parse(sessionStorage.getItem(K('sess')) || 'null');
     if (!s || s.exp < Date.now()) return null;
     const u = users().find((x) => x.id === s.id);
     return u && !u.blocked ? publicUser(u) : null;

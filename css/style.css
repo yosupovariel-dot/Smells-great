@@ -6766,13 +6766,9 @@ body.is-home .usp b{color:#A07D45}
 @media (max-width:760px){.consent p{font-size:.8rem!important}}
 .qv-cn[hidden]{display:none!important}
 /* ==== /R21 ==== */
-/* ==== R22: remember me + password eye ==== */
+/* ==== R22: password eye ==== */
 .pw-wrap{position:relative;display:block}
 .pw-wrap .input{width:100%;padding-inline-end:2.9rem}
 .pw-wrap .pw-eye{position:absolute;inset-inline-end:.45rem;top:50%;transform:translateY(-50%);margin:0}
 .pw-wrap .pw-eye{color:#8A7A66}.pw-wrap .pw-eye svg{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.check.otp-rem{margin:.9rem 0 .2rem;text-align:start;font-size:.9rem;color:#2A241C;cursor:pointer}
-.check.otp-rem span{display:flex;flex-direction:column;gap:.15rem;font-weight:500}
-.check.otp-rem small{font-size:.78rem;font-weight:400;color:#7A6C5A;line-height:1.45}
-.cs-body .check.otp-rem{color:inherit}
 /* ==== /R22 ==== */

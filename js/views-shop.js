@@ -1,7 +1,7 @@
-import { html, raw, esc, money, valid, weakPass, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261227164928';
-import { t, L, getLang } from './i18n.js?v=261227164928';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261227164928';
-import * as db from './db.js?v=261227164928';
+import { html, raw, esc, money, valid, weakPass, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261227170536';
+import { t, L, getLang } from './i18n.js?v=261227170536';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261227170536';
+import * as db from './db.js?v=261227170536';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -1248,7 +1248,7 @@ export function account(tab = 'login', aud = 'retail') {
         <label class="check"><input type="checkbox" name="agree" required><span>${t('agree')}<a href="#/terms">${t('terms')}</a>${t('and')}<a href="#/privacy">${t('privacy')}</a> *</span></label>
         <p class="acc-priv">${T('הפרטים משמשים רק לטיפול בהזמנות ולהטבות המועדון, ולא מועברים לגורם אחר.', 'Your details are used only for orders and club perks.')}</p>`}
       <p class="err" id="auth-err" role="alert"></p>
-      ${isLogin ? html`<p class="li-sec">${raw(LOCK_SVG)}<span>${T('כניסה מאובטחת: אחרי הסיסמה נשלח קוד SMS לטלפון. במכשיר שבחרתם לזכור — מספיקה הסיסמה.', 'Secure sign-in: after your password we text a code to your phone. On a device you chose to remember, the password is enough.')}</span></p>` : ''}
+      ${isLogin ? html`<p class="li-sec">${raw(LOCK_SVG)}<span>${T('כניסה מאובטחת בשני שלבים: אחרי הסיסמה נשלח קוד SMS לטלפון שלכם', 'Two-step sign-in: after your password we text a code to your phone')}</span></p>` : ''}
       <button class="btn block" type="submit">${isLogin ? t('login') : t('register')}</button>
     </form></div></div>`;
 }
@@ -1260,14 +1260,12 @@ const otpField = (id) => html`<div class="otp"><label class="sr-only" for="${id}
 const otpHead = (to, code) => html`<p class="otp-sub">${T('הזינו את הקוד שקיבלתם ב־SMS', 'Enter the code we texted you')}</p><p class="otp-to">${to} · ${T('בתוקף 10 דקות', 'valid for 10 minutes')}</p>
     ${code ? html`<p class="fg-demo otp-demo"><span>${T('מצב הדגמה — ה־SMS עוד לא מחובר. הקוד:', 'Demo — SMS not connected. Code:')}</span> <code dir="ltr">${code}</code></p>` : ''}`;
 const sentTo = (ph) => html`${T('נשלח למספר', 'Sent to')} <bdi dir="ltr">${ph}</bdi>`;
-// "Remember me": stay signed in on this device, and next time here the password is enough (customers; staff always get a code).
-const rememberBox = (id) => html`<label class="check otp-rem"><input type="checkbox" name="remember" id="${id}" checked><span>${T('לזכור אותי במכשיר הזה', 'Remember me on this device')}<small>${T('נשארים מחוברים, ובכניסה הבאה מכאן — בלי קוד. לא לסמן במחשב משותף.', 'Stay signed in, and next time here skip the code. Not on a shared computer.')}</small></span></label>`;
 // Sign-in, step 2: the code texted to the phone on the account.
 export function loginCodeStep(x = {}) {
   return html`<div class="li-step otp-step"><button type="button" class="fg-back" data-action="auth-tab" data-tab="login">${he() ? '→' : '←'} ${T('חזרה לכניסה', 'Back to sign-in')}</button>
     <p class="otp-k">${T('שלב 2 מתוך 2', 'Step 2 of 2')}</p><h1 class="otp-h">${T('אימות בקוד SMS', 'Verify with an SMS code')}</h1>
     ${otpHead(sentTo(x.phone), x.demoCode)}
-    <form data-form="li-code" novalidate>${otpField('li-c')}${rememberBox('li-rem')}<p class="err" id="li-err" role="alert"></p><button class="btn block" type="submit">${T('אימות וכניסה', 'Verify & sign in')}</button></form>
+    <form data-form="li-code" novalidate>${otpField('li-c')}<p class="err" id="li-err" role="alert"></p><button class="btn block" type="submit">${T('אימות וכניסה', 'Verify & sign in')}</button></form>
     <p class="otp-links"><button type="button" class="fg-link" data-action="li-resend" data-cool="30">${T('שלחו קוד חדש', 'Send a new code')}</button><span aria-hidden="true">·</span><a href="${waLink(T('שלום, הגעתי דרך אתר SAY BOUTIQUE ואין לי גישה לטלפון שרשום בחשבון', 'Hi, I cannot reach the phone on my account'))}" target="_blank" rel="noopener noreferrer">${T('אין לי גישה לטלפון', 'No access to my phone')}</a></p></div>`;
 }
 
@@ -1299,7 +1297,6 @@ export function forgotStep(n, x = {}) {
     <form data-form="fg-code" novalidate>${otpField('fg-c')}<p class="err" id="fg-err" role="alert"></p><button class="btn block" type="submit">${T('אימות', 'Verify')}</button></form>
     <p class="otp-links"><button type="button" class="fg-link" data-action="fg-resend" data-cool="30">${T('שלחו קוד חדש', 'Send a new code')}</button><span aria-hidden="true">·</span><button type="button" class="fg-link" data-action="auth-tab" data-tab="forgot">${T('מספר אחר', 'Another number')}</button></p></div>`;
   return html`${head(T('אומתתם בהצלחה', 'You’re verified'), html`${T('שם המשתמש שלכם:', 'Your username:')} <b dir="ltr">${x.username}</b>`)}
-    ${rememberBox('fg-rem')}
     <button class="btn block gold" type="button" data-action="fg-login">${T('כניסה לחשבון עכשיו', 'Sign me in now')}</button>
     <p class="fg-or">${T('או קבעו סיסמה חדשה', 'or set a new password')}</p>
     <form data-form="fg-pass" novalidate><div class="field"><label for="fg-p1">${T('סיסמה חדשה', 'New password')}</label><span class="pw-wrap"><input class="input" id="fg-p1" name="p1" type="password" autocomplete="new-password" required minlength="6" maxlength="128"><button type="button" class="cs-eye pw-eye" data-action="pw-eye" aria-pressed="false" aria-label="${T('הצגת הסיסמה', 'Show password')}">${csI('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>')}${csI('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 20L20 4"/>')}</button></span><small class="muted fld-why">${t('badPass')}</small></div>
@@ -1426,7 +1423,7 @@ export function signupCodeStep(phone, demoCode, ctx = 'page') {
   return html`<div class="su-step otp-step">${pop ? '' : html`<button type="button" class="fg-back" data-action="su-back">${he() ? '→' : '←'} ${T('תיקון הפרטים', 'Edit my details')}</button>`}
     ${pop ? '' : html`<p class="otp-k">${T('שלב אחרון', 'Last step')}</p>`}<h2 class="otp-h" id="${pop ? 'pr-t' : 'su-h'}">${T('אימות מספר הטלפון', 'Verify your phone')}</h2>
     ${otpHead(sentTo(maskPhone(phone)), demoCode)}
-    <form data-form="su-code" novalidate>${otpField('su-c')}${rememberBox('su-rem')}<p class="err" id="su-err" role="alert"></p><button class="btn block" type="submit">${T('אימות והצטרפות', 'Verify & join')}</button></form>
+    <form data-form="su-code" novalidate>${otpField('su-c')}<p class="err" id="su-err" role="alert"></p><button class="btn block" type="submit">${T('אימות והצטרפות', 'Verify & join')}</button></form>
     <p class="otp-links"><button type="button" class="fg-link" data-action="su-resend" data-cool="30">${T('שלחו לי קוד חדש', 'Send me a new code')}</button><span aria-hidden="true">·</span><button type="button" class="fg-link" data-action="su-back">${T('שינוי מספר הטלפון', 'Change phone number')}</button></p></div>`;
 }
 

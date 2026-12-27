@@ -11,8 +11,6 @@
 --     Only the sms-auth Edge Function (service role) calls the functions that touch them.
 --   * Codes are stored as salted SHA-256 hashes, are valid for 10 minutes and lock after 5 wrong tries.
 --   * SMS spend is capped: per phone, per IP address and per day for the whole site.
---   * Customers may tick "remember this device": the next sign-in there needs only the password (no SMS) for
---     90 days, and a verified customer sign-in lasts 30 days. Staff always need password + code; theirs lasts 8 hours.
 
 create schema if not exists private;
 revoke all on schema private from public;
@@ -25,9 +23,7 @@ create table if not exists private.settings (
 );
 insert into private.settings (key, value) values
   ('sms_daily_cap', '300'),          -- the most SMS the whole site may send in one day (Israel time)
-  ('session_hours', '8'),            -- staff: how long a verified sign-in lasts before password + code are needed again
-  ('customer_session_days', '30'),   -- customers: how long a verified sign-in lasts on their device
-  ('device_days', '90')              -- customers: how long "remember this device" skips the SMS code
+  ('session_hours', '8')             -- how long a verified sign-in lasts before password + code are needed again
 on conflict (key) do nothing;
 
 create or replace function private.setting(p_key text, p_default numeric)
@@ -106,15 +102,6 @@ create table if not exists private.verified_sessions (
   verified_at timestamptz not null default now()
 );
 create index if not exists verified_sessions_user on private.verified_sessions (user_id);
--- Devices a customer chose to remember (only a hash of the device's random token is kept).
-create table if not exists private.trusted_devices (
-  token_hash text primary key,
-  user_id uuid not null references auth.users (id) on delete cascade,
-  created_at timestamptz not null default now(),
-  last_used_at timestamptz not null default now(),
-  expires_at timestamptz not null
-);
-create index if not exists trusted_devices_user on private.trusted_devices (user_id);
 create table if not exists private.reset_tickets (
   token_hash text primary key,
   user_id uuid not null references auth.users (id) on delete cascade,
@@ -122,20 +109,15 @@ create table if not exists private.reset_tickets (
 );
 
 -- ---------- The SMS gate used by every policy ----------
--- True only for a signed-in session that passed the SMS step (or a remembered device) recently enough:
--- customers 30 days, staff 8 hours (see private.settings).
+-- True only for a signed-in session that entered the SMS code within the last few hours.
 create or replace function public.app_is_verified()
 returns boolean language sql stable security definer set search_path = '' as $$
   select exists (
     select 1 from private.verified_sessions v
-    join public.profiles p on p.id = v.user_id
     where v.session_id = nullif(auth.jwt() ->> 'session_id', '')::uuid
       and v.user_id = auth.uid()
-      and not p.blocked
-      and v.verified_at > now() - case when p.role = 'customer'
-        then make_interval(days => private.setting('customer_session_days', 30)::int)
-        else make_interval(hours => private.setting('session_hours', 8)::int) end
-  );
+      and v.verified_at > now() - make_interval(hours => private.setting('session_hours', 8)::int)
+  ) and not exists (select 1 from public.profiles p where p.id = auth.uid() and p.blocked);
 $$;
 revoke all on function public.app_is_verified() from public;
 grant execute on function public.app_is_verified() to authenticated, service_role;
@@ -267,7 +249,7 @@ $$;
 
 create or replace function public.mark_verified(p_session uuid, p_user uuid)
 returns void language sql security definer set search_path = '' as $$
-  delete from private.verified_sessions where verified_at < now() - make_interval(days => private.setting('customer_session_days', 30)::int + 1);
+  delete from private.verified_sessions where verified_at < now() - interval '2 days';
   insert into private.verified_sessions (session_id, user_id) values (p_session, p_user)
   on conflict (session_id) do update set verified_at = now(), user_id = excluded.user_id;
 $$;
@@ -282,40 +264,12 @@ returns uuid language sql security definer set search_path = '' as $$
   delete from private.reset_tickets where token_hash = p_token_hash and expires_at > now() returning user_id;
 $$;
 
--- Remember a device for a customer (staff are never remembered). Keeps the 5 newest devices per customer.
-create or replace function public.device_issue(p_user uuid, p_token_hash text)
-returns boolean language plpgsql security definer set search_path = '' as $$
-begin
-  if not exists (select 1 from public.profiles where id = p_user and role = 'customer' and not blocked) then return false; end if;
-  delete from private.trusted_devices where expires_at < now();
-  insert into private.trusted_devices (token_hash, user_id, expires_at)
-  values (p_token_hash, p_user, now() + make_interval(days => private.setting('device_days', 90)::int));
-  delete from private.trusted_devices where user_id = p_user and token_hash not in
-    (select token_hash from private.trusted_devices where user_id = p_user order by created_at desc limit 5);
-  return true;
-end $$;
--- Is this a remembered device of this customer? (Checked only after the right password.)
-create or replace function public.device_check(p_user uuid, p_token_hash text)
-returns boolean language plpgsql security definer set search_path = '' as $$
-begin
-  update private.trusted_devices d set last_used_at = now()
-  where d.token_hash = p_token_hash and d.user_id = p_user and d.expires_at > now()
-    and exists (select 1 from public.profiles p where p.id = p_user and p.role = 'customer' and not p.blocked);
-  return found;
-end $$;
--- Forget every remembered device of a user (after password recovery, or when the shop blocks an account).
-create or replace function public.devices_forget(p_user uuid)
-returns void language sql security definer set search_path = '' as $$
-  delete from private.trusted_devices where user_id = p_user;
-$$;
-
 -- Housekeeping (old log rows are kept 30 days for the daily statistics).
 create or replace function public.sms_housekeeping()
 returns void language sql security definer set search_path = '' as $$
   delete from private.sms_log where created_at < now() - interval '30 days';
   delete from private.sms_codes where expires_at < now() - interval '1 day' and (locked_until is null or locked_until < now());
   delete from private.login_fails where window_start < now() - interval '1 day' and (locked_until is null or locked_until < now());
-  delete from private.trusted_devices where expires_at < now();
 $$;
 
 -- How many SMS were sent today and in the last 30 days (for the shop owner; run in the SQL Editor).
@@ -330,7 +284,6 @@ begin
     'public.sms_issue(text, text, text, text, uuid, boolean)', 'public.sms_check(text, text, text)',
     'public.login_gate(text, text)', 'public.login_result(text, text, boolean)', 'public.resolve_login(text)',
     'public.mark_verified(uuid, uuid)', 'public.reset_ticket_issue(uuid, text)', 'public.reset_ticket_take(text)',
-    'public.device_issue(uuid, text)', 'public.device_check(uuid, text)', 'public.devices_forget(uuid)',
     'public.sms_housekeeping()'] loop
     execute format('revoke all on function %s from public, anon, authenticated', f);
     execute format('grant execute on function %s to service_role', f);

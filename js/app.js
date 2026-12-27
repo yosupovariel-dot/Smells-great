@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, weakPass, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261227164928';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261227164928';
-import { CATEGORIES } from './data.js?v=261227164928';
-import * as db from './db.js?v=261227164928';
-import * as S from './views-shop.js?v=261227164928';
-import * as Lg from './views-legal.js?v=261227164928';
-import * as A from './views-admin.js?v=261227164928';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, weakPass, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261227170536';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261227170536';
+import { CATEGORIES } from './data.js?v=261227170536';
+import * as db from './db.js?v=261227170536';
+import * as S from './views-shop.js?v=261227170536';
+import * as Lg from './views-legal.js?v=261227170536';
+import * as A from './views-admin.js?v=261227170536';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -949,7 +949,7 @@ document.addEventListener('click', async (e) => {
     case 'su-back': { const su = state.su; state.su = null; if (su?.ctx === 'popup') { const b = sheetStep(S.clubSheet(su.reg)); if (b) { const ph = $('input[name="phone"]', b); ph?.focus(); ph?.select(); } break; } state.authTab = 'register'; rerender(); const v = state.suForm || {}; for (const [k2, val] of Object.entries(v)) { const inp = document.querySelector(`form[data-form="register"] [name="${k2}"]`); if (!inp) continue; if (inp.type === 'checkbox') inp.checked = !!val; else if (k2 !== 'password') inp.value = val; } break; }
     case 'li-resend': (async () => { const he = getLang() === 'he'; try { const r = await db.resendLoginCode(); render($('.auth'), S.loginCodeStep(r)); $('#li-c')?.focus(); toast(he ? 'נשלח קוד חדש' : 'New code sent'); } catch (x) { if (x.message === 'expired') { toast(he ? 'הזמן לאימות עבר. היכנסו שוב.' : 'Time is up. Please sign in again.'); state.authTab = 'login'; rerender(); } else toast(S.authErr(x.message)); } })(); break;
     case 'fg-resend': (async () => { try { const r = await db.requestReset(state.fg?.phone, $('#fg')); render($('#fg'), S.forgotStep(2, { phone: state.fg?.phone, demoCode: r.demoCode })); toast(getLang() === 'he' ? 'נשלח קוד חדש' : 'New code sent'); } catch (x) { toast(S.authErr(x.message)); } })(); break;
-    case 'fg-login': (async () => { try { await db.finishReset(state.fg?.token, undefined, !!$('#fg-rem')?.checked); state.fg = null; state.authTab = 'login'; location.hash = '#/account'; rerender(); } catch (x) { if (['network', 'server'].includes(x.message)) { toast(S.authErr(x.message)); return; } toast(getLang() === 'he' ? 'האימות פג תוקף. נסו שוב.' : 'Verification expired.'); state.authTab = 'forgot'; rerender(); } })(); break;
+    case 'fg-login': (async () => { try { await db.finishReset(state.fg?.token); state.fg = null; state.authTab = 'login'; location.hash = '#/account'; rerender(); } catch (x) { if (['network', 'server'].includes(x.message)) { toast(S.authErr(x.message)); return; } toast(getLang() === 'he' ? 'האימות פג תוקף. נסו שוב.' : 'Verification expired.'); state.authTab = 'forgot'; rerender(); } })(); break;
     case 'logout': db.logout(); location.hash = '#/'; rerender(); break;
     // back office
     case 'edit-product': modal(A.productForm(id ? db.product(id) : null)); break;
@@ -1475,7 +1475,7 @@ document.addEventListener('submit', async (e) => {
     const E = { locked: he ? 'יותר מדי ניסיונות. מטעמי אבטחה האימות ננעל ל־15 דקות.' : 'Too many attempts. Locked for 15 minutes.', expired: he ? 'הקוד פג תוקף. חזרו לכניסה ונסו שוב.' : 'The code expired. Please sign in again.', badCode: he ? 'הקוד שגוי. בדקו ונסו שוב.' : 'Wrong code. Please try again.' };
     if (!/^\d{6}$/.test(f.code.value.trim())) { err.textContent = he ? 'הקלידו את 6 הספרות שקיבלתם ב־SMS' : 'Enter the 6 digits from the SMS'; f.code.focus(); return; }
     btn.disabled = true;
-    try { const u = await db.verifyLoginCode(f.code.value, !!f.elements.remember?.checked); toast(he ? `שלום ${(u.name || '').split(' ')[0]}, נכנסתם לחשבון` : 'Signed in'); location.hash = { admin: '#/admin', products: '#/admin/products', orders: '#/orders', courier: '#/courier' }[u.role] || '#/account'; rerender(); }
+    try { const u = await db.verifyLoginCode(f.code.value); toast(he ? `שלום ${(u.name || '').split(' ')[0]}, נכנסתם לחשבון` : 'Signed in'); location.hash = { admin: '#/admin', products: '#/admin/products', orders: '#/orders', courier: '#/courier' }[u.role] || '#/account'; rerender(); }
     catch (x) { err.textContent = E[x.message] || S.authErr(x.message); f.code.select(); }
     finally { if (document.contains(btn)) btn.disabled = false; }
     return;
@@ -1484,7 +1484,6 @@ document.addEventListener('submit', async (e) => {
     const err = $('#su-err', f); const he = getLang() === 'he'; const su = state.su; if (!su) return;
     const E = { locked: he ? 'יותר מדי ניסיונות. מטעמי אבטחה האימות ננעל ל־15 דקות.' : 'Too many attempts. Locked for 15 minutes.', expired: he ? 'הקוד פג תוקף. בקשו קוד חדש.' : 'The code expired. Request a new one.', badCode: he ? 'הקוד שגוי. בדקו ונסו שוב.' : 'Wrong code. Please try again.', exists: t('exists'), phoneExists: t('phoneExists') };
     btn.disabled = true;
-    su.reg.remember = !!f.elements.remember?.checked;
     try { await db.verifySignupCode(su.reg.phone, f.code.value); if (su.ctx === 'page') await S.finishSignup(su.reg); else await db.register(su.reg); }
     catch (x) { err.textContent = E[x.message] || S.authErr(x.message); btn.disabled = false; f.code.select(); return; }
     state.su = null;
@@ -1518,7 +1517,7 @@ document.addEventListener('submit', async (e) => {
     try {
       if (kind === 'fg-phone') { const ph = normPhone(clean(f.phone.value, 20)); if (!valid.phone(ph)) { err.textContent = t('badPhone'); return; } const r = await db.requestReset(ph, f); state.fg = { phone: ph }; render($('#fg'), S.forgotStep(2, { phone: ph, demoCode: r.demoCode })); $('#fg-c')?.focus(); }
       if (kind === 'fg-code') { const r = await db.verifyReset(state.fg?.phone, f.code.value); state.fg = { ...state.fg, token: r.token }; render($('#fg'), S.forgotStep(3, r)); }
-      if (kind === 'fg-pass') { if (!valid.password(f.p1.value)) { err.textContent = t('badPass'); return; } if (weakPass(f.p1.value, '', state.fg?.phone)) { err.textContent = t('weakPass'); return; } if (f.p1.value !== f.p2.value) { err.textContent = he ? 'הסיסמאות אינן תואמות' : 'Passwords do not match'; return; } await db.finishReset(state.fg?.token, f.p1.value, !!$('#fg-rem')?.checked); state.fg = null; state.authTab = 'login'; toast(he ? 'הסיסמה עודכנה — אתם מחוברים' : 'Password updated — signed in'); location.hash = '#/account'; rerender(); }
+      if (kind === 'fg-pass') { if (!valid.password(f.p1.value)) { err.textContent = t('badPass'); return; } if (weakPass(f.p1.value, '', state.fg?.phone)) { err.textContent = t('weakPass'); return; } if (f.p1.value !== f.p2.value) { err.textContent = he ? 'הסיסמאות אינן תואמות' : 'Passwords do not match'; return; } await db.finishReset(state.fg?.token, f.p1.value); state.fg = null; state.authTab = 'login'; toast(he ? 'הסיסמה עודכנה — אתם מחוברים' : 'Password updated — signed in'); location.hash = '#/account'; rerender(); }
     } catch (x) { if (err) err.textContent = E[x.message] || S.authErr(x.message); f.elements.code?.select(); } finally { if (document.contains(btn)) btn.disabled = false; }
     return;
   }
@@ -1531,7 +1530,6 @@ document.addEventListener('submit', async (e) => {
   if (kind === 'login' || kind === 'register') {
     btn.disabled = true;
     let ok = await S.authSubmit(f, kind); btn.disabled = false;
-    if (ok && ok.mfa?.trusted) { const u = ok.mfa.user; toast(getLang() === 'he' ? `שלום ${(u.name || '').split(' ')[0]}, נכנסתם לחשבון` : 'Signed in'); location.hash = '#/account'; rerender(); return; }
     if (ok && ok.mfa) { render($('.auth'), S.loginCodeStep(ok.mfa)); $('#li-c')?.focus(); return; }
     if (ok && ok.otp) {
       try { const r = await db.requestSignupCode(ok.otp.phone, ok.otp.email, f); state.su = { reg: ok.otp, ctx: 'page', html: $('.auth').innerHTML }; state.suForm = Object.fromEntries(new FormData(f)); render($('.auth'), S.signupCodeStep(ok.otp.phone, r.demoCode, 'page')); $('#su-c')?.focus(); }
