@@ -1,0 +1,39 @@
+name: Publish to Firebase Hosting
+# Keyless: GitHub signs in to Google with a short-lived token (Workload Identity Federation).
+# Google only trusts this repository's publishing branches (see tools/firebase-setup.sh). No secrets are stored.
+on:
+  push:
+    branches: [main, claude/fragrance-shop-website-7pzope]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency: { group: firebase-hosting, cancel-in-progress: false }
+env:
+  FIREBASE_PROJECT: ""          # filled in once tools/firebase-setup.sh has run (not secret)
+  FIREBASE_PROJECT_NUMBER: ""
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - id: cfg
+        run: |
+          if [ -n "$FIREBASE_PROJECT" ] && [ -n "$FIREBASE_PROJECT_NUMBER" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::Firebase is not connected yet, nothing published."; echo "ready=false" >> "$GITHUB_OUTPUT"; fi
+      # The site goes in its own folder, so the sign-in file the next step writes is never inside what gets published.
+      - if: steps.cfg.outputs.ready == 'true'
+        uses: actions/checkout@v4
+        with: { path: site, persist-credentials: false }
+      - if: steps.cfg.outputs.ready == 'true'
+        uses: google-github-actions/auth@v2
+        with:
+          project_id: ${{ env.FIREBASE_PROJECT }}
+          workload_identity_provider: projects/${{ env.FIREBASE_PROJECT_NUMBER }}/locations/global/workloadIdentityPools/github/providers/github
+          service_account: github-deploy@${{ env.FIREBASE_PROJECT }}.iam.gserviceaccount.com
+      - if: steps.cfg.outputs.ready == 'true'
+        uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - if: steps.cfg.outputs.ready == 'true'
+        working-directory: site
+        run: npx --yes firebase-tools@16.0.1 deploy --only hosting --project "$FIREBASE_PROJECT" --non-interactive --message "${GITHUB_SHA::7}"
