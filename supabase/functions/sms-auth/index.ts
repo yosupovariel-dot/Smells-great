@@ -2,6 +2,8 @@
 //
 // Every sign-in is two steps: password, then a 6-digit code texted to the phone on the account.
 // Sign-up and password recovery also prove the phone with a code.
+// A customer may ask to remember the device: the device keeps a random token (only its hash is stored), and the
+// next sign-in from it needs only the password, for 90 days. Staff always get the code.
 //
 // Deploy with "Enforce JWT verification" OFF (this function checks the caller's session itself).
 // Secrets (Supabase → Edge Functions → Secrets), never in the website code:
@@ -43,6 +45,17 @@ const isMobile = (p: string) => /^05\d{8}$/.test(p);
 const isEmail = (s: string) => /^[^\s@<>]{1,64}@[^\s@<>]{1,255}\.[a-z]{2,}$/i.test(s) && s.length <= 120;
 const clean = (s: unknown, n = 120) => String(s ?? '').replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, n);
 const maskPhone = (p: string) => `${p.slice(0, 3)}-•••-${p.slice(-4)}`;
+// Passwords: at least 6 characters (convenient), but not the handful everyone guesses first.
+const COMMON = new Set(('123456 1234567 12345678 123456789 1234567890 654321 987654321 111111 000000 11111111 00000000 ' +
+  '123123 121212 112233 123321 147258 159753 246810 1q2w3e 1q2w3e4r q1w2e3 qwerty qwerty1 qwerty123 asdfgh zxcvbn qazwsx ' +
+  'abcdef abc123 abcd1234 password password1 passw0rd iloveyou admin admin123 letmein shalom israel').split(' '));
+export const weakPassword = (pw: string, email = '', phone = ''): boolean => {
+  const p = pw.toLowerCase(); const digits = '0123456789012345678'; const rev = '9876543210987654321';
+  return COMMON.has(p) || /^(.)\1+$/.test(p) || (/^\d+$/.test(p) && (digits.includes(p) || rev.includes(p)))
+    || (!!phone && p.replace(/\D/g, '').length >= 6 && phone.includes(p.replace(/\D/g, '')) && /^[\d\s-]+$/.test(p))
+    || (!!email && p === email.split('@')[0].toLowerCase());
+};
+const badPassword = (pw: string, email = '', phone = '') => pw.length < 6 || pw.length > 128 ? 'pass' : weakPassword(pw, email, phone) ? 'weak' : '';
 const maskEmail = (e: string) => { const [n, d] = e.split('@'); return `${n.slice(0, 2)}${'•'.repeat(Math.min(6, Math.max(2, n.length - 2)))}@${d}`; };
 const b64url = (b: Uint8Array) => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const sha256hex = async (s: string) =>
@@ -85,6 +98,11 @@ async function userOf(token: string): Promise<{ id: string; sid: string } | null
   if (!r.ok) return null;
   const u = (await r.json()) as Json; const sid = String(claims(token).session_id ?? '');
   return u.id && sid ? { id: String(u.id), sid } : null;
+}
+// Remember this device for a customer: a random token for the browser, only its hash in the database.
+async function rememberDevice(userId: string): Promise<string | undefined> {
+  const token = b64url(crypto.getRandomValues(new Uint8Array(32)));
+  return (await rpc<boolean>('device_issue', { p_user: userId, p_token_hash: await sha256hex(token) })) ? token : undefined;
 }
 async function endSession(token: string) {
   await fetch(`${SB_URL}/auth/v1/logout?scope=local`, { method: 'POST', headers: { apikey: ANON_KEY, Authorization: `Bearer ${token}` } }).catch(() => {});
@@ -173,6 +191,11 @@ async function act(b: Json, ip: string, token: string): Promise<Json> {
       await rpc('login_result', { p_user_key: key, p_ip: ip, p_ok: true });
       if (acct!.blocked) { await endSession(sess!.access_token); fail('fail'); }
       const sid = String(claims(sess!.access_token).session_id ?? '');
+      const dev = clean(b.device, 100);
+      if (dev && (await rpc<boolean>('device_check', { p_user: acct!.user_id, p_token_hash: await sha256hex(dev) }))) {
+        await rpc('mark_verified', { p_session: sid, p_user: acct!.user_id });   // a remembered device: no code needed
+        return { session: sess, trusted: true, profile: await profile(acct!.user_id) };
+      }
       try { await issueAndSend('login', sid, acct!.phone, ip, acct!.user_id); }
       catch (e) { await endSession(sess!.access_token); throw e; }
       return { session: sess, phone: maskPhone(acct!.phone) };
@@ -189,7 +212,7 @@ async function act(b: Json, ip: string, token: string): Promise<Json> {
       const r = await rpc<{ status: string; user_id?: string }>('sms_check', { p_purpose: 'login', p_key: u!.sid, p_code: clean(b.code, 6) });
       if (r.status !== 'ok' || r.user_id !== u!.id) fail(r.status === 'ok' ? 'expired' : r.status);
       await rpc('mark_verified', { p_session: u!.sid, p_user: u!.id });
-      return { profile: await profile(u!.id) };
+      return { profile: await profile(u!.id), device: b.remember ? await rememberDevice(u!.id) : undefined };
     }
 
     // Sign-up: check the details, text a code; then create the account only after the code is right.
@@ -209,7 +232,7 @@ async function act(b: Json, ip: string, token: string): Promise<Json> {
       if (name.length < 2) fail('name');
       if (!isEmail(email)) fail('email');
       if (!isMobile(phone)) fail('phone');
-      if (pw.length < 6 || pw.length > 128) fail('pass');
+      const pwErr = badPassword(pw, email, phone); if (pwErr) fail(pwErr);
       const r = await rpc<{ status: string }>('sms_check', { p_purpose: 'signup', p_key: phone, p_code: clean(b.code, 6) });
       if (r.status !== 'ok') fail(r.status);
       const c = await admin('POST', 'users', { email, password: pw, email_confirm: true, user_metadata: { name } });
@@ -227,7 +250,7 @@ async function act(b: Json, ip: string, token: string): Promise<Json> {
       if (!ins.ok) { await admin('DELETE', `users/${id}`); fail(ins.status === 409 ? 'phoneExists' : 'server'); }
       const sess = await passwordGrant(email, pw); if (!sess) throw new Error('sign-in after sign-up failed');
       await rpc('mark_verified', { p_session: String(claims(sess.access_token).session_id), p_user: id });   // the phone was just proven
-      return { session: sess, profile: await profile(id) };
+      return { session: sess, profile: await profile(id), device: b.remember ? await rememberDevice(id) : undefined };
     }
 
     // Recovery: same answer whether or not the phone is registered; unregistered numbers are counted but never texted.
@@ -251,9 +274,11 @@ async function act(b: Json, ip: string, token: string): Promise<Json> {
     case 'reset-finish': {
       const pw = b.password == null ? '' : String(b.password);
       if (pw && (pw.length < 6 || pw.length > 128)) fail('pass');
+      if (pw && weakPassword(pw)) fail('weak');
       const id = await rpc<string | null>('reset_ticket_take', { p_token_hash: await sha256hex(String(b.ticket ?? '')) });
       if (!id) fail('expired');
       const p = await profile(id!); if (!p) fail('expired');
+      await rpc('devices_forget', { p_user: id });   // recovering the account forgets every remembered device
       let sess: Session | null;
       if (pw) {
         const u = await admin('PUT', `users/${id}`, { password: pw });
@@ -264,7 +289,7 @@ async function act(b: Json, ip: string, token: string): Promise<Json> {
       await rpc('mark_verified', { p_session: String(claims(sess.access_token).session_id), p_user: id });
       await rpc('login_result', { p_user_key: String(p!.email), p_ip: '', p_ok: true });
       await rpc('login_result', { p_user_key: String(p!.phone), p_ip: '', p_ok: true });
-      return { session: sess, profile: p };
+      return { session: sess, profile: p, device: b.remember ? await rememberDevice(id!) : undefined };
     }
   }
   return fail('action');

@@ -35,6 +35,16 @@ export const valid = {
   password: (s) => String(s).length >= 6 && String(s).length <= 128,
   staffPassword: (s) => String(s).length >= 8 && /[A-Za-z]/.test(s) && /\d/.test(s),
 };
+// Passwords everyone guesses first (123456, 111111, qwerty, the phone number…). Same list as the server.
+const COMMON_PW = new Set(('123456 1234567 12345678 123456789 1234567890 654321 987654321 111111 000000 11111111 00000000 ' +
+  '123123 121212 112233 123321 147258 159753 246810 1q2w3e 1q2w3e4r q1w2e3 qwerty qwerty1 qwerty123 asdfgh zxcvbn qazwsx ' +
+  'abcdef abc123 abcd1234 password password1 passw0rd iloveyou admin admin123 letmein shalom israel').split(' '));
+export function weakPass(pw, email = '', phone = '') {
+  const p = String(pw).toLowerCase(); const d = p.replace(/\D/g, ''); const ph = normPhone(phone);
+  return COMMON_PW.has(p) || /^(.)\1+$/.test(p) || (/^\d+$/.test(p) && ('0123456789012345678'.includes(p) || '9876543210987654321'.includes(p)))
+    || (!!ph && d.length >= 6 && ph.includes(d) && /^[\d\s-]+$/.test(p))
+    || (!!email && p === String(email).split('@')[0].toLowerCase());
+}
 export const clean = (s, max = 200) => String(s ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
 
 export function toast(msg) {
