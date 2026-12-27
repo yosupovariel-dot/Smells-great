@@ -10,8 +10,8 @@ permissions:
   id-token: write
 concurrency: { group: firebase-hosting, cancel-in-progress: false }
 env:
-  FIREBASE_PROJECT: ""          # filled in once tools/firebase-setup.sh has run (not secret)
-  FIREBASE_PROJECT_NUMBER: ""
+  FIREBASE_PROJECT: say-boutique          # not secret: project id and number from tools/firebase-setup.sh
+  FIREBASE_PROJECT_NUMBER: "1026581365769"
 jobs:
   deploy:
     runs-on: ubuntu-latest
