@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, weakPass, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261227170536';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261227170536';
-import { CATEGORIES } from './data.js?v=261227170536';
-import * as db from './db.js?v=261227170536';
-import * as S from './views-shop.js?v=261227170536';
-import * as Lg from './views-legal.js?v=261227170536';
-import * as A from './views-admin.js?v=261227170536';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, weakPass, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261228091643';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261228091643';
+import { CATEGORIES } from './data.js?v=261228091643';
+import * as db from './db.js?v=261228091643';
+import * as S from './views-shop.js?v=261228091643';
+import * as Lg from './views-legal.js?v=261228091643';
+import * as A from './views-admin.js?v=261228091643';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -407,6 +407,7 @@ function closePromo(soft = true) {
 }
 
 function maybeConsent() {
+  try { if (JSON.parse(localStorage.getItem('say_consent') || 'null')?.v) return; } catch {}   // already answered on this device
   if (db.me() || location.hash.match(/^#\/(admin|orders|courier)/)) return;
   setTimeout(() => {
     if ($('.consent') || db.me() || /^#\/(admin|orders|courier)/.test(location.hash)) return;
@@ -639,7 +640,7 @@ const onScreen = (r) => r && r.width > 0 && r.bottom > 0 && r.top < innerHeight 
 // Where the photo lands: the bag in the open quick view, the sheet's own bag button, else the header bag.
 function cartTarget() {
   const vis = (e) => e && onScreen(e.getBoundingClientRect());
-  if ($('.qv-bg')) { const q = $$('.qv-bg .qv-cart').pop(); return vis(q) ? q : null; }
+  if ($('#modal .qv-bg:not(.bye)')) { const q = $$('#modal .qv-bg:not(.bye) .qv-cart').pop(); return vis(q) ? q : null; }
   if ($('#modal')) { const u = $('#modal .up-cart'); return vis(u) ? u : null; }
   if (document.body.classList.contains('cart-open')) return null;
   const h = $$('[data-action="cart-open"]').find(vis); return h || null;
@@ -780,8 +781,13 @@ window.addEventListener('hashchange', () => { if ($('#nav')?.classList.contains(
 let releaseModal;
 function modal(tpl) { closeModal(true); const w = document.createElement('div'); w.id = 'modal'; render(w, tpl); document.body.append(w); releaseModal = trapFocus(w.firstElementChild, escModal); lockPage(); }
 // Escape closes the top layer first (a scent's quick view, the all-scents window), then the sheet.
-function escModal() { const top = $$('#modal .ao-bg, #modal .qv-bg').pop(); if (top) closeLayer(top); else closeModal(); }
-function closeModal(keep) { const had = !!$('#modal'); $('#modal')?.remove(); releaseModal?.(); releaseModal = null; if (had && !keep && !(document.body.classList.contains('cart-open') && cartLock) && !$('#promo')) unlockPage(); }
+function escModal() { const top = $$('#modal .ao-bg:not(.bye), #modal .qv-bg:not(.bye)').pop(); if (top) closeLayer(top); else closeModal(); }
+// Closing fades the popup out (a swap to another popup, `keep`, is instant). The fading copy loses its id at once,
+// so nothing mistakes it for the open popup.
+function closeModal(keep) {
+  const m = $('#modal'); const had = !!m;
+  if (m) { if (keep || matchMedia('(prefers-reduced-motion: reduce)').matches) m.remove(); else { m.removeAttribute('id'); m.classList.add('modal-out'); m.inert = true; setTimeout(() => m.remove(), 260); } }
+  releaseModal?.(); releaseModal = null; if (had && !keep && !(document.body.classList.contains('cart-open') && cartLock) && !$('#promo')) unlockPage(); }
 
 // ---------- Events (delegated; no inline handlers → strict CSP) ----------
 document.addEventListener('click', async (e) => {
@@ -899,7 +905,7 @@ document.addEventListener('click', async (e) => {
     case 'ao-close': closeLayer(el); break;
     case 'qv-open': { const v = S.oilQuick(id); if (v) openLayer('qv-bg', v, '.qv-x', el); break; }
     case 'qv-close': closeLayer(el); break;
-    case 'qv-go': qvGo(el.dataset.to); break;
+    case 'qv-go': qvGo(el.dataset.to, el.classList.contains('qv-nav') ? (el.classList.contains('prev') ? -1 : 1) : 0); break;
     case 'qb-open': { const x = db.product(id); if (!x) break; const v = S.isOil(x) ? S.oilQuick(id) : S.quickBuy(id); if (!v) { location.hash = '#/product/' + id; break; } openLayer('qv-bg', v, '.qv-x', el); break; }
     case 'qb-n': { const i = $('.qb-n', el.closest('.qv')); if (!i) break; i.value = Math.max(1, Math.min(99, (parseInt(i.value) || 1) + +el.dataset.d)); qbPrice(i); break; }
     case 'qb-add': { const x = db.product(id); if (!x) break; const w0 = el.closest('.qv'); const n = Math.max(1, Math.min(99, parseInt($('.qb-n', w0)?.value) || 1));
@@ -1078,22 +1084,54 @@ function openLayer(cls, tpl, focus, from) {
   const w = document.createElement('div'); w.className = cls; render(w, tpl); w._from = from || null;
   if (!$('#modal .modal-bg')) modal(html`<div class="modal-bg ao-solo"></div>`);
   const host = $('#modal .modal-bg'); [...host.children].forEach((c) => { c.inert = true; });
-  host.append(w); requestAnimationFrame(() => w.classList.add('on')); setTimeout(() => $(focus, w)?.focus(), 40);
-  if (cls === 'qv-bg') qvStrip(false);
+  host.append(w); requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add('on'))); setTimeout(() => $(focus, w)?.focus({ preventScroll: true }), 40);
+  if (cls === 'qv-bg') { qvStrip(false); qvPrefetch(); }
 }
+// A layer slides and fades away (the same way it came) before it is removed.
 function closeLayer(el) {
   const w = el.closest('.ao-bg, .qv-bg'); const host = $('#modal .modal-bg');
   if (!w || !host) { closeModal(); return; }
-  const from = w._from; w.remove(); const rest = [...host.children];
+  const from = w._from; const rest = [...host.children].filter((c) => c !== w && !c.classList.contains('bye'));
   if (!rest.length) { closeModal(); return; }
-  rest[rest.length - 1].inert = false; if (from?.isConnected) from.focus();
+  w.classList.add('bye'); w.classList.remove('on'); w.inert = true; setTimeout(() => w.remove(), 380);
+  rest[rest.length - 1].inert = false; if (from?.isConnected) from.focus({ preventScroll: true });
 }
-// The quick view moves to another scent, keeping the size when that scent has it.
-function qvGo(to) {
-  const w = $('.qv-bg'); if (!w || !to) return;
-  const size = $('input[name="qv-size"]:checked', w)?.value || ''; const v = S.oilQuick(to, size); if (!v) return;
-  const from = w._from; render(w, v); w._from = from; qvStrip(true);
-  $('.qv-im', w)?.classList.add('in'); $('.qv-x', w)?.focus({ preventScroll: true });
+// The quick view moves to another scent in place: the text and the strip follow at once, and the new photo glides in
+// over the old one only once it is ready — no blank flash, no jump to the top, no strip racing from the start.
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function qvGo(to, dir = 0) {
+  const w = $('#modal .qv-bg:not(.bye)'); const q = w && $('.qv', w); if (!q || !to || q.dataset.pid === to) return;
+  const size = $('input[name="qv-size"]:checked', q)?.value || ''; const v = S.oilQuick(to, size); if (!v) return;
+  const t = document.createElement('div'); render(t, v); const n = $('.qv', t); if (!n) return;
+  const ths = $$('.qv-th', q);
+  if (!dir) dir = ths.findIndex((b) => b.dataset.to === to) >= ths.findIndex((b) => b.classList.contains('on')) ? 1 : -1;
+  const fromStrip = !!document.activeElement?.closest?.('.qv-strip');
+  q.dataset.pid = n.dataset.pid;
+  for (const s of ['.qv-n', '.qv-full']) { const a = $(s, q), b = $(s, n); if (a && b) a.replaceWith(b); }
+  $$('.qv-nav', q).forEach((b) => { const nb = $(`.qv-nav.${b.classList.contains('next') ? 'next' : 'prev'}`, n); if (nb) { b.dataset.to = nb.dataset.to; b.setAttribute('aria-label', nb.getAttribute('aria-label')); } });
+  const body = $('.qv-body', q), nbody = $('.qv-body', n);
+  if (body && nbody) { body.replaceWith(nbody); if (!calm()) nbody.animate([{ opacity: 0.3, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.2,.7,.2,1)' }); }
+  ths.forEach((b) => { const on = b.dataset.to === to; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  qvStrip(true);
+  if (fromStrip && q.scrollTop > 30) q.scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' });
+  if (!q.contains(document.activeElement)) $('.qv-x', q)?.focus({ preventScroll: true });
+  // the photo (and the bottle badge) cross-fade in once decoded; a newer step wins over an older one
+  const fig = $('.qv-im', q); const img = $('.qv-im > img:first-child', n); const nbt = $('.qv-bt', n); if (!fig || !img) return;
+  const tok = (w._nav = (w._nav || 0) + 1);
+  const dx = (document.dir === 'rtl' ? -1 : 1) * dir * 22;
+  Promise.race([img.decode ? img.decode() : Promise.resolve(), new Promise((r) => setTimeout(r, 700))]).catch(() => {}).then(() => {
+    if (w._nav !== tok || !fig.isConnected) return;
+    const old = [...fig.querySelectorAll(':scope > img:not(.qv-bt)')]; const bt = $('.qv-bt', fig);
+    img.classList.add('qv-in'); fig.insertBefore(img, bt);
+    const done = () => { if (w._nav !== tok) return; old.forEach((o) => o.remove()); img.classList.remove('qv-in'); };
+    if (calm()) done(); else img.animate([{ opacity: 0, transform: `translateX(${dx}px) scale(1.025)` }, { opacity: 1, transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.2,.7,.2,1)' }).finished.then(done, done);
+    if (bt && nbt) { const src = nbt.getAttribute('src'); bt.hidden = !src; if (src && bt.getAttribute('src') !== src) { bt.src = src; if (!calm()) bt.animate([{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 120, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }); } }
+  });
+  qvPrefetch();
+}
+// Load the photos of the scents on either side ahead of time, so the next step is instant.
+function qvPrefetch() {
+  $$('#modal .qv-bg:not(.bye) .qv-nav').forEach((b) => { const p = db.product(b.dataset.to); if (p?.img) { const i = new Image(); i.decoding = 'async'; i.src = S.small(p.img); } });
 }
 function qvStrip(smooth) {
   const th = $('.qv-th.on'); const st = th?.parentElement; if (!th || !st) return;
@@ -1109,7 +1147,7 @@ document.addEventListener('touchend', (e) => {
   const fwd = getLang() === 'he' ? dx > 0 : dx < 0; $(`.qv-nav.${fwd ? 'next' : 'prev'}`)?.click();
 }, { passive: true });
 document.addEventListener('keydown', (e) => {
-  if (!$('.qv-bg') || !['ArrowLeft', 'ArrowRight'].includes(e.key) || e.target.closest?.('input[type="radio"]')) return;
+  if (!$('#modal .qv-bg:not(.bye)') || !['ArrowLeft', 'ArrowRight'].includes(e.key) || e.target.closest?.('input[type="radio"]')) return;
   const fwd = (e.key === 'ArrowLeft') === (getLang() === 'he'); $(`.qv-nav.${fwd ? 'next' : 'prev'}`)?.click(); e.preventDefault();
 });
 function aoFilter() {
@@ -1346,7 +1384,9 @@ document.addEventListener('change', (e) => {
     const w = el.closest('.qv'); const b = $('.qv-add', w); if (b) { b.dataset.size = el.value; b.dataset.price = el.dataset.price; b.dataset.ws = el.dataset.ws || ''; b.classList.toggle('ws', !!el.dataset.ws); b.classList.remove('done'); }
     const nw = $('.qv-ws', w); if (nw) nw.hidden = !el.dataset.ws; const qb = $('.qb-q', w); if (qb) qb.hidden = !!el.dataset.ws;
     const pr = $('.qv-pr', w); if (pr) pr.textContent = money(+el.dataset.price * Math.max(1, parseInt($('.qb-n', w)?.value) || 1), getLang());
-    const bt = $('.qv-bt', w); if (bt) { bt.hidden = !el.dataset.bottle; if (el.dataset.bottle) bt.src = el.dataset.bottle; }
+    const bt = $('.qv-bt', w); const nb = el.dataset.bottle;
+    if (bt && !nb) bt.hidden = true;
+    if (bt && nb && bt.getAttribute('src') !== nb) { const im = new Image(); im.src = nb; Promise.race([im.decode ? im.decode() : Promise.resolve(), new Promise((r) => setTimeout(r, 600))]).catch(() => {}).then(() => { if (el.checked) { bt.src = nb; bt.hidden = false; if (!calm()) bt.animate([{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.2,.7,.2,1)' }); } }); } else if (bt && nb) bt.hidden = false;
   }
   if (k === 'qb-size' || k === 'qb-col') {
     const w = el.closest('.qv'); const b = $('.qb-add', w); if (!b) return;

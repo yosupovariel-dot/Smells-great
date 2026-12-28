@@ -6772,3 +6772,17 @@ body.is-home .usp b{color:#A07D45}
 .pw-wrap .pw-eye{position:absolute;inset-inline-end:.45rem;top:50%;transform:translateY(-50%);margin:0}
 .pw-wrap .pw-eye{color:#8A7A66}.pw-wrap .pw-eye svg{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 /* ==== /R22 ==== */
+/* ==== R23: smooth, gentle popups ==== */
+.modal-out{pointer-events:none;animation:mOut .24s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes mOut{to{opacity:0}}
+.qv-bg.bye,.ao-bg.bye{pointer-events:none}
+.qv-bg.bye .qv{transition-duration:.32s;transition-timing-function:cubic-bezier(.4,0,1,1)}
+.qv{will-change:transform}
+.qv-im>img.qv-in{position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important;background:none!important}
+.qv-im>img:first-child{transform-origin:50% 50%}
+@media (max-width:600px){
+  .qv{transform:translateY(100%);transition:transform .52s cubic-bezier(.22,1,.36,1)}
+  .qv-bg{transition:opacity .34s ease}
+}
+@media (prefers-reduced-motion:reduce){.modal-out{animation:none}.qv{transition:none}}
+/* ==== /R23 ==== */
