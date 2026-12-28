@@ -1,8 +1,8 @@
-import { html, raw, money, monthKey, pct, PHONE_INTL } from './util.js?v=261228091643';
-import { L, getLang } from './i18n.js?v=261228091643';
-import { CATEGORIES, scentOf, STRENGTHS, NOTES } from './data.js?v=261228091643';
-import * as db from './db.js?v=261228091643';
-import { media, statusLabel, small, subName, lineMedia, itemName, smartHit, snorm, matchProduct } from './views-shop.js?v=261228091643';
+import { html, raw, money, monthKey, pct, PHONE_INTL } from './util.js?v=261228215642';
+import { L, getLang } from './i18n.js?v=261228215642';
+import { CATEGORIES, scentOf, STRENGTHS, NOTES } from './data.js?v=261228215642';
+import * as db from './db.js?v=261228215642';
+import { media, statusLabel, small, subName, lineMedia, itemName, smartHit, snorm, matchProduct } from './views-shop.js?v=261228215642';
 
 const he = () => getLang() === 'he';
 const T = (h, e) => (he() ? h : e);
@@ -721,13 +721,15 @@ export function reviewsAdmin() {
   db.seedReviewDrafts();
   const order = { pending: 0, draft: 1, approved: 2, hidden: 3 };
   const l = db.reviews().sort((a, b) => order[a.status] - order[b.status] || b.at - a.at);
+  const prods = db.products().filter((p) => p.active !== false).sort((a, b) => L(a.name).localeCompare(L(b.name), 'he'));
   const lab = { pending: T('ממתינה לאישור', 'Pending'), approved: T('מפורסמת באתר', 'Published'), hidden: T('מוסתרת', 'Hidden'), draft: T('טיוטה — לעריכה', 'Draft — edit me') };
   return shell('admin/reviews', T('ביקורות', 'Reviews'), html`
     <p class="rv-intro">${T('טיוטות הן תבניות כתיבה: החליפו בשם ובמילים של לקוח אמיתי (באישורו), שמרו ואשרו. ביקורות מהאתר מגיעות לכאן לאישור.', 'Drafts are writing templates: replace with a real customer\'s name and words (with consent), save and approve.')}</p>
     <div class="rv-admin">${l.map((r) => html`<form class="panel rv-edit ${r.status}" data-form="rv-edit" data-id="${r.id}">
       <div class="rv-edit-h"><span class="pill">${lab[r.status]}</span>${'★'.repeat(r.rating)}</div>
       <div class="row2"><div class="field"><label>${T('שם', 'Name')}</label><input class="input" name="name" value="${r.name}" maxlength="60"></div><div class="field"><label>${T('עיר', 'City')}</label><input class="input" name="city" value="${r.city || ''}" maxlength="40"></div></div>
-      <div class="field"><label>${T('דירוג', 'Rating')}</label><select class="input" name="rating">${[5, 4, 3, 2, 1].map((n) => html`<option value="${n}" ${raw(r.rating === n ? 'selected' : '')}>${n}</option>`)}</select></div>
+      <div class="row2"><div class="field"><label>${T('דירוג', 'Rating')}</label><select class="input" name="rating">${[5, 4, 3, 2, 1].map((n) => html`<option value="${n}" ${raw(r.rating === n ? 'selected' : '')}>${n}</option>`)}</select></div>
+      <div class="field"><label>${T('על איזה מוצר', 'Product')}</label><select class="input" name="pid"><option value="">${T('כללי — על החנות', 'General — the shop')}</option>${prods.map((p) => html`<option value="${p.id}" ${raw(r.pid === p.id ? 'selected' : '')}>${L(p.name)}</option>`)}</select></div></div>
       <div class="field"><label>${T('טקסט', 'Text')}</label><textarea class="input" name="text" rows="3" maxlength="600">${r.text}</textarea></div>
       <div class="row-acts"><button class="btn sm ghost" type="submit">${T('שמירה', 'Save')}</button>${r.status !== 'approved' ? html`<button class="btn sm" type="button" data-action="rv-ok" data-id="${r.id}" ${raw(r.name === 'שם הלקוח' ? 'disabled title="יש להחליף את השם בשם הלקוח"' : '')}>${T('פרסום באתר', 'Publish')}</button>` : html`<button class="btn sm ghost" type="button" data-action="rv-hide" data-id="${r.id}">${T('הסתרה', 'Hide')}</button>`}<button class="link-btn danger" type="button" data-action="rv-del" data-id="${r.id}">${T('מחיקה', 'Delete')}</button></div>
     </form>`)}</div>`);

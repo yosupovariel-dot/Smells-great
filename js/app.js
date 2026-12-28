@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, weakPass, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261228091643';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261228091643';
-import { CATEGORIES } from './data.js?v=261228091643';
-import * as db from './db.js?v=261228091643';
-import * as S from './views-shop.js?v=261228091643';
-import * as Lg from './views-legal.js?v=261228091643';
-import * as A from './views-admin.js?v=261228091643';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, weakPass, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261228215642';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261228215642';
+import { CATEGORIES } from './data.js?v=261228215642';
+import * as db from './db.js?v=261228215642';
+import * as S from './views-shop.js?v=261228215642';
+import * as Lg from './views-legal.js?v=261228215642';
+import * as A from './views-admin.js?v=261228215642';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -122,7 +122,7 @@ function footer() {
   const y = new Date().getFullYear();
   return html`<footer class="ftr"><div class="wrap">
     <div class="ftr-grid">
-      <div><a class="brand logo" href="#/" aria-label="SAY Boutique"><img src="assets/img/logo-wide-light.webp" alt="SAY Boutique — Luxury Home Fragrances" width="923" height="350" loading="lazy"></a><p class="muted">${t('tick2')}</p>
+      <div><a class="brand logo" href="#/" aria-label="SAY Boutique"><img src="assets/img/logo-wide-light.webp" alt="SAY Boutique — Luxury Home Fragrances" width="923" height="350" loading="lazy"></a><p class="ftr-say"><b>${t('slogan')}</b><span>${t('sloganSub')}</span></p>
         <p class="ftr-contact fc2"><a class="fc-cta" href="https://wa.me/${PHONE_INTL}?text=${encodeURIComponent(getLang() === 'he' ? 'שלום, אשמח לעזרה משירות הלקוחות של SAY BOUTIQUE' : 'Hi, I would like help from SAY BOUTIQUE customer service')}" target="_blank" rel="noopener noreferrer">${raw(ICONS.wa)}<span>${getLang() === 'he' ? 'שירות לקוחות' : 'Customer service'}</span></a><a class="fc-cta fc-ws" href="https://wa.me/${PHONE_INTL}?text=${encodeURIComponent(getLang() === 'he' ? 'שלום, אשמח לקבל הצעת מחיר סיטונאית' : 'Hi, I would like a wholesale price quote')}" target="_blank" rel="noopener noreferrer">${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></svg>')}<span>${getLang() === 'he' ? 'הצעת מחיר סיטונאים' : 'Wholesale quote'}</span></a></p>
         ${socialRow()}</div>
       ${footNav()}
@@ -196,14 +196,15 @@ function fitPhotoRail(behavior) {
   const d = Math.min(r.top - hb, Math.max(0, q.bottom - low)); if (Math.abs(d) > 2) window.scrollTo({ top: scrollY + d, behavior });
   return true;
 }
-// Gallery slides on show: a colour pick hides the other colours' photos.
+// Gallery slides on show. Every colour's photos stay in the gallery: a colour pick jumps to that colour's photo
+// (the same angle when there is one), and swiping into another colour's photos picks that colour.
 const visSlides = (sw = $('.gx-track')) => (sw ? $$('.gx-slide', sw).filter((x) => !x.hidden) : []);
 function colourSlides(c) {
   const sw = $('.gx-track'); if (!sw || !$('.gx-slide[data-col]:not([data-col=""])', sw)) return null;
-  const vis0 = visSlides(sw); const cur = vis0[Math.round(Math.abs(sw.scrollLeft) / (sw.clientWidth || 1))]; const ang = cur?.dataset.ang;
-  $$('.gx-slide[data-i]', sw).forEach((f) => { f.hidden = !!f.dataset.col && f.dataset.col !== c; const t = $(`.gx-thumbs button[data-i="${f.dataset.i}"]`); if (t) t.hidden = f.hidden; });
-  const vis = visSlides(sw).filter((x) => x.dataset.i); const n = $('#pg-t'); if (n) n.textContent = vis.length;
-  return (ang && vis.find((f) => f.dataset.col === c && f.dataset.ang === ang)) || vis.find((f) => f.dataset.col === c) || vis[0] || null;
+  const vis = visSlides(sw); const cur = vis[Math.round(Math.abs(sw.scrollLeft) / (sw.clientWidth || 1))];
+  if (cur?.dataset.col === c) return null;   // already on that colour
+  const ang = cur?.dataset.ang; const all = vis.filter((x) => x.dataset.i);
+  return (ang && all.find((f) => f.dataset.col === c && f.dataset.ang === ang)) || all.find((f) => f.dataset.col === c) || null;
 }
 function goSlide(f, page = false) {
   const sw = $('.gx-track'); if (!f || !sw) return;
@@ -224,10 +225,14 @@ function pickFromSlide(f) {
   const hit = (el, list) => !el.checked && list.some((x) => x && bare(x) === src);
   const el = $$('input[data-input="size"][type="radio"]').find((x) => hit(x, [colourImg(x), x.dataset.img, x.dataset.bottle]))
     || $$('input[data-input="opt"]').find((x) => hit(x, (x.dataset.imgs || x.dataset.img || '').split('|')));
+  // a photo of another colour (any angle) picks that colour
+  const col = !el && f.dataset.col ? $$('input[data-input="opt"]').find((x) => x.value === f.dataset.col) : null;
+  if (col && !col.checked) return pickOpt(col);
   if (!el) return;
   el.checked = true; galleryPick = true;
   try { el.dispatchEvent(new Event('change', { bubbles: true })); } finally { galleryPick = false; }
 }
+function pickOpt(el) { el.checked = true; galleryPick = true; try { el.dispatchEvent(new Event('change', { bubbles: true })); } finally { galleryPick = false; } }
 // The design a customer just picked (e.g. a SAY 100 skin), shown as the first gallery slide.
 function showPick(src, name) {
   const sw = $('.gx-track'); if (!sw) return;
@@ -442,7 +447,7 @@ function route() {
   }
   let v, title = 'SAY Boutique';
   switch (a || '') {
-    case '': v = S.home(); title = 'SAY Boutique | Luxury Home Fragrances'; break;
+    case '': v = S.home(); title = getLang() === 'he' ? 'SAY Boutique | הריח של ישראל' : 'SAY Boutique | The Scent of Israel'; break;
     case 'shop': v = S.shop(b, state.q, state.sort, parts[2] || '', state.f); title = `${t('shop')} | SAY Boutique`; break;
     case 'product': v = S.productPage(b, parts[2]); if (v) title = `${(db.product(b).name[getLang()])} | SAY Boutique`; break;
     case 'checkout': v = S.checkout(); break;
@@ -606,7 +611,7 @@ function go() {
   if (!soft) { run(); return; }
   const root = document.documentElement; root.classList.add('vt');
   const soft_run = () => { run(); $('#main')?.classList.add('vt-in'); }; // the cross-fade already brings the page in
-  try { document.startViewTransition(soft_run).finished.finally(() => root.classList.remove('vt')); } catch { root.classList.remove('vt'); run(); }
+  try { const vt = document.startViewTransition(soft_run); vt.ready.catch(() => {}); vt.finished.finally(() => root.classList.remove('vt')); } catch { root.classList.remove('vt'); run(); }   // a skipped transition (fast taps) is not an error
 }
 const rerender = () => { go.keep = true; go(); };
 const bars = () => $$('.pbar').forEach((b) => (b.style.transform = `scaleX(${b.dataset.ratio})`));
@@ -905,6 +910,8 @@ document.addEventListener('click', async (e) => {
     case 'ao-close': closeLayer(el); break;
     case 'qv-open': { const v = S.oilQuick(id); if (v) openLayer('qv-bg', v, '.qv-x', el); break; }
     case 'qv-close': closeLayer(el); break;
+    case 'rv-go': { const s = $('#pdp-rv'); if (!s) break; const w = $('.prv-write', s); if (el.dataset.f && w) w.open = true;
+      s.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); if (el.dataset.f && w) setTimeout(() => $('input[name="rating"]', w)?.focus({ preventScroll: true }), calm() ? 0 : 600); break; }
     case 'qv-go': qvGo(el.dataset.to, el.classList.contains('qv-nav') ? (el.classList.contains('prev') ? -1 : 1) : 0); break;
     case 'qb-open': { const x = db.product(id); if (!x) break; const v = S.isOil(x) ? S.oilQuick(id) : S.quickBuy(id); if (!v) { location.hash = '#/product/' + id; break; } openLayer('qv-bg', v, '.qv-x', el); break; }
     case 'qb-n': { const i = $('.qb-n', el.closest('.qv')); if (!i) break; i.value = Math.max(1, Math.min(99, (parseInt(i.value) || 1) + +el.dataset.d)); qbPrice(i); break; }
@@ -1059,14 +1066,16 @@ function jumpToImg(src) {
 // Quote popup photos: one uncropped photo at a time, thumbnails below; a colour pick shows that colour's photos.
 const qmVis = () => $$('.qm-s').filter((f) => !f.hidden);
 const qmAt = () => { const g = $('.qm-gal'); const v = qmVis(); if (!g || !v.length) return 0; return Math.max(0, Math.min(v.length - 1, Math.round(Math.abs(g.scrollLeft) / (g.clientWidth || 1)))); };
-function qmMark() { const v = qmVis(); const f = v[qmAt()]; $$('.qm-ths button').forEach((b) => b.setAttribute('aria-pressed', String(!!f && b.dataset.i === f.dataset.i))); }
+function qmMark() {
+  const v = qmVis(); const f = v[qmAt()]; $$('.qm-ths button').forEach((b) => b.setAttribute('aria-pressed', String(!!f && b.dataset.i === f.dataset.i)));
+  const r = f?.dataset.col && $$('input[name="qm-c"]').find((x) => x.value === f.dataset.col); if (r && !r.checked) r.checked = true;   // the colour follows the photo
+}
 function qmGo(f, instant) { const g = $('.qm-gal'); if (!g || !f) return; g.scrollTo({ left: f.offsetLeft - g.offsetLeft, behavior: instant || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); setTimeout(qmMark, instant ? 0 : 380); }
 function qmWire() { const g = $('.qm-gal'); if (!g) return; let tm; g.addEventListener('scroll', () => { clearTimeout(tm); tm = setTimeout(qmMark, 90); }, { passive: true }); }
 function qmColour(c) {
   const g = $('.qm-gal'); if (!g || !$('.qm-s[data-col]:not([data-col=""])', g)) return;
-  const cur = qmVis()[qmAt()]; const ang = cur?.dataset.ang;
-  $$('.qm-s', g).forEach((f) => { f.hidden = !!f.dataset.col && f.dataset.col !== c; const b = $(`.qm-ths button[data-i="${f.dataset.i}"]`); if (b) b.hidden = f.hidden; });
-  const v = qmVis(); qmGo((ang && v.find((f) => f.dataset.col === c && f.dataset.ang === ang)) || v.find((f) => f.dataset.col === c) || v[0], true);
+  const v = qmVis(); const cur = v[qmAt()]; if (cur?.dataset.col === c) return; const ang = cur?.dataset.ang;
+  const to = (ang && v.find((f) => f.dataset.col === c && f.dataset.ang === ang)) || v.find((f) => f.dataset.col === c); if (to) qmGo(to);
 }
 // Business quote: which page (rental / wholesale), and keep the bar, the tile counts and the scent rows in step with it.
 function qoAll() { $('.qo-list.clip')?.classList.remove('clip'); const b = $('.qo-more'); if (b) b.hidden = true; }
@@ -1427,7 +1436,7 @@ document.addEventListener('change', (e) => {
     const sz = recolour() && $('input[name="size"]:checked');
     const img = sz ? colourImg(sz) || sz.dataset.img : el.dataset.img;
     const cf = colourSlides(el.value);
-    if (cf && !galleryPick) { choiceMove = Date.now(); goSlide(cf); } else if (img) jumpToImg(img);
+    if (galleryPick) { /* the photo on screen chose this colour: stay on it */ } else if (cf) { choiceMove = Date.now(); goSlide(cf); } else if (img && !$('.gx-slide[data-col]:not([data-col=""])')) jumpToImg(img);
     optCard(el); quoteLink();
     // A skin already picked: dress the device in the new colour.
     if ($('.gx-pick')) showSkins();
@@ -1532,12 +1541,13 @@ document.addEventListener('submit', async (e) => {
   }
   if (kind === 'rv-edit') {
     const d = Object.fromEntries(new FormData(f));
-    db.updateReview(f.dataset.id, { name: clean(d.name, 60), city: clean(d.city, 40), rating: Math.min(5, Math.max(1, parseInt(d.rating) || 5)), text: clean(d.text, 600) });
+    db.updateReview(f.dataset.id, { name: clean(d.name, 60), city: clean(d.city, 40), rating: Math.min(5, Math.max(1, parseInt(d.rating) || 5)), text: clean(d.text, 600), pid: d.pid && db.product(d.pid) ? d.pid : '' });
     toast(getLang() === 'he' ? 'נשמר' : 'Saved'); rerender(); return;
   }
   if (kind === 'review') {
-    const d = Object.fromEntries(new FormData(f)); const err = $('#rv-err'); const he = getLang() === 'he';
+    const d = Object.fromEntries(new FormData(f)); const err = $('.err', f); const he = getLang() === 'he';
     const r = { name: clean(d.name, 60), city: clean(d.city, 40), rating: Math.min(5, Math.max(1, parseInt(d.rating) || 0)), text: clean(d.text, 600) };
+    if (d.pid && db.product(d.pid)) r.pid = d.pid;   // written on a product page
     if (!valid.name(r.name) || !d.rating || r.text.length < 10) { err.textContent = he ? 'נא למלא שם, דירוג וכמה מילים על החוויה' : 'Please add your name, a rating and a few words'; return; }
     db.addReview(r); f.innerHTML = `<p class="rv-thanks">${he ? 'תודה רבה! הביקורת תתפרסם אחרי אישור קצר.' : 'Thank you! Your review will appear after a quick check.'}</p>`; return;
   }

@@ -1,7 +1,7 @@
-import { html, raw, esc, money, valid, weakPass, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261228091643';
-import { t, L, getLang } from './i18n.js?v=261228091643';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261228091643';
-import * as db from './db.js?v=261228091643';
+import { html, raw, esc, money, valid, weakPass, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261228215642';
+import { t, L, getLang } from './i18n.js?v=261228215642';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261228215642';
+import * as db from './db.js?v=261228215642';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -266,7 +266,8 @@ export function home() {
       <p class="ch-d">${T(...x.d)}</p>
       <div class="hh-cta"><a class="ch-go" href="${x.to}" ${raw(i ? 'tabindex="-1"' : '')}>${T(...x.go)} <span aria-hidden="true">›</span></a></div></div>`)}</div></div></header>
 
-  <ul class="usp" aria-label="${T('למה SAY', 'Why SAY')}"><li><b>5</b>${T('שנות פעילות', 'years in business')}</li><li><b>₪</b>${T('מחירי יבואן לצרכן', 'importer prices')}</li><li><b>✦</b>${T('התאמת ניחוח לבית ולעסק', 'scent matching for home & business')}</li><li><b>${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>')}</b>${T('משלוחים לכל הארץ', 'delivery nationwide')}</li></ul>
+  <section class="h-say" aria-labelledby="say-t"><div class="say-in"><span class="say-k latin" aria-hidden="true">SAY BOUTIQUE</span><h2 id="say-t">${t('slogan')}</h2><span class="say-rule" aria-hidden="true"></span><p>${t('sloganSub')}</p></div>
+  <ul class="usp" aria-label="${T('למה SAY', 'Why SAY')}"><li><b>5</b>${T('שנות פעילות', 'years in business')}</li><li><b>₪</b>${T('יבוא ישיר לצרכן', 'direct import')}</li><li><b>✦</b>${T('התאמת ניחוח לבית ולעסק', 'scent matching for home & business')}</li><li><b>${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>')}</b>${T('משלוחים לכל הארץ', 'delivery nationwide')}</li></ul></section>
 
   <nav class="hxc hxc4 hxc6 hxc9" aria-labelledby="hxc-t"><div class="wrap"><header class="hs-h lst-h hxc-h"><span class="lst-k latin">OUR WORLDS</span><h2 id="hxc-t">${T('העולמות של SAY', 'The worlds of SAY')}</h2><i class="lst-orn" aria-hidden="true"></i></header><div class="hxc-row">${[['diffusers', 'assets/products/say-150-white-front.webp'], ['bundles', 'assets/products/bnd-say150-1l.webp'], ['oils'], ['hair', 'assets/products/ol-set-ce-all.webp'], ['home', 'assets/products/set-nikita.webp'], ['glass']].map(([id, img]) => { const c = CATEGORIES.find((x) => x.id === id); return c ? html`<a href="#/shop/${id}" class="${id === 'bundles' ? 'has-gift' : ''}">${id === 'bundles' ? raw(GIFT_SVG) : ''}<span class="hxc-img"><img src="${small(img || c.img)}" alt="" width="120" height="120" loading="lazy"></span><b>${L(c)}</b></a>` : ''; })}${[['#/business', 'assets/products/circ-biz.webp', T('לעסקים', 'For business')], ['#/wholesale', 'assets/products/set-stand.webp', T('סיטונאות', 'Wholesale')], ['#/rental', 'assets/products/say-400-front.webp', T('השכרה ומכירה', 'Rental & sales')]].map(([href, img, label]) => html`<a href="${href}" class="biz"><span class="hxc-img"><img src="${small(img)}" alt="" width="120" height="120" loading="lazy"></span><b>${label}</b></a>`)}</div></div></nav>
 
@@ -817,7 +818,7 @@ export function productPage(id, pre) {
   // Bundle photos come in every diffuser colour: each picture opens in the colour that is picked first.
   const c0 = p.options?.[0]?.values[0]?.he; const cOf = (g) => p.sizes.find((s) => s.img === g && s.cimg)?.cimg;
   const gsrc = (g) => cOf(g)?.[c0] || g;
-  const cmap = colourMap(p); const gcol = (g) => (cmap ? cmap.col(g) : ''); const ghide = (g) => !!gcol(g) && gcol(g) !== cmap.first;
+  const cmap = colourMap(p); const gcol = (g) => (cmap ? cmap.col(g) : ''); const ghide = () => false;   // every colour's photos stay in the gallery; the colour pick follows the photo
   const gshown = gallery.filter((g) => !ghide(g)).length;
   const opt = p.options?.[0];
   const priceOf = (s) => (ws && s.wholesale ? s.wholesale : shopPrice(p, s));
@@ -891,7 +892,7 @@ export function productPage(id, pre) {
       ${p.cat === 'oils' && !p.picks && db.product('kit-14') ? (() => { const kit = db.product('kit-14'); return html`<a class="pdp-kit" href="#/product/${kit.id}"><span><b>${T('עדיין מתלבטים בין הריחות?', 'Still choosing between scents?')}</b>${T(`ערכת התנסות 14 ריחות ב־${m(minPrice(kit))}`, `A 14-scent discovery kit for ${m(minPrice(kit))}`)}</span><i aria-hidden="true">${he() ? '←' : '→'}</i></a>`; })() : ''}
       ${p.cat === 'oils' && p.sizes.length > 2 ? html`<p class="unit-note">${T('ככל שהבקבוק גדול יותר — המחיר למ"ל נמוך יותר. האחוז מציין את החיסכון לעומת 10 מ"ל.', 'Bigger bottles cost less per ml — the % shows the saving vs 10 ml.')}</p>` : ''}
       ${p.cat === 'diffusers' ? specBoxes(p) : dev ? specBoxes(dev) : ''}
-      ${why ? html`<section class="pdp-why" aria-labelledby="why-t"><h2 id="why-t">${/^למה|^why/i.test(why.h) ? why.h : T(`למה לבחור ב־${L(p.name)}?`, `Why ${L(p.name)}?`)}</h2><ul>${why.pts.slice(0, 6).map((x) => html`<li>${x}</li>`)}</ul></section>` : ''}
+      <div class="pdp-why2${why ? '' : ' solo'}">${why ? html`<section class="pdp-why" aria-labelledby="why-t"><h2 id="why-t">${/^למה|^why/i.test(why.h) ? why.h : T(`למה לבחור ב־${L(p.name)}?`, `Why ${L(p.name)}?`)}</h2><ul>${why.pts.slice(0, 6).map((x) => html`<li>${x}</li>`)}</ul></section>` : ''}${rvCube(p)}</div>
       <section class="pdp-more" aria-labelledby="more-t"><h2 id="more-t">${T('מידע נוסף', 'More information')}</h2>
         ${dp.map((s, i) => (s.lines.length ? acc(i === 0 ? (p.cat === 'diffusers' ? T(`על ${L(p.name)}`, `About ${L(p.name)}`) : T('על המוצר', 'About')) : s.h, html`${i === 0 ? fitBlock(p) : ''}${i === 0 && p.glass && !p.glass.upload ? glassDesc(p, richText(s.lines.join('\n'))) : richText(s.lines.join('\n'))}`) : ''))}
         ${p.specs?.length ? acc(T('מפרט טכני', 'Specifications'), html`<table class="spec-tbl"><tbody>${p.specs.map(([k, v]) => html`<tr><th scope="row">${k}</th><td>${v}</td></tr>`)}</tbody></table>`) : ''}
@@ -911,8 +912,45 @@ export function productPage(id, pre) {
   </div></div></section>`; })() : ''}
   <div class="wrap">
   ${(() => { const cs = pageComps(p); return cs.length ? html`<section class="block pdp-comp pc3" aria-labelledby="comp-t"><h2 id="comp-t">${t('complements')}</h2><span class="rule"></span><div class="up-cards n${cs.length}">${cs.map((x, i) => upCard(x, i))}</div></section>` : ''; })()}
+  ${rvSection(p)}
   <ul class="trust tr2 pdp-trust" aria-label="${T('ההבטחה שלנו', 'Our promise')}"><li>${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>')}<span><b>${T('14 יום', '14 days')}</b>${T('להחזרה', 'to return')}</span></li><li>${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>')}<span><b>${T('משלוח עד הבית', 'Home delivery')}</b>${T('7-10 ימי עסקים', '7–10 business days')}</span></li>${p.cat === 'diffusers' || dev ? html`<li class="tr-war">${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>')}<span><b>${T('שנת אחריות', '1-year warranty')}</b>${T('יבואן רשמי', 'official importer')}</span></li>` : ''}<li class="tr-ssl">${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>')}<span><b>${T('תשלום מאובטח', 'Secure payment')}</b>SSL</span></li></ul>
   </div>`;
+}
+
+// Reviews on the product page: this product's published reviews first, then the shop's. Only reviews that staff
+// published show; with none, the box invites the first one.
+function pdpRv(p) {
+  const all = db.approvedReviews(); const own = all.filter((r) => r.pid === p.id);
+  const list = [...own, ...all.filter((r) => r.pid !== p.id)];
+  return { own, list, avg: list.length ? list.reduce((a, r) => a + r.rating, 0) / list.length : 0 };
+}
+const cut = (s, n) => { s = String(s || '').trim(); return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s; };
+function rvCube(p) {
+  const { list, avg } = pdpRv(p); const r = list[0];
+  return html`<section class="pdp-rvc" aria-labelledby="rvc-t"><h2 id="rvc-t">${T('לקוחות ממליצים', 'Customers say')}</h2>
+    ${r ? html`<p class="rvc-avg"><b>${avg.toFixed(1)}</b>${stars(Math.round(avg))}<small>${T(`${list.length} ביקורות`, `${list.length} reviews`)}</small></p>
+      <blockquote class="rvc-q">${cut(r.text, 110)}</blockquote><p class="rvc-who">${r.name}${r.city ? html` · ${r.city}` : ''}</p>
+      <button type="button" class="rvc-go" data-action="rv-go">${T('לכל הביקורות', 'All reviews')}<i aria-hidden="true">${he() ? '‹' : '›'}</i></button>`
+    : html`<p class="rvc-avg rvc-none">${stars(0)}</p><p class="rvc-q">${T('קניתם? ספרו לאחרים איך זה אצלכם בבית.', 'Bought it? Tell others how it works in your home.')}</p>
+      <button type="button" class="rvc-go" data-action="rv-go" data-f="1">${T('כתבו ביקורת', 'Write a review')}<i aria-hidden="true">${he() ? '‹' : '›'}</i></button>`}
+  </section>`;
+}
+function rvSection(p) {
+  const { own, list, avg } = pdpRv(p);
+  return html`<section class="block pdp-rv" id="pdp-rv" aria-labelledby="prv-t"><h2 id="prv-t">${T('מה הלקוחות אומרים', 'What customers say')}</h2><span class="rule"></span>
+    ${list.length ? html`<p class="rv-avg">${stars(Math.round(avg))}<b>${avg.toFixed(1)}</b> ${T(`מתוך ${list.length} ביקורות`, `from ${list.length} reviews`)}</p>
+      <div class="prv-row">${list.slice(0, 8).map((r) => { const rp = r.pid && r.pid !== p.id ? db.product(r.pid) : null; return html`<figure class="rv-card">${stars(r.rating)}<blockquote>${r.text}</blockquote><figcaption><span class="rv-av" aria-hidden="true">${(r.name || '?').trim()[0]}</span><b>${r.name}</b>${r.city ? html`<small>${r.city}</small>` : ''}</figcaption>${rp ? html`<a class="prv-on" href="#/product/${rp.id}">${T('על', 'On')} ${L(rp.name)}</a>` : ''}</figure>`; })}</div>
+      ${list.length > 8 || !own.length ? html`<p class="prv-all"><a href="#/reviews">${T('לכל הביקורות באתר', 'All reviews')}</a></p>` : ''}` : ''}
+    <details class="prv-write" ${raw(list.length ? '' : 'open')}><summary>${T('כתבו ביקורת', 'Write a review')}</summary>
+      <form data-form="review" novalidate class="rv-form"><input type="hidden" name="pid" value="${p.id}">
+        <fieldset class="rv-rate"><legend>${T('איך היה?', 'How was it?')}</legend>${[5, 4, 3, 2, 1].map((n) => html`<input type="radio" id="prv${n}" name="rating" value="${n}"><label for="prv${n}" title="${n}">★</label>`)}</fieldset>
+        <div class="row2"><div class="field"><label for="prv-name">${T('שם', 'Name')}</label><input class="input" id="prv-name" name="name" maxlength="60" autocomplete="name"></div>
+        <div class="field"><label for="prv-city">${T('עיר', 'City')} <small>${T('(רשות)', '(optional)')}</small></label><input class="input" id="prv-city" name="city" maxlength="40"></div></div>
+        <div class="field"><label for="prv-text">${T('מה הכי אהבתם?', 'What did you love most?')}</label><textarea class="input" id="prv-text" name="text" rows="3" maxlength="600"></textarea></div>
+        <p class="err" role="alert"></p>
+        <button class="btn" type="submit">${T('שליחת ביקורת', 'Send review')}</button>
+      </form></details>
+  </section>`;
 }
 
 // An icon from path data (stroke style is set in CSS).
@@ -1530,7 +1568,7 @@ export function contact() {
 
 export function about() {
   const pts = [[T('5 שנות פעילות', '5 years in business'), T('ניסיון בהתאמת ריח לבתים ולעסקים.', 'Experience matching scents to homes and businesses.')], [T('מחירי יבואן לצרכן', 'Importer prices'), T('יבוא ישיר של מפיצי ריח בעיצוב אישי.', 'Direct import of designer diffusers.')], [T('מבחר עצום של ניחוחות', 'A huge choice of scents'), T('תמציות שמן לכל אווירה וחלל.', 'Fragrance oils for every space.')], [T('שירות בפריסה ארצית', 'Nationwide service'), T('כולל השכרה חודשית עם מילוי ושירות עד הלקוח.', 'Including monthly rental with refills.')]];
-  return html`<div class="ab"><header class="ab-h"><div class="wrap ab-in"><div><p class="c3-k">${t('storyEyebrow')}</p><h1>${T('ריח הוא הדבר הראשון שמרגישים.', 'Scent is the first thing you feel.')}</h1>
+  return html`<div class="ab"><header class="ab-h"><div class="wrap ab-in"><div><p class="c3-k">${t('storyEyebrow')} · ${t('slogan')}</p><h1>${T('ריח הוא הדבר הראשון שמרגישים.', 'Scent is the first thing you feel.')}</h1>
     <p>${T('כבר 5 שנים שאנחנו ב־SAY BOUTIQUE מביאים פתרונות ריח איכותיים לבית ולעסק, עם מפיצי ריח בעיצוב אישי, מגוון עצום של ניחוחות ומחירי יבואן לצרכן.', 'For 5 years SAY BOUTIQUE has brought quality scent solutions to homes and businesses, with designer diffusers, a huge choice of scents and importer prices.')}</p>
     <p>${T('אנחנו עוזרים לכל לקוח למצוא את הניחוח שמתאים לאופי החלל שלו, ומציעים גם שירותי השכרה חודשיים הכוללים מילוי ושירות עד הלקוח. לצד עולם הריח תמצאו אצלנו גם מוצרי שיער וטיפוח, ניקיון, כביסה ואווירה לבית.', 'We help every customer find the scent that suits their space, and offer monthly rental with refills and service. Alongside scent you will find hair care, cleaning, laundry and home ambience.')}</p>
     <div class="hx-cta"><a class="hx-btn" href="#/shop">${T('לגלות את הקולקציה', 'Discover the collection')}</a><a class="u-link" href="#/contact">${t('contact')}</a></div></div>
@@ -1862,7 +1900,7 @@ export function quoteModal(pid, kind) {
   const p = db.product(pid); if (!p) return '';
   const cmap = colourMap(p);
   const pics = [...new Set([p.pack, p.img, ...(p.gallery || [])].filter(Boolean))];
-  const pcol = (g) => (cmap ? cmap.col(g) : ''); const phide = (g) => !!pcol(g) && pcol(g) !== cmap.first;
+  const pcol = (g) => (cmap ? cmap.col(g) : ''); const phide = () => false;
   const lead = ((he() || !p.desc?.en ? p.desc?.he : p.desc.en) || '').split('\n')[0].split('. ')[0];
   const col = p.options?.find((o) => o.name?.he === 'צבע');
   const many = pics.filter((g) => !phide(g)).length > 1;
