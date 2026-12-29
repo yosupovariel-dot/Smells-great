@@ -1,7 +1,7 @@
-import { html, raw, esc, money, valid, weakPass, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261228215642';
-import { t, L, getLang } from './i18n.js?v=261228215642';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261228215642';
-import * as db from './db.js?v=261228215642';
+import { html, raw, esc, money, valid, weakPass, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261229123628';
+import { t, L, getLang } from './i18n.js?v=261229123628';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261229123628';
+import * as db from './db.js?v=261229123628';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -499,19 +499,19 @@ const IC = {
 };
 const CAT_HERO = {
   oils: ['PERFUME OILS', 'תמציות שמן למפיצי ריח', 'Fragrance oils for diffusers', 'ניחוחות יוקרתיים בריכוז גבוה לאווירה מושלמת ועמידה לאורך זמן.', 'Luxurious, highly concentrated scents that last.', 'למגוון הניחוחות', 'Explore the scents', '#oz-all',
-    [['drop', 'איכות פרימיום', 'Premium quality'], ['flask', 'לכל סוגי המפיצים', 'For every diffuser'], ['leaf', 'מבחר רחב של ניחוחות', 'A wide range of scents'], ['diamond', 'ריכוז גבוה ועמיד', 'Concentrated & lasting']]],
+    [['drop', 'איכות פרימיום', 'Premium quality'], ['flask', 'לכל המפיצים', 'Any diffuser'], ['leaf', 'מבחר ניחוחות', 'Many scents'], ['diamond', 'ריכוז גבוה', 'Concentrated']]],
   diffusers: ['SCENT DIFFUSERS', 'מפיצי ריח', 'Scent diffusers', 'טכנולוגיה מתקדמת לבישום חללים עם ניחוחות יוקרתיים כמו במלון בוטיק.', 'Advanced space-scenting technology, like a boutique hotel.', 'לכל המפיצים', 'All diffusers', '#cat-start',
-    [['diamond', 'עיצוב יוקרתי ומודרני', 'Luxurious, modern design'], ['wind', 'פיזור אחיד ומתקדם', 'Even, advanced diffusion'], ['house', 'לבית ולעסק', 'Home & business'], ['speaker', 'שקט ועוצמתי', 'Quiet & powerful']]],
+    [['diamond', 'עיצוב יוקרתי', 'Luxury design'], ['wind', 'פיזור אחיד', 'Even diffusion'], ['house', 'לבית ולעסק', 'Home & business'], ['speaker', 'שקט ועוצמתי', 'Quiet & strong']]],
   bundles: ['VALUE BUNDLES', 'מארזים משתלמים', 'Value bundles', 'מפיץ ריח + תמצית שמן – במארז אחד לחוויית בישום שלמה וחסכונית.', 'A diffuser and an oil in one box — complete and better value.', 'למארזים המיוחדים', 'See the bundles', '#cat-start',
-    [['star', 'המוצרים הנבחרים שלנו', 'Our top picks'], ['bottle', 'שילוב מנצח', 'A winning pair'], ['coins', 'חיסכון משתלם', 'Real savings'], ['gift', 'מתנה מושלמת', 'The perfect gift']]],
+    [['star', 'הנבחרים שלנו', 'Our top picks'], ['bottle', 'שילוב מנצח', 'Winning pair'], ['coins', 'חיסכון אמיתי', 'Real savings'], ['gift', 'מתנה מושלמת', 'Perfect gift']]],
   hair: ['HAIR CARE', 'טיפוח השיער', 'Hair care', 'סדרת טיפוח מקצועית לשיער בריא, רך, מבריק ומלא בניחוח יוקרתי.', 'Professional care for healthy, soft, shiny hair.', 'לכל מוצרי השיער', 'All hair care', '#cat-start',
-    [['leaf', 'לשימוש יומיומי', 'For everyday use'], ['flask', 'פורמולה מקצועית', 'Professional formula'], ['feather', 'שיער רך ומבריק', 'Soft, shiny hair'], ['drop', 'הזנה ועומק לחות', 'Deep nourishment']]],
+    [['leaf', 'לכל יום', 'Everyday'], ['flask', 'איכות סלון', 'Salon quality'], ['feather', 'רך ומבריק', 'Soft & shiny'], ['drop', 'הזנה עמוקה', 'Deep nourishing']]],
   home: ['CLEANING & AMBIENCE', 'ניקיון ואווירה', 'Cleaning & ambience', 'מוצרי ניקיון איכותיים עם ניחוח יוקרתי שמשאירים את הבית נקי, רענן ומבושם לאורך זמן.', 'Quality cleaning products with a luxurious scent that lasts.', 'למגוון המוצרים', 'See the products', '#cat-start',
-    [['leaf', 'איכות מקצועית', 'Professional quality'], ['house', 'לכל אזורי הבית', 'For every room'], ['flower', 'ניחוח עוצמתי', 'A strong scent'], ['sparkles', 'ניקיון עמוק ויעיל', 'Deep, effective clean']]],
+    [['leaf', 'איכות מקצועית', 'Pro quality'], ['house', 'לכל הבית', 'Every room'], ['flower', 'ניחוח עוצמתי', 'Strong scent'], ['sparkles', 'ניקיון עמוק', 'Deep clean']]],
   custom: ['CUSTOM DESIGN', 'עיצוב והתאמה אישית', 'Custom design', 'מעלים תמונה, בוחרים צורה ומידה, ומקבלים יצירת זכוכית שהיא רק שלכם.', 'Upload a photo, pick a shape and size, and get glass art that is yours alone.', 'בואו נעצב', 'Start designing', '#cat-start',
     [['frame', 'מהתמונה שלכם', 'From your photo'], ['feather', 'כיתוב אישי', 'Personal text'], ['ruler', 'כל מידה', 'Any size'], ['diamond', 'זכוכית 6 מ"מ', '6 mm glass']]],
   glass: ['GLASS ART', 'תמונות זכוכית', 'Glass art', 'תמונות על זכוכית מחוסמת אקסטרה קליר — גלריה אמיתית על הקיר שלכם.', 'Prints on extra-clear tempered glass — a real gallery on your wall.', 'לכל העיצובים', 'All designs', '#cat-start',
-    [['diamond', 'זכוכית מחוסמת 6 מ"מ', '6 mm tempered glass'], ['frame', '4 צורות לבחירה', '4 shapes'], ['ruler', 'מידה ועיצוב בהתאמה אישית', 'Custom size & design'], ['house', 'לבית ולעסק', 'Home & business']]],
+    [['diamond', 'מחוסמת 6 מ"מ', '6 mm tempered'], ['frame', '4 צורות', '4 shapes'], ['ruler', 'מידה אישית', 'Custom size'], ['house', 'לבית ולעסק', 'Home & business']]],
 };
 // Real footage where we have it; product montages elsewhere.
 const HERO_FILM = { glass: 'assets/video/glass-film', diffusers: 'assets/video/say-100-film', oils: 'assets/video/kit-14-film', bundles: 'assets/video/bundles-film' };
@@ -525,7 +525,7 @@ function catHero(cat) {
   return html`<header class="ch"><div class="ch-media">${media}</div>
     <div class="ch-body wrap"><p class="ch-k latin">${k}</p><h1>${T(he1, en1)}</h1><p class="ch-d">${T(he2, en2)}</p>
       <button type="button" class="ch-go" data-action="cat-jump" data-to="${to}">${T(he3, en3)} <span aria-hidden="true">›</span></button>
-      <ul class="ch-feats">${feats.map(([ic, fh, fe]) => html`<li><span class="ch-ic">${raw(`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg>`)}</span>${T(fh, fe)}</li>`)}</ul></div></header>`;
+      <ul class="ch-feats">${feats.map(([ic, fh, fe]) => html`<li><span class="ch-ic">${raw(`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg>`)}</span><span class="ch-ft">${T(fh, fe)}</span></li>`)}</ul></div></header>`;
 }
 const CAT_FILMS = new Set(['glass', 'diffusers', 'oils', 'bundles']);
 // Every sub-category opens on its own main image: its products together on the stone counter, or its scene photo.
