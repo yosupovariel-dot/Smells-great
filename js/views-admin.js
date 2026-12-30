@@ -1,8 +1,8 @@
-import { html, raw, money, monthKey, pct, PHONE_INTL } from './util.js?v=261230222459';
-import { L, getLang } from './i18n.js?v=261230222459';
-import { CATEGORIES, scentOf, STRENGTHS, NOTES } from './data.js?v=261230222459';
-import * as db from './db.js?v=261230222459';
-import { media, statusLabel, small, subName, lineMedia, itemName, smartHit, snorm, matchProduct } from './views-shop.js?v=261230222459';
+import { html, raw, money, monthKey, pct, PHONE_INTL } from './util.js?v=261230223702';
+import { L, getLang } from './i18n.js?v=261230223702';
+import { CATEGORIES, scentOf, STRENGTHS, NOTES } from './data.js?v=261230223702';
+import * as db from './db.js?v=261230223702';
+import { media, statusLabel, small, subName, lineMedia, itemName, smartHit, snorm, matchProduct } from './views-shop.js?v=261230223702';
 
 const he = () => getLang() === 'he';
 const T = (h, e) => (he() ? h : e);
@@ -604,14 +604,14 @@ export function ordersBoard(state) {
   const next = { new: 'processing', processing: 'ready', ready: 'shipped', shipped: 'delivered' };
   const nextLabel = { new: T('להכנה', 'Start'), processing: T('מוכן', 'Ready'), ready: T('נשלח', 'Shipped'), shipped: T('נמסר', 'Delivered') };
   const cols = ['new', 'processing', 'ready', 'shipped', 'delivered'];
-  const ocard = (o) => html`<button class="ocard" data-action="order-view" data-id="${o.id}"><span class="oc-h"><b>#${o.num}</b><small>${dt(o.date)}</small></span><span class="oc-n">${o.customer.name}</span><span class="oc-f"><small>${o.customer.city} · ${o.items.reduce((a, i) => a + i.qty, 0)} ${T('פריטים', 'items')}</small><b>${m(o.total)}</b></span></button>`;
+  const ocard = (o) => html`<button class="ocard ${o.status === 'new' ? 'is-new' : ''}" data-action="order-view" data-id="${o.id}"><span class="oc-h"><b>#${o.num}</b>${o.status === 'new' ? html`<i class="new-tag">${T('חדשה', 'New')}</i>` : ''}<small>${dt(o.date)}</small></span><span class="oc-n">${o.customer.name}</span><span class="oc-f"><small>${o.customer.city} · ${o.items.reduce((a, i) => a + i.qty, 0)} ${T('פריטים', 'items')}</small><b>${m(o.total)}</b></span></button>`;
   const DAY = 864e5; const t0 = new Date(); t0.setHours(0, 0, 0, 0);
   const all = db.orders();
   const late = (o) => ['new', 'processing'].includes(o.status) && Date.now() - o.date > DAY;
   const doneToday = all.filter((o) => (o.history || []).some((h) => h.at >= +t0 && h.s !== 'new')).length;
   const openNow = all.filter((o) => ['new', 'processing', 'ready'].includes(o.status)).length;
-  const ticket = (o) => { const n = next[o.status]; const units = o.items.reduce((a, i) => a + i.qty, 0); return html`<article class="ticket ${late(o) ? 'late' : ''}" data-action="order-view" data-id="${o.id}" tabindex="0">
-      <header><span class="t-no">#${o.num}</span><span class="t-age">${ago(o.date)}</span></header>
+  const ticket = (o) => { const n = next[o.status]; const units = o.items.reduce((a, i) => a + i.qty, 0); return html`<article class="ticket ${late(o) ? 'late' : ''} ${o.status === 'new' ? 'is-new' : ''}" data-action="order-view" data-id="${o.id}" tabindex="0">
+      <header><span class="t-no">#${o.num}</span>${o.status === 'new' ? html`<i class="new-tag">${T('חדשה', 'New')}</i>` : ''}<span class="t-age">${ago(o.date)}</span></header>
       <p class="t-cust"><b>${o.customer.name}</b><span>${o.customer.city}</span></p>
       <ul class="t-items">${o.items.slice(0, 3).map((i) => html`<li><span class="t-q">×${i.qty}</span><span>${L(i.name)}</span><small>${i.size !== 'יחידה' && i.size !== 'מארז' ? i.size : ''}</small></li>`)}${o.items.length > 3 ? html`<li class="t-more">+${o.items.length - 3} ${T('פריטים נוספים', 'more')}</li>` : ''}</ul>
       ${o.customer.notes ? html`<p class="t-note">${o.customer.notes}</p>` : ''}
@@ -634,9 +634,9 @@ export function ordersBoard(state) {
     ? html`<div class="kanban">${cols.map((c) => { const os = list.filter((o) => o.status === c); return html`<section class="col" aria-label="${statusLabel(c)}"><h3>${statusPill(c)}<span>${os.length}</span></h3>${os.slice(0, 30).map(ocard)}</section>`; })}</div>`
     : html`<section class="panel flush"><div class="tbl-wrap"><table class="tbl orders">
       <thead><tr><th class="ck"><input type="checkbox" data-input="sel-all" aria-label="${T('בחירת כל ההזמנות המוצגות', 'Select all shown')}" ${raw(shown.length && shown.every((o) => sel.has(o.id)) ? 'checked' : '')}></th><th>${T('הזמנה', 'Order')}</th><th>${T('לקוח', 'Customer')}</th><th>${T('פריטים', 'Items')}</th><th>${T('סכום', 'Total')}</th><th>${T('סטטוס', 'Status')}</th><th>${T('פעולה', 'Action')}</th></tr></thead>
-      <tbody>${shown.map((o) => { const open = ['new', 'processing'].includes(o.status); const late = open && Date.now() - o.date > 864e5; return html`<tr data-action="order-view" data-id="${o.id}" class="clickable ${sel.has(o.id) ? 'sel' : ''}">
+      <tbody>${shown.map((o) => { const open = ['new', 'processing'].includes(o.status); const late = open && Date.now() - o.date > 864e5; return html`<tr data-action="order-view" data-id="${o.id}" class="clickable ${sel.has(o.id) ? 'sel' : ''} ${o.status === 'new' ? 'is-new' : ''}">
         <td class="ck" data-action="noop"><input type="checkbox" data-input="sel" data-id="${o.id}" aria-label="${T('בחירת הזמנה', 'Select order')} ${o.num}" ${raw(sel.has(o.id) ? 'checked' : '')}></td>
-        <td><b class="num">#${o.num}</b><small class="block">${open ? html`<span class="age ${late ? 'late' : ''}">${ago(o.date)}</span>` : dt(o.date)}</small></td>
+        <td><b class="num">#${o.num}</b>${o.status === 'new' ? html`<i class="new-tag">${T('חדשה', 'New')}</i>` : ''}<small class="block">${open ? html`<span class="age ${late ? 'late' : ''}">${ago(o.date)}</span>` : dt(o.date)}</small></td>
         <td><div class="who">${avatar(o.customer.name)}<span><b>${o.customer.name}</b><small>${o.customer.city}</small></span></div></td>
         <td><small>${o.items.slice(0, 2).map((i) => L(i.name)).join(', ')}${o.items.length > 2 ? ` +${o.items.length - 2}` : ''}</small></td>
         <td><b>${m(o.total)}</b><small class="block">${o.payment === 'paid' ? T('שולם', 'Paid') : o.payment === 'refunded' ? T('זוכה', 'Refunded') : T('ממתין לתשלום', 'Awaiting payment')}</small></td>

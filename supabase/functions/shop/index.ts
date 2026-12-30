@@ -11,7 +11,8 @@
 //   CARDCOM_TERMINAL      terminal number (מספר מסוף)
 //   CARDCOM_API_NAME      API user name (שם משתמש API) — NOT the password of the Cardcom website
 //   SITE_URL              the shop's address, e.g. https://sayboutique.co.il
-//   OWNER_PHONE           optional — the owner's mobile: a short SMS for every paid order (uses the SMS secrets of sms-auth)
+//   OWNER_PHONE           optional — the mobile that gets an SMS for every paid order, with a link to it in the back office
+//                         (default: the shop's phone shown on the website; uses the SMS secrets of sms-auth)
 //   CARDCOM_DOCUMENT      optional — "1": Cardcom issues the receipt / tax invoice and e-mails it to the customer
 //   CARDCOM_MAX_PAYMENTS  optional — the most installments (תשלומים) offered on the payment page, e.g. 3
 //   CARDCOM_BASE          optional — only for tests
@@ -28,6 +29,7 @@ const SERVICE_KEY = fromJson('SUPABASE_SECRET_KEYS') || env('SUPABASE_SERVICE_RO
 const ANON_KEY = fromJson('SUPABASE_PUBLISHABLE_KEYS') || env('SUPABASE_ANON_KEY');
 const CC_BASE = (env('CARDCOM_BASE') || 'https://secure.cardcom.solutions').replace(/\/+$/, '');
 const SITE = (env('SITE_URL') || 'https://sayboutique.co.il').replace(/\/+$/, '');
+const SHOP_PHONE = '0523233310';   // the phone on the website (js/util.js PHONE)
 
 // The shop's rules — the same numbers as the website (js/util.js, js/db.js).
 const FREE_SHIP = 299;        // free delivery from ₪299 (after discounts)
@@ -205,9 +207,9 @@ async function sendSms(phone: string, text: string): Promise<void> {
   } catch (e) { console.error('[shop] SMS error', e); }
 }
 async function notifyOwner(o: { num: number; total: number; customer: Json }) {
-  const phone = normPhone(env('OWNER_PHONE'));
+  const phone = normPhone(env('OWNER_PHONE') || SHOP_PHONE);
   if (!isMobile(phone)) return;
-  await sendSms(phone, `SAY BOUTIQUE: הזמנה חדשה #${o.num} שולמה — ₪${o.total}. ${clean(o.customer?.name, 40)}, ${clean(o.customer?.city, 30)}`);
+  await sendSms(phone, `SAY: הזמנה חדשה #${o.num} שולמה ₪${o.total} — ${clean(o.customer?.name, 30)}\n${SITE}/?order=${o.num}`);
 }
 
 // ---------- Actions ----------

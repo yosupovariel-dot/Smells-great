@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, weakPass, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261230222459';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261230222459';
-import { CATEGORIES } from './data.js?v=261230222459';
-import * as db from './db.js?v=261230222459';
-import * as S from './views-shop.js?v=261230222459';
-import * as Lg from './views-legal.js?v=261230222459';
-import * as A from './views-admin.js?v=261230222459';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, weakPass, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261230223702';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261230223702';
+import { CATEGORIES } from './data.js?v=261230223702';
+import * as db from './db.js?v=261230223702';
+import * as S from './views-shop.js?v=261230223702';
+import * as Lg from './views-legal.js?v=261230223702';
+import * as A from './views-admin.js?v=261230223702';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -453,14 +453,14 @@ function route() {
   document.body.classList.toggle('is-home', !a); // the home header floats over the hero photo
   if (document.body.classList.contains('cart-open')) closeCart(true); closeModal(); closeSearch();
   if (isBO) {
-    if (!db.can(STAFF[a])) { state.authTab = 'login'; location.hash = '#/account'; return; }
+    if (!db.can(STAFF[a])) { state.authTab = 'login'; state.after = location.hash; location.hash = '#/account'; return; }
     let v;
     if (a === 'admin' && db.me().role === 'products' && b !== 'products') { location.hash = '#/admin/products'; return; }
     if (a === 'admin') v = b === 'products' ? A.productsAdmin(state.pcat, state.pq, state.pv, state.plim) : b === 'reports' ? A.reports(state.range, state.rall) : b === 'users' ? A.usersAdmin(state.uq, state.ur, state.ulim) : b === 'team' ? A.teamAdmin() : b === 'reviews' ? A.reviewsAdmin() : A.dashboard(state.metric);
     if (a === 'orders') v = A.ordersBoard({ view: state.ov, month: state.om, q: state.oq, status: state.os, sel: state.sel });
     if (a === 'courier') v = A.courierView(state.ctab);
     $('.consent')?.remove(); closePromo();
-    render(app, v); applyStyleAttrs(); boEnhance(); document.title = 'SAY · Back Office'; liveFresh(true); return;
+    render(app, v); applyStyleAttrs(); boEnhance(); document.title = 'SAY · Back Office'; liveFresh(true); if (a === 'orders' && state.focusOrder) setTimeout(showFocusOrder, 60); return;
   }
   let v, title = 'SAY Boutique';
   switch (a || '') {
@@ -634,6 +634,22 @@ function go() {
 const rerender = () => { go.keep = true; go(); };
 // Live: orders (back office, my account) and club points come from the server; the page redraws when they arrive.
 let freshBusy = false;
+function afterLogin(u) {
+  const back = state.after; state.after = '';
+  const a = back && (back.slice(2).split('/')[0] || '');
+  if (back && STAFF[a] && db.can(STAFF[a])) return back;
+  return { admin: '#/admin', products: '#/admin/products', orders: '#/orders', courier: '#/courier' }[u.role] || '#/account';
+}
+// The order from the owner's SMS: open it once the orders are loaded, and make its card glow.
+function showFocusOrder() {
+  const num = state.focusOrder; if (!num || !location.hash.startsWith('#/orders')) return;
+  const o = db.orders().find((x) => x.num === num);
+  if (!o) { if (!db.LIVE || !db.ordersStale()) state.focusOrder = 0; return; }   // live: wait for the list, the next render tries again
+  state.focusOrder = 0;
+  const el = $(`[data-action="order-view"][data-id="${o.id}"]`);
+  if (el) { el.classList.add('o-flash'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  modal(A.orderModal(o.id));
+}
 function liveFresh(bo = false) {
   if (!db.LIVE || freshBusy) return;
   const jobs = [];
@@ -1572,7 +1588,7 @@ document.addEventListener('submit', async (e) => {
     const E = { locked: he ? 'יותר מדי ניסיונות. מטעמי אבטחה האימות ננעל ל־15 דקות.' : 'Too many attempts. Locked for 15 minutes.', expired: he ? 'הקוד פג תוקף. חזרו לכניסה ונסו שוב.' : 'The code expired. Please sign in again.', badCode: he ? 'הקוד שגוי. בדקו ונסו שוב.' : 'Wrong code. Please try again.' };
     if (!/^\d{6}$/.test(f.code.value.trim())) { err.textContent = he ? 'הקלידו את 6 הספרות שקיבלתם ב־SMS' : 'Enter the 6 digits from the SMS'; f.code.focus(); return; }
     btn.disabled = true;
-    try { const u = await db.verifyLoginCode(f.code.value); toast(he ? `שלום ${(u.name || '').split(' ')[0]}, נכנסתם לחשבון` : 'Signed in'); location.hash = { admin: '#/admin', products: '#/admin/products', orders: '#/orders', courier: '#/courier' }[u.role] || '#/account'; rerender(); }
+    try { const u = await db.verifyLoginCode(f.code.value); toast(he ? `שלום ${(u.name || '').split(' ')[0]}, נכנסתם לחשבון` : 'Signed in'); location.hash = afterLogin(u); rerender(); }
     catch (x) { err.textContent = E[x.message] || S.authErr(x.message); f.code.select(); }
     finally { if (document.contains(btn)) btn.disabled = false; }
     return;
@@ -1646,7 +1662,7 @@ document.addEventListener('submit', async (e) => {
       catch (x) { $('#auth-err', f).textContent = S.authErr(x.message); }
       return;
     }
-    if (ok) { const u = db.me(); location.hash = { admin: '#/admin', products: '#/admin/products', orders: '#/orders', courier: '#/courier' }[u.role] || '#/account'; rerender(); }
+    if (ok) { const u = db.me(); location.hash = afterLogin(u); rerender(); }
   }
   if (kind === 'profile') {
     const d = Object.fromEntries(new FormData(f)); const err = $('#pf-err'); const he = getLang() === 'he';
@@ -1738,6 +1754,10 @@ window.addEventListener('hashchange', go);
     const [id, key] = q.get('pay').split('.');
     if (id && key) state.pay = { id, key, failed: q.has('failed') || q.has('cancel') };
     history.replaceState(null, '', location.pathname + '#/paid');
+  }
+  if (/^\d{1,9}$/.test(q.get('order') || '')) {   // the owner's SMS link: open the order in the back office
+    state.focusOrder = +q.get('order');
+    history.replaceState(null, '', location.pathname + '#/orders');
   }
   await db.loadCatalog();
   go();
