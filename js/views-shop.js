@@ -1,7 +1,7 @@
-import { html, raw, esc, money, valid, weakPass, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261229124447';
-import { t, L, getLang } from './i18n.js?v=261229124447';
-import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261229124447';
-import * as db from './db.js?v=261229124447';
+import { html, raw, esc, money, valid, weakPass, clean, toast, PHONE_DISPLAY, PHONE_INTL, FREE_SHIP, normPhone } from './util.js?v=261230212021';
+import { t, L, getLang } from './i18n.js?v=261230212021';
+import { CATEGORIES, COMPLEMENTS, artSVG, scentOf, STRENGTHS, NOTES } from './data.js?v=261230212021';
+import * as db from './db.js?v=261230212021';
 
 const m = (n) => money(n, getLang());
 const he = () => getLang() === 'he';
@@ -1215,10 +1215,11 @@ export function checkout() {
         <details class="co-notes"><summary>${T('הוספת הערה לשליח', 'Add a note for the courier')}</summary><textarea class="input" id="notes" name="notes" rows="2" maxlength="300"></textarea></details>
         <p class="co-eta">${T('משלוח עד הבית תוך 7-10 ימים', 'Home delivery in 7–10 days')}${left ? '' : html` · <b>${T('חינם', 'free')}</b>`}</p></section>
       ${tt.pointsAvail >= 100 ? html`<label class="co-pts"><input type="checkbox" data-input="use-points" ${raw(db.usingPoints() ? 'checked' : '')}><span><b>${T(`יש לכם ${tt.pointsAvail} נקודות`, `You have ${tt.pointsAvail} points`)}</b>${T('לממש אותן בהזמנה הזאת (כל 100 נקודות = 10 ₪)', 'Use them on this order (100 points = ₪10)')}</span></label>` : u && u.role !== 'wholesale' ? html`<p class="co-pts-earn">${T(`על ההזמנה הזאת תצברו ${Math.floor(tt.total - tt.shipping)} נקודות`, `This order earns ${Math.floor(tt.total - tt.shipping)} points`)}</p>` : ''}
-      <section class="co-box"><h2><span>3</span>${t('payment')}</h2><p class="muted">${t('payNote')}</p>
+      <section class="co-box"><h2><span>3</span>${t('payment')}</h2><p class="muted">${db.LIVE ? T('התשלום בכרטיס אשראי, בדף המאובטח של חברת הסליקה קארדקום. פרטי הכרטיס לא עוברים דרכנו.', 'Card payment on the secure page of our payment company, Cardcom. Card details never pass through us.') : t('payNote')}</p>
         <label class="check"><input type="checkbox" name="agree" required aria-describedby="agree-e"><span>${t('agree')}<a href="#/terms" target="_blank" rel="noopener noreferrer">${t('terms')}</a>${t('and')}<a href="#/privacy" target="_blank" rel="noopener noreferrer">${t('privacy')}</a></span></label>
         <span class="err" id="agree-e" aria-live="polite"></span>
-        <button class="btn block co-go" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>${t('placeOrder')} · ${m(tt.total)}</button>
+        <p class="co-err" id="co-err" role="alert" aria-live="assertive"></p>
+        <button class="btn block co-go" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>${db.LIVE ? T('לתשלום מאובטח', 'To secure payment') : t('placeOrder')} · ${m(tt.total)}</button>
         <p class="secure-note">${t('secure')}</p>${TRUST()}</section>
     </form>
     <aside class="summary co-sum" aria-label="${t('cart')}"><h2>${T('ההזמנה שלכם', 'Your order')}</h2>${tt.lines.map((l) => html`<div class="mini"><div class="line-media">${lineMedia(l.p, l.pid, l.opt, l.size)}<em>${l.qty}</em></div><div>${itemName(l.p)}<br><small class="muted">${l.size === 'יחידה' || l.size === 'מארז' ? '' : l.size}${l.opt ? html` ${l.opt}` : ''}</small></div><b>${m(l.price * l.qty)}</b></div>`)}<hr>${totalsBlock(tt)}
@@ -1226,7 +1227,9 @@ export function checkout() {
   </div></div></div>`;
 }
 
-export function checkoutSubmit(form) {
+export function checkoutSubmit(form) { const c = checkoutData(form); return c ? db.placeOrder(c) : null; }
+// The checkout form, checked; null (with the errors shown) when something is missing.
+export function checkoutData(form) {
   const d = Object.fromEntries(new FormData(form));
   const errs = {};
   if (!valid.name(d.name)) errs.name = t('required');
@@ -1244,13 +1247,33 @@ export function checkoutSubmit(form) {
   }
   const customer = { name: clean(d.name, 80), phone: normPhone(d.phone), email: clean(d.email, 120), city: clean(d.city, 60), street: clean(d.street, 120), apt: clean(d.apt, 40), notes: clean(d.notes, 300) };
   if (d.saveAddr && db.me()) db.saveMainAddress({ city: customer.city, street: customer.street, apt: customer.apt });
-  return db.placeOrder(customer);
+  return customer;
+}
+// Why a payment page could not open, in words for the customer.
+export const payError = (code) => ({
+  changed: T('הסכום בסל עודכן (מחיר או נקודות). בדקו את הסכום החדש ולחצו שוב.', 'The bag total was updated. Check the new total and try again.'),
+  unavailable: T('אחד המוצרים בסל כבר לא זמין לרכישה באתר. הסירו אותו ונסו שוב.', 'An item in your bag is no longer available. Remove it and try again.'),
+  tooMany: T('היו כמה ניסיונות ברצף. נסו שוב בעוד כמה דקות.', 'Too many attempts. Please try again in a few minutes.'),
+  details: T('בדקו את הטלפון והמייל ונסו שוב.', 'Please check the phone and e-mail.'),
+  notReady: T('התשלום באשראי עוד לא הופעל. אפשר להזמין בינתיים בוואטסאפ.', 'Card payment is not switched on yet. You can order on WhatsApp meanwhile.'),
+  empty: t('cartEmpty'),
+}[code] || T('לא הצלחנו לפתוח את דף התשלום. נסו שוב בעוד רגע או כתבו לנו בוואטסאפ.', 'We could not open the payment page. Try again shortly or WhatsApp us.'));
+// Back from the payment page: checking, not completed, or still being confirmed.
+export function payPage(kind, o) {
+  if (kind === 'wait') return html`<div class="wrap od pay-st" tabindex="-1"><span class="pay-spin" aria-hidden="true"></span><h1>${T('מאשרים את התשלום…', 'Confirming your payment…')}</h1><p class="od-sub" role="status">${T('רק כמה שניות. אין צורך לרענן את הדף.', 'Just a few seconds. No need to refresh.')}</p></div><div class="block"></div>`;
+  const wa = html`<a href="${waLink(T(`שלום, יש לי שאלה על תשלום${o?.num ? ` להזמנה #${o.num}` : ''}`, `Hi, a question about a payment${o?.num ? ` for order #${o.num}` : ''}`))}" target="_blank" rel="noopener noreferrer">${T('כתבו לנו בוואטסאפ', 'WhatsApp us')}</a>`;
+  if (kind === 'failed') return html`<div class="wrap od pay-st" tabindex="-1"><span class="od-ok pay-x" aria-hidden="true">!</span><h1>${T('התשלום לא הושלם', 'The payment was not completed')}</h1>
+    <p class="od-sub">${T('לא בוצע חיוב. הסל שלכם שמור — אפשר לנסות שוב, גם עם כרטיס אחר.', 'You were not charged. Your bag is saved — try again, with another card if you like.')}</p>
+    <div class="od-cta"><a class="btn" href="#/checkout">${T('לנסות שוב', 'Try again')}</a><a class="btn ghost" href="#/">${T('לדף הבית', 'Home')}</a></div><p class="od-help">${T('צריכים עזרה? ', 'Need help? ')}${wa}</p></div><div class="block"></div>`;
+  return html`<div class="wrap od pay-st" tabindex="-1"><span class="od-ok pay-q" aria-hidden="true">⏳</span><h1>${T('התשלום עדיין בבדיקה', 'Your payment is still being checked')}</h1>
+    <p class="od-sub">${T('אם החיוב עבר, ההזמנה תאושר אוטומטית ותופיע באזור האישי. אין צורך לשלם שוב.', 'If the charge went through, the order is confirmed automatically and appears in your account. Do not pay again.')}${o?.num ? html` ${T('מספר הזמנה', 'Order')} <b dir="ltr">#${o.num}</b>.` : ''}</p>
+    <div class="od-cta"><button class="btn" type="button" data-action="pay-recheck">${T('לבדוק שוב', 'Check again')}</button><a class="btn ghost" href="#/">${T('לדף הבית', 'Home')}</a></div><p class="od-help">${wa}</p></div><div class="block"></div>`;
 }
 
 export function orderDone(o) {
   return html`<div class="wrap od" tabindex="-1" id="done"><span class="od-ok" aria-hidden="true">✓</span><h1>${T('תודה על ההזמנה!', 'Thank you for your order!')}</h1>
     <p class="od-sub">${T('ההזמנה התקבלה. את פרטי ההזמנה והעדכונים תוכלו למצוא באזור האישי.', 'Your order was received. Details and updates are in your account.')}</p>
-    <div class="od-card"><div class="od-row"><span>${t('orderNum')}</span><b dir="ltr">#${o.num}</b></div><div class="od-row"><span>${T('סטטוס', 'Status')}</span><b>${T('התקבלה', 'Received')}</b></div>
+    <div class="od-card"><div class="od-row"><span>${t('orderNum')}</span><b dir="ltr">#${o.num}</b></div><div class="od-row"><span>${T('סטטוס', 'Status')}</span><b>${o.payment === 'paid' ? T('שולמה — בהכנה', 'Paid — being prepared') : T('התקבלה', 'Received')}</b></div>
       <ul class="od-items">${o.items.map((x) => html`<li><span>${skinShots(x.pid, x.opt).slice(0, 3).map((src) => html`<img class="od-sk" src="${small(src)}" alt="" loading="lazy" width="60" height="60">`)}${itemName(db.product(x.pid), x.name)}${x.size && x.size !== 'יחידה' && x.size !== 'מארז' ? ` · ${x.size}` : ''}${x.opt ? ` · ${x.opt}` : ''} × ${x.qty}</span><b>${m(x.price * x.qty)}</b></li>`)}</ul>
       <div class="od-row tot"><span>${t('total')}</span><b>${m(o.total)}</b></div>
       <p class="od-addr">${o.customer.name} · ${o.customer.street}, ${o.customer.city}</p></div>

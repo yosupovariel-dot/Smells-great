@@ -6876,3 +6876,15 @@ blockquote.rvc-q::before{content:"״";color:#B08D57;font-weight:800;margin-inlin
 }
 @media (prefers-reduced-motion:reduce){.ch .ch-body .ch-feats::after{display:none}.ch .ch-body .ch-feats li,.ch .ch-body .ch-feats .ch-ic{animation:none!important}}
 /* ==== /R25 ==== */
+/* ==== R26: card payment (Cardcom) — checkout error, payment result pages ==== */
+.co-err{margin:.2rem 0 .6rem;color:#9B2C2C;font-size:.9rem;line-height:1.45}
+.co-err:empty{display:none}
+.co-go.busy{opacity:.75;cursor:progress}
+.co-go.busy::after{content:"";width:16px;height:16px;margin-inline-start:.5rem;border-radius:50%;border:2px solid currentColor;border-inline-end-color:transparent;animation:paySpin .8s linear infinite}
+.pay-st{text-align:center}
+.pay-spin{display:block;width:56px;height:56px;margin:0 auto 1.1rem;border-radius:50%;border:3px solid #E9DFCC;border-top-color:var(--gold);animation:paySpin .9s linear infinite}
+.pay-x{background:#3A1F1F;color:#F2C4C4}
+.pay-q{background:#F4EEE2;color:#16130F;font-size:1.5rem}
+@keyframes paySpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.pay-spin,.co-go.busy::after{animation-duration:2.4s}}
+/* ==== /R26 ==== */

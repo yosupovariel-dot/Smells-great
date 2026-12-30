@@ -1,10 +1,10 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, weakPass, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261229124447';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261229124447';
-import { CATEGORIES } from './data.js?v=261229124447';
-import * as db from './db.js?v=261229124447';
-import * as S from './views-shop.js?v=261229124447';
-import * as Lg from './views-legal.js?v=261229124447';
-import * as A from './views-admin.js?v=261229124447';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, weakPass, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261230212021';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=261230212021';
+import { CATEGORIES } from './data.js?v=261230212021';
+import * as db from './db.js?v=261230212021';
+import * as S from './views-shop.js?v=261230212021';
+import * as Lg from './views-legal.js?v=261230212021';
+import * as A from './views-admin.js?v=261230212021';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
@@ -264,29 +264,38 @@ function showSlide(i) {
   const cap = $('#slide-cap'); const sl = S.HERO_SLIDES?.[slideIdx];
   if (cap && sl) { cap.textContent = sl[getLang()]; cap.href = '#/product/' + sl.pid; }
 }
-// Photo viewer: all the product's photos in a swipe slider. Each one zooms with a pinch, a double tap / double click
-// or the mouse wheel, and pans by dragging while zoomed (the slider holds still until the photo is zoomed out again).
+// Photo viewer: all the product's photos in a swipe slider. A tap (or click) on the photo zooms in and out; so do a pinch,
+// a double tap and the mouse wheel. While zoomed the photo pans by dragging (the slider holds still until zoomed out).
+// A tap on the dark area around the photo closes the viewer.
 function pinchZoom(box, viewer) {
-  const img = $('img', box); let k = 1, x = 0, y = 0, start = null, lastTap = 0, lastTouch = 0;
+  const img = $('img', box); let k = 1, x = 0, y = 0, start = null, lastTap = 0, lastTouch = 0, tapT = 0, moved = false, multi = false;
+  const toggle = () => { k = k > 1 ? 1 : 2.5; x = 0; y = 0; apply(true); };
   const clamp = () => { k = Math.min(4, Math.max(1, k)); const r = img.getBoundingClientRect(); const bw = (r.width / (k || 1)) * (k - 1) / 2, bh = (r.height / (k || 1)) * (k - 1) / 2; x = Math.max(-bw, Math.min(bw, x)); y = Math.max(-bh, Math.min(bh, y)); if (k === 1) { x = 0; y = 0; } };
   const apply = (anim) => { img.style.transition = anim ? 'transform .25s ease' : 'none'; img.style.transform = `translate(${x}px,${y}px) scale(${k})`; viewer.classList.toggle('zoomed', k > 1); };
   box._reset = () => { if (k === 1) return; k = 1; x = 0; y = 0; apply(false); };
   const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
   box.addEventListener('touchstart', (e) => {
     lastTouch = Date.now();
-    if (e.touches.length === 2) start = { d: dist(e.touches), k, x, y };
-    else if (e.touches.length === 1) { const now = Date.now(); if (now - lastTap < 280) { k = k > 1 ? 1 : 2.5; x = 0; y = 0; apply(true); lastTap = 0; start = null; return; } lastTap = now; start = { px: e.touches[0].clientX, py: e.touches[0].clientY, x, y }; }
+    if (e.touches.length === 2) { multi = true; clearTimeout(tapT); start = { d: dist(e.touches), k, x, y }; }
+    else if (e.touches.length === 1) { moved = false; multi = false; const now = Date.now(); if (now - lastTap < 280) { clearTimeout(tapT); toggle(); lastTap = 0; start = null; return; } lastTap = now; start = { px: e.touches[0].clientX, py: e.touches[0].clientY, x, y }; }
   }, { passive: true });
   box.addEventListener('touchmove', (e) => {
     if (!start) return;
+    if (e.touches.length === 1 && start.px !== undefined && Math.hypot(e.touches[0].clientX - start.px, e.touches[0].clientY - start.py) > 8) moved = true;
     if (e.touches.length === 2 && start.d) { e.preventDefault(); k = start.k * dist(e.touches) / start.d; clamp(); apply(false); }
     else if (e.touches.length === 1 && start.px !== undefined && k > 1) { e.preventDefault(); x = start.x + e.touches[0].clientX - start.px; y = start.y + e.touches[0].clientY - start.py; clamp(); apply(false); }
   }, { passive: false });
-  box.addEventListener('touchend', (e) => { if (e.touches.length) return; start = null; clamp(); apply(true); }, { passive: true });
-  box.addEventListener('dblclick', () => { if (Date.now() - lastTouch < 800) return; k = k > 1 ? 1 : 2.5; x = 0; y = 0; apply(true); });
+  box.addEventListener('touchend', (e) => {
+    if (e.touches.length) return;
+    // A clean single tap on the photo zooms (after a moment, so a double tap counts once).
+    if (start && start.px !== undefined && !moved && !multi && e.target === img) { clearTimeout(tapT); tapT = setTimeout(toggle, 280); }
+    start = null; clamp(); apply(true);
+  }, { passive: true });
+  let down = null;
+  box.addEventListener('click', (e) => { if (Date.now() - lastTouch < 800 || e.target !== img) return; if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return; toggle(); });
   box.addEventListener('wheel', (e) => { e.preventDefault(); k *= e.deltaY < 0 ? 1.15 : 0.87; clamp(); apply(false); }, { passive: false });
   let drag = null;
-  box.addEventListener('mousedown', (e) => { if (k > 1 && e.target === img) { drag = { px: e.clientX, py: e.clientY, x, y }; e.preventDefault(); } });
+  box.addEventListener('mousedown', (e) => { down = { x: e.clientX, y: e.clientY }; if (k > 1 && e.target === img) { drag = { px: e.clientX, py: e.clientY, x, y }; e.preventDefault(); } });
   viewer.addEventListener('mousemove', (e) => { if (!drag) return; x = drag.x + e.clientX - drag.px; y = drag.y + e.clientY - drag.py; clamp(); apply(false); });
   viewer.addEventListener('mouseup', () => { drag = null; });
 }
@@ -300,7 +309,7 @@ function openViewer(el) {
   render(w, html`<button class="lbx-x" data-action="lbx-close" aria-label="${t('close')}">×</button>
     <div class="lbx-track">${imgs.map((im, i) => html`<div class="lbx-in" data-i="${i}"><img src="${full(im)}" alt="${im.alt}" draggable="false" decoding="async" ${raw(Math.abs(i - at) <= 1 ? '' : 'loading="lazy"')}></div>`)}</div>
     ${n > 1 ? html`<button class="lbx-arr prev" type="button" data-action="lbx-step" data-d="-1" aria-label="${he ? 'התמונה הקודמת' : 'Previous photo'}">${raw(arr('M9 6l6 6-6 6'))}</button><button class="lbx-arr next" type="button" data-action="lbx-step" data-d="1" aria-label="${he ? 'התמונה הבאה' : 'Next photo'}">${raw(arr('M15 6l-6 6 6 6'))}</button><p class="lbx-n"><span dir="ltr"><b>${at + 1}</b> / ${n}</span></p>` : ''}
-    <p class="lbx-hint">${n > 1 ? (he ? 'החליקו לתמונה הבאה · צביטה או הקשה כפולה להגדלה' : 'Swipe for the next photo · pinch or double-tap to zoom') : (he ? 'צביטה עם שתי אצבעות או הקשה כפולה להגדלה' : 'Pinch or double-tap to zoom')}</p>`);
+    <p class="lbx-hint">${he ? 'הקשה על התמונה להגדלה · על הרקע לסגירה' : 'Tap the photo to zoom · outside to close'}</p>`);
   document.body.append(w); document.body.classList.add('no-scroll');
   const tr = $('.lbx-track', w); const slides = $$('.lbx-in', w);
   slides.forEach((sl) => pinchZoom(sl, w));
@@ -312,6 +321,14 @@ function openViewer(el) {
   let last = at; tr.addEventListener('scroll', () => { const i = idx(); if (i === last) return; slides[last]?._reset?.(); last = i; near(i); const b = $('.lbx-n b', w); if (b) b.textContent = i + 1; }, { passive: true });
   w.addEventListener('keydown', (e) => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault(); w._step((e.key === 'ArrowLeft') === (document.dir === 'rtl') ? 1 : -1); });
   w._rel = trapFocus(w, () => $('.lbx-x', w)?.click());
+  // The dark area around the photo closes the viewer — only on a clean tap, never at the end of a swipe or pinch.
+  let down = null;
+  w.addEventListener('pointerdown', (e) => { down = e.isPrimary ? { x: e.clientX, y: e.clientY } : null; }, true);
+  w.addEventListener('click', (e) => {
+    if (e.target.closest('img, button, a, .lbx-n')) return;
+    if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 10) return;
+    $('.lbx-x', w)?.click();
+  });
 }
 // The page itself stays at its size (no pinch or double-tap zoom that shifts the layout): text grows from the
 // accessibility menu, and photos zoom in the photo viewer.
@@ -443,17 +460,18 @@ function route() {
     if (a === 'orders') v = A.ordersBoard({ view: state.ov, month: state.om, q: state.oq, status: state.os, sel: state.sel });
     if (a === 'courier') v = A.courierView(state.ctab);
     $('.consent')?.remove(); closePromo();
-    render(app, v); applyStyleAttrs(); boEnhance(); document.title = 'SAY · Back Office'; return;
+    render(app, v); applyStyleAttrs(); boEnhance(); document.title = 'SAY · Back Office'; liveFresh(true); return;
   }
   let v, title = 'SAY Boutique';
   switch (a || '') {
     case '': v = S.home(); title = getLang() === 'he' ? 'SAY Boutique | הריח של ישראל' : 'SAY Boutique | The Scent of Israel'; break;
     case 'shop': v = S.shop(b, state.q, state.sort, parts[2] || '', state.f); title = `${t('shop')} | SAY Boutique`; break;
     case 'product': v = S.productPage(b, parts[2]); if (v) title = `${(db.product(b).name[getLang()])} | SAY Boutique`; break;
-    case 'checkout': v = S.checkout(); break;
+    case 'checkout': v = S.checkout(); if (db.LIVE) db.syncPerks().then((ch) => { if (ch && location.hash.startsWith('#/checkout')) rerender(); }).catch(() => {}); break;
     case 'done': v = state.lastOrder ? S.orderDone(state.lastOrder) : S.home(); break;
+    case 'paid': if (!state.pay) state.pay = db.pendingPay(); v = state.pay ? S.payPage(state.payView || 'wait', state.payOrder) : S.home(); if (state.pay && !state.payView) checkPay(); break;
     case 'reset': state.emToken = b || ''; v = S.resetPage(true); title = (getLang() === 'he' ? 'סיסמה חדשה' : 'New password') + ' | SAY Boutique'; db.emailResetValid(b).then((ok) => { if (!ok && location.hash.startsWith('#/reset/')) render($('.auth-page')?.parentElement || app, S.resetPage(false)); }); break;
-    case 'account': if (b === 'register' || (b === 'ws' && !db.me())) state.authTab = 'register'; v = S.account(db.me() && ['orders', 'addresses', 'profile'].includes(b) ? b : state.authTab, b === 'ws' ? 'ws' : 'retail'); break;
+    case 'account': if (b === 'register' || (b === 'ws' && !db.me())) state.authTab = 'register'; v = S.account(db.me() && ['orders', 'addresses', 'profile'].includes(b) ? b : state.authTab, b === 'ws' ? 'ws' : 'retail'); if (db.me()) liveFresh(); break;
     case 'club': v = S.clubPage(); break;
     case 'business': v = S.businessPage(b || ''); break;
     case 'contact': v = S.contact(); break;
@@ -614,6 +632,35 @@ function go() {
   try { const vt = document.startViewTransition(soft_run); vt.ready.catch(() => {}); vt.finished.finally(() => root.classList.remove('vt')); } catch { root.classList.remove('vt'); run(); }   // a skipped transition (fast taps) is not an error
 }
 const rerender = () => { go.keep = true; go(); };
+// Live: orders (back office, my account) and club points come from the server; the page redraws when they arrive.
+let freshBusy = false;
+function liveFresh(bo = false) {
+  if (!db.LIVE || freshBusy) return;
+  const jobs = [];
+  if (db.ordersStale()) jobs.push(db.syncOrders());
+  if (bo && db.can(['products']) && !state.costs) { state.costs = true; jobs.push(db.loadCosts()); }
+  if (!bo && db.perksStale()) jobs.push(db.syncPerks().catch(() => {}));
+  if (!jobs.length) return;
+  freshBusy = true; const h = location.hash;
+  Promise.all(jobs).finally(() => { freshBusy = false; if (location.hash === h) rerender(); });
+}
+// Back from Cardcom: ask the shop a few times (the bank's answer can take a moment), then show the result.
+async function checkPay() {
+  const p = state.pay; if (!p || checkPay.busy) return; checkPay.busy = true;
+  let o = null;
+  try {
+    for (let i = 0; i < (p.failed ? 1 : 8); i++) {
+      try { o = await db.payStatus(p.id, p.key); } catch (e) { if (e.message === 'notFound') break; }
+      if (o && o.payment !== 'pending') break;
+      await new Promise((r) => setTimeout(r, i < 3 ? 1500 : 3000));
+    }
+  } finally { checkPay.busy = false; }
+  if (state.pay !== p) return;
+  state.payOrder = o;
+  if (o?.payment === 'paid') { state.lastOrder = o; state.pay = null; state.payView = ''; refreshCart(); if (location.hash.startsWith('#/paid')) location.replace('#/done'); return; }
+  state.payView = o?.payment === 'failed' || p.failed ? 'failed' : 'pending';
+  if (location.hash.startsWith('#/paid')) rerender();
+}
 const bars = () => $$('.pbar').forEach((b) => (b.style.transform = `scaleX(${b.dataset.ratio})`));
 
 // ---------- Cart drawer ----------
@@ -974,6 +1021,7 @@ document.addEventListener('click', async (e) => {
     case 'order-status': db.setOrderStatus(id, el.dataset.s, db.me()?.name); toast(getLang() === 'he' ? 'הסטטוס עודכן' : 'Status updated'); { const keep = el.dataset.keep; closeModal(); rerender(); if (keep) modal(A.orderModal(id)); } break;
     case 'clear-demo': if (confirm(getLang() === 'he' ? 'למחוק את כל לקוחות והזמנות הדמו? (מומלץ לפני העלייה לאוויר)' : 'Delete all demo customers and orders?')) { db.clearDemoData(); toast(getLang() === 'he' ? 'נשמר' : 'Saved'); rerender(); } break;
     case 'notes-read': db.markNotesRead(); rerender(); break;
+    case 'pay-recheck': state.payView = ''; rerender(); break;
     case 'ov': state.ov = el.dataset.v; rerender(); break;
     case 'ctab': state.ctab = el.dataset.t; rerender(); break;
     case 'print': print(); break;
@@ -1574,6 +1622,18 @@ document.addEventListener('submit', async (e) => {
   if (kind === 'oil-search') { $('#oz-all')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if (kind === 'checkout') {
     if (!state.oilAsked && S.needsOil()) { state.oilAsked = true; modal(S.oilNudge()); return; }
+    if (db.LIVE) {
+      const customer = S.checkoutData(f); if (!customer) return;
+      const err = $('#co-err'); if (err) err.textContent = '';
+      btn.disabled = true; btn.classList.add('busy'); btn.setAttribute('aria-busy', 'true');
+      try { const r = await db.payOrder(customer); location.href = r.url; return; }   // on to Cardcom's secure page
+      catch (e) {
+        btn.disabled = false; btn.classList.remove('busy'); btn.removeAttribute('aria-busy');
+        if (e.message === 'changed') { await db.loadCatalog(); await db.syncPerks(true).catch(() => {}); rerender(); }
+        const box = $('#co-err'); if (box) { box.textContent = S.payError(e.message); box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } else toast(S.payError(e.message));
+      }
+      return;
+    }
     btn.disabled = true;
     try { const o = S.checkoutSubmit(f); if (o) { state.lastOrder = o; location.hash = '#/done'; } } finally { btn.disabled = false; }
   }
@@ -1673,6 +1733,12 @@ document.addEventListener('submit', async (e) => {
 applyLang(); applyA11y();
 window.addEventListener('hashchange', go);
 (async () => {
+  const q = new URLSearchParams(location.search);
+  if (db.LIVE && q.get('pay')) {   // back from Cardcom: remember the order, clean the address, show the payment result
+    const [id, key] = q.get('pay').split('.');
+    if (id && key) state.pay = { id, key, failed: q.has('failed') || q.has('cancel') };
+    history.replaceState(null, '', location.pathname + '#/paid');
+  }
   await db.loadCatalog();
   go();
   const staff = /^#\/(admin|orders|courier|account)/.test(location.hash);

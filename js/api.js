@@ -1,6 +1,6 @@
 // Thin client for the Supabase backend: the sms-auth Edge Function, token refresh, sign-out and the own-profile row.
 // Tokens live in sessionStorage, so closing the tab signs out; the next visit needs password + SMS code again.
-import { SUPABASE_URL, SUPABASE_KEY, TURNSTILE_SITE_KEY } from './config.js?v=261229124447';
+import { SUPABASE_URL, SUPABASE_KEY, TURNSTILE_SITE_KEY } from './config.js?v=261230212021';
 
 export const LIVE = !!(SUPABASE_URL && SUPABASE_KEY);
 const BASE = SUPABASE_URL.replace(/\/+$/, '');
@@ -64,4 +64,41 @@ export async function captcha(host) {
     const done = (fnc, v) => { fnc(v); setTimeout(() => { try { window.turnstile.remove(id); } catch {} el.remove(); }, 0); };
     const id = window.turnstile.render(el, { sitekey: TURNSTILE_SITE_KEY, appearance: 'interaction-only', callback: (tk) => done(res, tk), 'error-callback': () => done(rej, new Error('captcha')), 'timeout-callback': () => done(rej, new Error('captcha')) });
   });
+}
+
+// ---------- Shop (stage 2): catalog edits, orders and card payment ----------
+const tokenOrNone = async () => { if (!hasSession()) return ''; try { return await accessToken(); } catch { return ''; } };
+// The shop function prices the bag itself and returns the Cardcom payment page.
+export async function shop(action, body = {}) {
+  const tok = await tokenOrNone();
+  return req(`${BASE}/functions/v1/shop`, {
+    method: 'POST', headers: { ...KEY_H(), 'Content-Type': 'application/json', ...(tok ? { Authorization: `Bearer ${tok}` } : {}) },
+    body: JSON.stringify({ action, ...body }),
+  });
+}
+// Direct table access; the database's rules decide what each signed-in role may read or change.
+async function rest(path, { method = 'GET', body, prefer, auth = true } = {}) {
+  const tok = auth ? await tokenOrNone() : '';
+  const h = { ...KEY_H(), ...(tok ? { Authorization: `Bearer ${tok}` } : {}), ...(body ? { 'Content-Type': 'application/json' } : {}), ...(prefer ? { Prefer: prefer } : {}) };
+  let r; try { r = await fetch(`${BASE}/rest/v1/${path}`, { method, headers: h, body: body ? JSON.stringify(body) : undefined }); } catch { throw new Error('network'); }
+  if (!r.ok) throw new Error(r.status === 401 ? 'expired' : r.status === 403 ? 'denied' : 'server');
+  const t = await r.text(); return t ? JSON.parse(t) : null;
+}
+// The owner's product edits (everyone reads them; only product staff can write).
+export const catalogRows = () => rest('catalog?select=data', { auth: false }).then((l) => (Array.isArray(l) ? l.map((x) => x.data) : [])).catch(() => []);
+export const catalogCosts = () => rest('catalog_cost?select=id,costs').catch(() => []);
+// Cost prices are kept apart (staff only), so they never reach a visitor's browser.
+export async function saveCatalog(p) {
+  const costs = Object.fromEntries((p.sizes || []).map((s) => [s.label, +s.cost || 0]));
+  const data = { ...p, sizes: (p.sizes || []).map(({ cost, ...s }) => s) };
+  await rest('catalog?on_conflict=id', { method: 'POST', body: { id: p.id, data }, prefer: 'resolution=merge-duplicates,return=minimal' });
+  await rest('catalog_cost?on_conflict=id', { method: 'POST', body: { id: p.id, costs }, prefer: 'resolution=merge-duplicates,return=minimal' });
+}
+export const ordersList = () => rest('orders?select=*&payment=eq.paid&order=created_at.desc&limit=1000');
+export const patchOrder = (id, patch) => rest(`orders?id=eq.${encodeURIComponent(id)}`, { method: 'PATCH', body: patch, prefer: 'return=minimal' });
+// Club points and the first-order discount, as the shop keeps them.
+export async function myPerks() {
+  const tok = await tokenOrNone(); if (!tok) return null;
+  const l = await rest(`profiles?id=eq.${encodeURIComponent(sub(tok))}&select=points,first_order_used`).catch(() => null);
+  return Array.isArray(l) && l[0] ? l[0] : null;
 }

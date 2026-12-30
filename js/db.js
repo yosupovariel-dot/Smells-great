@@ -1,9 +1,9 @@
 // Data layer. Currently backed by browser storage (demo / preview mode).
 // Every function here maps 1:1 to a future server API endpoint — swap the bodies for fetch() calls
 // when hosting is connected. Never trust the client for prices/roles in production: the server must re-validate.
-import { SEED_PRODUCTS } from './data.js?v=261229124447';
-import * as api from './api.js?v=261229124447';
-import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261229124447';
+import { SEED_PRODUCTS } from './data.js?v=261230212021';
+import * as api from './api.js?v=261230212021';
+import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261230212021';
 
 const K = (k) => 'say9_' + k;
 const read = (k, d) => { try { const v = localStorage.getItem(K(k)); return v ? JSON.parse(v) : d; } catch { return d; } };
@@ -11,7 +11,7 @@ const read = (k, d) => { try { const v = localStorage.getItem(K(k)); return v ? 
 // instead of parsing ~600 KB from storage dozens of times per page.
 let catalogMem = null;
 const write = (k, v) => { if (k === 'products') catalogMem = v; try { localStorage.setItem(K(k), JSON.stringify(v)); } catch {} };
-addEventListener('storage', (e) => { if (!e.key || e.key === K('products')) catalogMem = null; });
+addEventListener('storage', (e) => { if (!api.LIVE && (!e.key || e.key === K('products'))) catalogMem = null; });
 
 // ---------- Crypto (PBKDF2-SHA256, 210k iterations, per-user salt) ----------
 const enc = new TextEncoder();
@@ -26,9 +26,38 @@ const safeEq = (a, b) => { if (a.length !== b.length) return false; let r = 0; f
 
 // ---------- Products ----------
 export let SITE = { site: {}, subs: {}, guide: '' };
+// The owner's copy of a product (saved in this browser in the demo, in the database when live) over the catalog file.
+// The owner's prices, stock and texts stay; pictures, films and structure always come from the file.
+// A file revision ("rev") newer than the owner's copy replaces it, keeping stock and visibility.
+// The shop server prices orders with the same rule (supabase/functions/shop).
+export function mergeProduct(f, p) {
+  if (!p) return f;
+  if (!f) return p;
+  if ((f.rev || 0) > (p.rev || 0)) return { ...f, stock: p.stock ?? f.stock, active: p.active ?? f.active, ...(p.removed ? { removed: true } : {}) };
+  const fs = Object.fromEntries((f.sizes || []).map((x) => [x.label, x])); const sizes = p.sizes.map((x) => (fs[x.label] ? { ...x, img: fs[x.label].img, cimg: fs[x.label].cimg, picks: fs[x.label].picks, bottle: fs[x.label].bottle } : x));
+  return { ...p, sizes, cat: f.cat, sub: f.sub, fit: f.fit, wide: f.wide, img: f.img, thumb: f.thumb, gallery: f.gallery, pack: f.pack, options: f.options || p.options, video: f.video, videoPoster: f.videoPoster, videoPortrait: f.videoPortrait, videoSilent: f.videoSilent, short: f.short, related: f.related, setItems: f.setItems, device: f.device, pickFrom: f.pickFrom || p.pickFrom };
+}
+// Live: the catalog file plus the owner's edits from the database; nothing is kept in the browser.
+async function loadLiveCatalog(get) {
+  const [site, list, rows] = await Promise.all([get('data/site.json'), get('data/products.json'), api.catalogRows()]);
+  if (site) SITE = site;
+  const fresh = Array.isArray(list) && list.length ? list : SEED_PRODUCTS;
+  const byRow = Object.fromEntries(rows.filter((r) => r && r.id && Array.isArray(r.sizes)).map((r) => [r.id, r]));
+  const merged = fresh.map((f) => mergeProduct(f, byRow[f.id]));
+  for (const r of Object.values(byRow)) if (!fresh.some((f) => f.id === r.id)) merged.unshift(r);   // products the owner added
+  catalogMem = merged.filter((p) => !p.removed);
+  if (can(['products'])) await loadCosts();
+}
+// Cost prices (for profit reports) come only to product staff.
+export async function loadCosts() {
+  if (!api.LIVE) return;
+  const by = Object.fromEntries((await api.catalogCosts()).map((r) => [r.id, r.costs || {}]));
+  catalogMem = products().map((p) => (by[p.id] ? { ...p, sizes: p.sizes.map((s) => ({ ...s, cost: +by[p.id][s.label] || 0 })) } : p));
+}
 export async function loadCatalog() {
   // Both files at once (they used to load one after the other).
   const get = (u) => fetch(u, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (api.LIVE) return loadLiveCatalog(get);
   const [site, list] = await Promise.all([get('data/site.json'), get('data/products.json')]);
   if (site) SITE = site;
   const fresh = Array.isArray(list) && list.length ? list : null;
@@ -43,11 +72,7 @@ export async function loadCatalog() {
   // A product whose catalog revision ("rev") is newer than the browser's copy is taken from the server whole (stock and visibility stay local).
   // Products taken off the catalog (their pictures are gone too), dropped from browsers that still hold them.
   const RETIRED = ['kit-4', 'finel-range', 'hair-ce-moist', 'hair-ce-dandruff', 'hair-acai-shampoo', 'hair-acai-mask', 'hair-hw-shampoo', 'hair-st-mineral-wax', 'hair-st-spray', 'hair-st-mousse', 'hair-set-acai', 'hair-set-hw', 'bundle-car-kit'];
-  const merged = stored.filter((p) => !RETIRED.includes(p.id)).map((p) => { const f = byId[p.id]; if (!f) return p;
-    if ((f.rev || 0) > (p.rev || 0)) return { ...f, stock: p.stock ?? f.stock, active: p.active ?? f.active };
-    // Per-size pictures and scent counts also come from the server (matched by label; local prices stay).
-    const fs = Object.fromEntries((f.sizes || []).map((x) => [x.label, x])); const sizes = p.sizes.map((x) => (fs[x.label] ? { ...x, img: fs[x.label].img, cimg: fs[x.label].cimg, picks: fs[x.label].picks, bottle: fs[x.label].bottle } : x));
-    return { ...p, sizes, cat: f.cat, sub: f.sub, fit: f.fit, wide: f.wide, img: f.img, thumb: f.thumb, gallery: f.gallery, pack: f.pack, options: f.options || p.options, video: f.video, videoPoster: f.videoPoster, videoPortrait: f.videoPortrait, videoSilent: f.videoSilent, short: f.short, related: f.related, setItems: f.setItems, device: f.device, pickFrom: f.pickFrom || p.pickFrom }; });
+  const merged = stored.filter((p) => !RETIRED.includes(p.id)).map((p) => mergeProduct(byId[p.id], p));
   for (const p of fresh) if (!stored.some((x) => x.id === p.id)) merged.push(p);
   // The catalog's own order (small to large, bundles after devices); items only this browser has go last.
   const pos = Object.fromEntries(fresh.map((p, i) => [p.id, i])); merged.sort((a, b) => (pos[a.id] ?? 1e6) - (pos[b.id] ?? 1e6));
@@ -65,8 +90,17 @@ function applyDemoPrices() {
 }
 export const products = () => catalogMem || (catalogMem = read('products', SEED_PRODUCTS));
 export const product = (id) => products().find((p) => p.id === id);
-export const saveProduct = (p) => { const l = products(); const i = l.findIndex((x) => x.id === p.id); i >= 0 ? (l[i] = p) : l.unshift(p); write('products', l); };
-export const deleteProduct = (id) => write('products', products().filter((p) => p.id !== id));
+const liveFail = (e) => document.dispatchEvent(new CustomEvent('sync-fail', { detail: e?.message || 'server' }));
+export const saveProduct = (p) => {
+  const l = products(); const i = l.findIndex((x) => x.id === p.id); i >= 0 ? (l[i] = p) : l.unshift(p);
+  if (api.LIVE) { catalogMem = l; api.saveCatalog(p).catch(liveFail); return; }
+  write('products', l);
+};
+// Live: a product from the catalog file cannot be erased by the browser, so it is marked removed in the database.
+export const deleteProduct = (id) => {
+  if (api.LIVE) { const p = product(id); catalogMem = products().filter((x) => x.id !== id); if (p) api.saveCatalog({ ...p, active: false, removed: true }).catch(liveFail); return; }
+  write('products', products().filter((p) => p.id !== id));
+};
 
 // ---------- Users & auth ----------
 export const ROLES = ['customer', 'wholesale', 'courier', 'orders', 'products', 'admin'];
@@ -308,6 +342,18 @@ export function priceOf(p, sizeLabel, user = me()) {
 // Club points: earn 1 point per ₪1 paid; every 100 points = ₪10 off (max 50% of the order).
 export const POINT_VALUE = 0.1;
 export const pointsOf = (u = me()) => (u ? Math.max(0, Math.floor(users().find((x) => x.id === u.id)?.points || 0)) : 0);
+// Live: the shop keeps the points and the first-order discount; this browser only shows them.
+let perksAt = 0;
+export const perksStale = () => api.LIVE && !!me() && Date.now() - perksAt >= 60_000;
+export async function syncPerks(force = false) {
+  const u = me(); if (!api.LIVE || !u || (!force && Date.now() - perksAt < 60_000)) return false;
+  perksAt = Date.now();
+  const r = await api.myPerks(); if (!r) return false;
+  const l = users(); const x = l.find((y) => y.id === u.id); if (!x) return false;
+  const changed = x.points !== r.points || x.firstOrderDiscount !== !r.first_order_used;
+  x.points = r.points || 0; x.firstOrderDiscount = !r.first_order_used; saveUsers(l);
+  return changed;
+}
 let usePts = false;
 export const setUsePoints = (v) => { usePts = !!v; };
 export const usingPoints = () => usePts;
@@ -328,7 +374,36 @@ export function cartTotals(user = me()) {
 
 // ---------- Orders ----------
 export const STATUSES = ['new', 'processing', 'ready', 'shipped', 'delivered', 'cancelled'];
-export const orders = () => read('orders', []);
+let liveOrders = [], ordersAt = 0, ordersBusy = null;
+export const orders = () => (api.LIVE ? liveOrders : read('orders', []));
+// Server rows → the shape the back office and the account pages use. Cost prices come from the catalog (staff only).
+const fromRow = (r) => ({
+  id: r.id, num: r.num, date: Date.parse(r.created_at), status: r.status, payment: r.payment, userId: r.user_id, courierId: r.courier_id || '', customer: r.customer || {},
+  items: (r.items || []).map((it) => ({ ...it, name: typeof it.name === 'string' ? { he: it.name, en: it.name } : it.name, cost: (product(it.pid)?.sizes.find((s) => s.label === it.size) || {}).cost || 0 })),
+  subtotal: +r.subtotal, discount: +r.discount, pointsUsed: r.points_used, pointsOff: +r.points_off, shipping: +r.shipping, total: +r.total, history: r.history || [], payRef: r.pay_ref || '',
+});
+export const ordersStale = () => api.LIVE && !!me() && Date.now() - ordersAt > 30_000;
+export function syncOrders() {
+  if (!api.LIVE) return Promise.resolve();
+  return (ordersBusy ||= api.ordersList().then((l) => { liveOrders = (l || []).map(fromRow); }).catch(liveFail).finally(() => { ordersAt = Date.now(); ordersBusy = null; }));
+}
+// Live checkout: the shop server prices the bag again and opens a Cardcom payment page for that amount.
+export async function payOrder(customer) {
+  const tt = cartTotals(me());
+  if (!tt.lines.length) throw new Error('empty');
+  const r = await api.shop('pay', { cart: cart().map(({ pid, size, qty, opt }) => ({ pid, size, qty, opt: opt || '' })), customer, usePoints: usePts, expect: tt.total });
+  try { sessionStorage.setItem(K('paying'), JSON.stringify({ id: r.id, key: r.key, at: Date.now() })); } catch {}
+  return r;
+}
+// The order this tab last sent to Cardcom (used if the return address lost its details).
+export function pendingPay() { try { const p = JSON.parse(sessionStorage.getItem(K('paying')) || 'null'); return p && Date.now() - p.at < 86400_000 ? { id: p.id, key: p.key, failed: false } : null; } catch { return null; } }
+// Back from Cardcom: ask how the payment ended. A paid order empties the bag.
+export async function payStatus(id, key) {
+  const r = await api.shop('status', { id, key, check: true });
+  const o = r.order && { ...fromRow({ ...r.order, user_id: null, history: [] }) };
+  if (o?.payment === 'paid') { saveCart([]); usePts = false; perksAt = 0; ordersAt = 0; try { sessionStorage.removeItem(K('paying')); } catch {} }
+  return o;
+}
 const saveOrders = (l) => write('orders', l);
 export function placeOrder(customer) {
   const u = me(); const tt = cartTotals(u);
@@ -350,11 +425,19 @@ export function placeOrder(customer) {
 export function setOrderStatus(id, status, by) {
   if (!STATUSES.includes(status)) return;
   const l = orders(); const o = l.find((x) => x.id === id); if (!o) return;
-  o.status = status; o.history.push({ s: status, at: Date.now(), by: by || '' }); saveOrders(l);
+  o.status = status; o.history.push({ s: status, at: Date.now(), by: by || '' });
+  if (api.LIVE) { api.patchOrder(id, { status, history: o.history }).catch(liveFail); return; }
+  saveOrders(l);
 }
-export function assignCourier(id, courierId) { const l = orders(); const o = l.find((x) => x.id === id); if (o) { o.courierId = courierId; saveOrders(l); } }
-export const notifications = () => read('notify', []);
-export const markNotesRead = () => write('notify', notifications().map((n) => ({ ...n, read: true })));
+export function assignCourier(id, courierId) {
+  const l = orders(); const o = l.find((x) => x.id === id); if (!o) return;
+  o.courierId = courierId;
+  if (api.LIVE) { api.patchOrder(id, { courier_id: courierId || null }).catch(liveFail); return; }
+  saveOrders(l);
+}
+// Live: every paid order is a notification; "read" is remembered on this device.
+export const notifications = () => (api.LIVE ? liveOrders.slice(0, 100).map((o) => ({ id: o.id, num: o.num, at: o.date, read: o.date <= read('notesSeen', 0) })) : read('notify', []));
+export const markNotesRead = () => (api.LIVE ? write('notesSeen', Date.now()) : write('notify', notifications().map((n) => ({ ...n, read: true }))));
 
 // ---------- Demo seed (preview only) ----------
 // Keep the simulated year "live": move all demo timestamps forward so the latest demo order is always recent.
@@ -369,6 +452,7 @@ function shiftDemo() {
   write('seededAt', Date.now());
 }
 export async function seedDemo() {
+  if (api.LIVE) return;   // the demo store is only for the preview without a server
   if (read('seeded', false)) { shiftDemo(); return; }
   // Demo staff for the client preview — simple usernames, password 1234.
   const staff = [
