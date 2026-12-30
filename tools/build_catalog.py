@@ -260,6 +260,8 @@ def main():
     oils = [p['id'] for p in products if p['cat'] == 'oils' and not p.get('picks')]
     for p in products:
         if p.get('picks'): p['pickFrom'] = oils
+    for p in products:  # cost prices never go in the public file; the owner keeps them in the back office
+        for s in p['sizes']: s.pop('cost', None)
     json.dump(no_emoji(products), open(os.path.join(ROOT, 'data', 'products.json'), 'w'), ensure_ascii=False, indent=1)
     json.dump(no_emoji({'site': site, 'subs': subs, 'guide': guide}), open(os.path.join(ROOT, 'data', 'site.json'), 'w'), ensure_ascii=False, indent=1)
     print(f'{len(products)} products, {len(written)} images')
