@@ -1,3 +1,4 @@
+------------------------------------------------------------------------
 -- SAY BOUTIQUE — stage 2: the shop on the server.
 --   * catalog  — the owner's product edits (prices, stock, visibility), shared by every visitor
 --   * orders   — every order, paid by card through Cardcom; staff manage them from the back office

@@ -1,3 +1,4 @@
+------------------------------------------------------------------------
 -- SAY BOUTIQUE — accounts with two-step sign-in (password + SMS code).
 --
 -- Paste this whole file into Supabase → SQL Editor → Run (once).

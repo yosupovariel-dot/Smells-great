@@ -1,3 +1,4 @@
+////////////////////////////////////////////////////////////////////////
 // SAY BOUTIQUE — shop Edge Function: orders and card payments through Cardcom.
 //
 // The browser never decides a price. This function prices the bag again from the catalog (the published

@@ -1,3 +1,4 @@
+////////////////////////////////////////////////////////////////////////
 // SAY BOUTIQUE — sms-auth Edge Function.
 //
 // Every sign-in is two steps: password, then a 6-digit code texted to the phone on the account.
