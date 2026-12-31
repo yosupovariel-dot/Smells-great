@@ -1205,8 +1205,7 @@
   "active": true,
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
-  "thumb": "assets/products/oil-bereshit-sq.webp",
-  "rev": 11
+  "rev": 12
  },
  {
   "id": "oil-royal-beach",
@@ -1264,8 +1263,7 @@
   "active": true,
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
-  "thumb": "assets/products/oil-royal-beach-sq.webp",
-  "rev": 11
+  "rev": 12
  },
  {
   "id": "oil-fattal",
@@ -1323,8 +1321,7 @@
   "active": true,
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
-  "thumb": "assets/products/oil-fattal-sq.webp",
-  "rev": 11
+  "rev": 12
  },
  {
   "id": "oil-kramim",
@@ -1382,8 +1379,7 @@
   "active": true,
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
-  "thumb": "assets/products/oil-kramim-sq.webp",
-  "rev": 11
+  "rev": 12
  },
  {
   "id": "oil-leonardo-boutique",
@@ -1500,8 +1496,7 @@
   "active": true,
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
-  "thumb": "assets/products/oil-luxury-hotel-sq.webp",
-  "rev": 11
+  "rev": 12
  },
  {
   "id": "oil-carmel-forest",
@@ -1559,8 +1554,7 @@
   "active": true,
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
-  "thumb": "assets/products/oil-carmel-forest-sq.webp",
-  "rev": 11
+  "rev": 12
  },
  {
   "id": "oil-resort",
@@ -1618,8 +1612,7 @@
   "active": true,
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
-  "thumb": "assets/products/oil-resort-sq.webp",
-  "rev": 11
+  "rev": 12
  },
  {
   "id": "oil-king-david",
@@ -1677,8 +1670,7 @@
   "active": true,
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
-  "thumb": "assets/products/oil-king-david-sq.webp",
-  "rev": 11
+  "rev": 12
  },
  {
   "id": "oil-hilton",
@@ -1736,8 +1728,7 @@
   "active": true,
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
-  "thumb": "assets/products/oil-hilton-sq.webp",
-  "rev": 11
+  "rev": 12
  },
  {
   "id": "oil-queen-of-sheba",
@@ -1795,8 +1786,65 @@
   "active": true,
   "stock": 100,
   "pack": "assets/products/oil-pack.webp",
-  "thumb": "assets/products/oil-queen-of-sheba-sq.webp",
-  "rev": 11
+  "rev": 12
+ },
+ {
+  "id": "oil-hyatt",
+  "cat": "oils",
+  "sub": "בתי מלון ויוקרה",
+  "name": {
+   "he": "הייאט",
+   "en": "Hyatt"
+  },
+  "desc": {
+   "he": "הניחוח שפוגש אתכם בלובי — עכשיו אצלכם בבית. תמצית בהשראת הייאט, לחוויית בית מלון יוקרתית בכל יום.\n\n טיפ מהמומחים שלנו: הריח בבקבוק אינו הריח בחלל. התמצית \"נפתחת\" כשהיא מתפזרת באוויר — הוסיפו כמה טיפות למפיץ הריח וגלו את עומק התווים האמיתי.\n\nתמצית שמן טהורה ומרוכזת, מיועדת למפיצי ריח חשמליים בטכנולוגיית אידוי קר. אין להוסיף מים.",
+   "en": "The scent that greets you in the lobby, now at home. Inspired by Hyatt."
+  },
+  "specs": [],
+  "sizes": [
+   {
+    "label": "10 מ\"ל",
+    "price": 19,
+    "wholesale": 13
+   },
+   {
+    "label": "100 מ\"ל",
+    "price": 89,
+    "wholesale": 62,
+    "bottle": "assets/products/oil-bottle-100.webp"
+   },
+   {
+    "label": "250 מ\"ל",
+    "price": 179,
+    "wholesale": 125,
+    "bottle": "assets/products/oil-bottle-250.webp"
+   },
+   {
+    "label": "500 מ\"ל",
+    "price": 299,
+    "wholesale": 210,
+    "bottle": "assets/products/oil-bottle-500.webp"
+   },
+   {
+    "label": "1 ליטר",
+    "price": 499,
+    "wholesale": 350,
+    "bottle": "assets/products/oil-bottle-1l.webp"
+   },
+   {
+    "label": "5 ליטר",
+    "price": 999,
+    "wholesale": 720
+   }
+  ],
+  "img": "assets/products/oil-hyatt.webp",
+  "gallery": [],
+  "fit": "cover",
+  "wide": true,
+  "active": true,
+  "stock": 100,
+  "pack": "assets/products/oil-pack.webp",
+  "rev": 12
  },
  {
   "id": "oil-renuar",
