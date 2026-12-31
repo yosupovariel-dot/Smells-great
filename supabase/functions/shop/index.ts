@@ -222,10 +222,13 @@ async function sendSms(phone: string, text: string): Promise<void> {
     }
   } catch (e) { console.error('[shop] SMS error', e); }
 }
+// Every line starts with an invisible right-to-left mark, so phones lay the SMS out right-to-left
+// (otherwise a line that starts with "SAY BOUTIQUE" is shown left-to-right and the Hebrew gets scrambled).
+const rtl = (s: string) => s.split('\n').map((l) => (l ? '\u200F' + l : l)).join('\n');
 async function notifyOwner(o: { num: number; total: number; customer: Json }) {
   const phone = normPhone(env('OWNER_PHONE') || SHOP_PHONE);
   if (!isMobile(phone)) return;
-  await sendSms(phone, `SAY BOUTIQUE: הזמנה חדשה #${o.num} שולמה ₪${o.total} — ${clean(o.customer?.name, 30)}\n${SITE}/?order=${o.num}`);
+  await sendSms(phone, rtl(`SAY BOUTIQUE\nהזמנה חדשה שולמה\n\nמספר הזמנה: ${o.num}\nסכום: ${o.total} ₪\nלקוח: ${clean(o.customer?.name, 30)}\n\n${SITE}/?order=${o.num}`));
 }
 
 // ---------- Actions ----------

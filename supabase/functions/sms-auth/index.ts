@@ -133,8 +133,12 @@ async function micropaySend(phone: string, text: string): Promise<{ ok: boolean;
   const ok = r.ok && info !== '' && !/(error|fail|invalid|denied|שגיא|נכשל|חסר|אין הרשאה|לא תקין|אין מספיק|יתרה)/i.test(info);
   return { ok, info };
 }
+// Every line starts with an invisible right-to-left mark, so phones lay the SMS out right-to-left
+// (otherwise a line that starts with "SAY BOUTIQUE" is shown left-to-right and the Hebrew gets scrambled).
+const rtl = (s: string) => s.split('\n').map((l) => (l ? '\u200F' + l : l)).join('\n');
+// Kept within one SMS (70 Hebrew characters).
 const smsText = (code: string) =>
-  (env('SMS_TEMPLATE') || 'SAY BOUTIQUE: קוד האימות שלך {code}. בתוקף 10 דקות. אין למסור לאיש.').replace('{code}', code);
+  rtl((env('SMS_TEMPLATE') || 'SAY BOUTIQUE\n\nקוד האימות: {code}\nבתוקף 10 דקות · אין למסור לאיש').replace('{code}', code));
 
 async function sendSms(phone: string, text: string): Promise<boolean> {
   const provider = env('SMS_PROVIDER') || '019';
