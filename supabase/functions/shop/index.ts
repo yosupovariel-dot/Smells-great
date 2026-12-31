@@ -183,10 +183,26 @@ async function settle(lp: string): Promise<'paid' | 'failed' | 'pending'> {
 }
 
 // ---------- SMS to the owner (same providers and secrets as sms-auth) ----------
+// Micropay (micropay.co.il): one GET to extApi/scheduleSms.php with the account token. The token is made in
+// Micropay → ניהול חשבון → טוקנים לממשקים with only "שירותי סמס" allowed; its fixed sender is used unless
+// MICROPAY_FROM is set. The answer is plain text; an error answer names the problem.
+async function micropaySend(phone: string, text: string): Promise<{ ok: boolean; info: string }> {
+  const q = new URLSearchParams({ get: '1', token: env('MICROPAY_TOKEN'), msg: text, list: phone });
+  if (env('MICROPAY_FROM')) q.set('from', env('MICROPAY_FROM'));
+  const r = await fetch(`${(env('MICROPAY_BASE') || 'https://www.micropay.co.il').replace(/\/+$/, '')}/extApi/scheduleSms.php?${q}`, { signal: AbortSignal.timeout(10000) });
+  const info = (await r.text().catch(() => '')).trim().slice(0, 200);
+  const ok = r.ok && info !== '' && !/(error|fail|invalid|denied|שגיא|נכשל|חסר|אין הרשאה|לא תקין|אין מספיק|יתרה)/i.test(info);
+  return { ok, info };
+}
 async function sendSms(phone: string, text: string): Promise<void> {
   const provider = env('SMS_PROVIDER') || '019';
   try {
     if (provider === 'log') { console.log(`[shop] TEST MODE — SMS: ${text}`); return; }
+    if (provider === 'micropay') {
+      const m = await micropaySend(phone, text);
+      if (m.ok) console.log('[shop] owner SMS sent —', m.info); else console.error('[shop] Micropay refused —', m.info);
+      return;
+    }
     if (provider === '019') {
       const r = await fetch('https://019sms.co.il/api', {
         method: 'POST', headers: { Authorization: `Bearer ${env('SMS_019_TOKEN')}`, 'Content-Type': 'application/json' },
@@ -209,7 +225,7 @@ async function sendSms(phone: string, text: string): Promise<void> {
 async function notifyOwner(o: { num: number; total: number; customer: Json }) {
   const phone = normPhone(env('OWNER_PHONE') || SHOP_PHONE);
   if (!isMobile(phone)) return;
-  await sendSms(phone, `SAY: הזמנה חדשה #${o.num} שולמה ₪${o.total} — ${clean(o.customer?.name, 30)}\n${SITE}/?order=${o.num}`);
+  await sendSms(phone, `SAY BOUTIQUE: הזמנה חדשה #${o.num} שולמה ₪${o.total} — ${clean(o.customer?.name, 30)}\n${SITE}/?order=${o.num}`);
 }
 
 // ---------- Actions ----------

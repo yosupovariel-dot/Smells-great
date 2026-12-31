@@ -6,7 +6,9 @@
 //
 // Deploy with "Enforce JWT verification" OFF (this function checks the caller's session itself).
 // Secrets (Supabase → Edge Functions → Secrets), never in the website code:
-//   SMS_PROVIDER      019 | twilio | log   ("log" writes the SMS to the function logs instead of sending — for testing)
+//   SMS_PROVIDER      micropay | 019 | twilio | log   ("log" writes the SMS to the function logs instead of sending — for testing)
+//   MICROPAY_TOKEN    Micropay API token, SMS permission only   (micropay only)
+//   MICROPAY_FROM     optional — sender for Micropay; leave unset to use the token's fixed sender
 //   SMS_SENDER        sender name approved by the provider, e.g. SAYBOUTIQUE
 //   SMS_019_USERNAME  019 account username          (019 only)
 //   SMS_019_TOKEN     019 API token                  (019 only)
@@ -120,6 +122,17 @@ async function sessionWithoutPassword(email: string): Promise<Session> {
 }
 
 // ---------- SMS ----------
+// Micropay (micropay.co.il): one GET to extApi/scheduleSms.php with the account token. The token is made in
+// Micropay → ניהול חשבון → טוקנים לממשקים with only "שירותי סמס" allowed; its fixed sender is used unless
+// MICROPAY_FROM is set. The answer is plain text; an error answer names the problem.
+async function micropaySend(phone: string, text: string): Promise<{ ok: boolean; info: string }> {
+  const q = new URLSearchParams({ get: '1', token: env('MICROPAY_TOKEN'), msg: text, list: phone });
+  if (env('MICROPAY_FROM')) q.set('from', env('MICROPAY_FROM'));
+  const r = await fetch(`${(env('MICROPAY_BASE') || 'https://www.micropay.co.il').replace(/\/+$/, '')}/extApi/scheduleSms.php?${q}`, { signal: AbortSignal.timeout(10000) });
+  const info = (await r.text().catch(() => '')).trim().slice(0, 200);
+  const ok = r.ok && info !== '' && !/(error|fail|invalid|denied|שגיא|נכשל|חסר|אין הרשאה|לא תקין|אין מספיק|יתרה)/i.test(info);
+  return { ok, info };
+}
 const smsText = (code: string) =>
   (env('SMS_TEMPLATE') || 'SAY BOUTIQUE: קוד האימות שלך {code}. בתוקף 10 דקות. אין למסור לאיש.').replace('{code}', code);
 
@@ -127,6 +140,12 @@ async function sendSms(phone: string, text: string): Promise<boolean> {
   const provider = env('SMS_PROVIDER') || '019';
   try {
     if (provider === 'log') { console.log(`[sms-auth] TEST MODE — SMS to ${maskPhone(phone)}: ${text}`); return true; }
+    if (provider === 'micropay') {
+      const m = await micropaySend(phone, text);
+      if (m.ok) { console.log('[sms-auth] Micropay sent to', maskPhone(phone), '—', m.info); return true; }
+      console.error('[sms-auth] Micropay refused —', m.info);
+      return false;
+    }
     if (provider === '019') {
       const r = await fetch('https://019sms.co.il/api', {
         method: 'POST',
