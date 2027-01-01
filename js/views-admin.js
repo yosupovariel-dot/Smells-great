@@ -1,8 +1,9 @@
-import { html, raw, money, monthKey, pct, PHONE_INTL } from './util.js?v=261231200304';
-import { L, getLang } from './i18n.js?v=261231200304';
-import { CATEGORIES, scentOf, STRENGTHS, NOTES } from './data.js?v=261231200304';
-import * as db from './db.js?v=261231200304';
-import { media, statusLabel, small, subName, lineMedia, itemName, smartHit, snorm, matchProduct } from './views-shop.js?v=261231200304';
+import { html, raw, money, monthKey, pct, PHONE_INTL } from './util.js?v=270101123544';
+import { L, getLang } from './i18n.js?v=270101123544';
+import { CATEGORIES, scentOf, STRENGTHS, NOTES } from './data.js?v=270101123544';
+import * as db from './db.js?v=270101123544';
+import { media, statusLabel, small, subName, lineMedia, itemName, smartHit, snorm, matchProduct } from './views-shop.js?v=270101123544';
+import { KINDS, PICKUP, quoteStatus, payMethodName } from './views-biz.js?v=270101123544';
 
 const he = () => getLang() === 'he';
 const T = (h, e) => (he() ? h : e);
@@ -26,6 +27,8 @@ const ICON = {
   check: svg('<path d="M4 12l5 5L20 6"/>'),
   team: svg('<circle cx="12" cy="7" r="3.5"/><path d="M5 21c.8-4 3.6-6 7-6s6.2 2 7 6"/><path d="M18.5 3.5l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2L15.5 5.8l2-.3z"/>'),
   bell: svg('<path d="M6 16V11a6 6 0 0112 0v5l2 2H4l2-2zM10 21h4"/>'),
+  quote: svg('<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h4"/>'),
+  biz: svg('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/>'),
 };
 
 const ICON2 = {
@@ -40,7 +43,7 @@ const ICON2 = {
 };
 const initials = (n) => String(n || '?').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
 const avatar = (n) => html`<span class="av" aria-hidden="true">${initials(n)}</span>`;
-const roleName = (r) => ({ customer: T('לקוח פרטי', 'Retail customer'), wholesale: T('סיטונאי', 'Wholesale'), courier: T('שליח', 'Courier'), orders: T('מנהל הזמנות', 'Orders manager'), products: T('מנהל מוצרים', 'Products manager'), admin: T('מנהל ראשי', 'Admin') })[r] || r;
+const roleName = (r) => ({ customer: T('לקוח פרטי', 'Retail customer'), shop: T('חנות', 'Shop'), wholesale: T('סיטונאי', 'Wholesale'), courier: T('שליח', 'Courier'), orders: T('מנהל הזמנות', 'Orders manager'), products: T('מנהל מוצרים', 'Products manager'), admin: T('מנהל ראשי', 'Admin') })[r] || r;
 const ROLE_DESC = { admin: ['גישה מלאה לכל המערכת', 'Full access'], products: ['עריכת מוצרים, מחירים ומלאי', 'Products, prices & stock'], orders: ['טיפול בהזמנות ושיבוץ שליחים', 'Orders & courier assignment'], courier: ['רשימת משלוחים בנייד', 'Delivery list on mobile'] };
 const ago = (ts) => { const mn = Math.max(1, Math.round((Date.now() - ts) / 6e4)); if (mn < 60) return T(`לפני ${mn} דק׳`, `${mn}m ago`); const h = Math.round(mn / 60); if (h < 24) return T(`לפני ${h} ש׳`, `${h}h ago`); const d = Math.round(h / 24); return T(`לפני ${d} ימים`, `${d}d ago`); };
 const statusPill = (s) => html`<span class="pill st-${s}"><i></i>${statusLabel(s)}</span>`;
@@ -81,11 +84,13 @@ function shell(active, title, body, tools = '', sub = '') {
     [T('ראשי', 'Main'), [
       ['admin', '#/admin', 'dash', T('בית', 'Home'), ['admin'], 'g'],
       ['orders', '#/orders', 'orders', T('הזמנות', 'Orders'), ['admin', 'orders'], 'o'],
+      ['admin/quotes', '#/admin/quotes', 'quote', T('הצעות מחיר', 'Quotes'), ['admin', 'orders'], 'q'],
       ['courier', '#/courier', 'truck', T('משלוחים', 'Deliveries'), ['admin', 'orders', 'courier'], 't'],
     ]],
     [T('קטלוג ולקוחות', 'Catalog & people'), [
       ['admin/products', '#/admin/products', 'prod', T('מוצרים', 'Products'), ['admin', 'products'], 'p'],
       ['admin/users', '#/admin/users', 'users', T('לקוחות', 'Customers'), ['admin'], 'c'],
+      ['admin/biz', '#/admin/biz', 'biz', T('חשבונות עסקיים', 'Business accounts'), ['admin'], 'b'],
       ['admin/reviews', '#/admin/reviews', 'star', T('ביקורות', 'Reviews'), ['admin'], 'r'],
     ]],
     [T('ניהול', 'Manage'), [
@@ -95,10 +100,11 @@ function shell(active, title, body, tools = '', sub = '') {
   ].map(([g, l]) => [g, l.filter((x) => x[4].includes(role))]).filter(([, l]) => l.length);
   const flat = links.flatMap(([, l]) => l);
   const unread = db.notifications().filter((n) => !n.read).length;
-  const openOrders = db.orders().filter((o) => o.status === 'new').length;
+  const openOrders = db.orders().filter((o) => o.status === 'new' || o.status === 'awaiting').length;
+  const newQuotes = db.quotes().filter((q) => q.status === 'new').length + db.followUps().length;
   const today = new Date().toLocaleDateString(he() ? 'he-IL' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
   const ic = (k) => ICON[k] || ICON3[k];
-  const badge = (k) => (k === 'orders' && openOrders ? html`<em class="ax-badge" aria-label="${openOrders} ${T('חדשות', 'new')}">${openOrders}</em>` : '');
+  const badge = (k) => (k === 'orders' && openOrders ? html`<em class="ax-badge" aria-label="${openOrders} ${T('חדשות', 'new')}">${openOrders}</em>` : k === 'admin/quotes' && newQuotes ? html`<em class="ax-badge" aria-label="${newQuotes} ${T('לטיפול', 'to handle')}">${newQuotes}</em>` : '');
   const tabs = flat.slice(0, 4);
   const rest = flat.slice(4);
   return html`<div class="bo ax">
@@ -460,7 +466,7 @@ export function productForm(p) {
   p ||= { id: '', cat: 'oils', name: { he: '', en: '' }, desc: { he: '', en: '' }, notes: [], sizes: [{ label: '100 מ"ל', price: 0, wholesale: 0, cost: 0 }], img: '', gallery: [], active: true, stock: 0 };
   const gallery = [...new Set([p.img, ...(p.gallery || [])].filter(Boolean))];
   const f = (n, l, v, type = 'text', extra = '') => html`<div class="field"><label for="pf-${n}">${l}</label><input class="input" id="pf-${n}" name="${n}" type="${type}" value="${v}" maxlength="300" ${raw(extra)}></div>`;
-  const row = (s = {}) => html`<div class="srow"><input class="input" name="s_label" value="${s.label || ''}" aria-label="${T('גודל', 'Size')}" placeholder="${T('גודל', 'Size')}" maxlength="30"><input class="input" name="s_price" type="number" min="0" value="${s.price ?? ''}" aria-label="${T('מחיר', 'Price')}"><input class="input" name="s_ws" type="number" min="0" value="${s.wholesale ?? ''}" aria-label="${T('סיטונאי', 'Wholesale')}"><input class="input" name="s_cost" type="number" min="0" value="${s.cost ?? ''}" aria-label="${T('עלות', 'Cost')}"><button type="button" class="srow-x" data-action="size-rm" aria-label="${T('הסרת גודל', 'Remove size')}">×</button></div>`;
+  const row = (s = {}) => html`<div class="srow"><input class="input" name="s_label" value="${s.label || ''}" aria-label="${T('גודל', 'Size')}" placeholder="${T('גודל', 'Size')}" maxlength="30"><input class="input" name="s_price" type="number" min="0" value="${s.price ?? ''}" aria-label="${T('מחיר', 'Price')}"><input class="input" name="s_shop" type="number" min="0" step="0.01" value="${s.shop ?? ''}" aria-label="${T('מחיר לחנויות', 'Shop price')}" placeholder="${T('חנויות', 'Shops')}"><input class="input" name="s_ws" type="number" min="0" step="0.01" value="${s.wholesale ?? ''}" aria-label="${T('סיטונאי', 'Wholesale')}"><input class="input" name="s_cost" type="number" min="0" value="${s.cost ?? ''}" aria-label="${T('עלות', 'Cost')}"><button type="button" class="srow-x" data-action="size-rm" aria-label="${T('הסרת גודל', 'Remove size')}">×</button></div>`;
   return html`<div class="modal-bg"><aside class="bo-drawer wide" role="dialog" aria-modal="true" aria-labelledby="pf-t">
     <header class="dr-head"><div><p class="bo-date">${p.id ? L(CATEGORIES.find((c) => c.id === p.cat)) : T('הוספה לקטלוג', 'Add to catalog')}</p><h2 id="pf-t">${p.id ? L(p.name) : T('מוצר חדש', 'New product')}</h2></div><button class="icon-x" data-action="modal-close" aria-label="${T('סגירה', 'Close')}">×</button></header>
     <form data-form="product" data-id="${p.id}" class="dr-body">
@@ -470,11 +476,12 @@ export function productForm(p) {
         <div class="field"><label for="pf-tag">${T('תגית', 'Badge')}</label><select class="input" id="pf-tag" name="tag"><option value="">${T('ללא', 'None')}</option><option value="new" ${raw(p.tag === 'new' ? 'selected' : '')}>${T('חדש', 'New')}</option><option value="best" ${raw(p.tag === 'best' ? 'selected' : '')}>${T('רב מכר', 'Bestseller')}</option></select></div></div>
       </section>
       <section class="dr-sec"><h3>${T('גדלים ומחירים', 'Sizes & pricing')}</h3>
-        <div class="srow head" aria-hidden="true"><span>${T('גודל', 'Size')}</span><span>${T('מחיר ₪', 'Price ₪')}</span><span>${T('סיטונאי ₪', 'Wholesale ₪')}</span><span>${T('עלות ₪', 'Cost ₪')}</span><span></span></div>
+        <div class="srow head" aria-hidden="true"><span>${T('גודל', 'Size')}</span><span>${T('לצרכן ₪', 'Consumer ₪')}</span><span>${T('חנויות ₪', 'Shops ₪')}</span><span>${T('סיטונאי ₪', 'Wholesale ₪')}</span><span>${T('עלות ₪', 'Cost ₪')}</span><span></span></div>
         <div id="srows">${p.sizes.map(row)}</div>
         <button type="button" class="link-btn" data-action="size-add">+ ${T('הוספת גודל', 'Add size')}</button>
         <template id="srow-t">${row()}</template>
         <div class="row2">${f('was', T('מחיר רגיל ₪ — המחיר הראשי נשאר מחיר מועדון (ריק = אין הנחת מועדון)', 'Regular price ₪ — the main price is the club price (empty = no club discount)'), p.was || '', 'number', 'min="0"')}<span></span></div>
+        <div class="row3 bz-rules-f">${f('min', T('מינימום הזמנה לעסקים', 'Business minimum'), p.min || '', 'number', 'min="0" max="9999" placeholder="1"')}${f('carton', T('יח׳ בקרטון (חנויות)', 'Units per carton (shops)'), p.carton || '', 'number', 'min="0" max="9999" placeholder="—"')}${f('deal', T('מבצע לעסקים (למשל 10+1)', 'Business deal (e.g. 10+1)'), p.deal || '', 'text', 'maxlength="9" pattern="\\d{1,3}\\s*\\+\\s*\\d{1,3}" placeholder="10+1"')}</div>
         <div class="row2">${f('stock', T('מלאי (יחידות)', 'Stock (units)'), p.stock ?? 0, 'number', 'min="0"')}<div class="field"><span class="lbl">${T('תצוגה באתר', 'Visibility')}</span><label class="switch big"><input type="checkbox" name="active" ${raw(p.active !== false ? 'checked' : '')}><span></span>${T('המוצר מוצג בחנות', 'Shown in store')}</label></div></div>
       </section>
       <section class="dr-sec"><h3>${T('פרופיל ריח (לסינון באתר)', 'Scent profile (shop filter)')}</h3>
@@ -593,32 +600,36 @@ export function staffDrawer(id, role = 'orders') {
 
 // ---------- Orders ----------
 export function ordersBoard(state) {
-  const { view = 'queue', month = 'all', q = '', status = '', sel = new Set() } = state;
-  let list = db.orders();
+  const { view = 'queue', month = 'all', q = '', status = '', sel = new Set(), chan = 'all' } = state;
+  const chanOf = (o) => o.channel || 'retail';
+  const base = chan === 'all' ? db.orders() : db.orders().filter((o) => chanOf(o) === chan);
+  let list = base;
   const months = [...new Set(list.map((o) => monthKey(o.date)))];
   if (month !== 'all') list = list.filter((o) => monthKey(o.date) === month);
   if (q) list = list.filter((o) => smartHit(snorm(o.num + ' ' + o.customer.name + ' ' + o.customer.phone + ' ' + o.customer.city), snorm(q)) > 0);
   const counts = Object.fromEntries(db.STATUSES.map((s) => [s, list.filter((o) => o.status === s).length]));
   const shownAll = status ? list.filter((o) => o.status === status) : list;
   const shown = shownAll.slice(0, 150);
-  const next = { new: 'processing', processing: 'ready', ready: 'shipped', shipped: 'delivered' };
-  const nextLabel = { new: T('להכנה', 'Start'), processing: T('מוכן', 'Ready'), ready: T('נשלח', 'Shipped'), shipped: T('נמסר', 'Delivered') };
-  const cols = ['new', 'processing', 'ready', 'shipped', 'delivered'];
+  const next = { awaiting: 'new', new: 'processing', processing: 'ready', ready: 'shipped', shipped: 'delivered' };
+  const nextLabel = { awaiting: T('אישור', 'Approve'), new: T('להכנה', 'Start'), processing: T('מוכן', 'Ready'), ready: T('נשלח', 'Shipped'), shipped: T('נמסר', 'Delivered') };
+  const cols = ['awaiting', 'new', 'processing', 'ready', 'shipped', 'delivered'];
+  const chanTag = (o) => (chanOf(o) === 'retail' ? '' : html`<i class="ch-tag ch-${chanOf(o)}">${chanOf(o) === 'shop' ? T('חנות', 'Shop') : T('סיטונאי', 'Wholesale')}</i>`);
   const ocard = (o) => html`<button class="ocard ${o.status === 'new' ? 'is-new' : ''}" data-action="order-view" data-id="${o.id}"><span class="oc-h"><b>#${o.num}</b>${o.status === 'new' ? html`<i class="new-tag">${T('חדשה', 'New')}</i>` : ''}<small>${dt(o.date)}</small></span><span class="oc-n">${o.customer.name}</span><span class="oc-f"><small>${o.customer.city} · ${o.items.reduce((a, i) => a + i.qty, 0)} ${T('פריטים', 'items')}</small><b>${m(o.total)}</b></span></button>`;
   const DAY = 864e5; const t0 = new Date(); t0.setHours(0, 0, 0, 0);
-  const all = db.orders();
+  const all = base;
   const late = (o) => ['new', 'processing'].includes(o.status) && Date.now() - o.date > DAY;
   const doneToday = all.filter((o) => (o.history || []).some((h) => h.at >= +t0 && h.s !== 'new')).length;
   const openNow = all.filter((o) => ['new', 'processing', 'ready'].includes(o.status)).length;
   const ticket = (o) => { const n = next[o.status]; const units = o.items.reduce((a, i) => a + i.qty, 0); return html`<article class="ticket ${late(o) ? 'late' : ''} ${o.status === 'new' ? 'is-new' : ''}" data-action="order-view" data-id="${o.id}" tabindex="0">
-      <header><span class="t-no">#${o.num}</span>${o.status === 'new' ? html`<i class="new-tag">${T('חדשה', 'New')}</i>` : ''}<span class="t-age">${ago(o.date)}</span></header>
-      <p class="t-cust"><b>${o.customer.name}</b><span>${o.customer.city}</span></p>
+      <header><span class="t-no">#${o.num}</span>${o.status === 'new' ? html`<i class="new-tag">${T('חדשה', 'New')}</i>` : ''}${chanTag(o)}<span class="t-age">${ago(o.date)}</span></header>
+      <p class="t-cust"><b>${o.customer.company || o.customer.name}</b><span>${o.customer.delivery === 'pickup' ? T('איסוף עצמי', 'Pickup') : o.customer.city}</span></p>
       <ul class="t-items">${o.items.slice(0, 3).map((i) => html`<li><span class="t-q">×${i.qty}</span><span>${L(i.name)}</span><small>${i.size !== 'יחידה' && i.size !== 'מארז' ? i.size : ''}</small></li>`)}${o.items.length > 3 ? html`<li class="t-more">+${o.items.length - 3} ${T('פריטים נוספים', 'more')}</li>` : ''}</ul>
       ${o.customer.notes ? html`<p class="t-note">${o.customer.notes}</p>` : ''}
       <footer><span class="t-sum">${m(o.total)}<small>${units} ${T('יח׳', 'pcs')}${o.payment !== 'paid' ? ' · ' + T('ממתין לתשלום', 'unpaid') : ''}</small></span>
         ${n ? html`<button class="t-go" data-action="order-status" data-id="${o.id}" data-s="${n}">${nextLabel[o.status]} <span aria-hidden="true">←</span></button>` : ''}</footer>
     </article>`; };
   const lanes = [
+    ...(all.some((o) => o.status === 'awaiting') ? [['awaiting', T('עסקים — ממתינות לאישור', 'Business — awaiting approval'), T('לבדוק, לעדכן מחירים ולאשר', 'Review, adjust and approve'), all.filter((o) => o.status === 'awaiting')]] : []),
     ['late', T('דורש טיפול עכשיו', 'Needs attention now'), T('ממתינות מעל 24 שעות', 'Waiting over 24 hours'), all.filter(late)],
     ['new', T('חדשות', 'New'), T('לאשר ולהתחיל להכין', 'Confirm and start'), all.filter((o) => o.status === 'new' && !late(o))],
     ['processing', T('בהכנה', 'Preparing'), T('לארוז ולסמן כמוכן', 'Pack and mark ready'), all.filter((o) => o.status === 'processing' && !late(o))],
@@ -636,14 +647,16 @@ export function ordersBoard(state) {
       <thead><tr><th class="ck"><input type="checkbox" data-input="sel-all" aria-label="${T('בחירת כל ההזמנות המוצגות', 'Select all shown')}" ${raw(shown.length && shown.every((o) => sel.has(o.id)) ? 'checked' : '')}></th><th>${T('הזמנה', 'Order')}</th><th>${T('לקוח', 'Customer')}</th><th>${T('פריטים', 'Items')}</th><th>${T('סכום', 'Total')}</th><th>${T('סטטוס', 'Status')}</th><th>${T('פעולה', 'Action')}</th></tr></thead>
       <tbody>${shown.map((o) => { const open = ['new', 'processing'].includes(o.status); const late = open && Date.now() - o.date > 864e5; return html`<tr data-action="order-view" data-id="${o.id}" class="clickable ${sel.has(o.id) ? 'sel' : ''} ${o.status === 'new' ? 'is-new' : ''}">
         <td class="ck" data-action="noop"><input type="checkbox" data-input="sel" data-id="${o.id}" aria-label="${T('בחירת הזמנה', 'Select order')} ${o.num}" ${raw(sel.has(o.id) ? 'checked' : '')}></td>
-        <td><b class="num">#${o.num}</b>${o.status === 'new' ? html`<i class="new-tag">${T('חדשה', 'New')}</i>` : ''}<small class="block">${open ? html`<span class="age ${late ? 'late' : ''}">${ago(o.date)}</span>` : dt(o.date)}</small></td>
+        <td><b class="num">#${o.num}</b>${o.status === 'new' ? html`<i class="new-tag">${T('חדשה', 'New')}</i>` : ''}${chanTag(o)}<small class="block">${open ? html`<span class="age ${late ? 'late' : ''}">${ago(o.date)}</span>` : dt(o.date)}</small></td>
         <td><div class="who">${avatar(o.customer.name)}<span><b>${o.customer.name}</b><small>${o.customer.city}</small></span></div></td>
         <td><small>${o.items.slice(0, 2).map((i) => L(i.name)).join(', ')}${o.items.length > 2 ? ` +${o.items.length - 2}` : ''}</small></td>
         <td><b>${m(o.total)}</b><small class="block">${o.payment === 'paid' ? T('שולם', 'Paid') : o.payment === 'refunded' ? T('זוכה', 'Refunded') : T('ממתין לתשלום', 'Awaiting payment')}</small></td>
         <td>${statusPill(o.status)}</td>
         <td>${next[o.status] ? html`<button class="btn sm ghost" data-action="order-status" data-id="${o.id}" data-s="${next[o.status]}">${nextLabel[o.status]}</button>` : ''}</td></tr>`; })}</tbody></table></div>
       <p class="muted pad">${shownAll.length} ${T('הזמנות', 'orders')} · ${m(shownAll.filter((o) => o.status !== 'cancelled').reduce((a, o) => a + o.total, 0))}${shownAll.length > shown.length ? ` · ${T('מוצגות', 'showing')} ${shown.length}` : ''}</p></section>`;
+  const chans = [['all', T('הכל', 'All')], ['retail', T('פרטיים', 'Private')], ['shop', T('חנויות ועסקים', 'Shops')], ['wholesale', T('סיטונאים', 'Wholesale')]];
   return shell('orders', T('הזמנות', 'Orders'), html`
+    <nav class="bo-tabs ch-tabs" aria-label="${T('סוג לקוח', 'Customer type')}">${chans.map(([k, n]) => html`<button aria-pressed="${chan === k}" data-action="oc-tab" data-c="${k}">${n} <em>${k === 'all' ? db.orders().length : db.orders().filter((o) => chanOf(o) === k).length}</em></button>`)}</nav>
     ${view === 'list' ? html`<nav class="bo-tabs" aria-label="${T('סטטוס', 'Status')}"><button aria-pressed="${!status}" data-action="os-tab" data-s="">${T('הכל', 'All')} <em>${list.length}</em></button>${db.STATUSES.map((s) => html`<button aria-pressed="${status === s}" data-action="os-tab" data-s="${s}" class="${s === 'new' && counts[s] ? 'hot' : ''}">${statusLabel(s)} <em>${counts[s]}</em></button>`)}</nav>` : ''}
     ${body}
     ${sel.size ? html`<div class="bulk" role="region" aria-label="${T('פעולות על הזמנות שנבחרו', 'Bulk actions')}"><b>${sel.size} ${T('נבחרו', 'selected')}</b>
@@ -661,20 +674,23 @@ export function orderModal(id) {
   const couriers = db.users().filter((u) => u.role === 'courier');
   const phone = o.customer.phone.replace(/\D/g, '').replace(/^0/, '');
   const waCust = `https://wa.me/972${phone}?text=${encodeURIComponent(`שלום ${o.customer.name}, כאן SAY Boutique לגבי הזמנה #${o.num}`)}`;
-  const flow = ['new', 'processing', 'ready', 'shipped', 'delivered'];
+  const biz = (o.channel || 'retail') !== 'retail';
+  const flow = biz ? ['awaiting', 'new', 'processing', 'ready', 'shipped', 'delivered'] : ['new', 'processing', 'ready', 'shipped', 'delivered'];
   const at = flow.indexOf(o.status);
+  const editable = biz && o.payment !== 'paid' && o.status !== 'cancelled';
   const when = (s) => o.history.find((h) => h.s === s)?.at;
   return html`<div class="modal-bg"><aside class="bo-drawer" role="dialog" aria-modal="true" aria-labelledby="od-t">
     <header class="dr-head"><div><p class="bo-date">${dt(o.date)}</p><h2 id="od-t">${T('הזמנה', 'Order')} #${o.num}</h2></div><div class="dr-h-r">${statusPill(o.status)}<button class="icon-x" data-action="modal-close" aria-label="${T('סגירה', 'Close')}">×</button></div></header>
     <div class="dr-body">
       ${o.status !== 'cancelled' ? html`<ol class="stepper">${flow.map((s, i) => html`<li class="${i <= at ? 'done' : ''} ${i === at ? 'now' : ''}"><i></i><span>${statusLabel(s)}</span><small>${when(s) ? dt(when(s)) : ''}</small></li>`)}</ol>` : ''}
-      <section class="dr-sec cust"><div class="who lg">${avatar(o.customer.name)}<span><b>${o.customer.name}</b><small>${o.customer.email}</small></span></div>
-        <p>${o.customer.street}${o.customer.apt ? ', ' + o.customer.apt : ''}, ${o.customer.city}</p>
+      <section class="dr-sec cust"><div class="who lg">${avatar(o.customer.company || o.customer.name)}<span><b>${o.customer.company || o.customer.name}</b><small>${[o.customer.company ? o.customer.name : '', o.customer.vat ? T(`ח.פ ${o.customer.vat}`, `No. ${o.customer.vat}`) : '', o.customer.email].filter(Boolean).join(' · ')}</small></span>${biz ? html`<i class="ch-tag ch-${o.channel}">${o.channel === 'shop' ? T('חנות', 'Shop') : T('סיטונאי', 'Wholesale')}</i>` : ''}</div>
+        <p>${o.customer.delivery === 'pickup' ? PICKUP() : html`${o.customer.street}${o.customer.apt ? ', ' + o.customer.apt : ''}, ${o.customer.city}`}</p>
         ${o.customer.notes ? html`<p class="cnote">${T('הערה:', 'Note:')} ${o.customer.notes}</p>` : ''}
         <div class="qa"><a class="btn sm ghost" href="tel:${o.customer.phone}">${ICON.phone}<span>${o.customer.phone}</span></a><a class="btn sm ghost" href="${waCust}" target="_blank" rel="noopener noreferrer">${ICON2.wa}<span>WhatsApp</span></a></div></section>
-      <section class="dr-sec"><h3>${T('פריטים', 'Items')}</h3>
+      ${biz ? bizPanel(o) : ''}
+      ${editable ? bizEditor(o) : html`<section class="dr-sec"><h3>${T('פריטים', 'Items')}</h3>
         <ul class="o-items">${o.items.map((i) => { const p = db.product(i.pid); return html`<li><span class="thumb">${p ? lineMedia(p, i.pid, i.opt, i.size) : ''}</span><span><b>${itemName(p, i.name)}</b><small>${[i.size !== 'יחידה' && i.size !== 'מארז' ? i.size : '', i.opt].filter(Boolean).join(' · ')}</small></span><span class="q">×${i.qty}</span><b>${m(i.price * i.qty)}</b></li>`; })}</ul>
-        <dl class="o-tot"><div><dt>${T('סכום ביניים', 'Subtotal')}</dt><dd>${m(o.subtotal)}</dd></div>${o.discount ? html`<div><dt>${T('הנחת מועדון', 'Club discount')}</dt><dd>−${m(o.discount)}</dd></div>` : ''}<div><dt>${T('משלוח', 'Shipping')}</dt><dd>${o.shipping ? m(o.shipping) : T('חינם', 'Free')}</dd></div><div class="g"><dt>${T('סה״כ', 'Total')}</dt><dd>${m(o.total)}</dd></div></dl></section>
+        <dl class="o-tot"><div><dt>${T('סכום ביניים', 'Subtotal')}</dt><dd>${m(o.subtotal)}</dd></div>${o.discount ? html`<div><dt>${T('הנחת מועדון', 'Club discount')}</dt><dd>−${m(o.discount)}</dd></div>` : ''}<div><dt>${T('משלוח', 'Shipping')}</dt><dd>${o.shipping ? m(o.shipping) : T('חינם', 'Free')}</dd></div><div class="g"><dt>${T('סה״כ', 'Total')}</dt><dd>${m(o.total)}</dd></div></dl></section>`}
       <section class="dr-sec"><h3>${T('ניהול', 'Manage')}</h3><div class="row2">
         <div class="field"><label for="m-st">${T('סטטוס', 'Status')}</label><select class="input" id="m-st" data-input="m-status" data-id="${o.id}">${db.STATUSES.map((s) => html`<option value="${s}" ${raw(o.status === s ? 'selected' : '')}>${statusLabel(s)}</option>`)}</select></div>
         <div class="field"><label for="m-c">${T('שליח', 'Courier')}</label><select class="input" id="m-c" data-input="m-courier" data-id="${o.id}"><option value="">${T('לא שובץ', 'Unassigned')}</option>${couriers.map((c) => html`<option value="${c.id}" ${raw(o.courierId === c.id ? 'selected' : '')}>${c.name}</option>`)}</select></div></div></section>
@@ -682,6 +698,144 @@ export function orderModal(id) {
     <footer class="dr-foot no-print"><button class="btn sm ghost" data-action="print">${ICON2.print}<span>${T('תעודת משלוח', 'Packing slip')}</span></button>
       ${({ new: 'processing', processing: 'ready', ready: 'shipped', shipped: 'delivered' })[o.status] ? html`<button class="btn sm" data-action="order-status" data-id="${o.id}" data-s="${({ new: 'processing', processing: 'ready', ready: 'shipped', shipped: 'delivered' })[o.status]}" data-keep="1">${T('העברה ל', 'Move to ')}${statusLabel(({ new: 'processing', processing: 'ready', ready: 'shipped', shipped: 'delivered' })[o.status])}</button>` : ''}</footer>
   </aside></div>`;
+}
+
+// ---------- Business orders: approval, editing and payment (no payment until the owner approves) ----------
+export const waHref = (phone, text) => `https://wa.me/972${String(phone || '').replace(/\D/g, '').replace(/^972/, '').replace(/^0/, '')}?text=${encodeURIComponent(text)}`;
+export function bizSummary(o) {
+  const rows = o.items.map((i) => `• ${itemName(db.product(i.pid), i.name)}${i.size && i.size !== 'יחידה' ? ` · ${i.size}` : ''}${i.opt ? ` · ${i.opt}` : ''} × ${i.qty}${i.free ? ' (מתנה)' : ` — ${m(i.price * i.qty)}`}`);
+  return [`שלום ${o.customer.name || ''}, כאן SAY Boutique.`, `סיכום הזמנה #${o.num}${o.customer.company ? ` (${o.customer.company})` : ''}:`, '', ...rows, '',
+    o.shipping ? `משלוח: ${m(o.shipping)}` : '', `סה״כ לתשלום: ${m(o.total)}`, o.customer.delivery === 'pickup' ? PICKUP() : '', '', 'אפשר לשלם בקישור לכרטיס אשראי, בהעברה בנקאית או במזומן. תודה!'].filter((x, i, a) => x || a[i - 1]).join('\n');
+}
+function bizPanel(o) {
+  const paid = o.payment === 'paid';
+  return html`<section class="dr-sec bz-pay"><h3>${T('תשלום', 'Payment')}</h3>
+    <p class="bz-pst ${paid ? 'ok' : ''}">${paid ? html`<b>✓ ${T('שולם', 'Paid')}</b> ${o.payMethod ? payMethodName(o.payMethod) : ''}` : html`<b>${T('טרם שולם', 'Not paid yet')}</b> ${o.payMethod === 'link' ? T('· נשלח קישור לתשלום', '· payment link sent') : ''}`}</p>
+    ${paid || o.status === 'cancelled' ? '' : html`<div class="qa wrap-qa">
+      ${o.status === 'awaiting' ? html`<button class="btn sm" data-action="order-status" data-id="${o.id}" data-s="new" data-keep="1">${ICON.check}<span>${T('אישור ההזמנה', 'Approve the order')}</span></button>` : ''}
+      <button class="btn sm gold" data-action="biz-paylink" data-id="${o.id}">${T('קישור לתשלום בכרטיס', 'Card payment link')}</button>
+      <button class="btn sm ghost" data-action="biz-paid" data-id="${o.id}" data-m="transfer">${T('שולם בהעברה', 'Paid by transfer')}</button>
+      <button class="btn sm ghost" data-action="biz-paid" data-id="${o.id}" data-m="cash">${T('שולם במזומן', 'Paid in cash')}</button></div>
+      <div id="bz-link" class="bz-link" hidden></div>`}
+    <div class="qa wrap-qa"><a class="btn sm ghost" href="${waHref(o.customer.phone, bizSummary(o))}" target="_blank" rel="noopener noreferrer">${ICON2.wa}<span>${T('שליחת סיכום בוואטסאפ', 'Send summary on WhatsApp')}</span></a>
+      ${o.customer.email ? html`<a class="btn sm ghost" href="mailto:${o.customer.email}?subject=${encodeURIComponent(`SAY Boutique — הזמנה #${o.num}`)}&body=${encodeURIComponent(bizSummary(o))}">${T('שליחה במייל', 'Send by email')}</a>` : ''}</div></section>`;
+}
+function bizEditor(o) {
+  const row = (i, n) => html`<div class="be-row" data-n="${n}"><span class="be-n"><b>${itemName(db.product(i.pid), i.name)}</b><small>${[i.size !== 'יחידה' ? i.size : '', i.opt].filter(Boolean).join(' · ')}</small></span>
+    <label><span class="sr-only">${T('כמות', 'Quantity')}</span><input class="input" type="number" min="0" max="9999" step="1" name="qty" value="${i.qty}"></label>
+    <label><span class="sr-only">${T('מחיר ליחידה', 'Unit price')}</span><input class="input" type="number" min="0" step="0.01" name="price" value="${i.price}"></label></div>`;
+  return html`<section class="dr-sec"><h3>${T('פריטים — אפשר לעדכן לפני אישור', 'Items — adjust before approving')}</h3>
+    <form class="be" data-form="biz-edit" data-id="${o.id}"><div class="be-head" aria-hidden="true"><span>${T('פריט', 'Item')}</span><span>${T('כמות', 'Qty')}</span><span>${T('מחיר ליח׳ ₪', 'Unit ₪')}</span></div>
+      ${o.items.map(row)}
+      <div class="be-row be-ship"><span class="be-n"><b>${T('משלוח', 'Delivery')}</b><small>${T('0 = ללא', '0 = none')}</small></span><span></span><label><span class="sr-only">${T('משלוח', 'Delivery')}</span><input class="input" type="number" min="0" step="0.01" name="ship" value="${o.shipping || 0}"></label></div>
+      <p class="be-tot">${T('סה״כ', 'Total')} <b>${m(o.total)}</b> <small>${T('כמות 0 מסירה שורה', 'Qty 0 removes a line')}</small></p>
+      <p class="err" id="be-err" role="alert"></p><button class="btn sm" type="submit">${T('שמירת השינויים', 'Save changes')}</button></form></section>`;
+}
+
+// ---------- Quote requests: every request from the business pages, with follow-up ----------
+const qDay = (ts) => new Date(ts).toLocaleDateString(he() ? 'he-IL' : 'en-GB', { day: 'numeric', month: 'short' });
+const kindLabel = (k) => (he() ? KINDS[k]?.he : KINDS[k]?.en) || k;
+export function quotesAdmin(st = {}) {
+  const { qs = '', qk = '' } = st;
+  const all = db.quotes(); const fu = db.followUps();
+  let list = all.filter((q) => (!qk || q.kind === qk));
+  const counts = Object.fromEntries(db.QUOTE_STATUSES.map((s2) => [s2, list.filter((q) => q.status === s2).length]));
+  if (qs === 'follow') list = fu; else if (qs) list = list.filter((q) => q.status === qs);
+  const card = (q) => { const c = q.customer; const waiting = fu.includes(q);
+    return html`<article class="qcard ${q.status === 'new' ? 'is-new' : ''} ${waiting ? 'is-fu' : ''}" data-action="quote-view" data-id="${q.id}" tabindex="0">
+      <header><b>${T('בקשה', 'Request')} ${q.num}</b><i class="ch-tag ch-${q.kind}">${kindLabel(q.kind)}</i><span class="pill st-q-${q.status}"><i></i>${quoteStatus(q.status)}</span><small>${ago(q.date)}</small></header>
+      <p class="qc-who"><b>${c.company || c.name}</b><span>${c.company ? c.name : ''}${c.vat ? ` · ${T('ח.פ', 'No.')} ${c.vat}` : ''}</span></p>
+      <p class="qc-it">${q.items.slice(0, 3).map((i) => `${itemName(db.product(i.pid), i.name)}${i.size ? ` (${i.size})` : ''} ×${i.qty}`).join(' · ')}${q.items.length > 3 ? ` +${q.items.length - 3}` : ''}</p>
+      <footer>${waiting ? html`<span class="fu-tag">${T('ממתינה לתשובה — לחזור ללקוח', 'Awaiting reply — follow up')}</span>` : html`<span>${c.delivery === 'pickup' ? T('איסוף עצמי', 'Pickup') : c.city || ''}</span>`}
+        <span class="qa" data-action="noop"><a class="btn sm ghost" href="tel:${c.phone}" aria-label="${T('חיוג', 'Call')}">${ICON.phone}</a><a class="btn sm ghost" href="${waHref(c.phone, `שלום ${c.name || ''}, כאן SAY Boutique לגבי בקשה ${q.num} להצעת מחיר`)}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">${ICON2.wa}</a></span></footer></article>`; };
+  const tabs = [['', T('הכל', 'All'), list.length], ['follow', T('לחזור אליהם', 'Follow up'), fu.length], ...db.QUOTE_STATUSES.map((s2) => [s2, quoteStatus(s2), counts[s2]])];
+  return shell('admin/quotes', T('הצעות מחיר', 'Quotes'), html`
+    ${fu.length ? html`<div class="bo-alert fu-alert" role="status">${ICON.bell}<span>${T(`${fu.length} הצעות נשלחו ועדיין אין תשובה. כדאי לחזור ללקוחות — ולסמן ״יצרתי קשר״.`, `${fu.length} offers sent with no reply yet. Follow up and mark "contacted".`)}</span><button class="link-btn" data-action="qs-tab" data-s="follow">${T('להצגה', 'Show')}</button></div>` : ''}
+    <nav class="bo-tabs" aria-label="${T('סטטוס', 'Status')}">${tabs.map(([k, n, c]) => html`<button aria-pressed="${qs === k}" data-action="qs-tab" data-s="${k}" class="${(k === 'new' || k === 'follow') && c ? 'hot' : ''}">${n} <em>${c}</em></button>`)}</nav>
+    ${list.length ? html`<div class="qgrid">${list.slice(0, 200).map(card)}</div>` : html`<section class="panel"><p class="lane-empty">${T('אין כאן בקשות כרגע. בקשות מעמודי הסיטונאים, החנויות וההשכרה יופיעו כאן.', 'No requests here yet. Requests from the wholesale, shops and rental pages show up here.')}</p></section>`}`,
+    html`<label class="sr-only" for="qk">${T('עמוד', 'Page')}</label><select class="mini-sel" id="qk" data-input="qk"><option value="">${T('כל העמודים', 'All pages')}</option>${Object.keys(KINDS).map((k) => html`<option value="${k}" ${raw(qk === k ? 'selected' : '')}>${kindLabel(k)}</option>`)}</select>`,
+    T('בקשות מהאתר, הצעות ומעקב', 'Website requests, offers and follow-up'));
+}
+// The offer: each requested line with a price (the account's list price when there is one), extra lines, a note.
+export function quoteDrawer(id) {
+  const q = db.quotes().find((x) => x.id === id); if (!q) return '';
+  const c = q.customer; const role = KINDS[q.kind]?.role || '';
+  const lines = q.offer?.lines || q.items.map((i) => { const p = db.product(i.pid); const s2 = p?.sizes.find((z) => z.label === i.size) || p?.sizes[0]; return { pid: i.pid, name: itemName(p, i.name), size: i.size || '', opt: i.opt || '', qty: i.qty, price: s2 && role ? db.bizPrice(s2, role) || '' : '' }; });
+  const fu = db.followUps().includes(q);
+  const row = (l, n) => html`<div class="be-row" data-n="${n}"><span class="be-n"><input class="input" name="name" value="${l.name}" maxlength="120" aria-label="${T('פריט', 'Item')}"><small>${[l.size, l.opt].filter(Boolean).join(' · ')}</small></span>
+    <label><span class="sr-only">${T('כמות', 'Quantity')}</span><input class="input" type="number" min="0" max="99999" name="qty" value="${l.qty}"></label>
+    <label><span class="sr-only">${T('מחיר ליחידה', 'Unit price')}</span><input class="input" type="number" min="0" step="0.01" name="price" value="${l.price}" placeholder="₪"></label></div>`;
+  return html`<div class="modal-bg"><aside class="bo-drawer wide" role="dialog" aria-modal="true" aria-labelledby="qd-t">
+    <header class="dr-head"><div><p class="bo-date">${dt(q.date)} · ${kindLabel(q.kind)}</p><h2 id="qd-t">${T('בקשה', 'Request')} ${q.num}</h2></div><div class="dr-h-r"><span class="pill st-q-${q.status}"><i></i>${quoteStatus(q.status)}</span><button class="icon-x" data-action="modal-close" aria-label="${T('סגירה', 'Close')}">×</button></div></header>
+    <div class="dr-body">
+      ${fu ? html`<div class="bo-alert fu-alert" role="status">${ICON.bell}<span>${T(`ההצעה נשלחה ב־${qDay(q.offerSentAt)} ועדיין אין תשובה.`, `Offer sent on ${qDay(q.offerSentAt)}, no reply yet.`)}</span></div>` : ''}
+      <section class="dr-sec cust"><div class="who lg">${avatar(c.company || c.name)}<span><b>${c.company || c.name}</b><small>${[c.company ? c.name : '', c.vat ? `${T('ח.פ', 'No.')} ${c.vat}` : '', c.email].filter(Boolean).join(' · ')}</small></span></div>
+        <p>${c.delivery === 'pickup' ? PICKUP() : [c.street, c.city].filter(Boolean).join(', ') || T('כתובת לא צוינה', 'No address given')} · ${T('מעדיפים', 'Prefers')}: ${({ whatsapp: 'WhatsApp', phone: T('טלפון', 'Phone'), email: T('מייל', 'Email') })[c.contact] || 'WhatsApp'}</p>
+        ${c.note ? html`<p class="cnote">${T('הערה:', 'Note:')} ${c.note}</p>` : ''}
+        <div class="qa"><a class="btn sm ghost" href="tel:${c.phone}">${ICON.phone}<span>${c.phone}</span></a><a class="btn sm ghost" href="${waHref(c.phone, `שלום ${c.name || ''}, כאן SAY Boutique לגבי בקשה ${q.num} להצעת מחיר`)}" target="_blank" rel="noopener noreferrer">${ICON2.wa}<span>WhatsApp</span></a>
+          ${q.userId ? html`<span class="ok-tag">${T('מחובר לחשבון עסקי', 'Linked to a business account')}</span>` : html`<button class="btn sm ghost" data-action="quote-acct" data-id="${q.id}">${ICON.biz}<span>${T('פתיחת חשבון עסקי', 'Open a business account')}</span></button>`}</div></section>
+      <section class="dr-sec"><h3>${T('ההצעה', 'The offer')}</h3>
+        <form class="be" data-form="quote-offer" data-id="${q.id}"><div class="be-head" aria-hidden="true"><span>${T('פריט', 'Item')}</span><span>${T('כמות', 'Qty')}</span><span>${T('מחיר ליח׳ ₪', 'Unit ₪')}</span></div>
+          <div id="qo-rows">${lines.map(row)}</div>
+          <template id="qo-t">${row({ name: '', qty: 1, price: '' }, 'x')}</template>
+          <button type="button" class="link-btn" data-action="qo-line">+ ${T('הוספת שורה', 'Add a line')}</button>
+          <div class="row2"><div class="field"><label for="qo-pay">${T('אמצעי תשלום', 'Payment method')}</label><select class="input" id="qo-pay" name="pay">${[['link', T('קישור לכרטיס אשראי (אפשר בתשלומים)', 'Card link (instalments)')], ['transfer', T('העברה בנקאית', 'Bank transfer')], ['cash', T('מזומן', 'Cash')]].map(([v, n]) => html`<option value="${v}" ${raw(q.offer?.pay === v ? 'selected' : '')}>${n}</option>`)}</select></div>
+            <div class="field"><label for="qo-days">${T('זמן אספקה', 'Lead time')}</label><input class="input" id="qo-days" name="lead" maxlength="60" value="${q.offer?.lead || ''}" placeholder="${T('למשל: 3–5 ימי עסקים', 'e.g. 3–5 business days')}"></div></div>
+          <div class="field"><label for="qo-note">${T('הערה פנימית', 'Internal note')}</label><textarea class="input" id="qo-note" name="note" rows="2" maxlength="1000">${q.note}</textarea></div>
+          <p class="be-tot">${T('סה״כ ההצעה', 'Offer total')} <b id="qo-sum">${q.offerTotal != null ? m(q.offerTotal) : '—'}</b></p>
+          <p class="err" id="qo-err" role="alert"></p>
+          <div class="qa wrap-qa"><button class="btn sm" type="submit" name="go" value="save">${T('שמירה', 'Save')}</button><button class="btn sm gold" type="submit" name="go" value="wa">${ICON2.wa}<span>${T('שמירה ושליחה בוואטסאפ', 'Save & send on WhatsApp')}</span></button>${c.email ? html`<button class="btn sm ghost" type="submit" name="go" value="mail">${T('שמירה ושליחה במייל', 'Save & send by email')}</button>` : ''}</div>
+        </form></section>
+      <section class="dr-sec"><h3>${T('מעקב', 'Follow-up')}</h3>
+        <div class="qa wrap-qa"><button class="btn sm ghost" data-action="quote-set" data-id="${q.id}" data-s="contacted">${ICON.check}<span>${T('יצרתי קשר', 'I made contact')}</span></button>
+          <button class="btn sm ghost" data-action="quote-set" data-id="${q.id}" data-s="won">${T('נסגר — הלקוח אישר', 'Won — approved')}</button>
+          <button class="btn sm ghost" data-action="quote-set" data-id="${q.id}" data-s="lost">${T('לא רלוונטי', 'Not relevant')}</button></div>
+        <ol class="q-hist">${(q.history || []).slice().reverse().map((h) => html`<li><b>${quoteStatus(h.s)}</b><small>${dt(h.at)}${h.by ? ` · ${h.by}` : ''}</small></li>`)}</ol></section>
+    </div></aside></div>`;
+}
+export function offerText(q, lines, pay, lead) {
+  const c = q.customer; const tot = lines.reduce((a, l) => a + (+l.price || 0) * l.qty, 0);
+  return [`שלום ${c.name || ''}, כאן SAY Boutique 🌿`, `הצעת מחיר לבקשה ${q.num}${c.company ? ` (${c.company})` : ''}:`, '',
+    ...lines.map((l) => `• ${l.name}${l.size ? ` · ${l.size}` : ''}${l.opt ? ` · ${l.opt}` : ''} × ${l.qty}${+l.price ? ` — ${m(l.price)} ליח׳` : ''}`), '',
+    tot ? `סה״כ: ${m(tot)}` : '', lead ? `זמן אספקה: ${lead}` : '', `תשלום: ${({ link: 'קישור לכרטיס אשראי (אפשר בתשלומים)', transfer: 'העברה בנקאית', cash: 'מזומן' })[pay] || 'קישור לכרטיס אשראי'}`,
+    c.delivery === 'pickup' ? PICKUP() : '', '', 'לאישור — פשוט עונים להודעה הזו. תודה!'].filter((x, i, a) => x || a[i - 1]).join('\n');
+}
+
+// ---------- Business accounts: the owner opens them by hand (also from the tablet in the shop) ----------
+export function bizAdmin(list = null, pre = {}) {
+  const sug = pre.password || '';
+  return shell('admin/biz', T('חשבונות עסקיים', 'Business accounts'), html`
+    <section class="panel"><h2 class="panel-h">${T('פתיחת חשבון חדש', 'Open a new account')}</h2>
+      <form class="bz-new" data-form="biz-user" novalidate>
+        <div class="row2"><div class="field"><label for="bn-biz">${T('שם העסק', 'Business name')}</label><input class="input" id="bn-biz" name="biz" maxlength="80" value="${pre.biz || ''}" autocomplete="off"></div>
+          <div class="field"><label for="bn-vat">${T('ח.פ / ע.מ', 'Company no.')}</label><input class="input" id="bn-vat" name="vat" maxlength="9" inputmode="numeric" value="${pre.vat || ''}" autocomplete="off"></div></div>
+        <div class="row2"><div class="field"><label for="bn-name">${T('איש קשר', 'Contact name')} *</label><input class="input" id="bn-name" name="name" maxlength="80" required value="${pre.name || ''}" autocomplete="off"></div>
+          <div class="field"><label for="bn-ph">${T('טלפון נייד', 'Mobile')} *</label><input class="input" id="bn-ph" name="phone" type="tel" maxlength="20" required value="${pre.phone || ''}" autocomplete="off"></div></div>
+        <div class="row2"><div class="field"><label for="bn-em">${T('אימייל (שם המשתמש)', 'Email (username)')} *</label><input class="input" id="bn-em" name="email" type="email" maxlength="120" required value="${pre.email || ''}" autocomplete="off"></div>
+          <div class="field"><label for="bn-role">${T('סוג חשבון', 'Account type')}</label><select class="input" id="bn-role" name="role"><option value="shop" ${raw(pre.role === 'shop' ? 'selected' : '')}>${T('חנות / עסק — מחירי חנויות', 'Shop — shop prices')}</option><option value="wholesale" ${raw(pre.role === 'wholesale' ? 'selected' : '')}>${T('סיטונאי / מפיץ — מחירי סיטונאות', 'Wholesale — wholesale prices')}</option></select></div></div>
+        <div class="field"><label for="bn-pw">${T('סיסמה ראשונית', 'First password')} *</label><span class="pw-gen"><input class="input" id="bn-pw" name="password" type="text" minlength="6" maxlength="40" required value="${sug}" autocomplete="off"><button type="button" class="btn sm ghost" data-action="bn-gen">${T('יצירת סיסמה', 'Generate')}</button></span>
+          <small class="muted">${T('שלחו ללקוח את שם המשתמש והסיסמה (למשל בוואטסאפ). בקשות קודמות מאותו טלפון יצורפו לחשבון.', 'Send the customer the username and password (e.g. on WhatsApp). Earlier requests from the same phone join the account.')}</small></div>
+        <p class="err" id="bn-err" role="alert"></p><button class="btn" type="submit">${T('פתיחת החשבון', 'Open the account')}</button></form>
+      <div id="bn-done" hidden></div></section>
+    <section class="panel flush"><h2 class="panel-h pad">${T('החשבונות הקיימים', 'Existing accounts')}</h2>
+      ${list === null ? html`<p class="muted pad">${T('טוען…', 'Loading…')}</p>` : list.length ? html`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${T('עסק', 'Business')}</th><th>${T('איש קשר', 'Contact')}</th><th>${T('סוג', 'Type')}</th><th>${T('נפתח', 'Opened')}</th></tr></thead>
+        <tbody>${list.map((u) => html`<tr><td><b>${u.biz || '—'}</b><small class="block">${u.vat ? `${T('ח.פ', 'No.')} ${u.vat}` : ''}</small></td><td>${u.name}<small class="block">${u.phone} · ${u.email}</small></td><td><i class="ch-tag ch-${u.role}">${roleName(u.role)}</i></td><td><small>${u.createdAt ? qDay(u.createdAt) : ''}</small></td></tr>`)}</tbody></table></div>` : html`<p class="muted pad">${T('עוד אין חשבונות עסקיים.', 'No business accounts yet.')}</p>`}</section>`,
+    '', T('חנויות, סיטונאים ומפיצים', 'Shops, wholesale and distributors'));
+}
+
+// ---------- Back-office popups: new orders and quotes, and the daily follow-up reminder ----------
+export function newPop(items) {
+  return html`<div class="np" role="status" aria-live="polite"><p class="np-h">${ICON.bell}<b>${items.length === 1 ? T('חדש באתר', 'New on the site') : T(`${items.length} חדשים באתר`, `${items.length} new on the site`)}</b><button class="np-x" data-action="np-close" aria-label="${T('סגירה', 'Close')}">×</button></p>
+    ${items.slice(0, 4).map((x) => html`<button class="np-i" data-action="${x.type === 'o' ? 'np-order' : 'quote-view'}" data-id="${x.id}"><span><b>${x.type === 'o' ? `${T('הזמנה', 'Order')} #${x.num}` : `${T('בקשה להצעה', 'Quote request')} ${x.num}`}</b><small>${x.who}${x.total ? ` · ${m(x.total)}` : ''}</small></span><em>${T('לפתיחה', 'Open')} ←</em></button>`)}</div>`;
+}
+export function remindModal() {
+  const fu = db.followUps(); const fresh = db.quotes().filter((q) => q.status === 'new');
+  return html`<div class="modal-bg"><div class="oln up rm" role="dialog" aria-modal="true" aria-labelledby="rm-t">
+    <div class="up-top"><p class="up-ok">${T('תזכורת יומית', 'Daily reminder')}</p><button class="up-x" data-action="modal-close" aria-label="${T('סגירה', 'Close')}">×</button></div>
+    <h2 class="lx-t" id="rm-t">${T('לקוחות שמחכים לך', 'Customers waiting for you')}</h2>
+    ${fu.length ? html`<h3>${T('הצעות שנשלחו ועדיין אין תשובה', 'Offers sent, no reply yet')}</h3><ul class="rm-l">${fu.map((q) => html`<li><button class="link-btn" data-action="quote-view" data-id="${q.id}"><b>${q.customer.company || q.customer.name}</b><small>${T('בקשה', 'Request')} ${q.num} · ${T('נשלחה', 'sent')} ${qDay(q.offerSentAt)}</small></button><a class="btn sm ghost" href="tel:${q.customer.phone}">${ICON.phone}</a><button class="btn sm ghost" data-action="quote-set" data-id="${q.id}" data-s="contacted" data-pop="1">${T('יצרתי קשר', 'Contacted')}</button></li>`)}</ul>` : ''}
+    ${fresh.length ? html`<h3>${T('בקשות חדשות שעוד לא טופלו', 'New requests not handled yet')}</h3><ul class="rm-l">${fresh.slice(0, 8).map((q) => html`<li><button class="link-btn" data-action="quote-view" data-id="${q.id}"><b>${q.customer.company || q.customer.name}</b><small>${T('בקשה', 'Request')} ${q.num} · ${ago(q.date)}</small></button><a class="btn sm ghost" href="tel:${q.customer.phone}">${ICON.phone}</a></li>`)}</ul>` : ''}
+    <a class="up-go" href="#/admin/quotes" data-action="modal-close">${T('לכל הצעות המחיר', 'All quotes')}</a></div></div>`;
 }
 
 // ---------- Courier (mobile-first) ----------

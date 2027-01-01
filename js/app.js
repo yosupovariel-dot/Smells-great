@@ -1,16 +1,17 @@
-import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, weakPass, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=261231200304';
-import { t, getLang, setLang, applyLang } from './i18n.js?v=261231200304';
-import { CATEGORIES } from './data.js?v=261231200304';
-import * as db from './db.js?v=261231200304';
-import * as S from './views-shop.js?v=261231200304';
-import * as Lg from './views-legal.js?v=261231200304';
-import * as A from './views-admin.js?v=261231200304';
+import { html, raw, render, $, $$, toast, trapFocus, debounce, valid, weakPass, clean, money, PHONE_DISPLAY, PHONE_INTL, normPhone } from './util.js?v=270101123544';
+import { t, getLang, setLang, applyLang } from './i18n.js?v=270101123544';
+import { CATEGORIES } from './data.js?v=270101123544';
+import * as db from './db.js?v=270101123544';
+import * as S from './views-shop.js?v=270101123544';
+import * as Lg from './views-legal.js?v=270101123544';
+import * as A from './views-admin.js?v=270101123544';
+import * as B from './views-biz.js?v=270101123544';
 
 // Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to run inside a foreign frame.
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.innerHTML = ''; } throw new Error('framed'); }
 
 const app = $('#app');
-const state = { f: {}, sel: new Set(), pv: 'grid', finder: {}, q: '', sort: 'pop', authTab: 'login', range: 6, pcat: '', pq: '', uq: '', ur: '', ov: 'queue', om: 'all', metric: 'rev', os: '', oq: '', ctab: 'todo', lastOrder: null };
+const state = { bz: { cat: '', q: '', lim: 36 }, f: {}, sel: new Set(), pv: 'grid', finder: {}, q: '', sort: 'pop', authTab: 'login', range: 6, pcat: '', pq: '', uq: '', ur: '', ov: 'queue', om: 'all', metric: 'rev', os: '', oq: '', ctab: 'todo', lastOrder: null };
 const ICONS = {
   search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
   user: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
@@ -35,7 +36,7 @@ function header() {
     <nav class="nav" id="nav" aria-label="${t('menu')}">
       <div class="mn-bar"><div class="mn-tick" aria-live="off"><small>SAY BOUTIQUE</small>${(getLang() === 'he' ? ['משלוח חינם בהזמנה מעל 299 ₪', '15% הנחה בהזמנה הראשונה למצטרפים', 'מחירי יבואן — ישר אליכם הביתה', 'החזרה עד 14 יום, בלי שאלות'] : ['Free shipping over ₪299', '15% off your first order for members', 'Importer prices, delivered home', '14-day returns']).map((x, i) => html`<p class="${i ? '' : 'on'}">${x}</p>`)}</div>
       <button class="icon-btn nav-close" data-action="menu-close" aria-label="${t('close')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
-      <span class="mn-desk">${navLink('#/shop', t('shop'))}${navLink('#/wholesale', t('wholesale'))}${navLink('#/rental', getLang() === 'he' ? 'השכרה לעסקים' : 'Business rental')}</span>
+      <span class="mn-desk">${navLink('#/wholesale', getLang() === 'he' ? 'סיטונאים ומפיצים' : 'Wholesale & distributors')}${navLink('#/stores', getLang() === 'he' ? 'חנויות ועסקים' : 'Shops & businesses')}${navLink('#/rental', getLang() === 'he' ? 'השכרה' : 'Rental')}</span>
       ${mobileMenu()}
     </nav>
     <div class="nav-bg" data-action="menu-close" aria-hidden="true"></div>
@@ -79,13 +80,14 @@ function mobileMenu() {
     <div class="mnp-cats">${cats.map((c, k) => html`<a class="mnp-cat" href="#/shop/${c.id}" style-d="${k}"><span class="mnp-ci"><img data-src="${sm(c.id === 'diffusers' ? 'assets/products/say-150-white-front.webp' : c.id === 'bundles' ? 'assets/products/bnd-say150-1l.webp' : c.img)}" alt="" loading="lazy" width="200" height="200"></span><b>${c[getLang()]}</b><small>${c.n ? `${c.n} ${T2('מוצרים', 'items')}` : T2('בקרוב', 'Soon')}</small></a>`)}</div>
     <a class="mnp-deal" href="#/shop/bundles"><span class="mnp-deal-k">${T2('מבצעים', 'Deals')}</span><b>${T2('מארזים במחיר מיוחד', 'Bundles at a special price')}</b><small>${T2('+ 15% לחברי מועדון בהזמנה ראשונה · צבירת נקודות בכל רכישה', '+ 15% off a first order · points on every purchase')}</small></a>
     <p class="mnp-h">${T2('לעסקים', 'For business')}</p>
-    <div class="mnp-biz"><a href="#/wholesale"><span class="mnp-ci"><img data-src="${sm('assets/products/oil-bottle-1l.webp')}" alt="" loading="lazy" width="200" height="200"></span><b>${T2('רכישה סיטונאית', 'Wholesale buying')}</b><small>${T2('מחירים מ־5 ליטר', 'Prices from 5 L')}</small></a>
-      <a href="#/business/stands"><span class="mnp-ci"><img data-src="${sm('assets/products/set-stand.webp')}" alt="" loading="lazy" width="200" height="200"></span><b>${T2('לחנויות', 'For stores')}</b><small>${T2('סטנד מעוצב לחנות', 'A designed stand')}</small></a></div>
+    <div class="mnp-biz"><a href="#/wholesale"><span class="mnp-ci"><img data-src="${sm('assets/products/oil-bottle-1l.webp')}" alt="" loading="lazy" width="200" height="200"></span><b>${T2('סיטונאים ומפיצים', 'Wholesale & distributors')}</b><small>${T2('כל הקטלוג · ג׳ריקנים 5 ליטר', 'Whole catalog · 5 L jerrycans')}</small></a>
+      <a href="#/stores"><span class="mnp-ci"><img data-src="${sm('assets/products/set-stand.webp')}" alt="" loading="lazy" width="200" height="200"></span><b>${T2('חנויות ועסקים', 'Shops & businesses')}</b><small>${T2('מוצרים ממותגים, לפי קרטונים', 'Branded, by the carton')}</small></a>
+      <a href="#/rental"><span class="mnp-ci"><img data-src="${sm('assets/products/say-400-front.webp')}" alt="" loading="lazy" width="200" height="200"></span><b>${T2('השכרה', 'Rental')}</b><small>${T2('מכשיר, ריח ותחזוקה בחודשי', 'Device, scent and care, monthly')}</small></a></div>
     ${best.length ? html`<p class="mnp-h">${T2('הכי אהובים עכשיו', 'Loved right now')}</p>
     <div class="mnp-best">${best.map((p) => html`<a href="#/product/${p.id}"><span><img data-src="${sm(p.img)}" alt="" loading="lazy" width="120" height="120"></span><b>${p.name?.[getLang()] || p.name?.he}</b><em>${T2('רב מכר', 'Bestseller')}</em></a>`)}</div>` : ''}
     <button class="mnp-lang" data-action="lang" type="button">${he ? 'English' : 'עברית'}</button>
     <button class="mnp-join" data-action="join-club" type="button"><span>✦</span>${T2('הצטרפות למועדון החברים — 15% הנחה', 'Join the club — 15% off')}</button>
-    <nav class="mnp-links" aria-label="${T2('עוד', 'More')}"><a href="#/club">SAY CLUB</a><a href="#/business">SAY BUSINESS · ${T2('לעסקים', 'for business')}</a><a href="#/rental">${T2('מסלול שירות חודשי לעסקים', 'Monthly service for business')}</a><a href="#/wholesale">${T2('לעסקים וסיטונאים', 'For business')}</a><a href="#/favorites">${T2('המועדפים שלי', 'My favourites')}</a><a href="#/reviews">${T2('לקוחות ממליצים', 'Reviews')}</a><a href="#/about">${t('about')}</a><a href="#/contact">${t('contact')}</a><a href="#/wholesale" class="mnp-sup">${T2('כניסה לספקים', 'Supplier login')}</a><a href="#/account">${u ? T2('החשבון שלי', 'My account') : T2('התחברות / הצטרפות למועדון', 'Sign in / join the club')}</a></nav>
+    <nav class="mnp-links" aria-label="${T2('עוד', 'More')}"><a href="#/club">SAY CLUB</a><a href="#/business">SAY BUSINESS · ${T2('לעסקים', 'for business')}</a><a href="#/wholesale">${T2('סיטונאים ומפיצים', 'Wholesale & distributors')}</a><a href="#/stores">${T2('חנויות ועסקים', 'Shops & businesses')}</a><a href="#/rental">${T2('השכרה', 'Rental')}</a><a href="#/favorites">${T2('המועדפים שלי', 'My favourites')}</a><a href="#/reviews">${T2('לקוחות ממליצים', 'Reviews')}</a><a href="#/about">${t('about')}</a><a href="#/contact">${t('contact')}</a><a href="#/wholesale" class="mnp-sup">${T2('כניסה לספקים', 'Supplier login')}</a><a href="#/account">${u ? T2('החשבון שלי', 'My account') : T2('התחברות / הצטרפות למועדון', 'Sign in / join the club')}</a></nav>
     <ul class="mnp-trust"><li><b>${T2('משלוח חינם', 'Free shipping')}</b>${T2('מעל 299 ₪', 'over ₪299')}</li><li><b>${T2('14 יום', '14 days')}</b>${T2('להחזרה', 'returns')}</li><li><b>${T2('מחיר יבואן', 'Importer')}</b>${T2('ישר לצרכן', 'prices')}</li></ul>
     <a class="mnp-wa" href="https://wa.me/${PHONE_INTL}" target="_blank" rel="noopener noreferrer"><span class="mnp-dot" aria-hidden="true"></span><span><b>${T2('צריכים עזרה בבחירה?', 'Need help choosing?')}</b>${T2('כתבו לנו בוואטסאפ, אנחנו עונים מהר', 'WhatsApp us, we reply fast')}</span></a>
   </div>`;
@@ -103,7 +105,7 @@ function footNav() {
     <div class="fn-col fn-shop"><h2>${t('shop')}</h2>
       <ul class="fn-cats">${shown.map((c) => html`<li><a href="#/shop/${c.id}">${c.img ? html`<img src="${c.img.replace(/\.webp$/, '-sm.webp')}" alt="" width="40" height="40" loading="lazy">` : ''}<span>${c[getLang()]}${live.includes(c) ? '' : html`<em class="fn-new">${T2('בקרוב', 'Soon')}</em>`}</span></a></li>`)}<li><a href="#/wholesale"><img src="assets/products/set-stand-sm.webp" alt="" width="40" height="40" loading="lazy"><span>${T2('סיטונאות', 'Wholesale')}</span></a></li><li><a href="#/business"><img src="assets/products/circ-biz-sm.webp" alt="" width="40" height="40" loading="lazy"><span>${T2('לחנויות ובתי עסק', 'For shops & businesses')}</span></a></li></ul>
       ${soon.length ? html`<p class="fn-soon"><b>${T2('בקרוב', 'Coming soon')}</b>${soon.map((c) => c[getLang()]).join(' · ')}</p>` : ''}</div>
-    ${col(t('service'), [['#/contact', t('contact')], ['#/account', T2('האזור האישי שלי', 'My account')], ['#/favorites', T2('המועדפים שלי', 'My favourites')], ['#/club', 'SAY CLUB'], ['#/business', 'SAY BUSINESS'], ['#/wholesale', t('wholesale')], ['#/rental', T2('השכרה', 'Rental')], ['#/finder', T2('מציאת הריח שלי', 'Scent finder')]])}
+    ${col(t('service'), [['#/contact', t('contact')], ['#/account', T2('האזור האישי שלי', 'My account')], ['#/favorites', T2('המועדפים שלי', 'My favourites')], ['#/club', 'SAY CLUB'], ['#/business', 'SAY BUSINESS'], ['#/wholesale', T2('סיטונאים ומפיצים', 'Wholesale & distributors')], ['#/stores', T2('חנויות ועסקים', 'Shops & businesses')], ['#/rental', T2('השכרה', 'Rental')], ['#/finder', T2('מציאת הריח שלי', 'Scent finder')]])}
     ${col(t('info'), [['#/about', t('about')], ['#/returns', t('returns')], ['#/terms', t('terms')], ['#/privacy', t('privacy')], ['#/accessibility', t('accessibility')]])}
   </nav>`;
 }
@@ -451,16 +453,17 @@ function route() {
   const [a, b] = parts;
   const isBO = ['admin', 'orders', 'courier'].includes(a);
   document.body.classList.toggle('is-home', !a); // the home header floats over the hero photo
-  if (document.body.classList.contains('cart-open')) closeCart(true); closeModal(); closeSearch();
+  if (document.body.classList.contains('cart-open')) closeCart(true); closeModal(); closeSearch(); qcClosed(); $$('body > .qc-tab, body > .qc').forEach((e) => e.remove());
   if (isBO) {
     if (!db.can(STAFF[a])) { state.authTab = 'login'; state.after = location.hash; location.hash = '#/account'; return; }
     let v;
     if (a === 'admin' && db.me().role === 'products' && b !== 'products') { location.hash = '#/admin/products'; return; }
-    if (a === 'admin') v = b === 'products' ? A.productsAdmin(state.pcat, state.pq, state.pv, state.plim) : b === 'reports' ? A.reports(state.range, state.rall) : b === 'users' ? A.usersAdmin(state.uq, state.ur, state.ulim) : b === 'team' ? A.teamAdmin() : b === 'reviews' ? A.reviewsAdmin() : A.dashboard(state.metric);
-    if (a === 'orders') v = A.ordersBoard({ view: state.ov, month: state.om, q: state.oq, status: state.os, sel: state.sel });
+    if (a === 'admin') v = b === 'products' ? A.productsAdmin(state.pcat, state.pq, state.pv, state.plim) : b === 'reports' ? A.reports(state.range, state.rall) : b === 'users' ? A.usersAdmin(state.uq, state.ur, state.ulim) : b === 'team' ? A.teamAdmin() : b === 'reviews' ? A.reviewsAdmin() : b === 'quotes' ? A.quotesAdmin({ qs: state.qs, qk: state.qk }) : b === 'biz' ? A.bizAdmin(state.bizList || null, state.bizPre) : A.dashboard(state.metric);
+    if (a === 'admin' && b === 'biz' && !state.bizList) db.bizAccounts().then((l) => { state.bizList = l; if (location.hash === '#/admin/biz') rerender(); }).catch(() => { state.bizList = []; });
+    if (a === 'orders') v = A.ordersBoard({ view: state.ov, month: state.om, q: state.oq, status: state.os, sel: state.sel, chan: state.oc || 'all' });
     if (a === 'courier') v = A.courierView(state.ctab);
     $('.consent')?.remove(); closePromo();
-    render(app, v); applyStyleAttrs(); boEnhance(); document.title = 'SAY · Back Office'; liveFresh(true); if (a === 'orders' && state.focusOrder) setTimeout(showFocusOrder, 60); return;
+    render(app, v); applyStyleAttrs(); boEnhance(); document.title = 'SAY · Back Office'; liveFresh(true); if (a === 'orders' && state.focusOrder) setTimeout(showFocusOrder, 60); boWatch(); return;
   }
   let v, title = 'SAY Boutique';
   switch (a || '') {
@@ -471,13 +474,19 @@ function route() {
     case 'done': v = state.lastOrder ? S.orderDone(state.lastOrder) : S.home(); break;
     case 'paid': if (!state.pay) state.pay = db.pendingPay(); v = state.pay ? S.payPage(state.payView || 'wait', state.payOrder) : S.home(); if (state.pay && !state.payView) checkPay(); break;
     case 'reset': state.emToken = b || ''; v = S.resetPage(true); title = (getLang() === 'he' ? 'סיסמה חדשה' : 'New password') + ' | SAY Boutique'; db.emailResetValid(b).then((ok) => { if (!ok && location.hash.startsWith('#/reset/')) render($('.auth-page')?.parentElement || app, S.resetPage(false)); }); break;
-    case 'account': if (b === 'register' || (b === 'ws' && !db.me())) state.authTab = 'register'; v = S.account(db.me() && ['orders', 'addresses', 'profile'].includes(b) ? b : state.authTab, b === 'ws' ? 'ws' : 'retail'); if (db.me()) liveFresh(); break;
+    case 'account': if (b === 'register' || (b === 'ws' && !db.me())) state.authTab = 'register'; if (db.isBiz() && !['addresses', 'profile'].includes(b)) { v = B.bizAccountPage(); if (db.LIVE) { liveFresh(); if (db.quotesStale()) db.syncQuotes().then(() => { if (location.hash.startsWith('#/account')) rerender(); }); } break; } v = S.account(db.me() && ['orders', 'addresses', 'profile'].includes(b) ? b : state.authTab, b === 'ws' ? 'ws' : 'retail'); if (db.me()) liveFresh(); break;
     case 'club': v = S.clubPage(); break;
     case 'business': v = S.businessPage(b || ''); break;
     case 'contact': v = S.contact(); break;
     case 'about': v = S.about(); break;
-    case 'wholesale': v = S.wholesalePage(); break;
-    case 'rental': v = S.rentalPage(); break;
+    case 'wholesale': case 'stores': case 'rental': {
+      const k = a === 'wholesale' ? 'ws' : a === 'stores' ? 'shop' : 'rent';
+      if (state.bzKind !== k) { state.bzKind = k; state.bz = { cat: '', q: '', lim: 36 }; }
+      v = k === 'ws' ? B.wholesalePage(state.bz) : k === 'shop' ? B.storesPage(state.bz) : B.rentalPage();
+      title = `${B.KINDS[k][getLang()] || B.KINDS[k].he} | SAY Boutique`;
+      if (b === 'p' && db.product(parts[2])) state.bzOpen = parts[2];   // a shared product link opens its window
+      break;
+    }
     case 'reviews': v = S.reviewsPage(); break;
     case 'guide': v = S.guide(); break;
     case 'favorites': v = S.favorites(); title = (getLang() === 'he' ? 'המועדפים שלי' : 'My favourites') + ' | SAY Boutique'; break;
@@ -490,7 +499,8 @@ function route() {
   }
   if (!v) v = html`<div class="wrap legal"><h1>404</h1><p>${t('notFound')}</p><a class="btn" href="#/">${t('backHome')}</a></div>`;
   render(app, html`${header()}<main id="main" tabindex="-1">${v}</main>${footer()}`);
-  document.body.classList.toggle('qt-on', !!$('#qt-bar:not([hidden])'));
+  $$('#main .qc-tab, #main .qc').forEach((e) => document.body.append(e));   // above the header, outside the page's layer
+  if (state.bzOpen) { const pid = state.bzOpen; state.bzOpen = ''; setTimeout(() => { modal(B.bizModal(pid, qk())); qmWire(); bzSync(); }, 60); }
   document.title = title;
   if (matchMedia('(max-width:800px)').matches) $$('.ftr-col').forEach((d) => d.removeAttribute('open'));
   const sw = $('.gx-track'); if (sw) {
@@ -638,6 +648,7 @@ function afterLogin(u) {
   const back = state.after; state.after = '';
   const a = back && (back.slice(2).split('/')[0] || '');
   if (back && STAFF[a] && db.can(STAFF[a])) return back;
+  if (back && !STAFF[a] && !db.STAFF_ROLES.includes(u.role)) return back;   // e.g. the wholesale page, to see their prices
   return { admin: '#/admin', products: '#/admin/products', orders: '#/orders', courier: '#/courier' }[u.role] || '#/account';
 }
 // The order from the owner's SMS: open it once the orders are loaded, and make its card glow.
@@ -650,15 +661,44 @@ function showFocusOrder() {
   if (el) { el.classList.add('o-flash'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   modal(A.orderModal(o.id));
 }
+const genPw = () => { const a = 'abcdefghjkmnpqrstuvwxyz23456789'; const r = crypto.getRandomValues(new Uint32Array(8)); return [...r].map((n) => a[n % a.length]).join(''); };
+const bizErr = (er) => { const he = getLang() === 'he'; const m = er?.message || '';
+  return ({ exists: he ? 'כבר יש חשבון עם האימייל הזה' : 'Email already registered', phoneExists: he ? 'כבר יש חשבון עם הטלפון הזה' : 'Phone already registered', notReady: he ? 'הסליקה עוד לא מחוברת (חסרים פרטי Cardcom)' : 'Payments not connected yet', paid: he ? 'ההזמנה כבר שולמה' : 'Already paid', empty: he ? 'לא נשארו פריטים בהזמנה' : 'No items left', total: he ? 'הסכום חייב להיות גדול מ־0' : 'Total must be above 0', details: he ? 'חסרים פרטים' : 'Missing details', pass: he ? 'סיסמה לא תקינה' : 'Invalid password', denied: he ? 'אין הרשאה' : 'Not allowed', network: he ? 'אין חיבור — נסו שוב' : 'No connection — try again' })[m] || (he ? 'משהו השתבש, נסו שוב' : 'Something went wrong, try again'); };
+function qoSum() { const rows = $$('#qo-rows .be-row'); if (!rows.length) return; const t = rows.reduce((a, r) => a + (+$('[name="qty"]', r).value || 0) * (+$('[name="price"]', r).value || 0), 0); const o = $('#qo-sum'); if (o) o.textContent = t ? new Intl.NumberFormat(getLang() === 'he' ? 'he-IL' : 'en-IL', { style: 'currency', currency: 'ILS', maximumFractionDigits: 2 }).format(t) : '—'; }
 function liveFresh(bo = false) {
   if (!db.LIVE || freshBusy) return;
   const jobs = [];
   if (db.ordersStale()) jobs.push(db.syncOrders());
+  if (bo && db.can(['admin', 'orders']) && db.quotesStale()) jobs.push(db.syncQuotes());
   if (bo && db.can(['products']) && !state.costs) { state.costs = true; jobs.push(db.loadCosts()); }
   if (!bo && db.perksStale()) jobs.push(db.syncPerks().catch(() => {}));
   if (!jobs.length) return;
   freshBusy = true; const h = location.hash;
   Promise.all(jobs).finally(() => { freshBusy = false; if (location.hash === h) rerender(); });
+}
+// Back office: a popup for every new order or quote request (checked every 45 seconds), and once a day a reminder
+// of offers that were sent and not answered yet (for up to a week, until "I made contact").
+const boSeen = () => { try { return JSON.parse(localStorage.getItem('say9_boseen') || 'null'); } catch { return null; } };
+function boWatch() {
+  if (!db.can(['admin', 'orders'])) return;
+  if (!boWatch.t) boWatch.t = setInterval(() => { if (!document.hidden && /^#\/(admin|orders)/.test(location.hash)) { if (db.LIVE) Promise.all([db.syncOrders(), db.syncQuotes()]).then(boCheck, () => {}); else boCheck(); } }, 45_000);
+  boCheck();
+  const day = new Date().toDateString();
+  clearTimeout(boWatch.r);   // wait for the page to settle (sign-in redirects render twice)
+  boWatch.r = setTimeout(() => { if (/^#\/(admin|orders)/.test(location.hash) && localStorage.getItem('say9_remind') !== day && (db.followUps().length || db.quotes().some((q) => q.status === 'new')) && !$('#modal')) { localStorage.setItem('say9_remind', day); modal(A.remindModal()); } }, 1200);
+}
+function boCheck() {
+  if (!db.can(['admin', 'orders'])) return;
+  const seen = boSeen(); const now = Date.now();
+  const os = db.orders().filter((o) => o.status === 'new' || o.status === 'awaiting'); const qs = db.quotes().filter((q) => q.status === 'new');
+  if (!seen) { localStorage.setItem('say9_boseen', JSON.stringify({ at: now, ids: [] })); return; } // first visit on this device: no flood of old items
+  const fresh = [...os.filter((o) => o.date > seen.at && !seen.ids.includes(o.id)).map((o) => ({ type: 'o', id: o.id, num: o.num, who: o.customer.company || o.customer.name, total: o.total, at: o.date })),
+    ...qs.filter((q) => q.date > seen.at && !seen.ids.includes(q.id)).map((q) => ({ type: 'q', id: q.id, num: q.num, who: q.customer.company || q.customer.name, at: q.date }))].sort((x, y) => y.at - x.at);
+  if (!fresh.length) return;
+  localStorage.setItem('say9_boseen', JSON.stringify({ at: seen.at, ids: [...fresh.map((x) => x.id), ...seen.ids].slice(0, 200) }));
+  $('.np')?.remove(); const w = document.createElement('div'); render(w, A.newPop(fresh)); document.body.append(w.firstElementChild);
+  try { navigator.vibrate?.(120); } catch {}
+  if (/^#\/(admin|orders)/.test(location.hash) && !$('#modal')) rerender();
 }
 // Back from Cardcom: ask the shop a few times (the bank's answer can take a moment), then show the result.
 async function checkPay() {
@@ -952,22 +992,32 @@ document.addEventListener('click', async (e) => {
     // Gallery arrows step through the photos in place; the expand button opens the photo in view full screen.
     case 'pg-step': { const v = visSlides().filter((x) => x.dataset.i); const n = v.length; if (!n) break; const cur = +($('#pg-n')?.textContent || 1) - 1; goSlide(v[(cur + +el.dataset.d + n) % n]); break; }
     case 'pg-zoom': { const i = +($('#pg-n')?.textContent || 1) - 1; $('img[data-action="zoom"]', visSlides().filter((x) => x.dataset.i)[i] || document.createElement('i'))?.click(); break; }
-    // Business quote: open a device, step quantities, add, review and send.
-    case 'qt-open': { modal(S.quoteModal(el.dataset.pid, qk())); qmWire(); break; }
+    // Business pages: open a product, set quantities (volumes for oils), add to the quote, share its link.
+    case 'bz-open': { modal(B.bizModal(el.dataset.pid, qk())); qmWire(); bzSync(); break; }
     case 'qm-step': { const g = $('.qm-gal'); const v = qmVis(); if (!g || !v.length) break; const i = qmAt(); qmGo(v[(i + +el.dataset.d + v.length) % v.length]); break; }
     case 'qm-th': { const f = $(`.qm-s[data-i="${el.dataset.i}"]`); if (f) qmGo(f); break; }
-    case 'qm-step-n': { const o = $('#qm-n'); if (!o) break; const n = Math.max(1, Math.min(99, (parseInt(o.value) || 1) + +el.dataset.d)); o.dataset.n = n; o.value = n; break; }
-    case 'qt-add': { const k = qk(); const box = el.closest('.qm'); const n = Math.max(1, Math.min(99, parseInt($('#qm-n')?.value) || 1)); const opt = $('input[name="qm-c"]:checked', box)?.value || '';
-      S.qtAdd(k, { k: 'dev', pid: el.dataset.pid, opt, qty: n }); qtRefresh(true); const dn = $('.qm-done', box); if (dn) dn.hidden = false; el.classList.add('done'); toast(getLang() === 'he' ? `נוסף להצעת המחיר · ${db.product(el.dataset.pid)?.name.he} × ${n}` : 'Added to your quote'); break; }
-    case 'qo-step': { const row = el.closest('.qo'); if (!row) break; const n = Math.max(1, Math.min(40, (+row.dataset.n || 1) + +el.dataset.d)); row.dataset.n = n;
-      const qi = $('.qo-in', row); if (qi) qi.value = n * 5; if (row.classList.contains('in')) { S.qtAdd('ws', { k: 'oil', pid: row.dataset.pid, qty: n }, true); qtRefresh(); } break; }
-    case 'qo-all': { qoAll(); break; }
-    case 'qo-add': { const row = el.closest('.qo'); if (!row) break; const n = +row.dataset.n || 1; S.qtAdd('ws', { k: 'oil', pid: row.dataset.pid, qty: n }, true);
-      row.classList.add('in'); el.textContent = getLang() === 'he' ? '✓ בהצעה' : '✓ Added'; qtRefresh(true); break; }
-    case 'qt-sheet': { const k = qk(); if (!S.qtGet(k).length) break; modal(S.quoteSheet(k)); break; }
-    case 'ql-step': case 'ql-rm': { const k = qk(); const l = S.qtGet(k); const i = +el.dataset.i; if (!l[i]) break;
-      if (action === 'ql-rm') l.splice(i, 1); else l[i].qty = Math.max(1, Math.min(l[i].k === 'oil' ? 40 : 99, l[i].qty + +el.dataset.d));
-      S.qtSet(k, l); qtRefresh(); if (!l.length) { closeModal(); break; } const ul = $('#ql'); if (ul) render(ul, S.quoteLines(k)); break; }
+    case 'bz-step': { const box = el.closest('.bz'); const inp = $('input', el.closest('.qo-step')); const p = db.product(box?.dataset.pid); if (!inp || !p) break;
+      inp.value = B.stepQty(box.dataset.kind, p, parseInt(inp.value) || 0, +el.dataset.d); bzSync(); break; }
+    case 'bz-add': { const box = el.closest('.bz'); const k = box?.dataset.kind; const p = db.product(el.dataset.pid); if (!p || !k) break; const he = getLang() === 'he';
+      const rows = $$('.bz-v', box);
+      if (rows.length) rows.forEach((r) => B.qcPut(k, { pid: p.id, size: r.dataset.size, qty: B.fitQty(k, p, $('input', r).value) }, true));
+      else { const n = B.fitQty(k, p, $('#bz-one', box)?.value) || B.fitQty(k, p, 1); const size = $('#bz-sz', box)?.value || (p.sizes.length === 1 ? p.sizes[0].label : B.kindSizes(k, p)[0]?.label || '');
+        B.qcPut(k, { pid: p.id, size, opt: $('input[name="qm-c"]:checked', box)?.value || '', qty: n }); }
+      qcRefresh(true); const dn = $('.qm-done', box); if (dn) dn.hidden = false; el.classList.add('done');
+      toast(he ? `עודכן בהצעת המחיר · ${p.name.he}` : 'Quote updated'); break; }
+    case 'bz-share': { const p = db.product(el.dataset.pid); if (!p) break; const path = B.KINDS[qk()].path; const url = `${location.origin}${location.pathname}#/${path}/p/${p.id}`; const he = getLang() === 'he';
+      if (navigator.share) navigator.share({ title: `${p.name.he} | SAY Boutique`, url }).catch(() => {});
+      else navigator.clipboard?.writeText(url).then(() => toast(he ? 'הקישור הועתק' : 'Link copied'), () => prompt(he ? 'העתיקו את הקישור:' : 'Copy the link:', url));
+      break; }
+    case 'bc-cat': { state.bz.cat = el.dataset.c; state.bz.lim = 36; $$('.bc-chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c === state.bz.cat))); bcGrid();
+      if (el.dataset.jump) $('#bz-cat')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); break; }
+    case 'bc-more': { state.bz.lim += 36; bcGrid(); break; }
+    case 'bz-login': { state.after = location.hash; state.authTab = 'login'; break; }
+    case 'qc-toggle': { qcOpen(!document.body.classList.contains('qc-open')); break; }
+    case 'qc-open': { closeModal(); qcOpen(true); break; }
+    case 'qc-step': case 'qc-rm': { const k = qk(); const l = B.qcGet(k); const i = +el.dataset.i; const it = l[i]; const p = it && db.product(it.pid); if (!p) break;
+      it.qty = action === 'qc-rm' ? 0 : B.stepQty(k, p, it.qty, +el.dataset.d); B.qcSet(k, l); qcRefresh(); break; }
+    case 'qc-step-to': { qcBody(el.dataset.s, { mode: el.dataset.m }); break; }
     // Every scent in a window of its own: over the sheet it was opened from (back returns to it), or on its own.
     case 'all-oils': openLayer('ao-bg', S.allOils(), '.ao-back', el); break;
     case 'ao-close': closeLayer(el); break;
@@ -1034,6 +1084,44 @@ document.addEventListener('click', async (e) => {
     case 'block-user': { const u = db.users().find((x) => x.id === id); db.updateUser(id, { blocked: !u.blocked }); closeModal(); toast(getLang() === 'he' ? 'עודכן' : 'Updated'); rerender(); break; }
     case 'del-user': if (confirm(getLang() === 'he' ? 'למחוק את המשתמש לצמיתות?' : 'Delete user permanently?')) { db.deleteUser(id); closeModal(); rerender(); } break;
     case 'order-view': modal(A.orderModal(id)); break;
+    case 'oc-tab': state.oc = el.dataset.c; rerender(); break;
+    case 'qs-tab': state.qs = el.dataset.s; if (!location.hash.startsWith('#/admin/quotes')) location.hash = '#/admin/quotes'; else rerender(); break;
+    case 'quote-view': if (e.target.closest('a')) break; $('.np')?.remove(); modal(A.quoteDrawer(id)); break;
+    case 'quote-set': {
+      const now = Date.now(); const st = el.dataset.s;
+      db.patchQuote(id, st === 'contacted' ? { status: db.quotes().find((q) => q.id === id)?.status === 'offer' ? 'offer' : 'contacted', contactedAt: now } : { status: st });
+      toast(getLang() === 'he' ? 'עודכן' : 'Updated');
+      if (el.dataset.pop) { el.closest('li')?.remove(); if (!$('.rm-l li')) closeModal(); } else { closeModal(); modal(A.quoteDrawer(id)); }
+      if (location.hash.startsWith('#/admin')) { const m = $('#modal'); if (!m) rerender(); }
+      break;
+    }
+    case 'quote-acct': {
+      const q = db.quotes().find((x) => x.id === id); if (!q) break; const c = q.customer;
+      state.bizPre = { biz: c.company || '', vat: c.vat || '', name: c.name || '', phone: c.phone || '', email: c.email || '', role: q.kind === 'ws' ? 'wholesale' : 'shop', password: genPw() };
+      closeModal(); location.hash = '#/admin/biz'; break;
+    }
+    case 'qo-line': { const t = $('#qo-t'); if (t) $('#qo-rows').append(t.content.cloneNode(true)); qoSum(); break; }
+    case 'bn-gen': { const i = $('#bn-pw'); if (i) i.value = genPw(); break; }
+    case 'np-close': el.closest('.np')?.remove(); break;
+    case 'biz-again': e.preventDefault(); state.bizPre = {}; rerender(); break;
+    case 'np-order': el.closest('.np')?.remove(); state.focusOrder = db.orders().find((o) => o.id === id)?.num || 0; if (location.hash.startsWith('#/orders')) showFocusOrder(); else location.hash = '#/orders'; break;
+    case 'biz-paid': {
+      if (!confirm(getLang() === 'he' ? (el.dataset.m === 'cash' ? 'לסמן שההזמנה שולמה במזומן?' : 'לסמן שההזמנה שולמה בהעברה בנקאית?') : 'Mark this order as paid?')) break;
+      db.markPaid(id, el.dataset.m).then(() => { toast(getLang() === 'he' ? 'סומן כשולם' : 'Marked as paid'); closeModal(); rerender(); modal(A.orderModal(id)); }, (er) => toast(bizErr(er)));
+      break;
+    }
+    case 'biz-paylink': {
+      el.disabled = true;
+      db.payLink(id).then((r) => {
+        const box = $('#bz-link'); if (!box) return; const o = db.orders().find((x) => x.id === id);
+        box.hidden = false;
+        if (r.demo || !r.url) { box.textContent = getLang() === 'he' ? 'בתצוגה המקדימה אין חיבור לסליקה. באתר החי ייווצר כאן קישור מאובטח לתשלום בכרטיס (אפשר בתשלומים).' : 'No payment connection in the preview. On the live site a secure card link appears here.'; return; }
+        const txt = (getLang() === 'he' ? `שלום ${o?.customer.name || ''}, כאן SAY Boutique. קישור מאובטח לתשלום על הזמנה #${o?.num || ''}: ` : `SAY Boutique — payment link for order #${o?.num || ''}: `) + r.url;
+        render(box, html`<b>${getLang() === 'he' ? 'הקישור מוכן' : 'Link ready'}</b><div>${r.url}</div><div class="qa wrap-qa"><button class="btn sm ghost" data-action="copy-text" data-text="${r.url}">${getLang() === 'he' ? 'העתקה' : 'Copy'}</button><a class="btn sm gold" href="${A.waHref(o?.customer.phone, txt)}" target="_blank" rel="noopener noreferrer">${getLang() === 'he' ? 'שליחה בוואטסאפ' : 'Send on WhatsApp'}</a></div>`);
+      }, (er) => toast(bizErr(er))).finally(() => { el.disabled = false; });
+      break;
+    }
+    case 'copy-text': navigator.clipboard?.writeText(el.dataset.text).then(() => toast(getLang() === 'he' ? 'הועתק' : 'Copied'), () => {}); break;
     case 'order-status': db.setOrderStatus(id, el.dataset.s, db.me()?.name); toast(getLang() === 'he' ? 'הסטטוס עודכן' : 'Status updated'); { const keep = el.dataset.keep; closeModal(); rerender(); if (keep) modal(A.orderModal(id)); } break;
     case 'clear-demo': if (confirm(getLang() === 'he' ? 'למחוק את כל לקוחות והזמנות הדמו? (מומלץ לפני העלייה לאוויר)' : 'Delete all demo customers and orders?')) { db.clearDemoData(); toast(getLang() === 'he' ? 'נשמר' : 'Saved'); rerender(); } break;
     case 'notes-read': db.markNotesRead(); rerender(); break;
@@ -1069,7 +1157,7 @@ document.addEventListener('input', (e) => {
   if (k === 'sq') runSearch(v);
   if (k === 'cat-q') { let n = 0; $$('.shop-grid > .card').forEach((c) => { const p = db.product(c.dataset.pid); const ok = !v || (p && fits(p, v)); c.hidden = !ok; if (ok) n++; }); const cnt = $('.toolbar2 .count b'); if (cnt) cnt.textContent = n; const none = $('.cat-none'); if (none) none.hidden = !!n; }
   if (k === 'ao-q') aoFilter();
-  if (k === 'qo-q') { let n = 0; if (v) qoAll(); $$('.qo[data-pid]').forEach((r) => { const p = db.product(r.dataset.pid); const ok = !v || (p && fits(p, v)); r.hidden = !ok; if (ok) n++; }); const nn = $('.qo-none'); if (nn) nn.hidden = n > 0; const mi = $('#mx-n-qo'); if (mi && !n && v) mi.value = v; }
+  if (k === 'bc-q') { state.bz.q = v; state.bz.lim = 36; bcDeb(); }
   if (k === 'oz-q') { let n = 0; $$('.ox-grid > .card').forEach((c) => { const p = db.product(c.dataset.pid); const ok = !v || (p && fits(p, v)); c.hidden = !ok; if (ok) n++; }); const cnt = $('#oz-all .count b'); if (cnt) cnt.textContent = n; const mi = $('#mx-n-oz'); if (mi && !n && v) mi.value = v; }
   if (k === 'pq') { state.pq = v; state.plim = 0; searchDeb(); keepFocus('#pq'); }
   if (k === 'uq') { state.uq = v; state.ulim = 0; searchDeb(); keepFocus('#uq'); }
@@ -1077,6 +1165,7 @@ document.addEventListener('input', (e) => {
   if (k === 'bo-q') boSearchDeb(v);
   if (k === 'ck-q') { const l = $('#ck-list'); if (l) { render(l, A.palette(v)); markActive(0); } }
 });
+document.addEventListener('input', (e) => { if (e.target.closest?.('#qo-rows')) qoSum(); });
 document.addEventListener('input', (e) => {
   const el = e.target; if (!el.classList?.contains('fg-code')) return;
   const v = el.value.replace(/\D/g, '').slice(0, 6); if (v !== el.value) el.value = v;
@@ -1100,18 +1189,19 @@ document.addEventListener('input', (e) => {
 const smartBest = (() => { let k = null, b = 0; return (v) => { if (v !== k) { k = v; b = Math.max(0, ...db.products().filter((p) => p.active !== false).map((p) => S.matchProduct(p, v))); } return b; }; })();
 const fits = (p, v) => { const sc = S.matchProduct(p, v); return sc > 0 && sc >= smartBest(v); };
 // Typed quantities (cards, quick buy, bag, quote): digits only while typing; the number is applied on leaving the field or Enter.
-const QTY_IN = ['qty-n', 'qb-n', 'qm-n', 'qo-n', 'ql-n', 'cd-q'];
+const QTY_IN = ['qty-n', 'qb-n', 'bz-n', 'qc-n', 'cd-q'];
 function qbPrice(i) { const w = i.closest('.qv'); const b = w && $('.qv-add', w); const pr = w && $('.qv-pr', w); if (!b || !pr || !+b.dataset.price) return; pr.textContent = money(+b.dataset.price * Math.max(1, parseInt(i.value) || 1), getLang()); }
 document.addEventListener('input', (e) => { const el = e.target; if (!QTY_IN.includes(el.dataset?.input)) return; const v = el.value.replace(/\D/g, '').slice(0, el.maxLength > 0 ? el.maxLength : 3); if (v !== el.value) el.value = v; if (el.dataset.input === 'qb-n' && v) qbPrice(el); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && QTY_IN.includes(e.target.dataset?.input)) { e.preventDefault(); e.target.blur(); } });
 document.addEventListener('change', (e) => {
   const el = e.target; const k = el.dataset?.input; if (!QTY_IN.includes(k)) return;
   const n0 = parseInt(el.value, 10); const he = getLang() === 'he';
-  if (k === 'qty-n' || k === 'qb-n' || k === 'qm-n') { el.value = Math.max(1, Math.min(99, n0 || 1)); if (k === 'qm-n') el.dataset.n = el.value; if (k === 'qb-n') qbPrice(el); return; }
+  if (k === 'qty-n' || k === 'qb-n') { el.value = Math.max(1, Math.min(99, n0 || 1)); if (k === 'qb-n') qbPrice(el); return; }
+  if (k === 'bz-n') { const box = el.closest('.bz'); const p = db.product(box?.dataset.pid); if (!p) return; const fit = B.fitQty(box.dataset.kind, p, n0); const v = fit || (el.id === 'bz-one' ? B.fitQty(box.dataset.kind, p, 1) : 0);
+    if (n0 && v !== n0) toast(he ? 'הכמות עוגלה לפי המינימום והקרטון של המוצר' : 'Rounded to the product\'s minimum and carton'); el.value = v; bzSync(); return; }
+  if (k === 'qc-n') { const kk = qk(); const l = B.qcGet(kk); const it = l[+el.dataset.i]; const p = it && db.product(it.pid); if (!p) return; if (isNaN(n0)) { el.value = it.qty; return; }
+    const v = B.fitQty(kk, p, n0); if (n0 && v !== n0) toast(he ? 'הכמות עוגלה לפי המינימום והקרטון של המוצר' : 'Rounded to the product\'s minimum and carton'); it.qty = v; B.qcSet(kk, l); qcRefresh(); return; }
   if (k === 'cd-q') { const c = db.cart(); const l = c[+el.dataset.i]; if (!l) return; if (isNaN(n0)) { el.value = l.qty; return; } if (n0 < 1) c.splice(+el.dataset.i, 1); else l.qty = Math.min(99, n0); db.saveCart(c); return; }
-  const cans = (v) => Math.max(1, Math.min(40, Math.ceil((v || 5) / 5)));
-  if (k === 'qo-n') { const row = el.closest('.qo'); if (!row) return; const n = cans(n0); row.dataset.n = n; el.value = n * 5; if (n0 && n0 % 5) toast(he ? 'הכמות עוגלה לג׳ריקנים של 5 ליטר' : 'Rounded to 5 L cans'); if (row.classList.contains('in')) { S.qtAdd('ws', { k: 'oil', pid: row.dataset.pid, qty: n }, true); qtRefresh(); } return; }
-  if (k === 'ql-n') { const kk = qk(); const l = S.qtGet(kk); const i = +el.dataset.i; if (!l[i]) return; const oil = l[i].k === 'oil'; l[i].qty = oil ? cans(n0) : Math.max(1, Math.min(99, n0 || 1)); if (oil && n0 && n0 % 5) toast(he ? 'הכמות עוגלה לג׳ריקנים של 5 ליטר' : 'Rounded to 5 L cans'); S.qtSet(kk, l); qtRefresh(); const ul = $('#ql'); if (ul) render(ul, S.quoteLines(kk)); }
 });
 // Send text (and a photo when the device can share files) to WhatsApp. Without file sharing, WhatsApp opens with the text and the photo is attached in the chat.
 function shareToWhatsApp(text, file) {
@@ -1141,15 +1231,36 @@ function qmColour(c) {
   const v = qmVis(); const cur = v[qmAt()]; if (cur?.dataset.col === c) return; const ang = cur?.dataset.ang;
   const to = (ang && v.find((f) => f.dataset.col === c && f.dataset.ang === ang)) || v.find((f) => f.dataset.col === c); if (to) qmGo(to);
 }
-// Business quote: which page (rental / wholesale), and keep the bar, the tile counts and the scent rows in step with it.
-function qoAll() { $('.qo-list.clip')?.classList.remove('clip'); const b = $('.qo-more'); if (b) b.hidden = true; }
-const qk = () => $('[data-qt]')?.dataset.qt || 'ws';
-function qtRefresh(pop) {
-  const k = qk(); const l = S.qtGet(k); const bar = $('#qt-bar');
-  if (bar) { render(bar, S.quoteBarIn(k)); bar.hidden = !l.length; if (pop && l.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) bar.animate([{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(-4px) scale(1.03)' }, { transform: 'none' }], { duration: 420, easing: 'ease-out' }); }
-  document.body.classList.toggle('qt-on', !!l.length && !!bar);
-  $$('.qd[data-pid]').forEach((t) => { const n = l.filter((i) => i.k === 'dev' && i.pid === t.dataset.pid).reduce((a, i) => a + i.qty, 0); const b = $('.qd-n', t); if (b) { b.hidden = !n; b.textContent = `×${n}`; } });
-  $$('.qo[data-pid]').forEach((r) => { const it = l.find((i) => i.k === 'oil' && i.pid === r.dataset.pid); r.classList.toggle('in', !!it); if (it) { r.dataset.n = it.qty; const qi = $('.qo-in', r); if (qi && document.activeElement !== qi) qi.value = it.qty * 5; } const b = $('.qo-add', r); if (b) b.textContent = it ? (getLang() === 'he' ? '✓ בהצעה' : '✓ Added') : (getLang() === 'he' ? '+ הוספה' : '+ Add'); });
+// Business pages: which page (wholesale / shops / rental); the side cart, the card counts and the product window follow the list.
+const qk = () => ({ ws: 'ws', shop: 'shop', rent: 'rent' })[$('[data-qt]')?.dataset.qt] || 'ws';
+const bcGrid = () => { const g = $('#bc-grid'); if (g) { render(g, B.bizCards(qk(), state.bz.cat, state.bz.q, state.bz.lim)); markCached(); } };
+const bcDeb = debounce(bcGrid, 160);
+let qcRelease = null;
+function qcOpen(on) {
+  const d = $('#qc'); const tab = $('.qc-tab'); if (!d) return;
+  document.body.classList.toggle('qc-open', on); d.inert = !on; tab?.setAttribute('aria-expanded', String(on));
+  if (on) { qcBody('list'); const phone = matchMedia('(max-width: 899px)').matches; if (phone) lockPage();
+    const key = (e) => { if (e.key === 'Escape' && !$('#modal')) qcOpen(false); }; document.addEventListener('keydown', key);
+    qcRelease = () => { document.removeEventListener('keydown', key); if (phone) unlockPage(); }; setTimeout(() => $('.qc-x', d)?.focus({ preventScroll: true }), 60); }
+  else { qcRelease?.(); qcRelease = null; if (d.contains(document.activeElement)) tab?.focus({ preventScroll: true }); }
+}
+function qcClosed() { if (qcRelease) { qcRelease(); qcRelease = null; } document.body.classList.remove('qc-open'); }
+function qcBody(step = 'list', extra = {}) { const b = $('#qc-in'); if (!b) return; state.qcStep = step; render(b, B.qcBody(qk(), step, extra)); b.scrollTop = 0; if (step === 'form') setTimeout(() => $('#qf-co')?.focus({ preventScroll: true }), 40); }
+function qcRefresh(pop) {
+  const k = qk(); const l = B.qcGet(k);
+  const n = $('.qc-n'); if (n) { n.textContent = l.length; n.hidden = !l.length; }
+  const tab = $('.qc-tab'); if (pop && tab && !matchMedia('(prefers-reduced-motion: reduce)').matches) tab.animate([{ transform: 'translateY(-50%) scale(1)' }, { transform: 'translateY(-50%) scale(1.12)' }, { transform: 'translateY(-50%) scale(1)' }], { duration: 480, easing: 'ease-out' });
+  const units = (pid) => l.filter((i) => i.pid === pid).reduce((a, i) => a + i.qty, 0);
+  $$('[data-action="bz-open"][data-pid]').forEach((t) => { const b = $('.bcard-n, .qd-n', t); if (!b) return; const u = units(t.dataset.pid); b.hidden = !u; b.textContent = `×${u}`; });
+  if (document.body.classList.contains('qc-open') && (state.qcStep || 'list') === 'list') qcBody('list');
+}
+// Product window: the total of the chosen volumes, and the price of one unit for an account that sees prices.
+function bzSync() {
+  const box = $('#modal .bz'); if (!box) return; const he = getLang() === 'he';
+  const rows = $$('.bz-v', box); const sum = $('#bz-sum', box);
+  if (rows.length && sum) { let n = 0, ml = 0, cost = 0, missing = 0; rows.forEach((r) => { const q = parseInt($('input', r).value) || 0; if (!q) return; n += q; ml += B.mlOf(r.dataset.size) * q; const pr = +r.dataset.price; if (pr) cost += pr * q; else missing++; });
+    sum.textContent = n ? (he ? `סה״כ ${n} יח׳ · ${+(ml / 1000).toFixed(2)} ליטר` : `Total ${n} units · ${+(ml / 1000).toFixed(2)} L`) + (cost && !missing ? ` · ${money(cost, getLang())}` : '') : (he ? 'בחרו כמה מכל נפח' : 'Choose how many of each volume'); }
+  const each = $('#bz-each', box); if (each) { const o = $('#bz-sz option:checked', box); const p = db.product(box.dataset.pid); const pr = o ? +o.dataset.price : p ? db.bizPrice(p.sizes[0], B.bizRole(box.dataset.kind)) : 0; each.textContent = pr ? `· ${money(pr, getLang())} ${he ? 'ליח׳' : 'each'}` : ''; }
 }
 // The all-scents window: search and world chips together; nothing found -> the "find my match" box takes the words.
 // Layers over the open sheet (all scents, then a scent's quick view): whatever is beneath goes inert until the top one closes.
@@ -1425,7 +1536,7 @@ function setPicks(n) {
 }
 document.addEventListener('change', (e) => {
   const el = e.target; const k = el.dataset.input; if (!k) return;
-  const map = { sort: 'sort', range: 'range', pcat: 'pcat', ur: 'ur', om: 'om', os: 'os' };
+  const map = { sort: 'sort', range: 'range', pcat: 'pcat', ur: 'ur', om: 'om', os: 'os', qk: 'qk' };
   if (map[k]) { state[map[k]] = k === 'range' ? +el.value : el.value; rerender(); }
   if (k === 'size') {
     const fmt = (n) => new Intl.NumberFormat(getLang() === 'he' ? 'he-IL' : 'en-IL', { style: 'currency', currency: 'ILS', maximumFractionDigits: 0 }).format(n);
@@ -1496,6 +1607,8 @@ document.addEventListener('change', (e) => {
     barPrice();
   }
   if (k === 'qm-c') { qmColour(el.value); return; }
+  if (k === 'bz-sz') { bzSync(); return; }
+  if (k === 'qc-del') { const f = el.form; const a = f && $('.qcf-addr', f); if (a) a.hidden = el.value === 'pickup'; return; }
   if (k === 'opt') {
     const sz = recolour() && $('input[name="size"]:checked');
     const img = sz ? colourImg(sz) || sz.dataset.img : el.dataset.img;
@@ -1657,6 +1770,7 @@ document.addEventListener('submit', async (e) => {
     btn.disabled = true;
     let ok = await S.authSubmit(f, kind); btn.disabled = false;
     if (ok && ok.mfa) { render($('.auth'), S.loginCodeStep(ok.mfa)); $('#li-c')?.focus(); return; }
+    if (ok === true) { const u = db.me(); toast(getLang() === 'he' ? `שלום ${(u.name || '').split(' ')[0]}, נכנסתם לחשבון` : 'Signed in'); location.hash = afterLogin(u); rerender(); return; }
     if (ok && ok.otp) {
       try { const r = await db.requestSignupCode(ok.otp.phone, ok.otp.email, f); state.su = { reg: ok.otp, ctx: 'page', html: $('.auth').innerHTML }; state.suForm = Object.fromEntries(new FormData(f)); render($('.auth'), S.signupCodeStep(ok.otp.phone, r.demoCode, 'page')); $('#su-c')?.focus(); }
       catch (x) { $('#auth-err', f).textContent = S.authErr(x.message); }
@@ -1678,12 +1792,32 @@ document.addEventListener('submit', async (e) => {
     const cur = db.profileOf().full.addresses || []; const a2 = { label: clean(d.label, 30), city: clean(d.city, 60), street: clean(d.street, 120), apt: clean(d.apt, 40), notes: clean(d.notes, 120), def: !cur.length };
     db.updateMe({ addresses: [...cur, a2].slice(0, 8) }); toast(getLang() === 'he' ? 'הכתובת נשמרה' : 'Saved'); rerender(); return;
   }
-  // Business quote: everything picked, in one WhatsApp message.
-  if (kind === 'quote') {
-    const k = f.dataset.kind === 'rent' ? 'rent' : 'ws'; if (!S.qtGet(k).length) { closeModal(); return; }
-    const d = { biz: clean(f.biz?.value || '', 80), city: clean(f.city?.value || '', 60), note: clean(f.note?.value || '', 300) };
-    window.open(`https://wa.me/${PHONE_INTL}?text=${encodeURIComponent(S.quoteText(k, d))}`, '_blank', 'noopener');
-    toast(getLang() === 'he' ? 'ההזמנה מוכנה בוואטסאפ — רק לשלוח' : 'Your list is ready in WhatsApp'); return;
+  // Business side cart: a quote request (saved for the back office, then offered to WhatsApp) or, for a signed-in
+  // shop / wholesale account, an order at its prices that waits for the owner's approval.
+  if (kind === 'qc') {
+    const k = f.dataset.kind; const order = f.dataset.mode === 'order'; const he = getLang() === 'he'; const err = $('.qcf-err', f); err.textContent = '';
+    const list = B.qcGet(k); if (!list.length) { qcBody('list'); return; }
+    const v = (n) => clean(f.elements[n]?.value || '', n === 'note' ? 500 : n === 'email' ? 120 : 80);
+    const d = { company: v('company'), vat: v('vat').replace(/\D/g, '').slice(0, 9), name: v('name'), phone: normPhone(v('phone')), email: v('email').toLowerCase(),
+      contact: f.elements.contact?.value || 'whatsapp', delivery: f.elements.delivery?.value === 'pickup' ? 'pickup' : 'ship', city: clean(f.elements.city?.value || '', 60), street: clean(f.elements.street?.value || '', 120), note: v('note') };
+    const bad = !valid.name(d.name) ? ['name', he ? 'נא למלא שם איש קשר' : 'Please enter a contact name'] : !valid.phone(d.phone) ? ['phone', t('badPhone')] : d.email && !valid.email(d.email) ? ['email', he ? 'כתובת אימייל לא תקינה' : 'Invalid email'] : d.vat && !/^\d{8,9}$/.test(d.vat) ? ['vat', he ? 'ח.פ / ע.מ — 8 או 9 ספרות' : 'Company no. — 8 or 9 digits'] : d.delivery === 'ship' && order && (!d.city || !d.street) ? [d.city ? 'street' : 'city', he ? 'לאיזו כתובת לשלוח?' : 'Where should we deliver?'] : null;
+    if (bad) { err.textContent = bad[1]; f.elements[bad[0]]?.focus(); return; }
+    btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+    const E = { tooMany: he ? 'נשלחו כבר כמה בקשות בדקות האחרונות. נסו שוב עוד מעט, או כתבו לנו בוואטסאפ.' : 'Several requests were just sent. Try again shortly, or WhatsApp us.', network: he ? 'אין חיבור לאינטרנט. נסו שוב.' : 'No connection. Try again.',
+      changed: he ? 'המחירים התעדכנו — בדקו את הסכום ושלחו שוב.' : 'Prices changed — check the total and send again.', noPrice: he ? 'לחלק מהפריטים אין מחיר — שלחו בקשה להצעת מחיר.' : 'Some items have no price — send a quote request.',
+      min: he ? 'אחד הפריטים מתחת לכמות המינימום.' : 'An item is below its minimum.', carton: he ? 'אחד הפריטים לא בכמות של קרטונים מלאים.' : 'An item is not in full cartons.', unavailable: he ? 'אחד הפריטים כבר לא זמין — הסירו אותו ונסו שוב.' : 'An item is no longer available.' };
+    try {
+      if (order) {
+        const tt = db.bizTotals(list, db.me()?.role);
+        const r = await db.placeBizOrder(list, { name: d.name, company: d.company, vat: d.vat, phone: d.phone, email: d.email, delivery: d.delivery, city: d.city, street: d.street, notes: d.note }, tt.total);
+        B.qcSet(k, []); qcRefresh(); qcBody('done', { mode: 'order', num: r.num, total: r.total });
+      } else {
+        const text = B.qcText(k, d); const r = await db.sendQuote(k, d, list);
+        B.qcSet(k, []); qcRefresh(); qcBody('done', { mode: 'quote', num: r.num, wa: `https://wa.me/${PHONE_INTL}?text=${encodeURIComponent(text.replace(/:\n/, ` — ${he ? 'בקשה מספר' : 'request no.'} ${r.num}:\n`))}` });
+      }
+    } catch (x) { err.textContent = E[x.message] || (he ? 'השליחה לא הצליחה. נסו שוב, או כתבו לנו בוואטסאפ.' : 'Sending failed. Try again, or WhatsApp us.'); if (x.message === 'changed' && db.LIVE) await db.loadCatalog(); }
+    finally { if (document.contains(btn)) { btn.disabled = false; btn.removeAttribute('aria-busy'); } }
+    return;
   }
   // "Know a scent from somewhere else?": the name goes to WhatsApp and we look for the closest match.
   if (kind === 'match') {
@@ -1728,19 +1862,62 @@ document.addEventListener('submit', async (e) => {
     } catch (x) { err.textContent = ['exists', 'phoneExists'].includes(x.message) ? t(x.message) : t('required'); return; }
     closeModal(); toast(getLang() === 'he' ? 'המשתמש נשמר' : 'User saved'); rerender();
   }
+  if (kind === 'biz-edit') {
+    const o = db.orders().find((x) => x.id === f.dataset.id); if (!o) return;
+    const items = [...f.querySelectorAll('.be-row[data-n]')].map((r) => { const i = o.items[+r.dataset.n]; return i && { ...i, qty: Math.max(0, parseInt($('[name="qty"]', r).value) || 0), price: Math.max(0, +$('[name="price"]', r).value || 0) }; }).filter(Boolean);
+    btn.disabled = true;
+    try { await db.editBizOrder(o.id, items, +f.elements.ship.value || 0); toast(getLang() === 'he' ? 'ההזמנה עודכנה' : 'Order updated'); closeModal(); rerender(); modal(A.orderModal(o.id)); }
+    catch (er) { $('#be-err').textContent = bizErr(er); } finally { btn.disabled = false; }
+    return;
+  }
+  if (kind === 'quote-offer') {
+    const q = db.quotes().find((x) => x.id === f.dataset.id); if (!q) return;
+    const lines = [...f.querySelectorAll('#qo-rows .be-row')].map((r, n) => { const base = q.offer?.lines?.[n] || q.items[n] || {}; return { pid: base.pid || '', size: base.size || '', opt: base.opt || '', name: clean($('[name="name"]', r).value, 120), qty: Math.max(0, parseInt($('[name="qty"]', r).value) || 0), price: Math.max(0, Math.round((+$('[name="price"]', r).value || 0) * 100) / 100) }; }).filter((l) => l.name && l.qty > 0);
+    if (!lines.length) { $('#qo-err').textContent = getLang() === 'he' ? 'יש להשאיר לפחות שורה אחת' : 'Keep at least one line'; return; }
+    const go = e.submitter?.value || 'save'; const pay = ['link', 'transfer', 'cash'].includes(f.elements.pay.value) ? f.elements.pay.value : 'link'; const lead = clean(f.elements.lead.value, 60);
+    const total = Math.round(lines.reduce((a, l) => a + l.price * l.qty, 0) * 100) / 100; const now = Date.now();
+    const patch = { offer: { lines, pay, lead }, offerTotal: total || null, note: clean(f.elements.note.value, 1000) };
+    if (go !== 'save') Object.assign(patch, { status: 'offer', offerSentAt: now, followUntil: now + 7 * 864e5 });
+    db.patchQuote(q.id, patch);
+    if (go === 'wa') window.open(A.waHref(q.customer.phone, A.offerText(q, lines, pay, lead)), '_blank', 'noopener');
+    if (go === 'mail') location.href = `mailto:${q.customer.email}?subject=${encodeURIComponent(`SAY Boutique — הצעת מחיר ${q.num}`)}&body=${encodeURIComponent(A.offerText(q, lines, pay, lead))}`;
+    toast(go === 'save' ? (getLang() === 'he' ? 'נשמר' : 'Saved') : (getLang() === 'he' ? 'ההצעה נשמרה. תזכורת תופיע כל יום עד שתסמנו ״יצרתי קשר״' : 'Offer saved. A daily reminder shows until you mark "contacted"'));
+    closeModal(); rerender(); modal(A.quoteDrawer(q.id));
+    return;
+  }
+  if (kind === 'biz-user') {
+    const d = Object.fromEntries(new FormData(f)); const err = $('#bn-err');
+    const v = { name: clean(d.name, 80), phone: clean(d.phone, 20), email: clean(d.email, 120).toLowerCase(), role: d.role === 'wholesale' ? 'wholesale' : 'shop', biz: clean(d.biz, 80), vat: String(d.vat || '').replace(/\D/g, '').slice(0, 9), password: String(d.password || '') };
+    if (v.name.length < 2 || !/^0?5\d{8}$/.test(v.phone.replace(/\D/g, '')) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) { err.textContent = getLang() === 'he' ? 'יש למלא שם, טלפון נייד ואימייל תקינים' : 'Enter a valid name, mobile and email'; return; }
+    if (v.password.length < 6) { err.textContent = getLang() === 'he' ? 'סיסמה של 6 תווים לפחות' : 'Password: 6+ characters'; return; }
+    btn.disabled = true; err.textContent = '';
+    try {
+      await db.createBizUser(v); state.bizList = null; state.bizPre = {};
+      const site = location.origin + location.pathname.replace(/index\.html$/, '');
+      const msg = `שלום ${v.name}, פתחנו לכם חשבון עסקי ב־SAY Boutique 🌿\nכניסה: ${site}#/account\nשם משתמש: ${v.email}\nסיסמה: ${v.password}\nבחשבון תראו את המחירים שלכם ותוכלו להזמין ישירות.`;
+      const box = $('#bn-done'); box.hidden = false; f.hidden = true;
+      render(box, html`<b>${getLang() === 'he' ? 'החשבון נפתח ✓' : 'Account opened ✓'}</b><pre>${msg}</pre><div class="qa wrap-qa"><a class="btn sm gold" href="${A.waHref(v.phone, msg)}" target="_blank" rel="noopener noreferrer">${getLang() === 'he' ? 'שליחת הפרטים בוואטסאפ' : 'Send details on WhatsApp'}</a><button class="btn sm ghost" data-action="copy-text" data-text="${msg}">${getLang() === 'he' ? 'העתקה' : 'Copy'}</button><a class="btn sm ghost" href="#/admin/biz" data-action="biz-again">${getLang() === 'he' ? 'חשבון נוסף' : 'Another account'}</a></div>`);
+      db.bizAccounts().then((l) => { state.bizList = l; }).catch(() => {});
+    } catch (er) { err.textContent = bizErr(er); } finally { btn.disabled = false; }
+    return;
+  }
   if (kind === 'product') {
     const fd = new FormData(f); const d = Object.fromEntries(fd); const err = $('#pf-err');
     const multi = (s) => String(s ?? '').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, '').trim().slice(0, 4000); // keeps line breaks
-    const L_ = fd.getAll('s_label'), P_ = fd.getAll('s_price'), W_ = fd.getAll('s_ws'), C_ = fd.getAll('s_cost');
-    const sizes = L_.map((l, i) => ({ label: clean(l, 30), price: Math.max(0, +P_[i] || 0), wholesale: Math.max(0, +W_[i] || 0), cost: Math.max(0, +C_[i] || 0) })).filter((x) => x.label);
+    const L_ = fd.getAll('s_label'), P_ = fd.getAll('s_price'), S_ = fd.getAll('s_shop'), W_ = fd.getAll('s_ws'), C_ = fd.getAll('s_cost');
     const old = f.dataset.id ? db.product(f.dataset.id) : {};
+    const price2 = (v) => Math.max(0, Math.round((+v || 0) * 100) / 100);
+    // A size keeps what the form does not show (its bottle photo, its own picture…).
+    const sizes = L_.map((l, i) => ({ ...((old.sizes || []).find((z) => z.label === clean(l, 30)) || {}), label: clean(l, 30), price: Math.max(0, +P_[i] || 0), shop: price2(S_[i]), wholesale: price2(W_[i]), cost: Math.max(0, +C_[i] || 0) })).filter((x) => x.label);
+    const deal = /^\s*\d{1,3}\s*\+\s*\d{1,3}\s*$/.test(d.deal || '') ? d.deal.replace(/\s+/g, '') : '';
     const quote = !!old.quote && !sizes.some((x) => x.price > 0);
     if (!clean(d.he) || !sizes.length || (!quote && sizes.some((x) => !x.price))) { err.textContent = getLang() === 'he' ? 'יש למלא שם וגודל אחד לפחות עם מחיר' : 'Name and at least one priced size required'; return; }
     const img = clean(d.imgpick || d.img, 200);
     if (img && !/^(assets\/products\/[\w\-./]+|https:\/\/[\w\-./%?=&]+)$/.test(img)) { err.textContent = getLang() === 'he' ? 'נתיב התמונה אינו תקין' : 'Image path invalid'; return; }
     const id = f.dataset.id || (clean(d.en || d.he, 40).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'p') + '-' + Date.now().toString(36);
     db.saveProduct({ ...old, quote, id, cat: CATEGORIES.some((c) => c.id === d.cat) ? d.cat : 'oils', name: { he: clean(d.he, 120), en: clean(d.en, 120) }, desc: { he: multi(d.dhe), en: multi(d.den) },
-      sizes, img, gallery: old.gallery || (img ? [img] : []), was: Math.max(0, +d.was || 0), strength: ['strong', 'soft'].includes(d.strength) ? d.strength : '', notes: fd.getAll('notes').filter((x) => ['sweet', 'fresh', 'floral', 'rich'].includes(x)), tag: d.tag === 'new' || d.tag === 'best' ? d.tag : '', active: !!d.active, stock: Math.max(0, parseInt(d.stock) || 0) });
+      sizes, img, gallery: old.gallery || (img ? [img] : []), was: Math.max(0, +d.was || 0), strength: ['strong', 'soft'].includes(d.strength) ? d.strength : '', notes: fd.getAll('notes').filter((x) => ['sweet', 'fresh', 'floral', 'rich'].includes(x)), tag: d.tag === 'new' || d.tag === 'best' ? d.tag : '', active: !!d.active, stock: Math.max(0, parseInt(d.stock) || 0),
+      min: Math.min(9999, Math.max(0, parseInt(d.min) || 0)) || undefined, carton: Math.min(9999, Math.max(0, parseInt(d.carton) || 0)) || undefined, deal: deal || undefined });
     closeModal(); toast(getLang() === 'he' ? 'המוצר נשמר' : 'Product saved'); rerender();
   }
 });

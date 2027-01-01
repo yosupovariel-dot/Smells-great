@@ -1,9 +1,9 @@
 // Data layer. Currently backed by browser storage (demo / preview mode).
 // Every function here maps 1:1 to a future server API endpoint — swap the bodies for fetch() calls
 // when hosting is connected. Never trust the client for prices/roles in production: the server must re-validate.
-import { SEED_PRODUCTS } from './data.js?v=261231200304';
-import * as api from './api.js?v=261231200304';
-import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=261231200304';
+import { SEED_PRODUCTS } from './data.js?v=270101123544';
+import * as api from './api.js?v=270101123544';
+import { uid, monthKey, FREE_SHIP, SHIP_COST } from './util.js?v=270101123544';
 
 const K = (k) => 'say9_' + k;
 const read = (k, d) => { try { const v = localStorage.getItem(K(k)); return v ? JSON.parse(v) : d; } catch { return d; } };
@@ -103,7 +103,9 @@ export const deleteProduct = (id) => {
 };
 
 // ---------- Users & auth ----------
-export const ROLES = ['customer', 'wholesale', 'courier', 'orders', 'products', 'admin'];
+export const ROLES = ['customer', 'shop', 'wholesale', 'courier', 'orders', 'products', 'admin'];
+// Business accounts (shops and wholesale): their own prices on the business pages; the retail shop treats them as guests.
+export const BIZ_ROLES = ['shop', 'wholesale'];
 export const STAFF_ROLES = ['admin', 'products', 'orders', 'courier'];
 export const users = () => read('users', []);
 const saveUsers = (l) => write('users', l);
@@ -117,7 +119,7 @@ function adopt(p) {
   const l = users(); let u = l.find((x) => x.id === p.id);
   if (!u) { u = { id: p.id, club: true, blocked: false, firstOrderDiscount: true, createdAt: Date.parse(p.created_at) || Date.now() }; l.push(u); }
   Object.assign(u, { name: p.name || '', email: p.email, phone: p.phone, role: p.role || 'customer', birthday: p.birthday || '', newsletter: !!p.newsletter,
-    addresses: Array.isArray(p.addresses) ? p.addresses : [], server: true, phoneVerified: true });
+    addresses: Array.isArray(p.addresses) ? p.addresses : [], biz: p.biz || '', vat: p.vat_id || '', server: true, phoneVerified: true });
   saveUsers(l); setSession(u.id); return publicUser(u);
 }
 let liveSu = null;   // the sign-up code the customer typed, sent together with the details in one request
@@ -151,7 +153,11 @@ const findLogin = (id) => {
 };
 const maskPh = (ph) => { const d = phoneKey(ph); return d.length >= 7 ? `${d.slice(0, 3)}-•••-${d.slice(-4)}` : ''; };
 export async function login(id, password) {
-  if (api.LIVE) { const r = await api.fn('login-start', { username: String(id || '').trim(), password }); api.pend(r.session); return { phone: r.phone }; }
+  if (api.LIVE) {
+    const r = await api.fn('login-start', { username: String(id || '').trim(), password });
+    if (r.profile) { api.promote(r.session); return { user: adopt(r.profile) }; }   // customers and business accounts: the code was at sign-up
+    api.pend(r.session); return { phone: r.phone };
+  }
   let key = String(id || '').toLowerCase().trim(); if (/^[\d\s+()-]+$/.test(key)) key = phoneKey(key);
   const lock = read('lock', {});
   const rec = lock[key] || { n: 0, until: 0 };
@@ -164,6 +170,7 @@ export async function login(id, password) {
     lock[key] = rec; write('lock', lock); throw new Error('fail');
   }
   delete lock[key]; write('lock', lock);
+  if (!STAFF_ROLES.includes(u.role)) { setSession(u.id); return { user: publicUser(u) }; }   // the SMS code is only at sign-up (staff keep it)
   if (!/^0\d{8,9}$/.test(phoneKey(u.phone))) throw new Error('noPhone');
   const r = await sendOtp(u.phone, 'login');
   try { sessionStorage.setItem(K('mfa'), JSON.stringify({ id: u.id, exp: Date.now() + OTP_TTL })); } catch {}
@@ -295,7 +302,7 @@ export function me() {
 export const can = (role) => { const u = me(); if (!u) return false; if (u.role === 'admin') return true; return Array.isArray(role) ? role.includes(u.role) : u.role === role; };
 export function updateUser(id, patch) {
   const l = users(); const u = l.find((x) => x.id === id); if (!u) return;
-  const allowed = ['name', 'phone', 'role', 'blocked', 'wsRequest', 'club', 'biz', 'note', 'newsletter'];
+  const allowed = ['name', 'phone', 'role', 'blocked', 'wsRequest', 'club', 'biz', 'vat', 'note', 'newsletter'];
   if (patch.email) { const e = String(patch.email).toLowerCase().trim(); if (!l.some((x) => x.email === e && x.id !== id)) u.email = e; }
   for (const k of allowed) if (k in patch) u[k] = patch[k];
   if (patch.role && !ROLES.includes(patch.role)) u.role = 'customer';
@@ -321,18 +328,18 @@ export const saveCart = (c) => { write('cart', c); document.dispatchEvent(new Cu
 // 5 litre oils belong to wholesale accounts: a regular shopper sees the size but is sent to open a wholesale account.
 export const wsOnly = (p, s) => !!p && p.cat === 'oils' && !p.picks && /^5\s*ליטר/.test(typeof s === 'string' ? s : s?.label || '');
 export function addToCart(pid, size, qty = 1, opt = '') {
-  if (wsOnly(product(pid), size) && me()?.role !== 'wholesale') return false;
+  if (wsOnly(product(pid), size)) return false;   // 5 L goes through the wholesale page
   const c = cart(); const l = c.find((x) => x.pid === pid && x.size === size && (x.opt || '') === opt);
   l ? (l.qty = Math.min(99, l.qty + qty)) : c.push({ pid, size, qty, opt });
   saveCart(c);
 }
 // Discounts belong to the club: a size with a before-sale ("was") price costs that regular price to guests
 // and the sale price to signed-in members. Wholesale accounts keep their own prices.
-export const isMember = (u = me()) => !!u && u.role !== 'wholesale';
+export const isBiz = (u = me()) => !!u && BIZ_ROLES.includes(u.role);
+export const isMember = (u = me()) => !!u && !isBiz(u);
 export const clubPrice = (p, s = p?.sizes?.[0]) => (p && s && s.label === p.sizes[0]?.label && s.price > 0 && p.was > s.price ? s.price : 0);
 export function sizePrice(p, s, user = me()) {
   if (!s) return 0;
-  if (user?.role === 'wholesale' && s.wholesale) return s.wholesale;
   return clubPrice(p, s) && !isMember(user) ? p.was : s.price;
 }
 export function priceOf(p, sizeLabel, user = me()) {
@@ -361,9 +368,9 @@ export function cartTotals(user = me()) {
   const lines = cart().map((l) => { const p = product(l.pid); return p ? { ...l, p, price: priceOf(p, l.size, user) } : null; }).filter(Boolean);
   const subtotal = lines.reduce((a, l) => a + l.price * l.qty, 0);
   // What a guest would save on this bag by joining the club (club prices on sale items).
-  const clubSave = isMember(user) || user?.role === 'wholesale' ? 0 : lines.reduce((a, l) => { const s = l.p.sizes.find((x) => x.label === l.size); const c = clubPrice(l.p, s); return a + (c ? (l.price - c) * l.qty : 0); }, 0);
-  const discount = user && user.firstOrderDiscount && user.role !== 'wholesale' ? Math.round(subtotal * 0.15) : 0;
-  const avail = user && user.role !== 'wholesale' ? pointsOf(user) : 0;
+  const clubSave = isMember(user) ? 0 : lines.reduce((a, l) => { const s = l.p.sizes.find((x) => x.label === l.size); const c = clubPrice(l.p, s); return a + (c ? (l.price - c) * l.qty : 0); }, 0);
+  const discount = isMember(user) && user.firstOrderDiscount ? Math.round(subtotal * 0.15) : 0;
+  const avail = isMember(user) ? pointsOf(user) : 0;
   const maxRedeem = Math.floor(((subtotal - discount) * 0.5) / (POINT_VALUE * 100)) * 100;
   const pointsUsed = usePts ? Math.min(Math.floor(avail / 100) * 100, maxRedeem) : 0;
   const pointsOff = Math.round(pointsUsed * POINT_VALUE);
@@ -373,7 +380,8 @@ export function cartTotals(user = me()) {
 }
 
 // ---------- Orders ----------
-export const STATUSES = ['new', 'processing', 'ready', 'shipped', 'delivered', 'cancelled'];
+// 'awaiting': a business order waiting for the owner's approval (and payment by link, transfer or cash).
+export const STATUSES = ['awaiting', 'new', 'processing', 'ready', 'shipped', 'delivered', 'cancelled'];
 let liveOrders = [], ordersAt = 0, ordersBusy = null;
 export const orders = () => (api.LIVE ? liveOrders : read('orders', []));
 // Server rows → the shape the back office and the account pages use. Cost prices come from the catalog (staff only).
@@ -381,6 +389,7 @@ const fromRow = (r) => ({
   id: r.id, num: r.num, date: Date.parse(r.created_at), status: r.status, payment: r.payment, userId: r.user_id, courierId: r.courier_id || '', customer: r.customer || {},
   items: (r.items || []).map((it) => ({ ...it, name: typeof it.name === 'string' ? { he: it.name, en: it.name } : it.name, cost: (product(it.pid)?.sizes.find((s) => s.label === it.size) || {}).cost || 0 })),
   subtotal: +r.subtotal, discount: +r.discount, pointsUsed: r.points_used, pointsOff: +r.points_off, shipping: +r.shipping, total: +r.total, history: r.history || [], payRef: r.pay_ref || '',
+  channel: r.channel || 'retail', payMethod: r.pay_method || '', quoteId: r.quote_id || null,
 });
 export const ordersStale = () => api.LIVE && !!me() && Date.now() - ordersAt > 30_000;
 export function syncOrders() {
@@ -416,7 +425,7 @@ export function placeOrder(customer) {
     subtotal: tt.subtotal, discount: tt.discount, pointsUsed: tt.pointsUsed, pointsOff: tt.pointsOff, shipping: tt.shipping, total: tt.total, history: [{ s: 'new', at: Date.now() }],
   };
   l.unshift(o); saveOrders(l);
-  if (u) { const all = users(); const x = all.find((y) => y.id === u.id); if (x) { if (tt.discount) x.firstOrderDiscount = false; x.points = Math.max(0, (x.points || 0) - tt.pointsUsed) + (x.role === 'wholesale' ? 0 : Math.floor(tt.total - tt.shipping)); saveUsers(all); } }
+  if (u) { const all = users(); const x = all.find((y) => y.id === u.id); if (x) { if (tt.discount) x.firstOrderDiscount = false; x.points = Math.max(0, (x.points || 0) - tt.pointsUsed) + (isBiz(x) ? 0 : Math.floor(tt.total - tt.shipping)); saveUsers(all); } }
   usePts = false;
   saveCart([]);
   const notes = read('notify', []); notes.unshift({ id: o.id, num, at: Date.now(), read: false }); write('notify', notes.slice(0, 100));
@@ -435,6 +444,125 @@ export function assignCourier(id, courierId) {
   if (api.LIVE) { api.patchOrder(id, { courier_id: courierId || null }).catch(liveFail); return; }
   saveOrders(l);
 }
+// ---------- Business: prices, quote requests and orders that wait for approval ----------
+// Shop accounts pay the shop price, wholesale accounts the wholesale price. A missing price means "on request".
+export const bizPrice = (s, role) => +(role === 'shop' ? s?.shop : s?.wholesale) || 0;
+// "10+1": for every 10 bought, 1 more free (same rule as the server).
+export function dealFree(deal, qty) { const m = /^\s*(\d{1,3})\s*\+\s*(\d{1,3})\s*$/.exec(String(deal ?? '')); return m && +m[1] >= 1 ? Math.floor(qty / +m[1]) * +m[2] : 0; }
+export const bizMin = (p) => Math.max(1, Math.floor(+p?.min || 1));
+export const bizCarton = (p, role) => (role === 'shop' && +p?.carton > 1 ? Math.floor(+p.carton) : 1);
+// Price a business list the way the server will (null = some line has no price yet, so it goes as a quote).
+export function bizTotals(items, role) {
+  const lines = []; let missing = 0;
+  for (const it of items) {
+    const p = product(it.pid); const s = p?.sizes.find((x) => x.label === it.size) || (!it.size && p?.sizes.length === 1 ? p.sizes[0] : null);
+    const price = s ? bizPrice(s, role) : 0; if (!(price > 0)) missing++;
+    lines.push({ ...it, p, price });
+    const free = p && price > 0 ? dealFree(p.deal, it.qty) : 0;
+    if (free) lines.push({ ...it, p, opt: `מבצע ${p.deal}`, qty: free, price: 0, free: true });
+  }
+  const total = Math.round(lines.reduce((a, l) => a + l.price * l.qty, 0) * 100) / 100;
+  return { lines, total, missing };
+}
+export const QUOTE_STATUSES = ['new', 'contacted', 'offer', 'won', 'lost'];
+let liveQuotes = [], quotesAt = 0, quotesBusy = null;
+const fromQuote = (r) => ({ id: r.id, num: r.num, date: Date.parse(r.created_at), kind: r.kind, userId: r.user_id, customer: r.customer || {}, items: r.items || [], status: r.status,
+  offer: r.offer || null, offerTotal: r.offer_total == null ? null : +r.offer_total, offerSentAt: r.offer_sent_at ? Date.parse(r.offer_sent_at) : 0,
+  followUntil: r.follow_until ? Date.parse(r.follow_until) : 0, contactedAt: r.contacted_at ? Date.parse(r.contacted_at) : 0, note: r.note || '', history: r.history || [] });
+export const quotes = () => (api.LIVE ? liveQuotes : read('quotes', []));
+export const quotesStale = () => api.LIVE && !!me() && Date.now() - quotesAt > 30_000;
+export function syncQuotes() {
+  if (!api.LIVE || !me()) return Promise.resolve();
+  return (quotesBusy ||= api.quotesList().then((l) => { liveQuotes = (l || []).map(fromQuote); }).catch(liveFail).finally(() => { quotesAt = Date.now(); quotesBusy = null; }));
+}
+// A visitor's quote request: saved for the back office (server or this preview), then offered to WhatsApp too.
+export async function sendQuote(kind, customer, items) {
+  const list = items.map(({ pid, size, opt, qty }) => ({ pid, size: size || '', opt: opt || '', qty }));
+  if (api.LIVE) return api.shop('quote', { kind, customer, items: list });
+  const l = read('quotes', []); const num = 5001 + l.length; const u = me();
+  const at = Date.now(); const recent = l.filter((q) => at - q.date < 600_000 && q.customer.phone === customer.phone).length;
+  if (recent >= 4) throw new Error('tooMany');
+  l.unshift({ id: uid('q_'), num, date: at, kind, userId: u?.id || null, customer, items: list.map((i) => ({ ...i, name: product(i.pid)?.name || { he: i.pid, en: i.pid } })), status: 'new', offer: null, offerTotal: null, offerSentAt: 0, followUntil: 0, contactedAt: 0, note: '', history: [{ s: 'new', at }] });
+  write('quotes', l.slice(0, 500)); return { num };
+}
+// The owner works a quote: status, offer lines, follow-up and notes.
+export function patchQuote(id, patch) {
+  const l = quotes(); const q = l.find((x) => x.id === id); if (!q) return null;
+  Object.assign(q, patch);
+  if (patch.status) q.history = [...(q.history || []), { s: patch.status, at: Date.now(), by: me()?.name || '' }];
+  if (api.LIVE) {
+    const row = {}; const map = { status: 'status', offer: 'offer', offerTotal: 'offer_total', note: 'note' };
+    for (const [k, c] of Object.entries(map)) if (k in patch) row[c] = patch[k];
+    for (const [k, c] of [['offerSentAt', 'offer_sent_at'], ['followUntil', 'follow_until'], ['contactedAt', 'contacted_at']]) if (k in patch) row[c] = patch[k] ? new Date(patch[k]).toISOString() : null;
+    if (patch.status) row.history = q.history;
+    api.patchQuote(id, row).catch(liveFail);
+  } else write('quotes', l);
+  return q;
+}
+// Offers sent and not answered: remind once a day for a week, until "I made contact".
+export const followUps = (now = Date.now()) => quotes().filter((q) => q.status === 'offer' && q.followUntil > now && (!q.contactedAt || q.contactedAt < q.offerSentAt));
+// A signed-in shop / wholesale account sends an order at its prices: no payment now, it waits for the owner's approval.
+export async function placeBizOrder(items, customer, expect) {
+  const u = me(); if (!isBiz(u)) throw new Error('denied');
+  const cart = items.map(({ pid, size, opt, qty }) => ({ pid, size, opt: opt || '', qty }));
+  if (api.LIVE) { const r = await api.shop('biz-order', { cart, customer, expect }); ordersAt = 0; return r; }
+  const t = bizTotals(items, u.role); if (t.missing) throw new Error('noPrice');
+  if (expect !== undefined && Math.abs(expect - t.total) > 0.009) throw new Error('changed');
+  const l = orders(); const num = 1000 + l.length + 1; const at = Date.now();
+  const o = { id: uid('o_'), num, date: at, status: 'awaiting', payment: 'pending', channel: u.role, payMethod: '', userId: u.id, customer,
+    items: t.lines.map((x) => ({ pid: x.pid, name: x.p.name, size: x.size, opt: x.opt || '', qty: x.qty, price: x.price, cost: (x.p.sizes.find((s) => s.label === x.size) || {}).cost || 0, ...(x.free ? { free: true } : {}) })),
+    subtotal: t.total, discount: 0, pointsUsed: 0, pointsOff: 0, shipping: 0, total: t.total, history: [{ s: 'awaiting', at }] };
+  l.unshift(o); saveOrders(l);
+  const notes = read('notify', []); notes.unshift({ id: o.id, num, at, read: false }); write('notify', notes.slice(0, 100));
+  return { id: o.id, num, total: t.total };
+}
+// The owner edits a business order before approving it (lines, quantities, prices, delivery fee).
+export async function editBizOrder(id, items, shipping = 0) {
+  const l = orders(); const o = l.find((x) => x.id === id); if (!o || o.channel === 'retail' || o.payment === 'paid') throw new Error('denied');
+  const clean = items.filter((i) => i.qty > 0).slice(0, 120).map((i) => ({ pid: i.pid, name: i.name, size: i.size, opt: i.opt || '', qty: Math.min(9999, Math.floor(i.qty)), price: Math.max(0, Math.round(+i.price * 100) / 100), ...(i.free ? { free: true } : {}) }));
+  if (!clean.length) throw new Error('empty');
+  const subtotal = Math.round(clean.reduce((a, i) => a + i.price * i.qty, 0) * 100) / 100; const ship = Math.max(0, Math.round(+shipping * 100) / 100);
+  if (!(subtotal + ship > 0)) throw new Error('total');
+  Object.assign(o, { items: clean.map((i) => ({ ...i, cost: (product(i.pid)?.sizes.find((s) => s.label === i.size) || {}).cost || 0 })), subtotal, shipping: ship, total: subtotal + ship });
+  if (api.LIVE) await api.patchOrder(id, { items: clean, subtotal, shipping: ship, total: subtotal + ship });
+  else saveOrders(l);
+  return o;
+}
+// Paid by bank transfer or cash (no cheques): the owner marks it by hand.
+export async function markPaid(id, method) {
+  if (!['transfer', 'cash'].includes(method)) return;
+  const l = orders(); const o = l.find((x) => x.id === id); if (!o || o.channel === 'retail') return;
+  o.payment = 'paid'; o.payMethod = method; o.history = [...(o.history || []), { s: 'paid', at: Date.now(), by: me()?.name || '' }];
+  if (api.LIVE) await api.patchOrder(id, { payment: 'paid', pay_method: method, history: o.history }); else saveOrders(l);
+}
+export async function payLink(id) {
+  if (!api.LIVE) return { url: '', demo: true };
+  const r = await api.shop('pay-link', { id }); const o = orders().find((x) => x.id === id); if (o) o.payMethod = 'link'; return r;
+}
+// Business accounts: the owner opens one by hand (also from the tablet), or turns a private customer into one.
+export async function createBizUser(d) {
+  if (api.LIVE) { const r = await api.shop('staff-user', d); bizAt = 0; return r; }
+  const l = users(); const email = String(d.email || '').toLowerCase().trim();
+  if (l.some((u) => u.email === email)) throw new Error('exists');
+  if (l.some((u) => u.phone && phoneKey(u.phone) === phoneKey(d.phone))) throw new Error('phoneExists');
+  const { salt, hash } = await hashPw(d.password);
+  const u = { id: uid('u_'), name: d.name, email, phone: d.phone, role: d.role, biz: d.biz || '', vat: d.vat || '', club: false, blocked: false, phoneVerified: true, firstOrderDiscount: false, createdAt: Date.now(), salt, hash };
+  l.push(u); saveUsers(l);
+  const qs = read('quotes', []); qs.forEach((q) => { if (!q.userId && phoneKey(q.customer.phone) === phoneKey(d.phone)) q.userId = u.id; }); write('quotes', qs);
+  return { id: u.id };
+}
+export async function setBizRole(id, role, biz, vat) {
+  if (api.LIVE) { await api.shop('staff-role', { user: id, role, ...(biz !== undefined ? { biz } : {}), ...(vat !== undefined ? { vat } : {}) }); bizAt = 0; }
+  updateUser(id, { role, wsRequest: false, ...(biz !== undefined ? { biz } : {}), ...(vat !== undefined ? { vat } : {}) });
+}
+let bizAt = 0, bizList = [];
+export async function bizAccounts() {
+  if (!api.LIVE) return users().filter((u) => BIZ_ROLES.includes(u.role)).map(publicUser);
+  if (Date.now() - bizAt > 30_000) { const r = await api.shop('staff-accounts'); bizList = (r.accounts || []).map((a) => ({ id: a.id, name: a.name, email: a.email, phone: a.phone, role: a.role, biz: a.biz || '', vat: a.vat_id || '', createdAt: Date.parse(a.created_at) })); bizAt = Date.now(); }
+  return bizList;
+}
+export const myQuotes = () => { const u = me(); return u ? quotes().filter((q) => q.userId === u.id) : []; };
+
 // Live: every paid order is a notification; "read" is remembered on this device.
 export const notifications = () => (api.LIVE ? liveOrders.slice(0, 100).map((o) => ({ id: o.id, num: o.num, at: o.date, read: o.date <= read('notesSeen', 0) })) : read('notify', []));
 export const markNotesRead = () => (api.LIVE ? write('notesSeen', Date.now()) : write('notify', notifications().map((n) => ({ ...n, read: true }))));
@@ -453,7 +581,7 @@ function shiftDemo() {
 }
 export async function seedDemo() {
   if (api.LIVE) return;   // the demo store is only for the preview without a server
-  if (read('seeded', false)) { shiftDemo(); return; }
+  if (read('seeded', false)) { shiftDemo(); if (!read('bizSeeded', false)) await seedBiz(Math.max(1000, ...orders().map((o) => o.num || 0)), Date.now()); return; }
   // Demo staff for the client preview — simple usernames, password 1234.
   const staff = [
     ['מנהל', 'admin', 'admin'],
@@ -466,6 +594,7 @@ export async function seedDemo() {
     const { salt, hash } = await hashPw('1234');
     l.push({ id: uid('u_'), name, email, phone: '0523233310', role, club: false, blocked: false, mustChange: false, createdAt: Date.now(), salt, hash });
   }
+
   saveUsers(l);
   // A simulated first year of trading (deterministic, so every viewer sees the same store).
   let seed = 20251028;
@@ -542,15 +671,46 @@ export async function seedDemo() {
   ol.sort((a, b) => a.date - b.date).forEach((o) => (o.num = ++num));
   saveOrders(ol.reverse());
   write('notify', ol.filter((o) => o.status === 'new').map((o) => ({ id: o.id, num: o.num, at: o.date, read: false })));
+  await seedBiz(num, +now);
   // Stock levels that reflect a year of sales
   const sold = {}; ol.forEach((o) => o.items.forEach((it) => (sold[it.pid] = (sold[it.pid] || 0) + it.qty)));
   write('products', products().map((p) => (p.quote ? p : { ...p, stock: Math.max(0, Math.round((p.cat === 'diffusers' ? 60 : 140) - (sold[p.id] || 0) * .18 + rnd() * 20)) })));
   write('seeded', true); write('seededAt', Date.now());
 }
-export function resetDemo() { for (const k of ['products', 'users', 'orders', 'seeded', 'notify', 'cart', 'lock', 'club']) try { localStorage.removeItem(K(k)); } catch {} }
+// Preview only: quote requests from the business pages and orders from business accounts waiting for approval.
+async function seedBiz(lastNum, now) {
+  write('bizSeeded', true);
+  // Demo business accounts (password 1234): they see their own prices and order without paying.
+  const ul = users().filter((u) => u.id !== 'u_shop' && u.id !== 'u_ws');
+  for (const [id, name, email, role, bizName, vat, phone] of [['u_shop', 'רון אלמוג', 'shop', 'shop', 'בית הריח — חנות עיצוב', '515151515', '0521112233'], ['u_ws', 'אבי מזרחי', 'wholesale', 'wholesale', 'מזרחי הפצות בע״מ', '516161616', '0523334455']]) {
+    const { salt, hash } = await hashPw('1234');
+    ul.push({ id, name, email, phone, role, biz: bizName, vat, club: false, blocked: false, phoneVerified: true, firstOrderDiscount: false, createdAt: now - 20 * 864e5, salt, hash, demo: true });
+  }
+  saveUsers(ul);
+  const H = 36e5; const line = (pid, size, qty) => { const p = product(pid); const s = p?.sizes.find((z) => z.label === size) || p?.sizes[0]; return p && s ? { pid, size: s.label, opt: '', qty, name: p.name, s } : null; };
+  const cust = (company, vat, name, phone, email, city, delivery = 'ship', contact = 'whatsapp', note = '') => ({ company, vat, name, phone, email, city, street: city ? 'העצמאות 12' : '', delivery, contact, note });
+  const q = (num, hAgo, kind, c, items, extra = {}) => ({ id: 'q_demo' + num, num, date: now - hAgo * H, kind, userId: null, customer: c, items: items.filter(Boolean).map(({ s, ...i }) => i), status: 'new', offer: null, offerTotal: null, offerSentAt: 0, followUntil: 0, contactedAt: 0, note: '', history: [{ s: 'new', at: now - hAgo * H }], demo: true, ...extra });
+  const oils = products().filter((p) => p.cat === 'oils' && !p.picks).slice(0, 6).map((p) => p.id);
+  const dev = products().filter((p) => p.cat === 'diffusers').map((p) => p.id);
+  write('quotes', [
+    q(5004, 2, 'shop', cust('ספא אורן', '514444444', 'אורן כהן', '0541234567', 'oren@example.com', 'רעננה', 'ship', 'phone', 'מעוניינים גם במכשיר לחדר ההמתנה'), [line(oils[0], '1 ליטר', 2), line(oils[1], '500 מ"ל', 4)]),
+    q(5003, 30, 'ws', cust('הפצות הדר', '513333333', 'יעל הדר', '0539876543', 'hadar@example.com', 'אשדוד'), [line(oils[2], '5 ליטר', 3), line(oils[3], '1 ליטר', 10)]),
+    q(5002, 26 * 3, 'shop', cust('מספרת סטודיו 54', '', 'גיל לוי', '0527654321', '', '', 'pickup'), [line(oils[4], '250 מ"ל', 12)],
+      { status: 'offer', offer: { lines: [{ pid: oils[4], name: product(oils[4])?.name?.he || '', size: '250 מ"ל', opt: '', qty: 12, price: 95 }], pay: 'transfer', lead: '3–5 ימי עסקים' }, offerTotal: 1140, offerSentAt: now - 50 * H, followUntil: now - 50 * H + 7 * 24 * H, history: [{ s: 'new', at: now - 78 * H }, { s: 'offer', at: now - 50 * H, by: 'מנהל' }] }),
+    q(5001, 24 * 9, 'rent', cust('משרדי הייטק Pixelo', '512222222', 'נדב אלון', '0501112222', 'nadav@example.com', 'תל אביב', 'ship', 'email', 'השכרה ל־3 קומות'), [line(dev[0], '', 6)], { status: 'won', history: [{ s: 'new', at: now - 216 * H }, { s: 'won', at: now - 150 * H, by: 'מנהל' }] }),
+  ]);
+  const ol = orders(); const mk = (n, hAgo, uidd, role, c, items) => {
+    const t = bizTotals(items.filter(Boolean), role); const at = now - hAgo * H;
+    return { id: 'o_biz' + n, num: n, date: at, status: 'awaiting', payment: 'pending', channel: role, payMethod: '', userId: uidd, customer: c,
+      items: t.lines.map((x) => ({ pid: x.pid, name: x.p.name, size: x.size, opt: '', qty: x.qty, price: x.price || 0, cost: 0 })), subtotal: t.total, discount: 0, pointsUsed: 0, pointsOff: 0, shipping: 0, total: t.total, history: [{ s: 'awaiting', at }], demo: true };
+  };
+  ol.unshift(mk(lastNum + 1, 5, 'u_shop', 'shop', cust('בית הריח — חנות עיצוב', '515151515', 'רון אלמוג', '0521112233', 'shop@example.com', 'הרצליה'), [line(oils[0], '1 ליטר', 2), line(oils[5], '100 מ"ל', 12)]));
+  saveOrders(ol);
+}
+export function resetDemo() { for (const k of ['products', 'users', 'orders', 'seeded', 'notify', 'cart', 'lock', 'club', 'quotes', 'bizSeeded']) try { localStorage.removeItem(K(k)); } catch {} }
 // Remove simulated customers/orders but keep staff and the catalog (use before going live).
 export function clearDemoData() {
-  saveUsers(users().filter((u) => !u.demo)); saveOrders(orders().filter((o) => !o.demo));
+  saveUsers(users().filter((u) => !u.demo)); saveOrders(orders().filter((o) => !o.demo)); write('quotes', read('quotes', []).filter((q) => !q.demo));
   write('notify', []); write('club', []); write('seeded', true);
 }
 export { monthKey };

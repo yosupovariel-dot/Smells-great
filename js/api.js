@@ -1,6 +1,6 @@
 // Thin client for the Supabase backend: the sms-auth Edge Function, token refresh, sign-out and the own-profile row.
 // Tokens live in sessionStorage, so closing the tab signs out; the next visit needs password + SMS code again.
-import { SUPABASE_URL, SUPABASE_KEY, TURNSTILE_SITE_KEY } from './config.js?v=261231200304';
+import { SUPABASE_URL, SUPABASE_KEY, TURNSTILE_SITE_KEY } from './config.js?v=270101123544';
 
 export const LIVE = !!(SUPABASE_URL && SUPABASE_KEY);
 const BASE = SUPABASE_URL.replace(/\/+$/, '');
@@ -94,7 +94,10 @@ export async function saveCatalog(p) {
   await rest('catalog?on_conflict=id', { method: 'POST', body: { id: p.id, data }, prefer: 'resolution=merge-duplicates,return=minimal' });
   await rest('catalog_cost?on_conflict=id', { method: 'POST', body: { id: p.id, costs }, prefer: 'resolution=merge-duplicates,return=minimal' });
 }
-export const ordersList = () => rest('orders?select=*&payment=eq.paid&order=created_at.desc&limit=1000');
+// Paid orders, and business orders from the moment they are sent (they wait for approval before payment).
+export const ordersList = () => rest('orders?select=*&or=(payment.eq.paid,channel.neq.retail)&order=created_at.desc&limit=1000');
+export const quotesList = () => rest('quotes?select=*&order=created_at.desc&limit=500');
+export const patchQuote = (id, patch) => rest(`quotes?id=eq.${encodeURIComponent(id)}`, { method: 'PATCH', body: patch, prefer: 'return=minimal' });
 export const patchOrder = (id, patch) => rest(`orders?id=eq.${encodeURIComponent(id)}`, { method: 'PATCH', body: patch, prefer: 'return=minimal' });
 // Club points and the first-order discount, as the shop keeps them.
 export async function myPerks() {
