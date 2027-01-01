@@ -1,8 +1,9 @@
 ////////////////////////////////////////////////////////////////////////
 // SAY BOUTIQUE — sms-auth Edge Function.
 //
-// Every sign-in is two steps: password, then a 6-digit code texted to the phone on the account.
-// Sign-up and password recovery also prove the phone with a code.
+// Sign-up and password recovery prove the phone with a 6-digit code texted to it.
+// Customers (private, shop, wholesale) then sign in with the password alone. Staff (admin, orders, products,
+// courier) also get a code at every sign-in, unless the secret STAFF_SMS is "0".
 //
 // Deploy with "Enforce JWT verification" OFF (this function checks the caller's session itself).
 // Secrets (Supabase → Edge Functions → Secrets), never in the website code:
@@ -15,6 +16,7 @@
 //   TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN            (Twilio only; SMS_SENDER or TWILIO_MESSAGING_SID)
 //   TURNSTILE_SECRET  optional — Cloudflare Turnstile secret; when set, sign-up and recovery require the robot check
 //   ALLOWED_ORIGINS   optional — comma-separated site addresses allowed to call this function
+//   STAFF_SMS         optional — "0": staff sign in with the password alone too (not recommended)
 //
 // No imports: the file can be pasted as-is into the Supabase dashboard editor.
 
@@ -78,7 +80,8 @@ async function rpc<T>(fn: string, args: Json): Promise<T> {
   const t = await r.text();
   return (t ? JSON.parse(t) : null) as T;
 }
-const PROFILE_COLS = 'id,email,phone,username,name,role,birthday,newsletter,addresses,created_at';
+const PROFILE_COLS = 'id,email,phone,username,name,role,biz,vat_id,birthday,newsletter,addresses,created_at';
+const STAFF = ['admin', 'orders', 'products', 'courier'];
 async function profile(id: string): Promise<Json | null> {
   const r = await fetch(`${SB_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(id)}&select=${PROFILE_COLS}`, { headers: keyHeaders(SERVICE_KEY) });
   if (!r.ok) throw new Error(`profile: ${r.status}`);
@@ -196,7 +199,8 @@ async function human(token: unknown, ip: string): Promise<boolean> {
 // ---------- actions ----------
 async function act(b: Json, ip: string, token: string): Promise<Json> {
   switch (b.action) {
-    // Sign-in, step 1: username (e-mail, phone or staff username) + password → session that can do nothing yet + SMS.
+    // Sign-in: username (e-mail, phone or staff username) + password. A customer is signed in at once; staff get a
+    // session that can do nothing yet + an SMS code (step 2).
     case 'login-start': {
       const raw = clean(b.username, 120).toLowerCase(); const pw = String(b.password ?? '').slice(0, 128);
       if (!raw || !pw) fail('fail');
@@ -208,6 +212,12 @@ async function act(b: Json, ip: string, token: string): Promise<Json> {
       await rpc('login_result', { p_user_key: key, p_ip: ip, p_ok: true });
       if (acct!.blocked) { await endSession(sess!.access_token); fail('fail'); }
       const sid = String(claims(sess!.access_token).session_id ?? '');
+      // The phone was proven at sign-up: customers go straight in. Staff confirm with a code every time.
+      const p = await profile(acct!.user_id);
+      if (p && (!STAFF.includes(String(p.role)) || env('STAFF_SMS') === '0')) {
+        await rpc('mark_verified', { p_session: sid, p_user: acct!.user_id });
+        return { session: sess, profile: p };
+      }
       try { await issueAndSend('login', sid, acct!.phone, ip, acct!.user_id); }
       catch (e) { await endSession(sess!.access_token); throw e; }
       return { session: sess, phone: maskPhone(acct!.phone) };

@@ -1,18 +1,22 @@
 ////////////////////////////////////////////////////////////////////////
-// SAY BOUTIQUE — shop Edge Function: orders and card payments through Cardcom.
+// SAY BOUTIQUE — shop Edge Function: orders and card payments through Cardcom, quote requests, business orders.
 //
 // The browser never decides a price. This function prices the bag again from the catalog (the published
 // data/products.json plus the owner's edits saved in the database), saves the order, and opens a Cardcom
 // payment page for exactly that amount. When the customer pays, Cardcom calls this function back; the
 // payment is then checked with Cardcom itself before the order is marked paid.
 //
+// Business customers (role 'shop' or 'wholesale') order at their own prices without paying; the owner approves
+// in the back office and sends a card link (pay-link) or marks a bank transfer / cash. Quote requests from the
+// business pages are saved here for the back office (quote).
+//
 // Deploy with "Enforce JWT verification" OFF (Cardcom calls it without a Supabase key).
 // Secrets (Supabase → Edge Functions → Secrets), never in the website code:
 //   CARDCOM_TERMINAL      terminal number (מספר מסוף)
 //   CARDCOM_API_NAME      API user name (שם משתמש API) — NOT the password of the Cardcom website
 //   SITE_URL              the shop's address, e.g. https://sayboutique.co.il
-//   OWNER_PHONE           optional — the mobile that gets an SMS for every paid order, with a link to it in the back office
-//                         (default: the shop's phone shown on the website; uses the SMS secrets of sms-auth)
+//   OWNER_SMS             optional — "1": also text the owner for every paid order (by default new orders pop up in the back office only)
+//   OWNER_PHONE           optional — the mobile for those texts (default: the shop's phone shown on the website)
 //   CARDCOM_DOCUMENT      optional — "1": Cardcom issues the receipt / tax invoice and e-mails it to the customer
 //   CARDCOM_MAX_PAYMENTS  optional — the most installments (תשלומים) offered on the payment page, e.g. 3
 //   CARDCOM_BASE          optional — only for tests
@@ -39,9 +43,10 @@ const POINT_VALUE = 0.1;      // 1 point = ₪0.10; points are used in blocks of
 
 // ---------- small helpers ----------
 type Json = Record<string, unknown>;
-type Size = { label: string; price: number; img?: unknown; cimg?: unknown; picks?: unknown; bottle?: unknown };
-type Product = { id: string; cat?: string; picks?: unknown; quote?: boolean; active?: boolean; removed?: boolean; stock?: number; was?: number; rev?: number; name?: { he?: string; en?: string }; sizes: Size[] };
-type Line = { pid: string; name: { he: string; en: string }; size: string; opt: string; qty: number; price: number };
+type Size = { label: string; price: number; shop?: number; wholesale?: number; img?: unknown; cimg?: unknown; picks?: unknown; bottle?: unknown };
+type Product = { id: string; cat?: string; picks?: unknown; quote?: boolean; active?: boolean; removed?: boolean; stock?: number; was?: number; rev?: number; name?: { he?: string; en?: string }; sizes: Size[];
+  min?: number; carton?: number; deal?: string };
+type Line = { pid: string; name: { he: string; en: string }; size: string; opt: string; qty: number; price: number; free?: boolean };
 class Fail extends Error { extra: Json; constructor(code: string, extra: Json = {}) { super(code); this.extra = extra; } }
 const fail = (code: string, extra: Json = {}): never => { throw new Fail(code, extra); };
 
@@ -78,11 +83,11 @@ const rpc = <T>(fn: string, args: Json) => rest<T>(`rpc/${fn}`, { method: 'POST'
 
 // The signed-in customer, read with their own session: the database returns the row only after the SMS step
 // (same rule as everywhere else). No session, or an expired one, buys as a guest.
-type Member = { id: string; role: string; points: number; first_order_used: boolean; blocked: boolean };
+type Member = { id: string; role: string; points: number; first_order_used: boolean; blocked: boolean; name?: string; phone?: string; email?: string; biz?: string; vat_id?: string };
 async function memberOf(token: string): Promise<Member | null> {
   const sub = String(claims(token).sub ?? '');
   if (!token || !UUID.test(sub)) return null;
-  const r = await fetch(`${SB_URL}/rest/v1/profiles?id=eq.${sub}&select=id,role,points,first_order_used,blocked`, {
+  const r = await fetch(`${SB_URL}/rest/v1/profiles?id=eq.${sub}&select=id,role,points,first_order_used,blocked,name,phone,email,biz,vat_id`, {
     headers: { apikey: ANON_KEY, Authorization: `Bearer ${token}` },
   });
   if (!r.ok) return null;
@@ -127,7 +132,8 @@ const wsOnly = (p: Product, s: Size) => p.cat === 'oils' && !p.picks && /^5\s*ל
 const clubPrice = (p: Product, s: Size) => (s.label === p.sizes[0]?.label && s.price > 0 && Number(p.was) > s.price ? s.price : 0);
 export function priceBag(cart: unknown, cat: Map<string, Product>, who: Member | null, usePoints: boolean) {
   if (!Array.isArray(cart) || !cart.length || cart.length > 60) fail('cart');
-  const member = !!who;
+  const member = !!who && !['shop', 'wholesale'].includes(who.role);   // club prices, points and the first-order gift are for private customers
+  if (!member) who = null;
   const lines: Line[] = [];
   for (const raw of cart as Json[]) {
     const pid = clean(raw?.pid, 80), size = clean(raw?.size, 80), opt = clean(raw?.opt, 300), qty = Number(raw?.qty);
@@ -226,6 +232,7 @@ async function sendSms(phone: string, text: string): Promise<void> {
 // (otherwise a line that starts with "SAY BOUTIQUE" is shown left-to-right and the Hebrew gets scrambled).
 const rtl = (s: string) => s.split('\n').map((l) => (l ? '\u200F' + l : l)).join('\n');
 async function notifyOwner(o: { num: number; total: number; customer: Json }) {
+  if (env('OWNER_SMS') !== '1') return;   // new orders pop up in the back office; texting the owner is optional
   const phone = normPhone(env('OWNER_PHONE') || SHOP_PHONE);
   if (!isMobile(phone)) return;
   await sendSms(phone, rtl(`SAY BOUTIQUE\nהזמנה חדשה שולמה\n\nמספר הזמנה: ${o.num}\nסכום: ${o.total} ₪\nלקוח: ${clean(o.customer?.name, 30)}\n\n${SITE}/?order=${o.num}`));
@@ -266,35 +273,43 @@ async function pay(body: Json, token: string, ip: string): Promise<Json> {
     }),
   });
 
-  const back = `${SITE}/?pay=${o.id}.${key}`;
+  const url = await openPage({ id: o.id, num: o.num, key, total: t.total, shipping: t.shipping, lines: t.lines, customer }, t.total === money(t.lines.reduce((a, l) => a + l.price * l.qty, 0) + t.shipping));
+  if (!url) { await rest(`orders?id=eq.${o.id}`, { method: 'PATCH', body: JSON.stringify({ payment: 'failed' }) }); fail('payment'); }
+  return { url, id: o.id, key, num: o.num, total: t.total };
+}
+
+// Open a Cardcom payment page for an order and remember it on the order. Returns the page address, or '' on failure.
+type PageOrder = { id: string; num: number; key: string; total: number; shipping: number; lines: Line[]; customer: { name?: string; email?: string; phone?: string } };
+async function openPage(o: PageOrder, linesAddUp: boolean): Promise<string> {
+  const back = `${SITE}/?pay=${o.id}.${o.key}`;
   const maxPay = Math.max(1, Math.min(12, parseInt(env('CARDCOM_MAX_PAYMENTS')) || 1));
-  const sum = money(t.lines.reduce((a, l) => a + l.price * l.qty, 0) + t.shipping);
+  const c = o.customer;
   const req: Json = {
-    Amount: t.total, ReturnValue: o.id, Operation: 'ChargeOnly', Language: 'he', ISOCoinId: 1,
+    Amount: o.total, ReturnValue: o.id, Operation: 'ChargeOnly', Language: 'he', ISOCoinId: 1,
     SuccessRedirectUrl: back, FailedRedirectUrl: `${back}&failed=1`, CancelRedirectUrl: `${back}&cancel=1`,
     WebHookUrl: `${SB_URL}/functions/v1/shop?action=webhook`,
     ProductName: `SAY BOUTIQUE — הזמנה ${o.num}`,
-    AdvancedDefinition: { CardOwnerNameValue: customer.name, CardOwnerEmailValue: customer.email, CardOwnerPhoneValue: customer.phone },
+    AdvancedDefinition: { CardOwnerNameValue: c.name || '', CardOwnerEmailValue: c.email || '', CardOwnerPhoneValue: c.phone || '' },
   };
   if (maxPay > 1) req.MaxPayments = maxPay;
   if (env('CARDCOM_DOCUMENT') === '1') {
     // Item lines when they add up to the amount; otherwise (a discount or points) one line for the whole order.
-    const items = sum === t.total
-      ? [...t.lines.map((l) => ({ Description: clean(`${l.name.he} ${l.size}`, 200), UnitCost: l.price, Quantity: l.qty })),
-        ...(t.shipping ? [{ Description: 'משלוח', UnitCost: t.shipping, Quantity: 1 }] : [])]
-      : [{ Description: `הזמנה ${o.num} — SAY BOUTIQUE`, UnitCost: t.total, Quantity: 1 }];
-    req.Document = { Name: customer.name, Email: customer.email, Phone: customer.phone, Products: items };
+    const paid = o.lines.filter((l) => l.price > 0);
+    const items = linesAddUp
+      ? [...paid.map((l) => ({ Description: clean(`${l.name.he} ${l.size}`, 200), UnitCost: l.price, Quantity: l.qty })),
+        ...(o.shipping ? [{ Description: 'משלוח', UnitCost: o.shipping, Quantity: 1 }] : [])]
+      : [{ Description: `הזמנה ${o.num} — SAY BOUTIQUE`, UnitCost: o.total, Quantity: 1 }];
+    req.Document = { Name: c.name || '', Email: c.email || '', Phone: c.phone || '', Products: items };
   }
   let cc: Json;
   try { cc = await cardcom('/api/v11/LowProfile/Create', req); } catch (e) { cc = { ResponseCode: -1, Description: String(e) }; }
   const url = String(cc.Url ?? ''), lp = String(cc.LowProfileId ?? '');
   if (Number(cc.ResponseCode) !== 0 || !/^https:\/\//.test(url) || !lp) {
     console.error('[shop] Cardcom did not open a payment page', cc.ResponseCode, cc.Description);
-    await rest(`orders?id=eq.${o.id}`, { method: 'PATCH', body: JSON.stringify({ payment: 'failed' }) });
-    fail('payment');
+    return '';
   }
   await rest(`orders?id=eq.${o.id}`, { method: 'PATCH', body: JSON.stringify({ lp_id: lp }) });
-  return { url, id: o.id, key, num: o.num, total: t.total };
+  return url;
 }
 
 // The thank-you page reads its own order with the key it got; while unpaid it asks Cardcom once more.
@@ -310,10 +325,191 @@ async function status(body: Json): Promise<Json> {
   return { order: o };
 }
 
+// ---------- Business: quote requests, business orders, payment links, business accounts ----------
+const BIZ = ['shop', 'wholesale'];
+const STAFF_ORDERS = ['admin', 'orders'];
+const digits = (s: unknown, n: number) => String(s ?? '').replace(/\D/g, '').slice(0, n);
+async function staff(token: string, roles: string[]): Promise<Member> {
+  const who = token ? await memberOf(token) : null;
+  if (!who || !roles.includes(who.role)) fail('denied');
+  return who!;
+}
+const idsOf = (list: unknown) => [...new Set((Array.isArray(list) ? list : []).map((l) => clean((l as Json)?.pid, 80)))].filter((i) => /^[a-z0-9._-]{1,80}$/.test(i));
+// "10+1" → for every 10 bought, 1 more free.
+export function dealFree(deal: unknown, qty: number): number {
+  const m = /^\s*(\d{1,3})\s*\+\s*(\d{1,3})\s*$/.exec(String(deal ?? ''));
+  if (!m || +m[1] < 1) return 0;
+  return Math.floor(qty / +m[1]) * +m[2];
+}
+// A business order, priced from the catalog at the customer's own price list (shop or wholesale).
+// Minimum per line and whole cartons (shops) come from the product; a deal adds free units as a separate line.
+export function priceBusiness(cart: unknown, cat: Map<string, Product>, role: string) {
+  if (!Array.isArray(cart) || !cart.length || cart.length > 60) fail('cart');
+  const lines: Line[] = [];
+  for (const raw of cart as Json[]) {
+    const pid = clean(raw?.pid, 80), size = clean(raw?.size, 80), opt = clean(raw?.opt, 300), qty = Number(raw?.qty);
+    if (!Number.isInteger(qty) || qty < 1 || qty > 9999) fail('cart');
+    const p = cat.get(pid); const s = p?.sizes?.find((x) => x.label === size);
+    if (!p || !s || p.removed || p.active === false || p.stock === 0 || (role === 'shop' && wsOnly(p, s))) fail('unavailable', { pid, size });
+    const price = Number(role === 'shop' ? s!.shop : s!.wholesale);
+    if (!(price > 0)) fail('noPrice', { pid, size });
+    const min = Math.max(1, Math.floor(Number(p!.min) || 1));
+    if (qty < min) fail('min', { pid, size, min });
+    const carton = Math.floor(Number(p!.carton) || 0);
+    if (role === 'shop' && carton > 1 && qty % carton) fail('carton', { pid, size, carton });
+    const he = clean(p!.name?.he || pid, 120); const name = { he, en: clean(p!.name?.en || he, 120) };
+    lines.push({ pid, name, size, opt, qty, price: money(price) });
+    const free = dealFree(p!.deal, qty);
+    if (free) lines.push({ pid, name, size, opt: clean(`מבצע ${p!.deal}`, 60), qty: free, price: 0, free: true });
+  }
+  if (lines.length > 120) fail('cart');
+  const subtotal = money(lines.reduce((a, l) => a + l.price * l.qty, 0));
+  return { lines, subtotal, total: subtotal };
+}
+
+async function quote(body: Json, token: string, ip: string): Promise<Json> {
+  const kind = clean(body.kind, 8);
+  if (!['ws', 'shop', 'rent'].includes(kind)) fail('details');
+  const c = (body.customer ?? {}) as Json;
+  const customer = {
+    company: clean(c.company, 80), vat: digits(c.vat, 9), name: clean(c.name, 80), phone: normPhone(c.phone),
+    email: clean(c.email, 120).toLowerCase(), contact: ['whatsapp', 'phone', 'email'].includes(String(c.contact)) ? String(c.contact) : 'whatsapp',
+    delivery: c.delivery === 'pickup' ? 'pickup' : 'ship', city: clean(c.city, 60), street: clean(c.street, 120), note: clean(c.note, 500),
+  };
+  if (!isPhone(customer.phone) || (customer.company.length < 2 && customer.name.length < 2) || (customer.email && !isEmail(customer.email))) fail('details');
+  const list = Array.isArray(body.items) ? body.items as Json[] : [];
+  if (!list.length || list.length > 120) fail('cart');
+  const since = new Date(Date.now() - 10 * 60_000).toISOString();
+  const [byIp, byPhone] = await Promise.all([
+    ip ? rest<unknown[]>(`quotes?select=id&ip=eq.${encodeURIComponent(ip)}&created_at=gte.${since}&limit=20`) : Promise.resolve([]),
+    rest<unknown[]>(`quotes?select=id&customer->>phone=eq.${customer.phone}&created_at=gte.${since}&limit=20`),
+  ]);
+  if (byIp.length >= 6 || byPhone.length >= 4) fail('tooMany');
+  const cat = await catalog(idsOf(list));
+  const items = list.map((raw) => {
+    const pid = clean(raw?.pid, 80), size = clean(raw?.size, 80), opt = clean(raw?.opt, 300), qty = Number(raw?.qty);
+    if (!Number.isInteger(qty) || qty < 1 || qty > 99999) fail('cart');
+    const p = cat.get(pid);
+    if (!p || p.removed || (size && !p.sizes?.some((x) => x.label === size))) fail('unavailable', { pid, size });
+    const he = clean(p!.name?.he || pid, 120);
+    return { pid, name: { he, en: clean(p!.name?.en || he, 120) }, size, opt, qty };
+  });
+  const who = token ? await memberOf(token) : null;
+  const [q] = await rest<{ id: string; num: number }[]>('quotes', {
+    method: 'POST', headers: { Prefer: 'return=representation' },
+    body: JSON.stringify({ kind, user_id: who?.id ?? null, customer, items, ip: ip || null, history: [{ s: 'new', at: Date.now() }] }),
+  });
+  return { num: q.num };
+}
+
+// A shop or wholesale customer sends an order at their prices; it waits for the owner's approval (no payment yet).
+async function bizOrder(body: Json, token: string): Promise<Json> {
+  const who = token ? await memberOf(token) : null;
+  if (!who || !BIZ.includes(who.role)) fail('denied');
+  const c = (body.customer ?? {}) as Json;
+  const customer = {
+    name: clean(c.name || who!.name, 80), company: clean(c.company || who!.biz, 80), vat: digits(c.vat || who!.vat_id, 9),
+    phone: normPhone(c.phone || who!.phone), email: clean(c.email || who!.email, 120).toLowerCase(),
+    delivery: c.delivery === 'pickup' ? 'pickup' : 'ship', city: clean(c.city, 60), street: clean(c.street, 120), apt: clean(c.apt, 40), notes: clean(c.notes, 500),
+  };
+  if (!isPhone(customer.phone) || (customer.name.length < 2 && customer.company.length < 2)) fail('details');
+  if (customer.delivery === 'ship' && (!customer.city || !customer.street)) fail('details');
+  const since = new Date(Date.now() - 10 * 60_000).toISOString();
+  const recent = await rest<unknown[]>(`orders?select=id&user_id=eq.${who!.id}&created_at=gte.${since}&limit=20`);
+  if (recent.length >= 6) fail('tooMany');
+  const t = priceBusiness(body.cart, await catalog(idsOf(body.cart)), who!.role);
+  if (body.expect !== undefined && Math.abs(Number(body.expect) - t.total) > 0.009) fail('changed', { total: t.total });
+  const key = b64url(crypto.getRandomValues(new Uint8Array(18)));
+  const [o] = await rest<{ id: string; num: number }[]>('orders', {
+    method: 'POST', headers: { Prefer: 'return=representation' },
+    body: JSON.stringify({
+      user_id: who!.id, customer, items: t.lines, subtotal: t.subtotal, discount: 0, points_used: 0, points_off: 0, shipping: 0, total: t.total,
+      view_key: key, channel: who!.role, status: 'awaiting', payment: 'pending', history: [{ s: 'awaiting', at: Date.now() }],
+    }),
+  });
+  return { id: o.id, num: o.num, total: t.total };
+}
+
+// The owner sends a business customer a card link for an approved order (at the order's current total).
+async function payLink(body: Json, token: string): Promise<Json> {
+  if (!env('CARDCOM_TERMINAL') || !env('CARDCOM_API_NAME')) fail('notReady');
+  await staff(token, STAFF_ORDERS);
+  const id = clean(body.id, 40); if (!UUID.test(id)) fail('notFound');
+  const o = (await rest<Json[]>(`orders?id=eq.${id}&select=id,num,customer,items,shipping,total,status,payment,channel,view_key,lp_id`))[0];
+  if (!o || o.channel === 'retail') fail('notFound');
+  if (o.payment === 'paid') fail('paid');
+  if (o.status === 'cancelled' || !(Number(o.total) > 0)) fail('details');
+  if (o.lp_id) { try { if ((await settle(String(o.lp_id))) === 'paid') fail('paid'); } catch (e) { if (e instanceof Fail) throw e; } }
+  const lines = (o.items as Line[]) || [];
+  const total = Number(o.total), shipping = Number(o.shipping) || 0;
+  const url = await openPage({ id, num: Number(o.num), key: String(o.view_key), total, shipping, lines, customer: o.customer as Json },
+    total === money(lines.reduce((a, l) => a + Number(l.price) * Number(l.qty), 0) + shipping));
+  if (!url) fail('payment');
+  await rest(`orders?id=eq.${id}`, { method: 'PATCH', body: JSON.stringify({ pay_method: 'link' }) });
+  return { url };
+}
+
+// The owner opens a shop / wholesale account by hand (also from the tablet in the shop). The customer signs in with
+// the e-mail (or phone) and this password. Earlier quote requests from the same phone join the new account.
+async function adminAuth(method: string, path: string, body?: Json): Promise<{ status: number; data: Json }> {
+  const r = await fetch(`${SB_URL}/auth/v1/admin/${path}`, {
+    method, headers: { ...keyHeaders(SERVICE_KEY), 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined,
+  });
+  return { status: r.status, data: ((await r.json().catch(() => ({}))) ?? {}) as Json };
+}
+const linkQuotes = (id: string, phone: string) =>
+  rest(`quotes?user_id=is.null&customer->>phone=eq.${phone}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ user_id: id }) });
+async function staffUser(body: Json, token: string): Promise<Json> {
+  await staff(token, ['admin']);
+  const role = String(body.role); if (!BIZ.includes(role)) fail('details');
+  const name = clean(body.name, 80), biz = clean(body.biz, 80), vat = digits(body.vat, 9), phone = normPhone(body.phone);
+  const email = clean(body.email, 120).toLowerCase(), pw = String(body.password ?? '');
+  if (name.length < 2 || !isMobile(phone) || !isEmail(email)) fail('details');
+  if (pw.length < 6 || pw.length > 128) fail('pass');
+  const dup = await rest<{ email: string; phone: string }[]>(`profiles?select=email,phone&or=(email.eq.${encodeURIComponent(email)},phone.eq.${phone})`);
+  if (dup.some((d) => d.email === email)) fail('exists');
+  if (dup.some((d) => d.phone === phone)) fail('phoneExists');
+  const u = await adminAuth('POST', 'users', { email, password: pw, email_confirm: true, user_metadata: { name } });
+  if (u.status === 422 || u.status === 409) fail('exists');
+  if (u.status >= 300 || !u.data.id) throw new Error(`create user: ${u.status}`);
+  const id = String(u.data.id);
+  try {
+    await rest('profiles', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ id, email, phone, name, role, biz, vat_id: vat }) });
+  } catch (e) { await adminAuth('DELETE', `users/${id}`); throw e; }
+  await linkQuotes(id, phone);
+  return { id };
+}
+// Turn an existing private customer into a shop / wholesale account, or back.
+async function staffRole(body: Json, token: string): Promise<Json> {
+  await staff(token, ['admin']);
+  const id = clean(body.user, 40), role = String(body.role);
+  if (!UUID.test(id) || !['customer', ...BIZ].includes(role)) fail('details');
+  const p = (await rest<{ role: string; phone: string }[]>(`profiles?id=eq.${id}&select=role,phone`))[0];
+  if (!p || !['customer', ...BIZ].includes(p.role)) fail('notFound');   // staff accounts are not changed here
+  const patch: Json = { role };
+  if (body.biz !== undefined) patch.biz = clean(body.biz, 80);
+  if (body.vat !== undefined) patch.vat_id = digits(body.vat, 9);
+  await rest(`profiles?id=eq.${id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(patch) });
+  if (role !== 'customer') await linkQuotes(id, p.phone);
+  return { role };
+}
+// Business customers and their details, for the owner's list (private customers are in the customers page).
+async function staffAccounts(token: string): Promise<Json> {
+  await staff(token, ['admin']);
+  const list = await rest<Json[]>('profiles?select=id,name,email,phone,role,biz,vat_id,created_at&role=in.(shop,wholesale)&order=created_at.desc&limit=500');
+  return { accounts: list };
+}
+
 async function act(body: Json, ip: string, token: string): Promise<Json> {
   switch (body.action) {
     case 'pay': return await pay(body, token, ip);
     case 'status': return await status(body);
+    case 'quote': return await quote(body, token, ip);
+    case 'biz-order': return await bizOrder(body, token);
+    case 'pay-link': return await payLink(body, token);
+    case 'staff-user': return await staffUser(body, token);
+    case 'staff-role': return await staffRole(body, token);
+    case 'staff-accounts': return await staffAccounts(token);
     case 'ready': return { ready: !!(env('CARDCOM_TERMINAL') && env('CARDCOM_API_NAME')) };
   }
   return fail('action');
