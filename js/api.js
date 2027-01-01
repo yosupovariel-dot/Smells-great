@@ -1,6 +1,6 @@
 // Thin client for the Supabase backend: the sms-auth Edge Function, token refresh, sign-out and the own-profile row.
 // Tokens live in sessionStorage, so closing the tab signs out; the next visit needs password + SMS code again.
-import { SUPABASE_URL, SUPABASE_KEY, TURNSTILE_SITE_KEY } from './config.js?v=270101123544';
+import { SUPABASE_URL, SUPABASE_KEY, TURNSTILE_SITE_KEY } from './config.js?v=270101124431';
 
 export const LIVE = !!(SUPABASE_URL && SUPABASE_KEY);
 const BASE = SUPABASE_URL.replace(/\/+$/, '');
@@ -95,8 +95,10 @@ export async function saveCatalog(p) {
   await rest('catalog_cost?on_conflict=id', { method: 'POST', body: { id: p.id, costs }, prefer: 'resolution=merge-duplicates,return=minimal' });
 }
 // Paid orders, and business orders from the moment they are sent (they wait for approval before payment).
-export const ordersList = () => rest('orders?select=*&or=(payment.eq.paid,channel.neq.retail)&order=created_at.desc&limit=1000');
-export const quotesList = () => rest('quotes?select=*&order=created_at.desc&limit=500');
+// Until the business update (b2b.sql) is on the server there is no "channel" column or quotes table: fall back quietly.
+export const ordersList = () => rest('orders?select=*&or=(payment.eq.paid,channel.neq.retail)&order=created_at.desc&limit=1000')
+  .catch((e) => (e.message === 'server' ? rest('orders?select=*&payment=eq.paid&order=created_at.desc&limit=1000') : Promise.reject(e)));
+export const quotesList = () => rest('quotes?select=*&order=created_at.desc&limit=500').catch((e) => (e.message === 'server' ? [] : Promise.reject(e)));
 export const patchQuote = (id, patch) => rest(`quotes?id=eq.${encodeURIComponent(id)}`, { method: 'PATCH', body: patch, prefer: 'return=minimal' });
 export const patchOrder = (id, patch) => rest(`orders?id=eq.${encodeURIComponent(id)}`, { method: 'PATCH', body: patch, prefer: 'return=minimal' });
 // Club points and the first-order discount, as the shop keeps them.

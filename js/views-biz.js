@@ -1,11 +1,11 @@
 // Business pages — wholesale & distributors, shops & businesses, rental. Each has a catalog that fills a quote cart,
 // opened from a half-circle tab on the left edge. Guests send a quote request (no prices shown); a signed-in shop or
 // wholesale account sees its own prices and can send an order that waits for the owner's approval — no payment until then.
-import { html, raw, money, PHONE_DISPLAY, PHONE_INTL } from './util.js?v=270101123544';
-import { L, getLang } from './i18n.js?v=270101123544';
-import { CATEGORIES } from './data.js?v=270101123544';
-import * as db from './db.js?v=270101123544';
-import { media, small, subName, colourMap, swatch, areaOf, shortN, absUrl, waLink, svgI, smartHit, snorm, WA_SVG, statusLabel } from './views-shop.js?v=270101123544';
+import { html, raw, money, PHONE_DISPLAY, PHONE_INTL } from './util.js?v=270101124431';
+import { L, getLang } from './i18n.js?v=270101124431';
+import { CATEGORIES } from './data.js?v=270101124431';
+import * as db from './db.js?v=270101124431';
+import { media, small, subName, colourMap, swatch, areaOf, shortN, absUrl, waLink, svgI, smartHit, snorm, WA_SVG, statusLabel } from './views-shop.js?v=270101124431';
 
 const he = () => getLang() === 'he';
 const T = (a, b) => (he() ? a : b);
